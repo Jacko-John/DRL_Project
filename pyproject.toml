@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gacc-memory-d2"
+version = "0.1.0"
+description = "GACC-Bench d.2: four memory strategies under a unified token budget"
+requires-python = ">=3.9"
+dependencies = [
+  "tiktoken>=0.7.0,<1.0",
+]
+
+[project.scripts]
+gacc-d2-official = "gacc_memory.official_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
