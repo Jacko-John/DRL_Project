@@ -58,9 +58,33 @@ class OfficialClient:
         if wait:
             time.sleep(wait)
 
-    def complete(self, system_prompt: str, user_prompt: str) -> Any:
+    def _invoke(self, system_prompt: str, user_prompt: str) -> Any:
         self._slot()
         return self.client.complete(system_prompt, user_prompt)
+
+    def complete(self, system_prompt: str, user_prompt: str) -> Any:
+        """压缩类调用（摘要/选块精排）统一在此审计到 api_calls/*.jsonl。"""
+        started = time.monotonic()
+        prompt_hash = hashlib.sha256(
+            (system_prompt + "\0" + user_prompt).encode("utf-8")
+        ).hexdigest()
+        try:
+            result = self._invoke(system_prompt, user_prompt)
+        except Exception as exc:
+            self._audit({
+                "status": "failed", "model": self.client.model, "prompt_sha256": prompt_hash,
+                "latency_seconds": time.monotonic() - started, "error": str(exc),
+                "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            })
+            raise
+        self._audit({
+            "status": "ok", "model": result.model, "response_id": result.response_id,
+            "prompt_sha256": prompt_hash, "latency_seconds": result.latency_seconds,
+            "api_usage": result.usage, "cost_usd": result.cost_usd,
+            "output_text_sha256": hashlib.sha256(result.text.encode("utf-8")).hexdigest(),
+            "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        })
+        return result
 
     def _audit(self, value: Dict[str, Any]) -> None:
         if self.audit_path is None:
@@ -77,7 +101,7 @@ class OfficialClient:
         started = time.monotonic()
         prompt_hash = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
         try:
-            result = self.complete("", prompt)
+            result = self._invoke("", prompt)
         except Exception as exc:
             self._audit({
                 "status": "failed", "model": model, "prompt_sha256": prompt_hash,
@@ -300,6 +324,68 @@ class OfficialD2Experiment:
         )
         return output
 
+    def _no_context(self, repeat: int, root: Path) -> Dict[str, Any]:
+        """baseline 参照条件：空记忆（0 次压缩 LLM 调用）+ 官方 Reader/Judge。
+
+        记忆产物写入独立 no_context 产物树的 memories/0%（ratio=0.0），
+        与压缩策略的产物树/summary 键名互不冲突；官方 answer 读到
+        status=ok 且 memory=\"\" 时以空上下文正常答题。
+        """
+
+        official = self.official
+        if self.reader is None or self.judge is None:
+            raise RuntimeError("空记忆基线评测需要 Reader 和 Judge 客户端")
+        official.parallel(
+            self.bundles,
+            lambda bundle: self._memory(bundle, 0.0, "no_context", repeat, root),
+            self.workers,
+            "no_context:compression:r{}".format(repeat),
+        )
+        items = [
+            (bundle, question, "no_context", 0.0)
+            for bundle in self.bundles for question in bundle["questions"]
+        ]
+        official.parallel(
+            items,
+            lambda item: official.answer(self.reader, self.reader_model, *item, root),
+            self.workers,
+            "no_context:reader:r{}".format(repeat),
+        )
+        official.parallel(
+            items,
+            lambda item: official.judge(self.judge, self.judge_model, *item, root),
+            self.workers,
+            "no_context:judge:r{}".format(repeat),
+        )
+        rows = official.results(root, self.bundles, "no_context")
+        conditions = {
+            "no_context": {
+                "benchmarks": {
+                    name: official.summarize([
+                        (result, bundle) for result, bundle in rows
+                        if official.dataset(bundle["dataset"]) == name
+                    ])
+                    for name in official.DATASETS
+                },
+                "overall": official.summarize(rows),
+            }
+        }
+        output = {
+            **self.manifest, "repeat": repeat, "run_fingerprint": self.run_fingerprint,
+            "conditions": conditions, "compression_usage": {},
+        }
+        official.write(root / "reports/metrics.json", output)
+        official.write_jsonl(
+            root / "reports/results.jsonl",
+            [
+                {**bundle, "compression_usage": {}, "evaluation": {
+                    "no_context": official.goal_result(root, bundle, "no_context")
+                }}
+                for bundle in self.bundles
+            ],
+        )
+        return output
+
     @staticmethod
     def _mean(values: List[Optional[float]]) -> Optional[float]:
         valid = [value for value in values if value is not None]
@@ -320,15 +406,16 @@ class OfficialD2Experiment:
                         "questions": overall["questions"],
                         "goals": overall["goals"],
                     })
-            if repeat.get("full_context") is not None:
-                overall = repeat["full_context"]["conditions"]["full_context"]["overall"]
-                conditions.setdefault("full_context", {"observations": []})["observations"].append({
-                    "repeat": repeat["repeat"],
-                    "micro_accuracy": overall["micro_accuracy"],
-                    "macro_accuracy": overall["macro_accuracy"],
-                    "questions": overall["questions"],
-                    "goals": overall["goals"],
-                })
+            for reference in ("full_context", "no_context"):
+                if repeat.get(reference) is not None:
+                    overall = repeat[reference]["conditions"][reference]["overall"]
+                    conditions.setdefault(reference, {"observations": []})["observations"].append({
+                        "repeat": repeat["repeat"],
+                        "micro_accuracy": overall["micro_accuracy"],
+                        "macro_accuracy": overall["macro_accuracy"],
+                        "questions": overall["questions"],
+                        "goals": overall["goals"],
+                    })
         for entry in conditions.values():
             observations = entry["observations"]
             entry["mean_micro_accuracy"] = self._mean([row["micro_accuracy"] for row in observations])
@@ -357,7 +444,13 @@ class OfficialD2Experiment:
             full = None
             if stage == "all" and self.config.include_full_context:
                 full = self._full_context(repeat, repeat_root / "full_context")
-            repeats.append({"repeat": repeat, "strategies": strategies, "full_context": full})
+            no_context = None
+            if stage == "all" and self.config.include_no_context:
+                no_context = self._no_context(repeat, repeat_root / "no_context")
+            repeats.append({
+                "repeat": repeat, "strategies": strategies,
+                "full_context": full, "no_context": no_context,
+            })
         summary = self._summary(repeats)
         summary["stage"] = stage
         self.official.write(self.output / "reports/summary.json", summary)

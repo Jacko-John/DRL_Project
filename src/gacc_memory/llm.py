@@ -23,6 +23,7 @@ class OpenCodeClient:
         timeout_seconds: float = 600,
         max_attempts: int = 4,
         temperature: Optional[float] = 0.0,
+        enable_thinking: Optional[bool] = None,
         input_usd_per_million: Optional[float] = None,
         output_usd_per_million: Optional[float] = None,
     ) -> None:
@@ -37,6 +38,10 @@ class OpenCodeClient:
         self.timeout_seconds = timeout_seconds
         self.max_attempts = max_attempts
         self.temperature = temperature
+        # 百炼兼容模式：deepseek-v4.1-flash 默认开启思考，小 max_tokens 下
+        # content 为空导致客户端空响应重试；显式传 False 关闭思考模式。
+        # None 表示不注入该键（适用于不支持该参数的端点）。
+        self.enable_thinking = enable_thinking
         self.input_usd_per_million = input_usd_per_million
         self.output_usd_per_million = output_usd_per_million
 
@@ -77,6 +82,8 @@ class OpenCodeClient:
             "model": self.model,
             "messages": messages,
         }
+        if self.enable_thinking is not None:
+            payload["enable_thinking"] = self.enable_thinking
         if self.temperature is not None:
             payload["temperature"] = self.temperature
         headers = {
