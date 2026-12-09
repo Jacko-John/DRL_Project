@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Polished concrete flooring estimate: define expectations and budget first, get a general pricing idea within minutes, then thoroughly examine the floor to correctly determine price; price should be the last question asked.\n\nApplicability conditions:\n[R1] Polished concrete flooring estimate: applies to polished concrete flooring companies, including in Arkansas, Oklahoma or Missouri; floors are created on site, so a colour/design square-metre quote cannot simply be chosen.\n\nExceptions:\n[R1] Polished concrete too expensive -> Skim Coat overlays or micro-toppings may be cost-saving solutions.\n\nFacts and relationships:\n[F1] polished_general=USD 3.00-12.00/sq ft; UK_polishing=GBP 20-150/m2; exotic_aggregate_overlay_add=GBP 10-50/m2\n[F2] lay_concrete_avg=USD ~4/sq ft; prior_USA=USD 1.5-2.5; current_USA=near 4.5 up to 5\n[F3] concrete_floors=USD 2-6/sq ft low, 15-30 high; plain_gray_polish=USD 2-6; economical_under=USD 6\n[F4] stained_simple=USD 2-5/sq ft; sawcut_or_multicolor=USD 5-11; basic_single_color_sealer_minimal_prep=USD 2-4; outside_simple=USD 2-5; interior_slightly_more\n[F5] decorative_scoring_or_staining=up to USD 8.00/sq ft; large_commercial_with_staining_scoring=USD 3.00-7.00; residential_polishing=USD 5.00-12.00\n[F6] Demmert_West_Coast_smooth_few_grinding_levels=USD 3/sq ft; pour_and_finish_basic=USD 2.50-3.00; 6in_slab_base=USD 4.00\n[F7] patio_total=USD 800-4,000 plus; basic_concrete_patio=~USD 6/sq ft; stamped_colored=~USD 20; stamped_patio_basic_simple=USD 8-12; low_cost=plain concrete, high_cost=cut stone; sandstone cheaper than bluestone or travertine\n",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 931,
+  "post_rewrite_output_tokens": 868,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 868,
+      "kept_tokens": 486,
+      "removed_token_start": 486,
+      "removed_token_end": 868,
+      "removed_char_start": 1600,
+      "removed_char_end": 2597,
+      "removed_text": "[F8] per_yard_Maine=USD 92.00 3000 3/4 psi, USD 100.00 4000 3/4 psi; 10 yards=~USD 1,000; 120-yard slab=USD 11,040.00; cubic yard topped USD 100 in many US areas\n[F9] driveway_plain=USD 6-9/sq ft; typical_installed=~USD 6.00; 1,500 sq ft=USD 9,000.00; total=USD 3,500-5,600; 1 yard covers 81 sq ft at 4in, 1.5 yards at 6in; 4-5in plain gray 4000 psi\n[F10] epoxy_over_patched_level=USD 3-12/sq ft; one-car_garage=USD 750-3,000; two-car=USD 1,200-6,000; patching_compound=USD 3-10 small, USD 5-30 larger\n[F11] overlay_applications_add=USD 2-3/sq ft; professional_polish_quote=~USD 65/m2 (~USD 13,000 for 200m2); colour_add=~USD 80-90/cubic metre; overlay_layer=25-40mm thick, ~1/4 slab cost\n[F12] concrete_tile_premium=USD 930-1,180; luxury_designer=USD 1,030-1,310; leveling=about half replacement cost\n[F13] grit: not polished before 400 (honed); normally finished 800, 1500 or 3000\n[F14] scale: larger floor lowers cost/sq ft; small residential costs more/sq ft than large 50,000-sq-ft commercial"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-89f80752-cafc-9120-b47f-c494dd61e051",
+      "prompt_sha256": "266b0ff0781a0de44279b55fedc479b65e2b4dc4f844abf41b91aaf5e323bece",
+      "latency_seconds": 6.3552342090000025,
+      "api_usage": {
+        "prompt_tokens": 5470,
+        "completion_tokens": 964,
+        "total_tokens": 6434
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 931,
+      "output_text": "Rules:\n[R1] Estimate polished concrete flooring price: first define expectations and budget, then have a general pricing idea within minutes, then perform a thorough floor examination to correctly determine price; price should be the last question asked.\n\nApplicability conditions:\n[R1] Polished concrete flooring estimate: applies to polished concrete flooring companies, including in Arkansas, Oklahoma or Missouri; floors are created on site, so a colour/design square-metre quote cannot simply be chosen.\n\nExceptions:\n[R1] Polished concrete too expensive -> Skim Coat overlays or micro-toppings may be cost-saving solutions.\n\nFacts and relationships:\n[F1] polished_concrete_general=USD 3.00-12.00/sq ft; polished_concrete_UK=GBP 20-150/m2; exotic_aggregate_overlay_add=GBP 10-50/m2\n[F2] concrete_lay_avg=USD ~4/sq ft; prior_USA=USD 1.5-2.5; current_USA=near 4.5 up to 5\n[F3] concrete_floors_complexity=USD 2-6/sq ft low, 15-30/sq ft high; plain_gray_polish=USD 2-6/sq ft; economical_option_under=USD 6\n[F4] stained_simple=USD 2-5/sq ft; stained_sawcut_or_multicolor=USD 5-11/sq ft; stained_basic_single_color_sealer_minimal_prep=USD 2-4/sq ft; stained_outside_simple=USD 2-5/sq ft; interior_slightly_more\n[F5] polished_decorative_scoring_or_staining=up to USD 8.00/sq ft; large_commercial_with_staining_scoring=USD 3.00-7.00/sq ft; residential_polishing=USD 5.00-12.00/sq ft\n[F6] Demmert_West_Coast_smooth_few_grinding_levels_basic=USD 3/sq ft; pour_and_finish_basic=USD 2.50-3.00/sq ft; 6in_slab_base=USD 4.00/sq ft\n[F7] patio_total=USD 800-4,000 plus; basic_concrete_patio=~USD 6/sq ft; stamped_colored_concrete=~USD 20/sq ft; stamped_patio_basic_simple=USD 8-12/sq ft; low_cost=plain concrete, high_cost=cut stone; sandstone cheaper than bluestone or travertine\n[F8] concrete_per_yard_Maine=USD 92.00 for 3000 3/4 psi, USD 100.00 for 4000 3/4 psi; 10 yards=~USD 1,000; 120-yard slab concrete=USD 11,040.00; cubic yard topped USD 100 in many US areas\n[F9] driveway_plain_concrete=USD 6-9/sq ft; typical_installed=~USD 6.00/sq ft; 1,500 sq ft=USD 9,000.00; total=USD 3,500-5,600; 1 yard covers 81 sq ft at 4in, 1.5 yards at 6in; 4-5in plain gray 4000 psi\n[F10] epoxy_over_patched_level_concrete=USD 3-12/sq ft; one-car_garage=USD 750-3,000; two-car=USD 1,200-6,000; patching_compound=USD 3-10 small, USD 5-30 larger\n[F11] overlay_applications_add=USD 2-3/sq ft; professional_polish_quote=~USD 65/m2 (~USD 13,000 for 200m2); colour_add=~USD 80-90/cubic metre; overlay_layer=25-40mm thick, ~1/4 slab cost\n[F12] concrete_tile_premium=USD 930-1,180; luxury_designer=USD 1,030-1,310; leveling=about half replacement cost\n[F13] grit: not polished before 400 (honed); normally finished 800, 1500 or 3000\n[F14] scale: larger floor lowers cost/sq ft; small residential costs more/sq ft than large 50,000-sq-ft commercial"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f834e39a-0b41-975a-af57-621af1f09fca",
+      "prompt_sha256": "c3060058230cc162d69d3eb6c881b6cfeb9d344df02f6a33da7fb97eb5bc6fd6",
+      "latency_seconds": 5.323507292000002,
+      "api_usage": {
+        "prompt_tokens": 6465,
+        "completion_tokens": 910,
+        "total_tokens": 7375
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 868,
+      "output_text": "Rules:\n[R1] Polished concrete flooring estimate: define expectations and budget first, get a general pricing idea within minutes, then thoroughly examine the floor to correctly determine price; price should be the last question asked.\n\nApplicability conditions:\n[R1] Polished concrete flooring estimate: applies to polished concrete flooring companies, including in Arkansas, Oklahoma or Missouri; floors are created on site, so a colour/design square-metre quote cannot simply be chosen.\n\nExceptions:\n[R1] Polished concrete too expensive -> Skim Coat overlays or micro-toppings may be cost-saving solutions.\n\nFacts and relationships:\n[F1] polished_general=USD 3.00-12.00/sq ft; UK_polishing=GBP 20-150/m2; exotic_aggregate_overlay_add=GBP 10-50/m2\n[F2] lay_concrete_avg=USD ~4/sq ft; prior_USA=USD 1.5-2.5; current_USA=near 4.5 up to 5\n[F3] concrete_floors=USD 2-6/sq ft low, 15-30 high; plain_gray_polish=USD 2-6; economical_under=USD 6\n[F4] stained_simple=USD 2-5/sq ft; sawcut_or_multicolor=USD 5-11; basic_single_color_sealer_minimal_prep=USD 2-4; outside_simple=USD 2-5; interior_slightly_more\n[F5] decorative_scoring_or_staining=up to USD 8.00/sq ft; large_commercial_with_staining_scoring=USD 3.00-7.00; residential_polishing=USD 5.00-12.00\n[F6] Demmert_West_Coast_smooth_few_grinding_levels=USD 3/sq ft; pour_and_finish_basic=USD 2.50-3.00; 6in_slab_base=USD 4.00\n[F7] patio_total=USD 800-4,000 plus; basic_concrete_patio=~USD 6/sq ft; stamped_colored=~USD 20; stamped_patio_basic_simple=USD 8-12; low_cost=plain concrete, high_cost=cut stone; sandstone cheaper than bluestone or travertine\n[F8] per_yard_Maine=USD 92.00 3000 3/4 psi, USD 100.00 4000 3/4 psi; 10 yards=~USD 1,000; 120-yard slab=USD 11,040.00; cubic yard topped USD 100 in many US areas\n[F9] driveway_plain=USD 6-9/sq ft; typical_installed=~USD 6.00; 1,500 sq ft=USD 9,000.00; total=USD 3,500-5,600; 1 yard covers 81 sq ft at 4in, 1.5 yards at 6in; 4-5in plain gray 4000 psi\n[F10] epoxy_over_patched_level=USD 3-12/sq ft; one-car_garage=USD 750-3,000; two-car=USD 1,200-6,000; patching_compound=USD 3-10 small, USD 5-30 larger\n[F11] overlay_applications_add=USD 2-3/sq ft; professional_polish_quote=~USD 65/m2 (~USD 13,000 for 200m2); colour_add=~USD 80-90/cubic metre; overlay_layer=25-40mm thick, ~1/4 slab cost\n[F12] concrete_tile_premium=USD 930-1,180; luxury_designer=USD 1,030-1,310; leveling=about half replacement cost\n[F13] grit: not polished before 400 (honed); normally finished 800, 1500 or 3000\n[F14] scale: larger floor lowers cost/sq ft; small residential costs more/sq ft than large 50,000-sq-ft commercial"
+    }
+  ],
+  "llm_total_latency_seconds": 11.678741501000005,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.973241000000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_65da72a53f6da1fa",
+  "goal_id": "HELMET_65da72a53f6da1fa_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1535762278112917439,
+  "ratio": 0.1,
+  "source_tokens": 4862,
+  "limit_tokens": 486,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 486,
+  "retained_tokens": 486,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "65da72a53f6da1fa43f919c2671ed738580409b8c2a8afe771da421fcf66e0ca",
+  "memory_sha256": "714e0fc94b6913a63e8d565822ef0de79bc9f63e6b95bd8826935a16c4adb9cd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 931,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:07:37Z"
+}

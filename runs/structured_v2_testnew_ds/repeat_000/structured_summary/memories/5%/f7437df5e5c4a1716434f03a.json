@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] OutputWrapper flush delegation: when a management command calls flush() on self.stdout/self.stderr, OutputWrapper (subclass of io.TextIOBase) resolves flush() via MRO to TextIOBase's default no-op flush, so __getattr__ is never reached and the wrapped output is not flushed; fix adds explicit flush() calling self._out.flush().\n\nApplicability conditions:\n[R1] OutputWrapper flush delegation: applies to OutputWrapper instances wrapping stdout/stderr (base.py:240-241, 383-385); migrate's migration_progress_callback writes \"  Applying %s...\" with ending=\"\" then calls self.stdout.flush() at apply_start/unapply_start/render_start.\n\nExceptions:\n[R1] TextIOBase default flush() found on class via MRO -> __getattr__ fallback bypassed, so wrapper write() reaches underlying output but flush() does not.\n\nFacts and relationships:\n[F1] OutputWrapper: file=django/core/management/base.py; line=120; __init__(out, ending='\\n'); write(msg='', style_func=None, ending=None) appends ending if msg lacks it, then self._out.write(style_func(msg)); isatty checks hasattr(self._out,'isatty') and self._out.isatty(); style_func setter uses identity lambda when not tty.\n[F2] migrate.py flush calls: lines 279, 290, 301; migration_progress_callback actions apply_start/apply_success/unapply_start/unapply_success/render_start/render_success; verbosity>=1 gate; compute_time=verbosity>1; elapsed \" (%.3fs)\".\n[F3] Observed: io.TextIOBase has flush (method of _io._IOBase); custom TextIOBase subclass with __getattr__ delegating to StringIO: after flush 'hello' (no-op).\n[F4] Fix diff: base.py adds flush() {self._out.flush()} after isatty; tests/user_commands/tests.py adds import OutputWrapper and test_outputwrapper_flush (write 'foo' -> 'foo\\n', flush -> 'foo\\n').\n[F5] Test results: test_outputwrapper_flush ok (1 test); full user_commands suite 44 tests OK; pytest unavailable (No module named pytest).\n[F6] Observed error: OutputWrapper over io.BufferedWriter raised TypeError: a bytes-like object is required, not 'str' at write line 154.\n[F7] Reported symptom (user claim): migrate prints \"Operations to perform:\"/\"Running migrations:\" then nothing until end, when \" Applying myapp.0002_auto_20200817_1030... OK\" appears.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 531,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a0348ea0-670d-97f6-8198-184c1d6b455e",
+      "prompt_sha256": "d64daeab459ae87614d64257db844152c32cf7220dea412314011a302208ddfa",
+      "latency_seconds": 4.951603083000009,
+      "api_usage": {
+        "prompt_tokens": 13688,
+        "completion_tokens": 578,
+        "total_tokens": 14266
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 531,
+      "output_text": "Rules:\n[R1] OutputWrapper flush delegation: when a management command calls flush() on self.stdout/self.stderr, OutputWrapper (subclass of io.TextIOBase) resolves flush() via MRO to TextIOBase's default no-op flush, so __getattr__ is never reached and the wrapped output is not flushed; fix adds explicit flush() calling self._out.flush().\n\nApplicability conditions:\n[R1] OutputWrapper flush delegation: applies to OutputWrapper instances wrapping stdout/stderr (base.py:240-241, 383-385); migrate's migration_progress_callback writes \"  Applying %s...\" with ending=\"\" then calls self.stdout.flush() at apply_start/unapply_start/render_start.\n\nExceptions:\n[R1] TextIOBase default flush() found on class via MRO -> __getattr__ fallback bypassed, so wrapper write() reaches underlying output but flush() does not.\n\nFacts and relationships:\n[F1] OutputWrapper: file=django/core/management/base.py; line=120; __init__(out, ending='\\n'); write(msg='', style_func=None, ending=None) appends ending if msg lacks it, then self._out.write(style_func(msg)); isatty checks hasattr(self._out,'isatty') and self._out.isatty(); style_func setter uses identity lambda when not tty.\n[F2] migrate.py flush calls: lines 279, 290, 301; migration_progress_callback actions apply_start/apply_success/unapply_start/unapply_success/render_start/render_success; verbosity>=1 gate; compute_time=verbosity>1; elapsed \" (%.3fs)\".\n[F3] Observed: io.TextIOBase has flush (method of _io._IOBase); custom TextIOBase subclass with __getattr__ delegating to StringIO: after flush 'hello' (no-op).\n[F4] Fix diff: base.py adds flush() {self._out.flush()} after isatty; tests/user_commands/tests.py adds import OutputWrapper and test_outputwrapper_flush (write 'foo' -> 'foo\\n', flush -> 'foo\\n').\n[F5] Test results: test_outputwrapper_flush ok (1 test); full user_commands suite 44 tests OK; pytest unavailable (No module named pytest).\n[F6] Observed error: OutputWrapper over io.BufferedWriter raised TypeError: a bytes-like object is required, not 'str' at write line 154.\n[F7] Reported symptom (user claim): migrate prints \"Operations to perform:\"/\"Running migrations:\" then nothing until end, when \" Applying myapp.0002_auto_20200817_1030... OK\" appears."
+    }
+  ],
+  "llm_total_latency_seconds": 4.951603083000009,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.776391958999994,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3213254813924442765,
+  "ratio": 0.05,
+  "source_tokens": 12163,
+  "limit_tokens": 608,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 608,
+  "retained_tokens": 531,
+  "budget_utilization": 0.8733552631578947,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4cde7960bf08540a16f768443e5ff5f288136194f2b23d31f3bb32459254c54c",
+  "memory_sha256": "4fb457eadc2b4316e0febf8043aadc4e397ffb7e00276b22ad467608fd9337a7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 531,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:43Z"
+}

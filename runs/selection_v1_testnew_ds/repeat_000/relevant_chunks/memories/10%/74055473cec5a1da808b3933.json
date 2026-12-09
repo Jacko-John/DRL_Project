@@ -1,0 +1,313 @@
+{
+  "status": "ok",
+  "memory": "You will be provided with a partial code base and an issue statement explaining a problem to resolve.\n<issue>\nsrepr not printing dict and set properly\n`srepr` prints the element in `list` and `tuple` correctly.\r\n```python\r\n>>> from sympy import srepr\r\n>>> from sympy.abc import x,y\r\n>>> srepr([x,y])\r\n[Symbol('x'), Symbol('y')]\r\n>>> srepr((x,y))\r\n(Symbol('x'), Symbol('y'))\r\n```\r\n\r\nHowever, `srepr` prints the elements in `dict` and `set` wrong.\r\n```python\r\n>>> srepr({x, y})\r\n{x, y}\r\n>>> srepr({x: y})\r\n{x: y}\r\n```\r\n\r\nIs this behavior intended? If it isn't, fixing it will be an easy job.\n\n</issue>\n\n<code>\n[start of README.md]\n1 # SymPy\n2 \n3 [![pypi version](https://img.shields.io/pypi/v/sympy.svg)](https://pypi.python.org/pypi/sympy)\n4 [![Build bugs,\n16 helped organize SymPy's participation in the Google Summer of Code, the\n17 Google Highly Open Participation Contest, Google Code-In, wrote and\n18 blogged about SymPy...\n19 \n20 License: New BSD License (see the LICENSE file for details) covers all\n21 files in the sympy repository unless stated otherwise.\n22 \n23 Our mailing list is at\n24 <https://groups.google.com/forum/?fromgroups#!forum/sympy>.\n25 \n26 We have community chat at [Gitter](https://gitter.im/sympy/sympy). Feel\n27 free to ask us anything there. We have a very welcoming and helpful\n28 community.\n29 \n30 ## Download\n31 \n32 The recommended installation method is through Anaconda,\n33 <https://www.anaconda.com/download/>\n34 \n35 You can also get the latest version of SymPy from\n36 <https://pypi.python.org/pypi/sympy/>\n37 \n38 To get the git version do\n39 \n40     $ git clone git://github.com/sympy/sympy.git\n41 \n42 For other options (tarballs, debs, etc.), see\n43 it from 10x to 100x faster. Jurjen N.E. Bos\n200 has contributed pretty-printing and other patches. Fredrik Johansson has\n201 written mpmath and contributed a lot of patches.\n202 \n203 SymPy has participated in every Google Summer of Code since 2007. You\n204 can see <https://github.com/sympy/sympy/wiki#google-summer-of-code> for\n205 full details. Each year has improved SymPy by bounds. Most of SymPy's\n206 development has come from Google Summer of Code students.\n207 \n208 In 2011, Ondřej Čertík stepped down as lead developer, with Aaron\n209 Meurer, who also started as a Google Summer of Code student, taking his\n210 place. Ondřej Čertík is still active in the community but is too busy\n211 with work and family to play a lead development role.\n212 \n213 Since then, a lot more people have joined the development and some\n214 people have also left. You can see the full list in doc/src/aboutus.rst,\n215 or online at:\n216 \n217 ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 30
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "citation",
+      "code",
+      "contributors",
+      "details",
+      "development",
+      "google",
+      "key",
+      "leadership",
+      "of",
+      "participation",
+      "printer",
+      "project",
+      "readme",
+      "related",
+      "repository",
+      "s",
+      "srepr",
+      "summer",
+      "sympy",
+      "the",
+      "timeline",
+      "transition",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      9,
+      2,
+      8,
+      0,
+      13,
+      12,
+      10,
+      5,
+      24,
+      1,
+      27,
+      14,
+      11,
+      16,
+      4,
+      6,
+      23,
+      22,
+      25,
+      3,
+      26,
+      21,
+      7,
+      15,
+      29,
+      18,
+      17,
+      20,
+      19,
+      28
+    ],
+    "scores": [
+      {
+        "chunk_id": 9,
+        "score": 3.2535731824703835,
+        "char_start": 8005,
+        "char_end": 8933
+      },
+      {
+        "chunk_id": 2,
+        "score": 2.7715101778802813,
+        "char_start": 1498,
+        "char_end": 2435
+      },
+      {
+        "chunk_id": 8,
+        "score": 2.5631453568457445,
+        "char_start": 6997,
+        "char_end": 8005
+      },
+      {
+        "chunk_id": 0,
+        "score": 2.445061944636076,
+        "char_start": 0,
+        "char_end": 750
+      },
+      {
+        "chunk_id": 13,
+        "score": 1.582156368280739,
+        "char_start": 11514,
+        "char_end": 12517
+      },
+      {
+        "chunk_id": 12,
+        "score": 1.4832035759313769,
+        "char_start": 10523,
+        "char_end": 11514
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.471752595902723,
+        "char_start": 8933,
+        "char_end": 9779
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.2812512204093482,
+        "char_start": 4205,
+        "char_end": 5158
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.2233005431654507,
+        "char_start": 22232,
+        "char_end": 23200
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.2117932703106358,
+        "char_start": 750,
+        "char_end": 1498
+      },
+      {
+        "chunk_id": 27,
+        "score": 1.1018871222751179,
+        "char_start": 25092,
+        "char_end": 25933
+      },
+      {
+        "chunk_id": 14,
+        "score": 1.0486134177297326,
+        "char_start": 12517,
+        "char_end": 13519
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.9680013961567582,
+        "char_start": 9779,
+        "char_end": 10523
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.7989765934563776,
+        "char_start": 14467,
+        "char_end": 15549
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.762724831163145,
+        "char_start": 3272,
+        "char_end": 4205
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.6891464405251095,
+        "char_start": 5158,
+        "char_end": 6084
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.6653020945665481,
+        "char_start": 21320,
+        "char_end": 22232
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.6442789612310452,
+        "char_start": 20371,
+        "char_end": 21320
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.6321595473065307,
+        "char_start": 23200,
+        "char_end": 24143
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.6059679649407416,
+        "char_start": 2435,
+        "char_end": 3272
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.5631452426191278,
+        "char_start": 24143,
+        "char_end": 25092
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.5249665273150037,
+        "char_start": 19512,
+        "char_end": 20371
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.5118813294850005,
+        "char_start": 6084,
+        "char_end": 6997
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.39546330476434133,
+        "char_start": 13519,
+        "char_end": 14467
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.3269783398071768,
+        "char_start": 26610,
+        "char_end": 27072
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.24280780409543046,
+        "char_start": 16520,
+        "char_end": 17423
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.23085902467869654,
+        "char_start": 15549,
+        "char_end": 16520
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.094642972878216,
+        "char_start": 18565,
+        "char_end": 19512
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.09197643700633766,
+        "char_start": 17423,
+        "char_end": 18565
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.05268612309173498,
+        "char_start": 25933,
+        "char_end": 26610
+      }
+    ],
+    "selected_order": [
+      0,
+      2,
+      9
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 750,
+      "token_count": 227
+    },
+    {
+      "chunk_id": 2,
+      "char_start": 1498,
+      "char_end": 2435,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 9,
+      "char_start": 8005,
+      "char_end": 8933,
+      "token_count": 247
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.2726853750000018,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g08",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 8680150958909815269,
+  "ratio": 0.1,
+  "source_tokens": 7431,
+  "limit_tokens": 743,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 743,
+  "retained_tokens": 724,
+  "budget_utilization": 0.9744279946164199,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "5b20c96705ac4680fb18acd9d61e87f661c5f40497ec1ef1df53d6de48657731",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 724,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:58Z"
+}

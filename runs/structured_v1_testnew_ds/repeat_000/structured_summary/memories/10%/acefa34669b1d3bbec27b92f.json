@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- User-reported issue (historical claim): PostgreSQL `dbshell` additional parameters should be passed before `dbname`. `psql` expects all options to precede the database name; otherwise it warns that extra command-line arguments (e.g., `-c`, `select * from some_table;`) are ignored. The suggested fix was to construct the args list in proper order, leaving the database name at the end.\n- Repository state observed at Step 3: on branch `main`, untracked `Dockerfile`, nothing staged/committed; `/testbed` contains Django source, docs, tests, etc.\n- Relevant files located: `django/db/backends/postgresql/client.py`, `django/db/backends/base/client.py`, and tests in `tests/dbshell/test_postgresql.py` (also `tests/backends/base/test_client.py`).\n- Original `DatabaseClient.settings_to_cmd_args_env` in `django/db/backends/postgresql/client.py` built args as: `psql`, then `-U user`, `-h host`, `-p port`, then `dbname`, then `args.extend(parameters)` — i.e., dbname before parameters.\n- Original logic: if no `dbname` and no `service`, default `dbname = \"postgres\"`. Env vars set from settings: `PGPASSWORD`, `PGSERVICE`, `PGSSLMODE`, `PGSSLROOTCERT`, `PGSSLCERT`, `PGSSLKEY`, `PGPASSFILE`; returns `(args, env or None)`.\n- `BaseDatabaseClient.runshell` calls `settings_to_cmd_args_env(self.connection.settings_dict, parameters)`, merges env with `os.environ` if env is set, and runs `subprocess.run(args, env=env, check=True)`.\n- PostgreSQL `runshell` temporarily sets SIGINT to `SIG_IGN` (so psql receives it) and restores the original handler in `finally`.\n- Agent edit (Step 9): reordered to `args.extend(parameters)` then `if dbname: args += [dbname]`.\n- Agent edit (Step 14): updated `test_parameters` expectation from `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`.\n- Test file `tests/dbshell/test_postgresql.py` contains tests: `test_basic`, `test_nopass`, `test_ssl_certificate`, `test_service`, `test_passfile`, `test_column`, `test_accent`, `test_parameters`, `test_sigint_handler`, `test_crash_password_does_not_leak`.\n- `test_sigint_handler` is decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`.\n- Post-edit test run (Step 18): `python tests/runtests.py dbshell.test_postgresql --verbosity 2` found 10 tests; 9 passed, `test_sigint_handler` skipped with reason \"Requires a PostgreSQL connection\"; result `OK (skipped=1)` in 0.030s. \"Skipping setup of unused database(s): default, other.\"\n- Agent summary (Step 19, claim): fix complete and tests pass; `./manage.py dbshell -- -c \"select * from some_table;\"` now generates `psql -c \"select ...\" dbname`.\n\nRules:\n- `psql` requires all options to come before the database name; parameters must be appended before `dbname` in the args list.\n- If neither `dbname` nor `service` is set, connect to default `postgres` database.\n- `settings_to_cmd_args_env` returns `(args, env)` where env is `None` if empty.\n\nApplicability conditions:\n- Fix applies to the PostgreSQL backend's `DatabaseClient.settings_to_cmd_args_env`.\n- Validation used the Django test runner via `tests/runtests.py`, not pytest.\n\nExceptions:\n- `test_sigint_handler` requires a live PostgreSQL connection and is skipped otherwise.\n- `python -m pytest` failed: \"No module named pytest\".\n- `python -m django test dbshell.test_postgresql` failed with `ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured` (no `DJANGO_SETTINGS_MODULE`); `tests/runtests.py` sets `DJANGO_SETTINGS_MODULE` (default `test_sqlite`) and was the working invocation.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 894,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-442bd2c6-7696-9d6c-9789-d6ca23bf6c5b",
+      "prompt_sha256": "55958045dbf6d0d9d1154d1b1dd2dcf04c2213885d9bf2162911c47db25b0b25",
+      "latency_seconds": 7.630198624999991,
+      "api_usage": {
+        "prompt_tokens": 9871,
+        "completion_tokens": 994,
+        "total_tokens": 10865
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 894,
+      "output_text": "Facts and relationships:\n- User-reported issue (historical claim): PostgreSQL `dbshell` additional parameters should be passed before `dbname`. `psql` expects all options to precede the database name; otherwise it warns that extra command-line arguments (e.g., `-c`, `select * from some_table;`) are ignored. The suggested fix was to construct the args list in proper order, leaving the database name at the end.\n- Repository state observed at Step 3: on branch `main`, untracked `Dockerfile`, nothing staged/committed; `/testbed` contains Django source, docs, tests, etc.\n- Relevant files located: `django/db/backends/postgresql/client.py`, `django/db/backends/base/client.py`, and tests in `tests/dbshell/test_postgresql.py` (also `tests/backends/base/test_client.py`).\n- Original `DatabaseClient.settings_to_cmd_args_env` in `django/db/backends/postgresql/client.py` built args as: `psql`, then `-U user`, `-h host`, `-p port`, then `dbname`, then `args.extend(parameters)` — i.e., dbname before parameters.\n- Original logic: if no `dbname` and no `service`, default `dbname = \"postgres\"`. Env vars set from settings: `PGPASSWORD`, `PGSERVICE`, `PGSSLMODE`, `PGSSLROOTCERT`, `PGSSLCERT`, `PGSSLKEY`, `PGPASSFILE`; returns `(args, env or None)`.\n- `BaseDatabaseClient.runshell` calls `settings_to_cmd_args_env(self.connection.settings_dict, parameters)`, merges env with `os.environ` if env is set, and runs `subprocess.run(args, env=env, check=True)`.\n- PostgreSQL `runshell` temporarily sets SIGINT to `SIG_IGN` (so psql receives it) and restores the original handler in `finally`.\n- Agent edit (Step 9): reordered to `args.extend(parameters)` then `if dbname: args += [dbname]`.\n- Agent edit (Step 14): updated `test_parameters` expectation from `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`.\n- Test file `tests/dbshell/test_postgresql.py` contains tests: `test_basic`, `test_nopass`, `test_ssl_certificate`, `test_service`, `test_passfile`, `test_column`, `test_accent`, `test_parameters`, `test_sigint_handler`, `test_crash_password_does_not_leak`.\n- `test_sigint_handler` is decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`.\n- Post-edit test run (Step 18): `python tests/runtests.py dbshell.test_postgresql --verbosity 2` found 10 tests; 9 passed, `test_sigint_handler` skipped with reason \"Requires a PostgreSQL connection\"; result `OK (skipped=1)` in 0.030s. \"Skipping setup of unused database(s): default, other.\"\n- Agent summary (Step 19, claim): fix complete and tests pass; `./manage.py dbshell -- -c \"select * from some_table;\"` now generates `psql -c \"select ...\" dbname`.\n\nRules:\n- `psql` requires all options to come before the database name; parameters must be appended before `dbname` in the args list.\n- If neither `dbname` nor `service` is set, connect to default `postgres` database.\n- `settings_to_cmd_args_env` returns `(args, env)` where env is `None` if empty.\n\nApplicability conditions:\n- Fix applies to the PostgreSQL backend's `DatabaseClient.settings_to_cmd_args_env`.\n- Validation used the Django test runner via `tests/runtests.py`, not pytest.\n\nExceptions:\n- `test_sigint_handler` requires a live PostgreSQL connection and is skipped otherwise.\n- `python -m pytest` failed: \"No module named pytest\".\n- `python -m django test dbshell.test_postgresql` failed with `ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured` (no `DJANGO_SETTINGS_MODULE`); `tests/runtests.py` sets `DJANGO_SETTINGS_MODULE` (default `test_sqlite`) and was the working invocation."
+    }
+  ],
+  "llm_total_latency_seconds": 7.630198624999991,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.632654665999951,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11628107624699879009,
+  "ratio": 0.1,
+  "source_tokens": 9061,
+  "limit_tokens": 906,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 906,
+  "retained_tokens": 894,
+  "budget_utilization": 0.9867549668874173,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "311a3b2f615bd99d0fa43355ac52cf3b2acc3249f1c91699df658791a992fa38",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 894,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:41:17Z"
+}

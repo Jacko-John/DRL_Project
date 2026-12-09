@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q005",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The existing dense, unweighted RidgeCV test (`test_ridgecv_store_cv_values`) uses n_samples = 10 and n_features = 5. With the default `gcv_mode='auto'`, the eigendecomposition-based functions are chosen when n_features > n_samples. Keeping n_samples fixed at 10 and increasing n_features by 1 per fit, the first feature count exceeding 10 is **11**.",
+  "finished_at": "2026-12-09T06:19:32Z"
+}

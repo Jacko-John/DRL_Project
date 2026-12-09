@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Entertainment permit hearing: receive Financial Management supporting documentation into record; administer oath; staff presentation; open public comment; close hearing; council deliberation; vote on motion as submitted.\n\nApplicability conditions:\n[R1] Permit approval: Naples Restaurant Group LLC DBA The Boathouse on the Bay, 190 Marina Drive, District 3, entertainment with dancing by patrons; Price modifications restrict entertainment hours.\n\nExceptions:\n[R1] Outdoor entertainment 9 p.m. Sunday–Thursday -> allowed until 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday night when holiday falls on Monday.\n\nFacts and relationships:\n[F1] Indoor: Sunday–Wednesday until 9 p.m.; Thursday–Saturday until 1 a.m.; Sundays preceding holiday Monday until 1 a.m.\n[F2] Outdoor: no more than three live performers; cease 9 p.m. Sunday–Thursday; until 10 p.m. Fridays/Saturdays.\n[F3] Vote: motion carried 7-0.\n[F4] Speakers: Mike Leshner, Paul Franks, Larry Good, Eric Johnson (Boathouse partner",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 290,
+  "post_rewrite_output_tokens": 289,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 289,
+      "kept_tokens": 260,
+      "removed_token_start": 260,
+      "removed_token_end": 289,
+      "removed_char_start": 1098,
+      "removed_char_end": 1219,
+      "removed_text": "); Jason McDonald staff.\n[F5] Complaints: noise since mid-2014; petition with six names; residents seek no amplification."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0dd68ddd-2573-9503-89f2-51421b1947ef",
+      "prompt_sha256": "a777db5f6dae1309d45e2df03cc0f57c5de1048094585216e2407c98307aee52",
+      "latency_seconds": 2.7955484999999953,
+      "api_usage": {
+        "prompt_tokens": 3183,
+        "completion_tokens": 293,
+        "total_tokens": 3476
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 290,
+      "output_text": "Rules:\n[R1] Entertainment permit hearing: receive Financial Management supporting documentation into record; administer oath; staff presentation; open public comment; close hearing; council deliberation; vote on motion as submitted.\n\nApplicability conditions:\n[R1] Permit approval: applies to Naples Restaurant Group LLC DBA The Boathouse on the Bay, 190 Marina Drive, District 3, entertainment with dancing by patrons; modifications restrict entertainment hours.\n\nExceptions:\n[R1] Outdoor entertainment 9 p.m. Sunday–Thursday -> allowed until 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday night when holiday falls on Monday.\n\nFacts and relationships:\n[F1] Indoor: Sunday–Wednesday until 9 p.m.; Thursday–Saturday until 1 a.m.; Sundays preceding holiday Monday until 1 a.m.\n[F2] Outdoor: no more than three live performers; cease 9 p.m. Sunday–Thursday; until 10 p.m. Fridays/Saturdays.\n[F3] Vote: motion carried 7-0.\n[F4] Speakers: Mike Leshner, Paul Franks, Larry Good, Eric Johnson (Boathouse partner); Jason McDonald staff.\n[F5] Complaints: noise since mid-2014; petition with six names; residents seek no amplification."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8f715194-0541-9996-9f46-4aa9b9ae378b",
+      "prompt_sha256": "19bd5e8943948f14f971706a6ab834440e70795a0314e90cf5bf480b4a04f462",
+      "latency_seconds": 2.5312274579999894,
+      "api_usage": {
+        "prompt_tokens": 3506,
+        "completion_tokens": 292,
+        "total_tokens": 3798
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 289,
+      "output_text": "Rules:\n[R1] Entertainment permit hearing: receive Financial Management supporting documentation into record; administer oath; staff presentation; open public comment; close hearing; council deliberation; vote on motion as submitted.\n\nApplicability conditions:\n[R1] Permit approval: Naples Restaurant Group LLC DBA The Boathouse on the Bay, 190 Marina Drive, District 3, entertainment with dancing by patrons; Price modifications restrict entertainment hours.\n\nExceptions:\n[R1] Outdoor entertainment 9 p.m. Sunday–Thursday -> allowed until 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday night when holiday falls on Monday.\n\nFacts and relationships:\n[F1] Indoor: Sunday–Wednesday until 9 p.m.; Thursday–Saturday until 1 a.m.; Sundays preceding holiday Monday until 1 a.m.\n[F2] Outdoor: no more than three live performers; cease 9 p.m. Sunday–Thursday; until 10 p.m. Fridays/Saturdays.\n[F3] Vote: motion carried 7-0.\n[F4] Speakers: Mike Leshner, Paul Franks, Larry Good, Eric Johnson (Boathouse partner); Jason McDonald staff.\n[F5] Complaints: noise since mid-2014; petition with six names; residents seek no amplification."
+    }
+  ],
+  "llm_total_latency_seconds": 5.326775957999985,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.514445709,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2441471383484022657,
+  "ratio": 0.1,
+  "source_tokens": 2600,
+  "limit_tokens": 260,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 260,
+  "retained_tokens": 260,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "62073d087790bba22c3391aea655aab3f651411b96ace08c3a98eb8390bf8bb4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 290,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:30Z"
+}

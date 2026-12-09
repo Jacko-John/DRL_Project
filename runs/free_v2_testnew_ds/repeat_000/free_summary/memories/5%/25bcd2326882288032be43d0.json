@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Hearing granted The Boathouse on the Bay (Naples Restaurant Group LLC, 190 Marina Drive, District 3) an entertainment-with-dancing permit, 7–0, with Councilwoman Price's modifications. Liveaboard residents Mike Leshner and Paul Franks (203 N. Marina Drive, opposite the open patio) complained of amplified noise since mid-2014; both sought no amplification. Partner Eric Johnson said entertainment is important but they want to be good neighbors. Outdoor: max three live performers, ending 9 p.m. Sun–Thu, 10 p.m. Fri–Sat, with listed holiday",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 174,
+  "post_rewrite_output_tokens": 160,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 160,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 160,
+      "removed_char_start": 542,
+      "removed_char_end": 638,
+      "removed_text": " exceptions to 10 p.m. Indoor: Sun–Wed 9 p.m.; Thu–Sat and Sundays before holiday Mondays 1 a.m."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-33930d8b-5add-9fda-b8a4-222b6deffa29",
+      "prompt_sha256": "aae32633e09884b7661c5841f34a5501264e5aff26e7bea972db259128bebd67",
+      "latency_seconds": 2.3650855000000206,
+      "api_usage": {
+        "prompt_tokens": 2898,
+        "completion_tokens": 173,
+        "total_tokens": 3071
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 174,
+      "output_text": "Hearing granted an entertainment-with-dancing permit for Naples Restaurant Group LLC (The Boathouse on the Bay, 190 Marina Drive, District 3), with Councilwoman Price's modifications, 7–0. Residents Mike Leshner and Paul Franks (203 N. Marina Drive, liveaboards opposite the open patio) complained of amplified noise since mid-2014; Leshner cited unanswered noise-department letters and a six-name petition. Both sought no amplification; Eric Johnson, a partner, said entertainment is important but they want to be good neighbors. Outdoor: max three live performers, ending 9 p.m. Sun–Thu, 10 p.m. Fri–Sat; holiday exceptions to 10 p.m. Indoor: Sun–Wed 9 p.m., Thu–Sat and Sundays before holiday Mondays 1 a.m."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-68eed75e-44d6-9d23-bf4a-a1bdf181a161",
+      "prompt_sha256": "e1efa44a5d780f3b899af88d5fdf1bdf3443bb958a590c3c259cf3df36becb79",
+      "latency_seconds": 4.638903834000018,
+      "api_usage": {
+        "prompt_tokens": 3110,
+        "completion_tokens": 159,
+        "total_tokens": 3269
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 160,
+      "output_text": "Hearing granted The Boathouse on the Bay (Naples Restaurant Group LLC, 190 Marina Drive, District 3) an entertainment-with-dancing permit, 7–0, with Councilwoman Price's modifications. Liveaboard residents Mike Leshner and Paul Franks (203 N. Marina Drive, opposite the open patio) complained of amplified noise since mid-2014; both sought no amplification. Partner Eric Johnson said entertainment is important but they want to be good neighbors. Outdoor: max three live performers, ending 9 p.m. Sun–Thu, 10 p.m. Fri–Sat, with listed holiday exceptions to 10 p.m. Indoor: Sun–Wed 9 p.m.; Thu–Sat and Sundays before holiday Mondays 1 a.m."
+    }
+  ],
+  "llm_total_latency_seconds": 7.003989334000039,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.422519541999975,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14332170911319517402,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "ded554ee21a398a766898a3f59ed6fd3be2bb5e09fc6e4a61601834bde6e8c47",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 174,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:53Z"
+}

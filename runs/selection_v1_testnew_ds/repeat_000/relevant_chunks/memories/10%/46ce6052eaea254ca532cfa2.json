@@ -1,0 +1,223 @@
+{
+  "status": "ok",
+  "memory": "score as the answer 6Different from ET-RR, in the original BiDAF baseline, the sentences returned by each query are mixed together, then the top N ×K sentences are aggregated as a whole passage and passed to the reader. 7Snapshot from http://data.allenai.org/arc/ on September 26, 2018 4.3 ABLATION STUDY\nFinally, we investigate how each component contributes to model performance.\nAttention components. Table 6 demonstrates how the attention components contribute to the performance of ET-RR. As shown, ET-RR with all attention components performs the best on the ARC test set. The performance of ET-RR without passage-question attention drops the most significantly out of all the components. It is worth noting that the choice interaction layer gives a further 0.24% boost on test accuracy.\nEssential term selection. To understand the contribution of our essential-term selector, we introduce two variants of ET-RR:\n• ET-RR (Concat). Concatenates the original question and answer choice as the query. • ET-RR (TF-IDF). We calculate the TF-IDF scores and take top 30% words8 with the highest\nscores in the question to concatenate with each answer of the terms in each question are labelled as essential.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 19
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "architecture",
+      "are",
+      "composed",
+      "dimensioned",
+      "essential",
+      "et",
+      "how",
+      "its",
+      "model",
+      "neural",
+      "reader",
+      "representations",
+      "rr",
+      "s",
+      "selector",
+      "term",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      16,
+      2,
+      17,
+      9,
+      3,
+      11,
+      14,
+      13,
+      4,
+      5,
+      10,
+      12,
+      15,
+      0,
+      6,
+      7,
+      18,
+      1,
+      8
+    ],
+    "scores": [
+      {
+        "chunk_id": 16,
+        "score": 1.4693121848873878,
+        "char_start": 17056,
+        "char_end": 18205
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.173286030660494,
+        "char_start": 2459,
+        "char_end": 3822
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.0638860519561921,
+        "char_start": 18205,
+        "char_end": 19400
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.9656195341253876,
+        "char_start": 9978,
+        "char_end": 10909
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8645038942711367,
+        "char_start": 3822,
+        "char_end": 5094
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.7921277886601629,
+        "char_start": 11826,
+        "char_end": 12855
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.7266655386419575,
+        "char_start": 14772,
+        "char_end": 15913
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.6917656162056092,
+        "char_start": 13869,
+        "char_end": 14772
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.6777666614106825,
+        "char_start": 5094,
+        "char_end": 6037
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.5359386887832974,
+        "char_start": 6037,
+        "char_end": 7169
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.4901314029716172,
+        "char_start": 10909,
+        "char_end": 11826
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.4753286240045402,
+        "char_start": 12855,
+        "char_end": 13869
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.44925512553931224,
+        "char_start": 15913,
+        "char_end": 17056
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.41671234073923485,
+        "char_start": 0,
+        "char_end": 1082
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.3983152838068274,
+        "char_start": 7169,
+        "char_end": 8084
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.2352175221461629,
+        "char_start": 8084,
+        "char_end": 8837
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.14944353439076968,
+        "char_start": 19400,
+        "char_end": 19456
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.1382927106431716,
+        "char_start": 1082,
+        "char_end": 2459
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.12693804850904233,
+        "char_start": 8837,
+        "char_end": 9978
+      }
+    ],
+    "selected_order": [
+      16,
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 17056,
+      "char_end": 18205,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 19400,
+      "char_end": 19456,
+      "token_count": 11
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.078349750000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 5846919598429771120,
+  "ratio": 0.1,
+  "source_tokens": 4595,
+  "limit_tokens": 459,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 459,
+  "retained_tokens": 266,
+  "budget_utilization": 0.579520697167756,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "9defeb6eb9716cd9eb0ef3f92d9440fd0217715d2ebdcdc0bc75aa34403d4a7d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 266,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:42Z"
+}

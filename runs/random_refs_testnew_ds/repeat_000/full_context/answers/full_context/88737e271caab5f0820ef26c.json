@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q107",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "`cached_eval` stores its cache in the `config` object's `_evalcache` dictionary, keyed by the expression string (`config._evalcache[expr]`). `TempPathFactory.getbasetemp` stores its cache in the instance attribute `self._basetemp` (a single attribute, not a keyed dictionary). `TempPathFactory.getbasetemp` is the one that stores only a single object attribute instead of a keyed dictionary entry.",
+  "finished_at": "2026-12-09T05:49:08Z"
+}

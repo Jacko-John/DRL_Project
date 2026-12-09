@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Patch bpaste.net uploader lexer: in create_new_paste params, replace version-dependent lexer (\"python3\" if sys.version_info[0]>=3 else \"python\") with hardcoded \"text\"; in testing/test_pastebin.py test_create_new_paste, replace the computed lexer assertion with assert \"lexer=text\" in data.decode(); then run pytest testing/test_pastebin.py.\n\nApplicability conditions:\n[R1] create_new_paste patch: applies to src/_pytest/pastebin.py params dict containing code=contents and expiry=1week; test change applies to TestPaste.test_create_new_paste using mocked_urlopen.\n\nExceptions:\n[R1] Uploaded contents are arbitrary terminal text, not Python source -> lexer=text avoids bpaste.net HTTP Error 400: Bad Request.\n\nFacts and relationships:\n[F1] create_new_paste: url=https://bpaste.net; params code=contents, expiry=1week; request data=urlencode(params).encode(\"ascii\"); response parsed by re.search(r'href=\"/raw/(\\w+)\"'); returns \"%s/show/%s\" % (url, m.group(1)); else \"bad response: \" + response.\n[F2] test_create_new_paste: input b\"full-paste-contents\"; mocked response b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; expected result https://bpaste.net/show/3c0c6750bd; asserts len(mocked_urlopen)==1, type(data) is bytes, url==https://bpaste.net, code=full-paste-contents, expiry=1week.\n[F3] Verification: python -m pytest testing/test_pastebin.py -q -> 4 passed in 4.86 seconds (after edits).\n[F4] --pastebin option: dest=pastebin, default=None, choices failed|all; pytest_configure tees terminal writes to utf-8 binary tempfile when mode=all; pytest_unconfigure uploads sessionlog; pytest_terminal_summary uploads each failed rep when mode=failed.\n[F5] Claim attribution: user reported python3 lexer causes HTTP 400 for some contents and that text works; agent changed code and test; test pass observed at Step 9.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 461,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-96ca66a7-efd0-9de2-ac52-6381ec09e251",
+      "prompt_sha256": "8e9dc812040f1d42ba7e2ddd3a020c49da7c897c7b87fdb3e61b3d2c327b9a1d",
+      "latency_seconds": 4.334881958000011,
+      "api_usage": {
+        "prompt_tokens": 6595,
+        "completion_tokens": 493,
+        "total_tokens": 7088
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 461,
+      "output_text": "Rules:\n[R1] Patch bpaste.net uploader lexer: in create_new_paste params, replace version-dependent lexer (\"python3\" if sys.version_info[0]>=3 else \"python\") with hardcoded \"text\"; in testing/test_pastebin.py test_create_new_paste, replace the computed lexer assertion with assert \"lexer=text\" in data.decode(); then run pytest testing/test_pastebin.py.\n\nApplicability conditions:\n[R1] create_new_paste patch: applies to src/_pytest/pastebin.py params dict containing code=contents and expiry=1week; test change applies to TestPaste.test_create_new_paste using mocked_urlopen.\n\nExceptions:\n[R1] Uploaded contents are arbitrary terminal text, not Python source -> lexer=text avoids bpaste.net HTTP Error 400: Bad Request.\n\nFacts and relationships:\n[F1] create_new_paste: url=https://bpaste.net; params code=contents, expiry=1week; request data=urlencode(params).encode(\"ascii\"); response parsed by re.search(r'href=\"/raw/(\\w+)\"'); returns \"%s/show/%s\" % (url, m.group(1)); else \"bad response: \" + response.\n[F2] test_create_new_paste: input b\"full-paste-contents\"; mocked response b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; expected result https://bpaste.net/show/3c0c6750bd; asserts len(mocked_urlopen)==1, type(data) is bytes, url==https://bpaste.net, code=full-paste-contents, expiry=1week.\n[F3] Verification: python -m pytest testing/test_pastebin.py -q -> 4 passed in 4.86 seconds (after edits).\n[F4] --pastebin option: dest=pastebin, default=None, choices failed|all; pytest_configure tees terminal writes to utf-8 binary tempfile when mode=all; pytest_unconfigure uploads sessionlog; pytest_terminal_summary uploads each failed rep when mode=failed.\n[F5] Claim attribution: user reported python3 lexer causes HTTP 400 for some contents and that text works; agent changed code and test; test pass observed at Step 9."
+    }
+  ],
+  "llm_total_latency_seconds": 4.334881958000011,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.3595820419999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6412634785320814026,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 461,
+  "budget_utilization": 0.7813559322033898,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "90f2c40c39c49cf628ee7f083f3cdefb9c2f58e66b8a54da44c18c6a0c102fa7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 461,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:49Z"
+}

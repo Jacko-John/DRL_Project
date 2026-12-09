@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q197",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "The capture path encodes terminal writes as UTF-8: `tee_write` calls the original write, then encodes `six.text_type` strings to UTF-8 and writes them to the temporary pastebin file. On unconfigure, the file is read back as sessionlog bytes and passed to `create_new_paste(sessionlog)`. So the byte-level guarantee is UTF-8 encoding of the captured text (preserving non-ASCII characters), and the paste-creation function receives UTF-8 encoded bytes (not a str).",
+  "finished_at": "2026-12-09T08:50:37Z"
+}

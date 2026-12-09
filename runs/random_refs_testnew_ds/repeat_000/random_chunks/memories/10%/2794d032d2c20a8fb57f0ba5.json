@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "memory": "request.config.pluginmanager.getplugin(\\\"pastebin\\\")\\n    16\\t        monkeypatch.setattr(plugin, \\\"create_new_paste\\\", pastebinlist.append)\\n    17\\t        return pastebinlist\\n    18\\t\\n    19\\t    def test_failed(self, testdir, pastebinlist):\\n    20\\t        testpath = testdir.makepyfile(\\n    21\\t            \\\"\\\"\\\"\\n    22\\t            import pytest\\n    23\\t            def test_pass():\\n    24\\t                pass\\n    25\\t            def test_fail():\\n    26\\t                assert 0\\n    27\\t            def test_skip():\\n    28\\t                pytest.skip(\\\"\\\")\\n    29\\t        \\\"\\\"\\\"\\n    30\\t        )\\n    31\\t        reprec = testdir.inline_run(testpath, \\\"--paste=failed\\\")\\n    32\\t        assert len(pastebinlist) == 1\\n    33\\t        s = pastebinlist[0]\\n    34\\t        assert s.find(\\\"def test_fail\\\") != -1\\n    35\\t        assert reprec.countoutcomes() == [1, 1, 1]\\n    36\\t\\n    37\\t    def test_all(self, testdir, pastebinlist):\\n    38\\t        from _pytest.pytester import LineMatcher\\n    39\\t\\n    40\\t        testpath = testdir.makepyfile(\\n    41\\t            \\\"\\\"\\\"\\n    42\\t            import pytest\\n    43\\t            def test_pass():\\n    44\\t                pass\\n    45\\t            def test_fail():\\n    46\\t                assert 0\\n    47\\t            def test_skip():\\n    48\\t                pytest.skip(\\\"\\\")\\n    49\\t        \\\"\\\"\\\"\\n    50\\t        )\\n    51\\t        reprec = testdir.inline_run(testpath, \\\"--pastebin=all\\\", \\\"-v\\\")\\n    52\\t        assert reprec.countoutcomes() == [1, 1, 1]\\n    53\\t        assert len(pastebinlist) == 1\\n    54\\t        contents = ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 24
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 1168602386697023943,
+    "candidate_order": [
+      14,
+      13,
+      20,
+      7,
+      12,
+      11,
+      5,
+      9,
+      17,
+      1,
+      8,
+      19,
+      21,
+      6,
+      0,
+      3,
+      22,
+      16,
+      15,
+      18,
+      4,
+      2,
+      10,
+      23
+    ],
+    "selected_order": [
+      13,
+      14
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 11190,
+      "char_end": 12051,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 14,
+      "char_start": 12051,
+      "char_end": 12814,
+      "token_count": 243
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.21902612499999918,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 1168602386697023943,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 497,
+  "budget_utilization": 0.8423728813559322,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "873fcd0f84bd08677ac512b91176a1aff64c0de4915a128d86d1e5e879b2c604",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 497,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:34Z"
+}

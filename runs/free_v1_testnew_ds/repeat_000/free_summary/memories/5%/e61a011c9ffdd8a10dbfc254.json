@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Issue: `source-read` fires for included files and the extension changes `source[0]`, but the change never reaches HTML. In `sphinx/directives/other.py`, `Include.run()` resolves the path, calls `self.env.note_included(filename)`, then delegates to docutils `BaseInclude.run()`, which rereads the file from disk, bypassing source-read-modified content. Fix: have Sphinx `Include` read the (source-read-processed) content and pass it to the base directive via its content/arguments mechanism, or otherwise ensure modified source is used.\n\n`Include` subclasses `BaseInclude` (docutils `misc.Include`) and `SphinxDirective`. `run()`: if the argument starts with `<` and ends with `>`, it is a docutils standard include and path processing is skipped (`return super().run()`). Otherwise: `rel_filename, filename = self.env.relfn2path(self.arguments[0])`; set `self.arguments[0] = filename`; call `self.env.note_included(filename)`; then `return super().run()`.\n\n`setup()` registers `include`→`Include`, plus toctree, sectionauthor/moduleauthor/codeauthor (Author), seealso, tabularcolumns, centered, acks, hlist, only, cssclass/rst-class (Class); returns version `'builtin'`, parallel_read_safe and parallel_write_safe True.\n\n`Only.run()` nested-section promotion: saves `memo.title_styles`/`memo.section_level`, resets to",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 642,
+  "post_rewrite_output_tokens": 581,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 581,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 581,
+      "removed_char_start": 1317,
+      "removed_char_end": 2350,
+      "removed_text": " `[]`/0, nested-parses with `match_titles=True`, restores in `finally`; if no nested sections, title style not in surrounding styles, or no parent, returns `[node]`; else `current_depth` = parent walk minus 2, `nested_depth` from title-style index, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up parents, appends node to ancestor, returns `[]`.\n\n`HList.run()`: nested-parses; requires exactly one child that is a `bullet_list`, else warns and returns `[]`; distributes items across `ncolumns` (default 2) via `divmod`, first `nmore` columns get one extra; builds `addnodes.hlist` with `hlistcol` children. `Acks.run()` uses the same single-bullet-list validation.\n\n`TocTree.parse_content`: glob handling excludes generated virtual docnames; removes current docname; warns on unmatched glob, excluded/nonexisting docs (subtypes `'excluded'`/`'not_readable'`, calls `note_reread()`), and duplicates; strips source suffixes; `reversed` reverses entries and includefiles. `int_or_nothing` returns 999 for empty argument."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e97a3aa1-694a-9837-9c9c-b71e8ef7a19a",
+      "prompt_sha256": "84c2107e17fabf1340171204dd5e2dbb3e1a905e09168011e5f5a2561097c75f",
+      "latency_seconds": 7.857898250000005,
+      "api_usage": {
+        "prompt_tokens": 7146,
+        "completion_tokens": 669,
+        "total_tokens": 7815
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 642,
+      "output_text": "The issue: `source-read` fires for included files, and the extension modifies `source[0]`, but the modified text does not reach the final HTML. In `sphinx/directives/other.py`, `Include.run()` resolves the path, calls `self.env.note_included(filename)`, then delegates to docutils' `BaseInclude.run()`, which reads the file from disk itself—bypassing any source-read-modified content. The fix is to make the Sphinx `Include` directive read the file content (after source-read processing) and pass it to the base directive via its `content`/`arguments` mechanism, or otherwise ensure the modified source is used.\n\nKey facts to preserve:\n- `Include` subclasses `BaseInclude` (docutils `misc.Include`) and `SphinxDirective`.\n- `run()`: if argument starts with `<` and ends with `>`, it's a docutils \"standard\" include and path processing is skipped (`return super().run()`).\n- Otherwise: `rel_filename, filename = self.env.relfn2path(self.arguments[0])`; sets `self.arguments[0] = filename`; calls `self.env.note_included(filename)`; then `return super().run()`.\n- `setup()` registers `include` → `Include`, plus toctree, sectionauthor/moduleauthor/codeauthor (Author), seealso, tabularcolumns, centered, acks, hlist, only, cssclass/rst-class (Class); returns version 'builtin', parallel_read_safe and parallel_write_safe True.\n- `Only.run()` handles nested-section promotion: saves `memo.title_styles`/`memo.section_level`, resets them to `[]`/0, nested-parses with `match_titles=True`, restores in `finally`; if no nested sections or title style not in surrounding styles or no parent, returns `[node]`; else computes `current_depth` by walking parents minus 2, `nested_depth` from title style index, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up parents, appends node to ancestor, returns `[]`.\n- `HList.run()`: nested-parses content, requires exactly one child that is a `bullet_list` else warns and returns `[]`; distributes items across `ncolumns` (default 2) using `divmod`, first `nmore` columns get one extra; builds `addnodes.hlist` with `hlistcol` children.\n- `Acks.run()`: same single-bullet-list validation, warns otherwise.\n- `TocTree.parse_content`: glob handling excludes generated virtual docnames; removes current docname; warns on unmatched glob, excluded/nonexisting docs (subtypes 'excluded'/'not_readable', calls `note_reread()`), duplicate entries; strips source suffixes; `reversed` option reverses entries and includefiles.\n- `int_or_nothing` returns 999 for empty argument.\n\nThe patch should modify `Include.run()` to read the file (respecting encoding/options) and inject content so source-read edits apply."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-24cc8d66-f8c2-91d7-bb0a-ff04842cc13e",
+      "prompt_sha256": "6b31d0b8392dda24491700e96fd8668ae1b7f6df94acd60afd9490ddfd82e752",
+      "latency_seconds": 4.47638041700003,
+      "api_usage": {
+        "prompt_tokens": 7845,
+        "completion_tokens": 608,
+        "total_tokens": 8453
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 581,
+      "output_text": "Issue: `source-read` fires for included files and the extension changes `source[0]`, but the change never reaches HTML. In `sphinx/directives/other.py`, `Include.run()` resolves the path, calls `self.env.note_included(filename)`, then delegates to docutils `BaseInclude.run()`, which rereads the file from disk, bypassing source-read-modified content. Fix: have Sphinx `Include` read the (source-read-processed) content and pass it to the base directive via its content/arguments mechanism, or otherwise ensure modified source is used.\n\n`Include` subclasses `BaseInclude` (docutils `misc.Include`) and `SphinxDirective`. `run()`: if the argument starts with `<` and ends with `>`, it is a docutils standard include and path processing is skipped (`return super().run()`). Otherwise: `rel_filename, filename = self.env.relfn2path(self.arguments[0])`; set `self.arguments[0] = filename`; call `self.env.note_included(filename)`; then `return super().run()`.\n\n`setup()` registers `include`→`Include`, plus toctree, sectionauthor/moduleauthor/codeauthor (Author), seealso, tabularcolumns, centered, acks, hlist, only, cssclass/rst-class (Class); returns version `'builtin'`, parallel_read_safe and parallel_write_safe True.\n\n`Only.run()` nested-section promotion: saves `memo.title_styles`/`memo.section_level`, resets to `[]`/0, nested-parses with `match_titles=True`, restores in `finally`; if no nested sections, title style not in surrounding styles, or no parent, returns `[node]`; else `current_depth` = parent walk minus 2, `nested_depth` from title-style index, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up parents, appends node to ancestor, returns `[]`.\n\n`HList.run()`: nested-parses; requires exactly one child that is a `bullet_list`, else warns and returns `[]`; distributes items across `ncolumns` (default 2) via `divmod`, first `nmore` columns get one extra; builds `addnodes.hlist` with `hlistcol` children. `Acks.run()` uses the same single-bullet-list validation.\n\n`TocTree.parse_content`: glob handling excludes generated virtual docnames; removes current docname; warns on unmatched glob, excluded/nonexisting docs (subtypes `'excluded'`/`'not_readable'`, calls `note_reread()`), and duplicates; strips source suffixes; `reversed` reverses entries and includefiles. `int_or_nothing` returns 999 for empty argument."
+    }
+  ],
+  "llm_total_latency_seconds": 12.334278667000035,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.436131208000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 15726815063904101851,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "3c4b9b62e540d9279908f744794d655e7a43db65b286fbc328e4b2430caa623d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 642,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:49Z"
+}

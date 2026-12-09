@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- README badges each have `:target:` and `:alt:`: PyPI version → pypi.org/project/Sphinx/; ReadTheDocs master → sphinx-doc.org; AppVeyor master build → ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI → circleci.com/gh/sphinx-doc/sphinx; Codecov master coverage → codecov.io/gh/sphinx-doc/sphinx; BSD 3-Clause license → opensource.org/licenses/BSD-3-Clause; CodeTriage → codetriage.com/sphinx-doc/sphinx.\n- Testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation); AppVeyor and CircleCI links match their badges.\n- Releases signed with keys 498D6B9E and 5EBA0E07, linked to pgp.mit.edu.\n- `verify_needs_extensions` compares `reqversion > extension.version` as strings; extension version defaults to 'unknown version'.\n- Issue: string comparison makes '0.6' > '0.10', so sphinx-gallery 0.10.0 is rejected when 0.6.0 is the minimum.\n\nRules:\n- If `config.needs_extensions` is None, return immediately.\n- Missing required extension: log warning and continue",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 342,
+  "post_rewrite_output_tokens": 325,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 325,
+      "kept_tokens": 284,
+      "removed_token_start": 284,
+      "removed_token_end": 325,
+      "removed_char_start": 1061,
+      "removed_char_end": 1262,
+      "removed_text": ".\n- If extension version is 'unknown version' or requirement exceeds it, raise VersionRequirementError.\n\nApplicability conditions:\n- Verification runs on `config-inited` with priority 800.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-709e6e8f-dcd7-9f17-b6ad-20e63b18a226",
+      "prompt_sha256": "ded5b279713968038c5b69bb05b01b95561f3ae9706460c11965cdb9a6410e9f",
+      "latency_seconds": 3.4786542920000443,
+      "api_usage": {
+        "prompt_tokens": 3311,
+        "completion_tokens": 358,
+        "total_tokens": 3669
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 342,
+      "output_text": "Facts and relationships:\n- README badge images each have a `:target:` link and `:alt:` text: PyPI version → pypi.org/project/Sphinx/; ReadTheDocs master → sphinx-doc.org; AppVeyor master build → ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI → circleci.com/gh/sphinx-doc/sphinx; Codecov master coverage → codecov.io/gh/sphinx-doc/sphinx; License BSD 3-Clause → opensource.org/licenses/BSD-3-Clause; CodeTriage → codetriage.com/sphinx-doc/sphinx.\n- Testing section: continuous testing by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation); links match the AppVeyor and CircleCI badges.\n- Release signatures: releases signed with keys 498D6B9E and 5EBA0E07, linked to pgp.mit.edu.\n- `verify_needs_extensions` compares `reqversion > extension.version` as strings; extension version defaults to 'unknown version'.\n- Issue: string comparison makes '0.6' > '0.10', so sphinx-gallery 0.10.0 is rejected when 0.6.0 is the minimum.\n\nRules:\n- If `config.needs_extensions` is None, verification returns immediately.\n- Missing required extension: log warning and continue.\n- If extension version is 'unknown version' or requirement exceeds it, raise VersionRequirementError.\n\nApplicability conditions:\n- Verification runs on the `config-inited` event with priority 800.\n\nExceptions:\n- None."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1a7c01e-d2e7-9a7d-b324-6760c7226ba9",
+      "prompt_sha256": "cddab76d25b5b6288379c120150ed44215d41ae70c05dc07403e90f737ebaca7",
+      "latency_seconds": 5.074087707999979,
+      "api_usage": {
+        "prompt_tokens": 3699,
+        "completion_tokens": 341,
+        "total_tokens": 4040
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 325,
+      "output_text": "Facts and relationships:\n- README badges each have `:target:` and `:alt:`: PyPI version → pypi.org/project/Sphinx/; ReadTheDocs master → sphinx-doc.org; AppVeyor master build → ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI → circleci.com/gh/sphinx-doc/sphinx; Codecov master coverage → codecov.io/gh/sphinx-doc/sphinx; BSD 3-Clause license → opensource.org/licenses/BSD-3-Clause; CodeTriage → codetriage.com/sphinx-doc/sphinx.\n- Testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation); AppVeyor and CircleCI links match their badges.\n- Releases signed with keys 498D6B9E and 5EBA0E07, linked to pgp.mit.edu.\n- `verify_needs_extensions` compares `reqversion > extension.version` as strings; extension version defaults to 'unknown version'.\n- Issue: string comparison makes '0.6' > '0.10', so sphinx-gallery 0.10.0 is rejected when 0.6.0 is the minimum.\n\nRules:\n- If `config.needs_extensions` is None, return immediately.\n- Missing required extension: log warning and continue.\n- If extension version is 'unknown version' or requirement exceeds it, raise VersionRequirementError.\n\nApplicability conditions:\n- Verification runs on `config-inited` with priority 800.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 8.552742000000023,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.050273375000017,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16214096752764455173,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 284,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "9330b9f69a7853a46782b64247f7b2e300cda614352fcb6efab2998215e7514e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 342,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:52Z"
+}

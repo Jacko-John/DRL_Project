@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- `Extension.__init__` stores name, module, metadata; pops version (default `'unknown version'`), parallel_read_safe (default `None`), parallel_write_safe (default `True`).\n- `verify_needs_extensions` returns early if `config.needs_extensions` is None.\n- Missing extension logs warning and continues.\n- `setup` connects `verify_needs_extensions` to `config-inited` priority 800; returns version `'builtin'`, parallel read/write safe True.\n\nRules:\n- Raise `VersionRequirementError` if extension version is `'unknown version'` or `reqversion > extension.version`.\n- Current comparison is string-based (`'0",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 207,
+  "post_rewrite_output_tokens": 187,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 187,
+      "kept_tokens": 142,
+      "removed_token_start": 142,
+      "removed_token_end": 187,
+      "removed_char_start": 628,
+      "removed_char_end": 828,
+      "removed_text": ".6' > '0.10'`); versions should be compared as versions.\n\nApplicability conditions:\n- `needs_extensions` checks minimum extension versions.\n\nExceptions:\n- Missing extension only warns, does not raise."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b9c877cd-813a-9881-bde4-cf25b297764f",
+      "prompt_sha256": "51b97e4f7cf6e82b208be71770b834ca1a6c0a3db2937a397ef5569fb93d568f",
+      "latency_seconds": 2.163162125000042,
+      "api_usage": {
+        "prompt_tokens": 3309,
+        "completion_tokens": 223,
+        "total_tokens": 3532
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 207,
+      "output_text": "Facts and relationships:\n- `Extension.__init__` stores `name`, `module`, `metadata`; pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`), `parallel_write_safe` (default `True`).\n- `verify_needs_extensions` returns early if `config.needs_extensions` is None.\n- For each `extname, reqversion`, missing extension logs a warning and continues.\n- `setup` connects `verify_needs_extensions` to `config-inited` with priority 800; returns version `'builtin'`, parallel read/write safe True.\n\nRules:\n- Raise `VersionRequirementError` if extension version is `'unknown version'` or `reqversion > extension.version`.\n- Current comparison is string-based, so `'0.6' > '0.10'`; versions should be compared as versions.\n\nApplicability conditions:\n- `needs_extensions` checks minimum extension versions.\n\nExceptions:\n- Missing extension only warns, does not raise."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ce56c05b-85e1-967e-b631-91e2771abacb",
+      "prompt_sha256": "6778a17f759e8e4b0dece661d8663b611b2123421480815a74f6ad915afa07b4",
+      "latency_seconds": 1.6680212079999706,
+      "api_usage": {
+        "prompt_tokens": 3562,
+        "completion_tokens": 200,
+        "total_tokens": 3762
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 187,
+      "output_text": "Facts and relationships:\n- `Extension.__init__` stores name, module, metadata; pops version (default `'unknown version'`), parallel_read_safe (default `None`), parallel_write_safe (default `True`).\n- `verify_needs_extensions` returns early if `config.needs_extensions` is None.\n- Missing extension logs warning and continues.\n- `setup` connects `verify_needs_extensions` to `config-inited` priority 800; returns version `'builtin'`, parallel read/write safe True.\n\nRules:\n- Raise `VersionRequirementError` if extension version is `'unknown version'` or `reqversion > extension.version`.\n- Current comparison is string-based (`'0.6' > '0.10'`); versions should be compared as versions.\n\nApplicability conditions:\n- `needs_extensions` checks minimum extension versions.\n\nExceptions:\n- Missing extension only warns, does not raise."
+    }
+  ],
+  "llm_total_latency_seconds": 3.8311833330000127,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.833932042000015,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2847819495319410943,
+  "ratio": 0.05,
+  "source_tokens": 2843,
+  "limit_tokens": 142,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 142,
+  "retained_tokens": 142,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "2e4cf8a1d73ba20ff84d30dd652ff54b645c74c9e4bc3c675d0f5bb332eedfe2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 207,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:38Z"
+}

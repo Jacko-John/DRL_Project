@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Cornea marker for refractive keratotomy marks selected meridians around the central clear zone. It has a circumferential support frame with a central opening (preferably circular or elliptical) for concentric alignment, and diametrically opposed, co-planar, radially disposed knife blade pairs. Each blade’s cutting edge is concave, matching the convex corneal surface in 3-D profile; inner blade ends project into the opening and are conspicuously exposed, spaced from the clear zone, with outer ends spaced from the limbus. A blade assembly holder with meridian indicia and a rotary blade assembly with blade alignment indicia",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 175,
+  "post_rewrite_output_tokens": 171,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 171,
+      "kept_tokens": 131,
+      "removed_token_start": 131,
+      "removed_token_end": 171,
+      "removed_char_start": 628,
+      "removed_char_end": 795,
+      "removed_text": " snap-fit together, rotate controllably, and can be disengaged for replacement. Elliptical frames/blades suit astigmatism; blades may have about 47 diopters curvature."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b3052107-08f2-962a-9bed-88c546953923",
+      "prompt_sha256": "85ddced3070ee99bf3025a22c4340ee63692c3b51bc9af2e29854d90870f20e0",
+      "latency_seconds": 2.991910708000006,
+      "api_usage": {
+        "prompt_tokens": 2721,
+        "completion_tokens": 164,
+        "total_tokens": 2885
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 175,
+      "output_text": "Cornea marker apparatus for refractive keratotomy (RK) marks selected meridians around the central clear zone. It has a circumferential support frame with a central opening (preferably circular or elliptical) for concentric alignment, and diametrically opposed, co-planar, radially disposed knife blade pairs. Each blade’s cutting edge is concave, matching the convex corneal surface in 3-D profile; inner blade ends project into the opening and are conspicuously exposed, spaced from the clear zone, with outer ends spaced from the limbus. A blade assembly holder with meridian indicia and a rotary blade assembly with blade alignment indicia snap-fit together, rotate controllably, and can be disengaged for replacement. Elliptical frames/blades suit astigmatism; blades may have about 47 diopters curvature."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9919892b-3d88-9984-b0ee-7c0f250d0842",
+      "prompt_sha256": "3a229fe8bbb76812372fc4001606455ab1a4955140184ed8acd14e1932e6fc73",
+      "latency_seconds": 1.6051204999999982,
+      "api_usage": {
+        "prompt_tokens": 2915,
+        "completion_tokens": 160,
+        "total_tokens": 3075
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 171,
+      "output_text": "Cornea marker for refractive keratotomy marks selected meridians around the central clear zone. It has a circumferential support frame with a central opening (preferably circular or elliptical) for concentric alignment, and diametrically opposed, co-planar, radially disposed knife blade pairs. Each blade’s cutting edge is concave, matching the convex corneal surface in 3-D profile; inner blade ends project into the opening and are conspicuously exposed, spaced from the clear zone, with outer ends spaced from the limbus. A blade assembly holder with meridian indicia and a rotary blade assembly with blade alignment indicia snap-fit together, rotate controllably, and can be disengaged for replacement. Elliptical frames/blades suit astigmatism; blades may have about 47 diopters curvature."
+    }
+  ],
+  "llm_total_latency_seconds": 4.597031208000004,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.077294375000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6816365e27562f27",
+  "goal_id": "LEval_6816365e27562f27_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 6649862294097773864,
+  "ratio": 0.05,
+  "source_tokens": 2626,
+  "limit_tokens": 131,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 131,
+  "retained_tokens": 131,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6816365e27562f2718b39157a63838e7cbb88a0c06d4a63e35882b1c980270e9",
+  "memory_sha256": "4756674dffbec4016f2c612fff80175fd69a5802d9b8057155c598a06261a0a5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 175,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:34:11Z"
+}

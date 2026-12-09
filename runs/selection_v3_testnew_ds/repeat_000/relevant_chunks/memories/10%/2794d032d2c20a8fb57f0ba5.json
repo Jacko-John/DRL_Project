@@ -1,0 +1,643 @@
+{
+  "status": "ok",
+  "memory": "urllib.request import urlopen\\n>>> with open(\\\"data.txt\\\", \\\"rb\\\") as in_fh:\\n...[Step 4; source=agent; statements are historical claims]\nis bytes\\n   129\\t        lexer = \\\"python3\\\" if sys.version_info[0] >= 3 else \\\"python\\\"\\n   130\\t        assert url == \\\"https://bpaste.net\\\"\\n   131\\t        assert \\\"lexer=%s\\\" % lexer in data.decode()\\n   132\\t        assert \\\"code=full-paste-contents\\\" in data.decode()\\n   133\\t        assert \\\"expiry=1week\\\" in data.decode()\\n   134\\t\\n\", \"source_call_id\": [Step 7; source=agent;{\"message\": \"\", \"tool_calls\": [{\"arguments\": {\"command\": \"str_replace\", \"new_str\": \"params = {\\n        \\\"code\\\": contents,\\n        \\\"lexer\\\": \\\"text\\\",\\n        \\\"expiry\\\": \\\"1week\\\",\\n    }\", \"old_str\": \"params = {\\n        \\\"code\\\": contents,\\n        \\\"lexer\\\": \\\"python3\\\" if sys.version_info[0] >= 3 else \\\"python\\\",\\n        \\\"expiry\\\": \\\"1week\\\",\\n    }\", \"path\": \"/testbed/src/_pytest/pastebin.py\"}, \"function_name\": \"file_editor\",  Here's the result of running (cat -n) on a snippet of /testbed/testing/test_pastebin.py:\\n   125\\t        assert result == \\\"https://bpaste.net/show/3c0c6750bd\\\"\\n   126\\t        assert len(mocked_urlopen) == 1\\n   127\\t        url, data = mocked_urlopen[0]\\n   128\\t        assert type(data) is bytes\\n   129\\t        assert url == \\\"https://bpaste.net\\\"\\n   130\\t        assert \\\"lexer=text\\\" in data.decode()\\n    Edit the file again if necessary.\", \"source_call_id\": \"call_5f6be969c16d49339c951f6d\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"str_replace\", \"new_str\": \"assert type(data) is bytes\\n        assert url == \\\"https://bpaste.net\\\"\\n        assert \\\"lexer=text\\\" in data.decode()\", \"old_str\": \"assert type(data) is bytes\\n        lexer = \\\"python3\\\" if sys.version_info[0] >= 3 else \\\"python\\\"\\n        assert url == \\\"https://bpaste.net\\\"\\n         All 4 pastebin tests pass.\\n\\nSummary of changes:\\n- `src/_pytest/pastebin.py`: the `lexer` param is now hardcoded to `\\\"text\\\"` instead of being version-dependent (`python3`/`python`).",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 56
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "llm_rerank_bm25_shortlist_partial_fit_v3",
+    "selection_version": "v3",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "llm",
+    "fallback_reason": null,
+    "goal_terms": [
+      "account",
+      "bpaste",
+      "constructed",
+      "net",
+      "paste",
+      "pastebin",
+      "patch",
+      "payload",
+      "pytest",
+      "request",
+      "returned",
+      "source",
+      "tests",
+      "unit",
+      "uploader",
+      "url",
+      "verified"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 56,
+      "prompt_tokens": 6279,
+      "chunk_ids": [
+        55,
+        2,
+        1,
+        40,
+        11,
+        48,
+        41,
+        46,
+        37,
+        0,
+        13,
+        29,
+        22,
+        6,
+        30,
+        20,
+        38,
+        12,
+        18,
+        21,
+        3,
+        32,
+        4,
+        7,
+        54,
+        10,
+        14,
+        39,
+        27,
+        43,
+        52,
+        17,
+        47,
+        49,
+        45,
+        51,
+        36,
+        28,
+        24,
+        5,
+        25,
+        23,
+        26,
+        16,
+        44,
+        19,
+        35,
+        8,
+        34,
+        31,
+        15,
+        9,
+        33,
+        50,
+        42,
+        53
+      ],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "hit",
+      "new_call_count": 0,
+      "ranking": {
+        "returned_count": 56,
+        "valid_count": 56,
+        "invalid_or_unknown_count": 0,
+        "duplicated_count": 0,
+        "missing_count": 0,
+        "repaired": false
+      }
+    },
+    "candidate_order": [
+      44,
+      48,
+      46,
+      41,
+      40,
+      12,
+      13,
+      55,
+      1,
+      2,
+      3,
+      11,
+      47,
+      49,
+      39,
+      38,
+      37,
+      28,
+      21,
+      20,
+      24,
+      25,
+      23,
+      16,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      22,
+      14,
+      15,
+      19,
+      18,
+      26,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      42,
+      43,
+      45,
+      50,
+      51,
+      52,
+      53,
+      54,
+      0,
+      17,
+      27
+    ],
+    "scores": [
+      {
+        "chunk_id": 55,
+        "score": 10.384735778083872,
+        "char_start": 19740,
+        "char_end": 20163
+      },
+      {
+        "chunk_id": 2,
+        "score": 9.289432229949815,
+        "char_start": 737,
+        "char_end": 1173
+      },
+      {
+        "chunk_id": 1,
+        "score": 8.309067265743765,
+        "char_start": 337,
+        "char_end": 737
+      },
+      {
+        "chunk_id": 40,
+        "score": 7.436610731179865,
+        "char_start": 15447,
+        "char_end": 15849
+      },
+      {
+        "chunk_id": 11,
+        "score": 6.717864221458983,
+        "char_start": 4434,
+        "char_end": 4801
+      },
+      {
+        "chunk_id": 48,
+        "score": 6.591789936804903,
+        "char_start": 17760,
+        "char_end": 18209
+      },
+      {
+        "chunk_id": 41,
+        "score": 6.368932308326263,
+        "char_start": 15849,
+        "char_end": 16215
+      },
+      {
+        "chunk_id": 46,
+        "score": 6.302362766760284,
+        "char_start": 17154,
+        "char_end": 17571
+      },
+      {
+        "chunk_id": 37,
+        "score": 5.348060596751944,
+        "char_start": 14215,
+        "char_end": 14645
+      },
+      {
+        "chunk_id": 0,
+        "score": 5.2937990249484965,
+        "char_start": 0,
+        "char_end": 337
+      },
+      {
+        "chunk_id": 13,
+        "score": 5.267464600749841,
+        "char_start": 5213,
+        "char_end": 5568
+      },
+      {
+        "chunk_id": 29,
+        "score": 4.663986351280267,
+        "char_start": 11015,
+        "char_end": 11465
+      },
+      {
+        "chunk_id": 22,
+        "score": 4.543945033435445,
+        "char_start": 8682,
+        "char_end": 9096
+      },
+      {
+        "chunk_id": 6,
+        "score": 4.233284909592718,
+        "char_start": 2317,
+        "char_end": 2673
+      },
+      {
+        "chunk_id": 30,
+        "score": 3.8623674211008563,
+        "char_start": 11465,
+        "char_end": 11892
+      },
+      {
+        "chunk_id": 20,
+        "score": 3.7718593964434417,
+        "char_start": 7825,
+        "char_end": 8292
+      },
+      {
+        "chunk_id": 38,
+        "score": 3.7381036348869356,
+        "char_start": 14645,
+        "char_end": 15044
+      },
+      {
+        "chunk_id": 12,
+        "score": 3.264179018217208,
+        "char_start": 4801,
+        "char_end": 5213
+      },
+      {
+        "chunk_id": 18,
+        "score": 3.2515972959074446,
+        "char_start": 6924,
+        "char_end": 7415
+      },
+      {
+        "chunk_id": 21,
+        "score": 3.0979654509270382,
+        "char_start": 8292,
+        "char_end": 8682
+      },
+      {
+        "chunk_id": 3,
+        "score": 3.009900014453885,
+        "char_start": 1173,
+        "char_end": 1619
+      },
+      {
+        "chunk_id": 32,
+        "score": 2.901366700975094,
+        "char_start": 12274,
+        "char_end": 12703
+      },
+      {
+        "chunk_id": 4,
+        "score": 2.7454994020526797,
+        "char_start": 1619,
+        "char_end": 1922
+      },
+      {
+        "chunk_id": 7,
+        "score": 2.6962605395757158,
+        "char_start": 2673,
+        "char_end": 3135
+      },
+      {
+        "chunk_id": 54,
+        "score": 2.6944653106563834,
+        "char_start": 19508,
+        "char_end": 19740
+      },
+      {
+        "chunk_id": 10,
+        "score": 2.427818681888353,
+        "char_start": 3987,
+        "char_end": 4434
+      },
+      {
+        "chunk_id": 14,
+        "score": 2.3895996471659733,
+        "char_start": 5568,
+        "char_end": 6009
+      },
+      {
+        "chunk_id": 39,
+        "score": 2.34282239816668,
+        "char_start": 15044,
+        "char_end": 15447
+      },
+      {
+        "chunk_id": 27,
+        "score": 2.071090315530439,
+        "char_start": 10558,
+        "char_end": 10615
+      },
+      {
+        "chunk_id": 43,
+        "score": 2.071090315530439,
+        "char_start": 16430,
+        "char_end": 16487
+      },
+      {
+        "chunk_id": 52,
+        "score": 2.071090315530439,
+        "char_start": 19059,
+        "char_end": 19117
+      },
+      {
+        "chunk_id": 17,
+        "score": 2.055925428282831,
+        "char_start": 6831,
+        "char_end": 6924
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.9696120485930153,
+        "char_start": 17571,
+        "char_end": 17760
+      },
+      {
+        "chunk_id": 49,
+        "score": 1.9026763886141207,
+        "char_start": 18209,
+        "char_end": 18408
+      },
+      {
+        "chunk_id": 45,
+        "score": 1.864767276507008,
+        "char_start": 16929,
+        "char_end": 17154
+      },
+      {
+        "chunk_id": 51,
+        "score": 1.7933072166408635,
+        "char_start": 18504,
+        "char_end": 19059
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.7600453266227185,
+        "char_start": 13800,
+        "char_end": 14215
+      },
+      {
+        "chunk_id": 28,
+        "score": 1.4656709242642703,
+        "char_start": 10615,
+        "char_end": 11015
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.4615446869306183,
+        "char_start": 9474,
+        "char_end": 9892
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.4580598734706132,
+        "char_start": 1922,
+        "char_end": 2317
+      },
+      {
+        "chunk_id": 25,
+        "score": 1.4382834877544919,
+        "char_start": 9892,
+        "char_end": 10272
+      },
+      {
+        "chunk_id": 23,
+        "score": 1.4295401230872915,
+        "char_start": 9096,
+        "char_end": 9474
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.9370676195835007,
+        "char_start": 10272,
+        "char_end": 10558
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.8625932498174758,
+        "char_start": 6488,
+        "char_end": 6831
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.8223724155212403,
+        "char_start": 16487,
+        "char_end": 16929
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.8128965193753167,
+        "char_start": 7415,
+        "char_end": 7825
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.7901354168328077,
+        "char_start": 13417,
+        "char_end": 13800
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.7442873180414542,
+        "char_start": 3135,
+        "char_end": 3564
+      },
+      {
+        "chunk_id": 9,
+        "score": 0,
+        "char_start": 3564,
+        "char_end": 3987
+      },
+      {
+        "chunk_id": 15,
+        "score": 0,
+        "char_start": 6009,
+        "char_end": 6488
+      },
+      {
+        "chunk_id": 31,
+        "score": 0,
+        "char_start": 11892,
+        "char_end": 12274
+      },
+      {
+        "chunk_id": 33,
+        "score": 0,
+        "char_start": 12703,
+        "char_end": 13109
+      },
+      {
+        "chunk_id": 34,
+        "score": 0,
+        "char_start": 13109,
+        "char_end": 13417
+      },
+      {
+        "chunk_id": 42,
+        "score": 0,
+        "char_start": 16215,
+        "char_end": 16430
+      },
+      {
+        "chunk_id": 50,
+        "score": 0,
+        "char_start": 18408,
+        "char_end": 18504
+      },
+      {
+        "chunk_id": 53,
+        "score": 0,
+        "char_start": 19117,
+        "char_end": 19508
+      }
+    ],
+    "selected_order": [
+      2,
+      4,
+      41,
+      43,
+      44,
+      46,
+      48,
+      55
+    ],
+    "partial_fill_count": 4
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 2,
+      "char_start": 737,
+      "char_end": 818,
+      "token_count": 23,
+      "partial": true,
+      "retained_char_end": 818,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 4,
+      "char_start": 1619,
+      "char_end": 1676,
+      "token_count": 14,
+      "partial": true,
+      "retained_char_end": 1676,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 41,
+      "char_start": 15849,
+      "char_end": 16215,
+      "token_count": 112
+    },
+    {
+      "chunk_id": 43,
+      "char_start": 16430,
+      "char_end": 16452,
+      "token_count": 9,
+      "partial": true,
+      "retained_char_end": 16452,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 44,
+      "char_start": 16487,
+      "char_end": 16929,
+      "token_count": 128
+    },
+    {
+      "chunk_id": 46,
+      "char_start": 17154,
+      "char_end": 17571,
+      "token_count": 126
+    },
+    {
+      "chunk_id": 48,
+      "char_start": 17760,
+      "char_end": 18209,
+      "token_count": 127
+    },
+    {
+      "chunk_id": 55,
+      "char_start": 19740,
+      "char_end": 19926,
+      "token_count": 52,
+      "partial": true,
+      "retained_char_end": 19926,
+      "partial_boundary": "sentence"
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [
+    {
+      "stage": "selection",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a3fb2e16-74c2-9ffa-9539-5d8510f72752",
+      "prompt_sha256": "e31460bc548999929b4a72be6a386f8c6430a83d830de9b74cb9bd705c666c7b",
+      "latency_seconds": 1.5592711669999915,
+      "api_usage": {
+        "prompt_tokens": 6512,
+        "completion_tokens": 173,
+        "total_tokens": 6685
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 172,
+      "output_text": "{\"ranking\": [44, 48, 46, 41, 40, 12, 13, 55, 1, 2, 3, 11, 47, 49, 39, 38, 37, 28, 21, 20, 24, 25, 23, 16, 10, 9, 8, 7, 6, 5, 4, 22, 14, 15, 19, 18, 26, 29, 30, 31, 32, 33, 34, 35, 36, 42, 43, 45, 50, 51, 52, 53, 54, 0, 17, 27] }"
+    }
+  ],
+  "llm_calls_shared": true,
+  "llm_total_latency_seconds": 1.5592711669999915,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 1.5667485419999991,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 15673507143524895699,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 590,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "14a7907b754c764e1a2b7335f0a0d54b182a3d0d3c82df238f31b01fae5d03e0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "442462b5c8060e93b1ff5a96538cd753e0a8a82a72fa21af3620abb898b6c927",
+  "generated_tokens": 590,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:07:58Z"
+}

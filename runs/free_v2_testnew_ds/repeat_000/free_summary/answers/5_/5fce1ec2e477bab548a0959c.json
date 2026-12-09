@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q079",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g05",
+  "status": "ok",
+  "answer": "The CLI entry method is `run_from_argv()`, which parses arguments and calls `execute()`; `execute()` receives the parsed arguments and is where `self.stdout` is assigned from `options['stdout']` (base.py lines 383/385). The other recorded assignment location is in `__init__` (base.py lines 240–241), which assigns `stdout or sys.stdout` (and `stderr or sys.stderr`).\n\nDifference: the `__init__` location uses `stdout or sys.stdout` — falling back to the process's `sys.stdout` when no stream is supplied — whereas the parsed-argument path in `execute()` uses `options['stdout']` (and `options['stderr']`), taking the stream directly from the parsed options.",
+  "finished_at": "2026-12-09T08:13:42Z"
+}

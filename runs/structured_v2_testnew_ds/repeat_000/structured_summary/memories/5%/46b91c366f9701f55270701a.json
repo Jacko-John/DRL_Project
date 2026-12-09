@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] PostgreSQL dbshell command construction: in DatabaseClient.settings_to_cmd_args_env, build args starting with executable_name \"psql\", append -U user, -h host, -p str(port), then args.extend(parameters), then append dbname last.\n\nApplicability conditions:\n[R1] PostgreSQL dbshell command construction: applies when dbname is set; if not dbname and not service, dbname defaults to \"postgres\".\n\nExceptions:\n[R1] dbname absent (service set) -> no dbname appended; args end after parameters.\n\nFacts and relationships:\n[F1] BaseDatabaseClient.runshell: calls settings_to_cmd_args_env(connection.settings_dict, parameters), merges env with os.environ if env else None, runs subprocess.run(args, env=env, check=True).\n[F2] PostgreSQL DatabaseClient.runshell: saves SIGINT handler, sets signal.SIG_IGN so SIGINT passes to psql, calls super().runshell(parameters), restores original handler in finally.\n[F3] env mapping: PGPASSWORD=passwd, PGSERVICE=service, PGSSLMODE=sslmode, PGSSLROOTCERT=sslrootcert, PGSSLCERT=sslcert, PGSSLKEY=sslkey, PGPASSFILE=passfile; returns env or None.\n[F4] Patch (step 9): moved args.extend(parameters) before dbname append; test_parameters updated to expect [\"psql\",\"--help\",\"dbname\"].\n[F5] Test run (step 18): dbshell.test_postgresql 10 tests, OK (skipped=1); test_sigint_handler skipped 'Requires a PostgreSQL connection'.\n[F6] Original order produced psql dbname -c ...; psql ignored extra args (warning: extra command-line argument).",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 355,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9aca8834-d377-9552-b9c7-3b59017b9b65",
+      "prompt_sha256": "d828c32e026ac73c3e90e75092b780e1dca9dadf8cf056de5b6887aafe5323f8",
+      "latency_seconds": 3.039156334000012,
+      "api_usage": {
+        "prompt_tokens": 10200,
+        "completion_tokens": 399,
+        "total_tokens": 10599
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 355,
+      "output_text": "Rules:\n[R1] PostgreSQL dbshell command construction: in DatabaseClient.settings_to_cmd_args_env, build args starting with executable_name \"psql\", append -U user, -h host, -p str(port), then args.extend(parameters), then append dbname last.\n\nApplicability conditions:\n[R1] PostgreSQL dbshell command construction: applies when dbname is set; if not dbname and not service, dbname defaults to \"postgres\".\n\nExceptions:\n[R1] dbname absent (service set) -> no dbname appended; args end after parameters.\n\nFacts and relationships:\n[F1] BaseDatabaseClient.runshell: calls settings_to_cmd_args_env(connection.settings_dict, parameters), merges env with os.environ if env else None, runs subprocess.run(args, env=env, check=True).\n[F2] PostgreSQL DatabaseClient.runshell: saves SIGINT handler, sets signal.SIG_IGN so SIGINT passes to psql, calls super().runshell(parameters), restores original handler in finally.\n[F3] env mapping: PGPASSWORD=passwd, PGSERVICE=service, PGSSLMODE=sslmode, PGSSLROOTCERT=sslrootcert, PGSSLCERT=sslcert, PGSSLKEY=sslkey, PGPASSFILE=passfile; returns env or None.\n[F4] Patch (step 9): moved args.extend(parameters) before dbname append; test_parameters updated to expect [\"psql\",\"--help\",\"dbname\"].\n[F5] Test run (step 18): dbshell.test_postgresql 10 tests, OK (skipped=1); test_sigint_handler skipped 'Requires a PostgreSQL connection'.\n[F6] Original order produced psql dbname -c ...; psql ignored extra args (warning: extra command-line argument)."
+    }
+  ],
+  "llm_total_latency_seconds": 3.039156334000012,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.098492832999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4910463068576672398,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 355,
+  "budget_utilization": 0.7836644591611479,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "2214cc23f321055c08c6da3244d94767ceb668144a9ec27a14d8f01d7c3b0b4b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 355,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:49Z"
+}

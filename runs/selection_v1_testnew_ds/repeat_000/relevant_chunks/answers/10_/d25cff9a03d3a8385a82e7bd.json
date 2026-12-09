@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_56e8aa266f9a3a76_q190",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "status": "ok",
+  "answer": "According to the source, the test saves the original SIGINT handler and asserts it is not `SIG_IGN` before the call. Inside the patched `subprocess.run`, it asserts the handler equals `signal.SIG_IGN`. If the restore step were removed, the in-call assertion would still observe `SIG_IGN` and pass, but the post-call assertion (`assertNotEqual(sigint_handler, signal.SIG_IGN)`) would fail because the handler would remain `SIG_IGN`.",
+  "finished_at": "2026-12-09T06:19:42Z"
+}

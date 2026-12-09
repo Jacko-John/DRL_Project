@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "memory": "# replace the corresponding start or stop in\n192     # the original Ranges with these points; the\n193     # result must have at least one point since\n194     # we know that s1 and s2 are in the Ranges\n195     def _updated_range(r, first):\n196         st = sign(r.step)*step\n197         if r.start.is_finite:\n198             rv = Range(first, r.stop, st)\n199         else:\n200             rv = Range(r.start, first + st, st)\n201         return rv\n202     r1 = _updated_range(a, s1)\n203     r2 = _updated_range(b, s2)\n204 \n205     # work with them both in the increasing direction\n206     if sign(r1.step) < 0:\n207         r1 = r1.reversed\n208     if sign(r2.step) < 0:\n209         r2 = r2.reversed\n210 \n211     # return clipped Range with positive step; it\n212     # can't be empty at this point\n213     start = max(r1.start, r2.start)\n214     stop = min(r1.stop, r2.stop)\n215     return ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 36
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 17663612150209361572,
+    "candidate_order": [
+      22,
+      28,
+      35,
+      25,
+      34,
+      33,
+      18,
+      30,
+      27,
+      1,
+      17,
+      16,
+      2,
+      8,
+      5,
+      23,
+      4,
+      7,
+      20,
+      11,
+      26,
+      13,
+      21,
+      12,
+      15,
+      3,
+      29,
+      32,
+      24,
+      14,
+      9,
+      31,
+      10,
+      0,
+      6,
+      19
+    ],
+    "selected_order": [
+      22
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 22,
+      "char_start": 19815,
+      "char_end": 20702,
+      "token_count": 254
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.415319083,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 17663612150209361572,
+  "ratio": 0.05,
+  "source_tokens": 9150,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 254,
+  "budget_utilization": 0.5557986870897156,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "d6566b8a3bf8baffae120ea7a254ed861057440342a5870b046523278df9bc11",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 254,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:41Z"
+}

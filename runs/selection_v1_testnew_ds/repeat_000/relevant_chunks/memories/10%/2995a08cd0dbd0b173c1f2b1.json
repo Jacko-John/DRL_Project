@@ -1,0 +1,348 @@
+{
+  "status": "ok",
+  "memory": "20     :alt: Code coverage Status\n21 \n22 .. image:: https://travis-ci.org/pytest-dev/pytest.svg?branch=master\n23     :target: https://travis-ci.org/pytest-dev/pytest\n24 \n25 .. image:: https://dev.azure.com/pytest-dev/pytest/_apis/build/status/pytest-CI?branchName=master\n26     :target: https://dev.azure.com/pytest-dev/pytest\n27 \n28 .. image:: https://img.shields.io/badge/code%20style-black-000000.svg\n29     :target: https://github.com/python/black\n30 \n31 .. image:: https://www.codetriage.com/pytest-dev/pytest/badges/users.svg\n32     :target: https://www.codetriage.com/pytest-dev/pytest\n33 \n34 The ``pytest`` framework makes it easy to write small tests, yet\n35 scales to support complex functional testing for applications and libraries.\n36 \n37 An example of a simple test:\n38 \n39 .. code-block:: python\n40 \n41     # content of test_sample.py\n42     def inc(x):\n43         return x + 1\n44 \n45 \n46     def `Auto-discovery\n79   <https://docs.pytest.org/en/latest/goodpractices.html#python-test-discovery>`_\n80   of test modules and functions;\n81 \n82 - `Modular fixtures <https://docs.pytest.org/en/latest/fixture.html>`_ for\n83   managing small or parametrized long-lived test resources;\n84 \n85 - Can run `unittest <https://docs.pytest.org/en/latest/unittest.html>`_ (or trial),\n86   `nose <https://docs.pytest.org/en/latest/nose.html>`_ test suites out of the box;\n87 \n88 - Python 2.7, Python 3.4+, PyPy 2.3, Jython 2.5 (untested);\n89 \n90 - Rich plugin architecture, with over 315+ `external plugins <http://plugincompat.herokuapp.com>`_ and thriving community;\n91 \n92 \n93 Documentation\n94 -------------\n95 \n96 For full documentation, including installation, tutorials and PDF documents, please see https://docs.pytest.org/en/latest/.\n97 \n98 \n99 Bugs/Requests\n100 -------------\n101 \n102 Please use the `GitHub issue tracker 182 \n183 \n184 @pytest.fixture\n185 def tmp_path(request, tmp_path_factory):\n186     \"\"\"Return a temporary directory path object\n187     which is unique to each test function invocation,\n188     created as a sub directory of the base temporary\n189     directory.  The returned object is a :class:`pathlib.Path`\n190     object.\n191 \n192     .. note::\n193 \n194         in python < 3.6 this is a pathlib2.Path\n195     \"\"\"\n196 \n197     return _mk_tmp(request, tmp_path_factory)\n198 \n[end of src/_pytest/tmpdir.py]\n</code>\n\nHere is an example of a patch file. It consists of changes to the code base. It specifies the file names, the line numbers of each change, and the removed and added lines. A single patch file can contain changes to multiple files.\n<patch>\n--- a/file.py\n+++ b/file.py\n@@ -1,27 +1,35 @@\n def euclidean(a, b):\n-    while b:\n-        a, b = b, a % b\n-    return a\n+    if b == 0:\n+        return a\n+    return euclidean(b, a % b)\n \n \n +                y += sy\n+                err += dx\n+            x += sx\n+    else:\n+        err = dy / 2.0\n+        while y != y1:\n+            points.append((x, y))\n+            err -= dx\n+            if err < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 36
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "assertion",
+      "behavior",
+      "classes",
+      "demonstration",
+      "expressions",
+      "failure",
+      "file",
+      "functions",
+      "helper",
+      "including",
+      "interactions",
+      "its",
+      "of",
+      "pytest",
+      "structure",
+      "test",
+      "the",
+      "their",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      33,
+      4,
+      2,
+      5,
+      6,
+      1,
+      0,
+      32,
+      3,
+      30,
+      35,
+      23,
+      22,
+      26,
+      31,
+      14,
+      24,
+      27,
+      29,
+      17,
+      18,
+      28,
+      15,
+      12,
+      34,
+      7,
+      16
+    ],
+    "scores": [
+      {
+        "chunk_id": 33,
+        "score": 1.858907507312882,
+        "char_start": 32595,
+        "char_end": 33543
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.7782503609168556,
+        "char_start": 3788,
+        "char_end": 4706
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.3112023120774636,
+        "char_start": 1786,
+        "char_end": 2698
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.3005104051118366,
+        "char_start": 4706,
+        "char_end": 5788
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.2915218775875013,
+        "char_start": 5788,
+        "char_end": 6673
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.1922679057435768,
+        "char_start": 928,
+        "char_end": 1786
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.8619971139013559,
+        "char_start": 0,
+        "char_end": 928
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.7597671244468085,
+        "char_start": 31576,
+        "char_end": 32595
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.7150075756897026,
+        "char_start": 2698,
+        "char_end": 3788
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.6525445675491504,
+        "char_start": 29388,
+        "char_end": 30505
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.6466294601041142,
+        "char_start": 34185,
+        "char_end": 34749
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.5588817955811834,
+        "char_start": 22126,
+        "char_end": 23203
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.49801422328666783,
+        "char_start": 20964,
+        "char_end": 22126
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.4879415385588006,
+        "char_start": 25181,
+        "char_end": 26285
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.46254388503054567,
+        "char_start": 30505,
+        "char_end": 31576
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.40119813482639577,
+        "char_start": 12548,
+        "char_end": 13476
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.3984919677116713,
+        "char_start": 23203,
+        "char_end": 24254
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.36437896634078687,
+        "char_start": 26285,
+        "char_end": 27303
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.3448476650429055,
+        "char_start": 28377,
+        "char_end": 29388
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.3125033590644394,
+        "char_start": 15546,
+        "char_end": 16572
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.23154918617991693,
+        "char_start": 16572,
+        "char_end": 17557
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.13531398696811023,
+        "char_start": 27303,
+        "char_end": 28377
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.12821385629231127,
+        "char_start": 13476,
+        "char_end": 14498
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.12411631540525929,
+        "char_start": 10705,
+        "char_end": 11588
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.11018427620490841,
+        "char_start": 33543,
+        "char_end": 34185
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.07165914325154486,
+        "char_start": 6673,
+        "char_end": 7533
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.06079302932701574,
+        "char_start": 14498,
+        "char_end": 15546
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.0,
+        "char_start": 7533,
+        "char_end": 8172
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.0,
+        "char_start": 8172,
+        "char_end": 8897
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.0,
+        "char_start": 8897,
+        "char_end": 9780
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.0,
+        "char_start": 9780,
+        "char_end": 10705
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.0,
+        "char_start": 11588,
+        "char_end": 12548
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.0,
+        "char_start": 17557,
+        "char_end": 18495
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.0,
+        "char_start": 18495,
+        "char_end": 19554
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.0,
+        "char_start": 19554,
+        "char_end": 20964
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.0,
+        "char_start": 24254,
+        "char_end": 25181
+      }
+    ],
+    "selected_order": [
+      2,
+      4,
+      33,
+      35
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 2,
+      "char_start": 1786,
+      "char_end": 2698,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 4,
+      "char_start": 3788,
+      "char_end": 4706,
+      "token_count": 246
+    },
+    {
+      "chunk_id": 33,
+      "char_start": 32595,
+      "char_end": 33543,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 34185,
+      "char_end": 34749,
+      "token_count": 140
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.30995029200000346,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 4310076046877232868,
+  "ratio": 0.1,
+  "source_tokens": 9025,
+  "limit_tokens": 902,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 902,
+  "retained_tokens": 895,
+  "budget_utilization": 0.9922394678492239,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "b5266328130ec2b4c2b46038f3b2c01d539accdbf3af9f9191651e6ce0301366",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 895,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:58Z"
+}

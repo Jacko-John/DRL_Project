@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- MarkupSafe is maintained by Pallets; BSD-3-Clause license, copyright 2010 Pallets.\n- CHANGES.rst is the release history; docs/changes.rst includes it. pyproject.toml version is \"3.1.0.dev\"; CHANGES.rst lists Version 3.1.0 as Unreleased.\n- Release chronology: 3.0.2 (2024-10-18), 3.0.1 (2024-10-08), 3.0.0 (2024-10-07), 2.1.5 (2024-02-02), 2.1.4 (2024-01-19), 2.1.3 (2023-06-02), 2.1.2 (2023-01-17), 2.1.1 (2022-03-14), 2.1.0 (2022-02-17), 2.0.1 (2021-05-18), 2.0.0 (2021-05-11), 1.1.1 (2019-02-23), 1.1.0 (2018-11-05), 1.0 (2017-03-07), 0.18 (2013-05-22), 0.17 (2013-05-21), 0.16 (2013-05-20), 0.15/0.14/0.13 (all 2011-07-20), 0.12 (2011-02-17).\n- 0.14 is described as \"Release fix for 0.13.\"\n- Python support drops: 3.0.0 dropped 3.7/3.8; 2.1.0 dropped 3.6; 2.0.0 dropped 2.7/3.4/3.5; 1.1.0 dropped 2.6/3.3; 0.16 removed 3.2/2.5.\n- 3.0.0 supports Python 3.13 and its experimental free-threaded build; 3.0.2 build requires setuptools >= 70.1. pyproject.toml requires-python >=3.9, build-system setuptools>=70.1.\n- 3.0.0 deprecated __version__, recommending feature detection or importlib.metadata.version(\"markupsafe\"); source warns removal in MarkupSafe 3.1. 1.0 added the __version__ module attribute.\n- 2.1.0 removed deprecated soft_unicode; use soft_str instead.\n- 2.0.0 made Markup.unescape use html.unescape for HTML5 character references.\n- 3.0.0 changed Markup str methods to no longer escape their argument: strip, lstrip, rstrip, removeprefix, removesuffix, partition, rpartition; replace only escapes its new argument.\n- 3.0.0 switched packaging metadata to pyproject.toml instead of setup.cfg, changed distutils imports to setuptools, and used deferred annotation evaluation.\n- 2.1.3 implemented format_map, casefold, removeprefix, removesuffix; 2.1.4 avoided regex for striptags; 2.1.5 fixed striptags not collapsing spaces.\n- 1.1.1 fixed a segfault when __html__ raises under C speedups, propagating the exception.\n- 1.1.0 built wheels for Linux/Mac/Windows and made escape wrap __html__ results in",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1342,
+  "post_rewrite_output_tokens": 1275,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1275,
+      "kept_tokens": 760,
+      "removed_token_start": 760,
+      "removed_token_end": 1275,
+      "removed_char_start": 2039,
+      "removed_char_end": 4289,
+      "removed_text": " Markup.\n- 0.13 avoided compiling the extension for PyPy/Jython and worked around 64-bit Windows issues; 0.15 fixed a typo preventing install on pypy and jython.\n- setup.py disables speedups on PyPy, Jython, GraalVM; 2.1.0 disabled the speedups module for GraalPython.\n- docs/conf.py derives release/version via pallets_sphinx_themes.get_version(\"MarkupSafe\"); html_title includes the version.\n- requirements/docs.txt and requirements/dev.txt pin markupsafe==3.0.2 (via jinja2).\n\nRules:\n- Bug or documentation fixes: branch off the latest \".x\" branch (example: origin/2.0.x).\n- Feature additions or changes: branch off \"main\" (origin/main).\n- Add a CHANGES.rst entry in the same style as other entries; include \".. versionchanged::\" inline changelogs in relevant docstrings.\n- Docs pages and docstrings wrapped at 72 characters.\n- Include tests for code changes; tests must fail without the patch.\n- Use Black to format code; pre-commit runs tools automatically.\n- If no open issue exists, prefer opening one for discussion before a PR; work on issues without an open linked PR or assigned maintainer.\n- Link the addressed issue with \"fixes #123\" in the pull request.\n\nApplicability conditions:\n- Version-series branching convention applies when choosing a base branch for contributions.\n- The 3.0.0 non-escaping behavior applies to the listed Markup methods; replace escapes only its new argument.\n- __html_format__ is called instead of __format__ when present; if only __html__ exists and a format specifier is passed, ValueError is raised.\n- escape calls __html__ if present and treats the result as safe; plain str skips the __html__ check.\n- escape_silent treats None as empty Markup; soft_str preserves Markup rather than converting to plain str.\n\nExceptions:\n- C extension build failure is tolerated: setup.py retries without the extension and reports a plain-Python build succeeded.\n- On PyPy, Jython, or GraalVM, speedups are not supported and a plain-Python build is used.\n- With CIBUILDWHEEL=1 and speedups supported, setup builds with the binary and does not fall back.\n- Markup.__html_format__ raises ValueError for any non-empty format specifier.\n- striptags removes comments before tags so a tag inside a comment does not end it early."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-db585716-518c-9c0e-864d-dfffe0031203",
+      "prompt_sha256": "f92811783856dd01d42d89115c29fe7b9408759ed5dc568e0004cf53d2379385",
+      "latency_seconds": 10.535851457999968,
+      "api_usage": {
+        "prompt_tokens": 16473,
+        "completion_tokens": 1385,
+        "total_tokens": 17858
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1342,
+      "output_text": "Facts and relationships:\n- MarkupSafe is maintained by Pallets; license is BSD-3-Clause, copyright 2010 Pallets.\n- CHANGES.rst is the release history; docs/changes.rst includes it. pyproject.toml version is \"3.1.0.dev\"; CHANGES.rst lists Version 3.1.0 as Unreleased.\n- Release chronology in CHANGES.rst: 3.0.2 (2024-10-18), 3.0.1 (2024-10-08), 3.0.0 (2024-10-07), 2.1.5 (2024-02-02), 2.1.4 (2024-01-19), 2.1.3 (2023-06-02), 2.1.2 (2023-01-17), 2.1.1 (2022-03-14), 2.1.0 (2022-02-17), 2.0.1 (2021-05-18), 2.0.0 (2021-05-11), 1.1.1 (2019-02-23), 1.1.0 (2018-11-05), 1.0 (2017-03-07), 0.18 (2013-05-22), 0.17 (2013-05-21), 0.16 (2013-05-20), 0.15 (2011-07-20), 0.14 (2011-07-20), 0.13 (2011-07-20), 0.12 (2011-02-17).\n- 0.13, 0.14, and 0.15 share release date 2011-07-20; 0.14 is described as \"Release fix for 0.13.\"\n- 3.0.0 dropped Python 3.7 and 3.8; 2.1.0 dropped 3.6; 2.0.0 dropped 2.7, 3.4, 3.5; 1.1.0 dropped 2.6 and 3.3; 0.16 removed support for 3.2 and 2.5.\n- 3.0.0 supports Python 3.13 and its experimental free-threaded build; 3.0.2 build requires setuptools >= 70.1. pyproject.toml requires-python is >=3.9 and build-system requires setuptools>=70.1.\n- 3.0.0 deprecated the __version__ attribute, recommending feature detection or importlib.metadata.version(\"markupsafe\"). Source warns it will be removed in MarkupSafe 3.1.\n- 2.1.0 removed deprecated soft_unicode; use soft_str instead.\n- 2.0.0 made Markup.unescape use html.unescape for HTML5 character references.\n- 1.0 added the __version__ module attribute.\n- 3.0.0 changed some Markup str methods to no longer escape their argument: strip, lstrip, rstrip, removeprefix, removesuffix, partition, rpartition; replace only escapes its new argument.\n- 3.0.0 switched packaging metadata to pyproject.toml instead of setup.cfg, changed distutils imports to setuptools, and used deferred annotation evaluation.\n- 2.1.3 implemented format_map, casefold, removeprefix, removesuffix; 2.1.4 avoided regex for striptags; 2.1.5 fixed striptags not collapsing spaces.\n- 1.1.1 fixed a segfault when __html__ raises under C speedups, propagating the exception.\n- 1.1.0 built wheels for Linux, Mac, Windows and made escape wrap __html__ results in Markup.\n- 0.13 avoided compiling the extension for PyPy/Jython and worked around 64-bit Windows issues; 0.15 fixed a typo preventing install on pypy and jython.\n- setup.py disables speedups on PyPy, Jython, and GraalVM; 2.1.0 disabled the speedups module for GraalPython.\n- Docs conf.py derives release/version via pallets_sphinx_themes.get_version(\"MarkupSafe\"); html_title includes the version.\n- requirements/docs.txt and requirements/dev.txt pin markupsafe==3.0.2 (via jinja2).\n\nRules:\n- For bug or documentation fixes, branch off the latest \".x\" branch (example: origin/2.0.x).\n- For feature additions or changes, branch off \"main\" (origin/main).\n- Add a CHANGES.rst entry in the same style as other entries, and include \".. versionchanged::\" inline changelogs in relevant docstrings.\n- Docs pages and docstrings should be wrapped at 72 characters.\n- Include tests for code changes; tests must fail without the patch.\n- Use Black to format code; pre-commit runs tools automatically.\n- If no open issue exists, prefer opening one for discussion before a PR; work on issues without an open linked PR or assigned maintainer.\n- Link the addressed issue with \"fixes #123\" in the pull request.\n\nApplicability conditions:\n- Version-series branching convention applies when choosing a base branch for contributions.\n- The 3.0.0 non-escaping method behavior applies to the listed Markup methods; replace escapes only its new argument.\n- __html_format__ is called instead of __format__ when present; if only __html__ exists and a format specifier is passed, ValueError is raised.\n- escape calls __html__ if present and treats the result as safe; plain str skips the __html__ check.\n- escape_silent treats None as empty Markup; soft_str preserves Markup rather than converting to plain str.\n\nExceptions:\n- C extension build failure is tolerated: setup.py retries without the extension and reports a plain-Python build succeeded.\n- On PyPy, Jython, or GraalVM, speedups are not supported and a plain-Python build is used.\n- With CIBUILDWHEEL=1 and speedups supported, setup builds with the binary and does not fall back.\n- Markup.__html_format__ raises ValueError for any non-empty format specifier.\n- striptags removes comments before tags so a tag inside a comment does not end it early."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7d87f3be-31ce-9bc5-8eb7-94f623e1e96a",
+      "prompt_sha256": "19f6159f613fbfd2cacd6933d04d5b2ed5142a3097235ac378d9675441fd096d",
+      "latency_seconds": 5.627638917000013,
+      "api_usage": {
+        "prompt_tokens": 17888,
+        "completion_tokens": 1318,
+        "total_tokens": 19206
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1275,
+      "output_text": "Facts and relationships:\n- MarkupSafe is maintained by Pallets; BSD-3-Clause license, copyright 2010 Pallets.\n- CHANGES.rst is the release history; docs/changes.rst includes it. pyproject.toml version is \"3.1.0.dev\"; CHANGES.rst lists Version 3.1.0 as Unreleased.\n- Release chronology: 3.0.2 (2024-10-18), 3.0.1 (2024-10-08), 3.0.0 (2024-10-07), 2.1.5 (2024-02-02), 2.1.4 (2024-01-19), 2.1.3 (2023-06-02), 2.1.2 (2023-01-17), 2.1.1 (2022-03-14), 2.1.0 (2022-02-17), 2.0.1 (2021-05-18), 2.0.0 (2021-05-11), 1.1.1 (2019-02-23), 1.1.0 (2018-11-05), 1.0 (2017-03-07), 0.18 (2013-05-22), 0.17 (2013-05-21), 0.16 (2013-05-20), 0.15/0.14/0.13 (all 2011-07-20), 0.12 (2011-02-17).\n- 0.14 is described as \"Release fix for 0.13.\"\n- Python support drops: 3.0.0 dropped 3.7/3.8; 2.1.0 dropped 3.6; 2.0.0 dropped 2.7/3.4/3.5; 1.1.0 dropped 2.6/3.3; 0.16 removed 3.2/2.5.\n- 3.0.0 supports Python 3.13 and its experimental free-threaded build; 3.0.2 build requires setuptools >= 70.1. pyproject.toml requires-python >=3.9, build-system setuptools>=70.1.\n- 3.0.0 deprecated __version__, recommending feature detection or importlib.metadata.version(\"markupsafe\"); source warns removal in MarkupSafe 3.1. 1.0 added the __version__ module attribute.\n- 2.1.0 removed deprecated soft_unicode; use soft_str instead.\n- 2.0.0 made Markup.unescape use html.unescape for HTML5 character references.\n- 3.0.0 changed Markup str methods to no longer escape their argument: strip, lstrip, rstrip, removeprefix, removesuffix, partition, rpartition; replace only escapes its new argument.\n- 3.0.0 switched packaging metadata to pyproject.toml instead of setup.cfg, changed distutils imports to setuptools, and used deferred annotation evaluation.\n- 2.1.3 implemented format_map, casefold, removeprefix, removesuffix; 2.1.4 avoided regex for striptags; 2.1.5 fixed striptags not collapsing spaces.\n- 1.1.1 fixed a segfault when __html__ raises under C speedups, propagating the exception.\n- 1.1.0 built wheels for Linux/Mac/Windows and made escape wrap __html__ results in Markup.\n- 0.13 avoided compiling the extension for PyPy/Jython and worked around 64-bit Windows issues; 0.15 fixed a typo preventing install on pypy and jython.\n- setup.py disables speedups on PyPy, Jython, GraalVM; 2.1.0 disabled the speedups module for GraalPython.\n- docs/conf.py derives release/version via pallets_sphinx_themes.get_version(\"MarkupSafe\"); html_title includes the version.\n- requirements/docs.txt and requirements/dev.txt pin markupsafe==3.0.2 (via jinja2).\n\nRules:\n- Bug or documentation fixes: branch off the latest \".x\" branch (example: origin/2.0.x).\n- Feature additions or changes: branch off \"main\" (origin/main).\n- Add a CHANGES.rst entry in the same style as other entries; include \".. versionchanged::\" inline changelogs in relevant docstrings.\n- Docs pages and docstrings wrapped at 72 characters.\n- Include tests for code changes; tests must fail without the patch.\n- Use Black to format code; pre-commit runs tools automatically.\n- If no open issue exists, prefer opening one for discussion before a PR; work on issues without an open linked PR or assigned maintainer.\n- Link the addressed issue with \"fixes #123\" in the pull request.\n\nApplicability conditions:\n- Version-series branching convention applies when choosing a base branch for contributions.\n- The 3.0.0 non-escaping behavior applies to the listed Markup methods; replace escapes only its new argument.\n- __html_format__ is called instead of __format__ when present; if only __html__ exists and a format specifier is passed, ValueError is raised.\n- escape calls __html__ if present and treats the result as safe; plain str skips the __html__ check.\n- escape_silent treats None as empty Markup; soft_str preserves Markup rather than converting to plain str.\n\nExceptions:\n- C extension build failure is tolerated: setup.py retries without the extension and reports a plain-Python build succeeded.\n- On PyPy, Jython, or GraalVM, speedups are not supported and a plain-Python build is used.\n- With CIBUILDWHEEL=1 and speedups supported, setup builds with the binary and does not fall back.\n- Markup.__html_format__ raises ValueError for any non-empty format specifier.\n- striptags removes comments before tags so a tag inside a comment does not end it early."
+    }
+  ],
+  "llm_total_latency_seconds": 16.16349037499998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 16.220037958999967,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2977764382100128064,
+  "ratio": 0.05,
+  "source_tokens": 15219,
+  "limit_tokens": 760,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 760,
+  "retained_tokens": 760,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "4c1809a2fb8f7db46533bde9632467adeb11c6e2296a17194bd3e536c38ea2d5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1342,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:34Z"
+}

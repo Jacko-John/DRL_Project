@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "Based on the source context, the CPU baseline (Peregrine/GraphZero) is described as running on a **56-core CPU machine**. Treating this as one active thread per physical core gives **56 active CPU threads**.\n\nThe source states that G² Miner on a V100 GPU is **48.3× faster than Peregrine** and **15.2× faster than GraphZero** on that 56-core CPU machine. Using the GPU comparison to infer active-thread equivalence, the smallest integer number of active GPU threads is:\n\n**56 × 15.2 = 851.2 → 852 active threads** (using the smaller speedup factor, which yields the minimum).\n\nSo the smallest integer number of active threads the GPU must have is **852**.",
+  "finished_at": "2026-12-09T00:39:40Z"
+}

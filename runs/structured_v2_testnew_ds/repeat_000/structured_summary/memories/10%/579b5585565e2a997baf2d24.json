@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Exception serialization: when a report's longrepr has reprtraceback and reprcrash, _to_json disassembles it via disassembled_report, copying reprtraceback/reprcrash __dict__, converting each reprentry to {type, data} with nested __dict__ values copied, and returning reprcrash, reprtraceback, sections; _from_json reverses this, rebuilding ReprEntry/ReprEntryNative entries and ReprExceptionInfo.\n\nApplicability conditions:\n[R1] Exception serialization: applies only when longrepr has toterminal and both reprtraceback and reprcrash; otherwise longrepr is stored as str(longrepr) or unchanged.\n\nExceptions:\n[R1] Unknown entry type during _from_json -> _report_unserialization_failure prints INTERNALERROR details and raises RuntimeError.\n\nFacts and relationships:\n[F1] issue: xdist (-n auto) shows only last chained exception; without xdist full chain shown; pytest=4.0.2, pytest-xdist=1.25.0, Python=3.6.7.\n[F2] README: pytest supports Python 3.5+ and PyPy3; 315+ external plugins; MIT license; Copyright Holger Krekel and others, 2004-2019.\n[F3] TestReport fields: nodeid, location, keywords, outcome (passed/failed/skipped), longrepr, when (setup/call/teardown), user_properties, sections, duration.\n[F4] _to_json: result set to None; py.path.local/Path values converted to str; _report_type added by pytest_report_to_serializable.\n[F5] longreprtext strips full string representation of longrepr; versionadded 3.0.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 362,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-95067e95-1ddd-9579-a54b-c77ca001b6bd",
+      "prompt_sha256": "efa1c2e8f648844c15f951c6ee8543afa3a55a75e1664c814448aedfff585b0f",
+      "latency_seconds": 3.0760040829999866,
+      "api_usage": {
+        "prompt_tokens": 7233,
+        "completion_tokens": 377,
+        "total_tokens": 7610
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 362,
+      "output_text": "Rules:\n[R1] Exception serialization: when a report's longrepr has reprtraceback and reprcrash, _to_json disassembles it via disassembled_report, copying reprtraceback/reprcrash __dict__, converting each reprentry to {type, data} with nested __dict__ values copied, and returning reprcrash, reprtraceback, sections; _from_json reverses this, rebuilding ReprEntry/ReprEntryNative entries and ReprExceptionInfo.\n\nApplicability conditions:\n[R1] Exception serialization: applies only when longrepr has toterminal and both reprtraceback and reprcrash; otherwise longrepr is stored as str(longrepr) or unchanged.\n\nExceptions:\n[R1] Unknown entry type during _from_json -> _report_unserialization_failure prints INTERNALERROR details and raises RuntimeError.\n\nFacts and relationships:\n[F1] issue: xdist (-n auto) shows only last chained exception; without xdist full chain shown; pytest=4.0.2, pytest-xdist=1.25.0, Python=3.6.7.\n[F2] README: pytest supports Python 3.5+ and PyPy3; 315+ external plugins; MIT license; Copyright Holger Krekel and others, 2004-2019.\n[F3] TestReport fields: nodeid, location, keywords, outcome (passed/failed/skipped), longrepr, when (setup/call/teardown), user_properties, sections, duration.\n[F4] _to_json: result set to None; py.path.local/Path values converted to str; _report_type added by pytest_report_to_serializable.\n[F5] longreprtext strips full string representation of longrepr; versionadded 3.0."
+    }
+  ],
+  "llm_total_latency_seconds": 3.0760040829999866,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.441519834000019,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15537840059372573275,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 362,
+  "budget_utilization": 0.5924713584288053,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "ca3124cd41de66f46d43a4b817d31aed7d236634e8923835e747b2d9c69f7ce4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 362,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:07Z"
+}

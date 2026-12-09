@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup-assigned attributes are `_explicit_tearDown`, `_testcase`, `_obj`, and `_request` (fixtures filled if present).\n\nDirect assignments in `runtest` and `teardown` (excluding `setattr`):\n\n- `runtest`: `self._explicit_tearDown = self._testcase.tearDown` (1)\n- `teardown`: `self._explicit_tearDown = None` (1), `self._testcase = None` (1), `self._obj = None` (1)\n\nCounts: `_explicit_tearDown` = 2, `_testcase` = 1, `_obj` = 1, `_request` = 0. Total = 4.\n\nLargest count attribute: `_explicit_tearDown` with 2 of 4 assignments → fraction **1/2 (50%)**.",
+  "finished_at": "2026-12-09T08:19:08Z"
+}

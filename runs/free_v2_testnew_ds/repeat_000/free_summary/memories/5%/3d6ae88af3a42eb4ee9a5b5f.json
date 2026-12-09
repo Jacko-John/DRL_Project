@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Long Beach’s Green Fleet presentation reports ~2,000 vehicles, ~200 bought yearly, ~2 million gallons of fuel, and ≥50% alternative-fuel purchases overall; 98% of purchases are alternative fuel versus market availability. It reached NAFA Tier 4 accreditation, among only 34 U.S. fleets. About half its fuel is renewable. Renewable CNG costs ~32% less; renewable diesel cuts greenhouse gases 50–90% and NOx 9%. It has 23 near-zero-engine trucks, five more coming; NOx is 90% below the national EPA standard, and renewable-natural-gas near-zero emissions equal an electric truck’s power-plant emissions. Hybrid light-truck/van upfit cuts CO2 20%, raises fuel economy 25% (plug-in 50% mpg); five pursuit-rated hybrid police cars, rated 38 mpg, are planned from September, saving ~$6,000 fuel and 28 tons greenhouse gas per vehicle. Battery-electric",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 289,
+  "post_rewrite_output_tokens": 284,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 284,
+      "kept_tokens": 205,
+      "removed_token_start": 205,
+      "removed_token_end": 284,
+      "removed_char_start": 845,
+      "removed_char_end": 1236,
+      "removed_text": " policy: use where feasible, subject to availability, limited exemptions; 84 eligible sedans, phased as they age out, initially sedans, expanding to trucks within two years. The $622,220 MSC Local Government Partnership grant supports clean transportation; participation is voluntary, funding reserved. The region is in extreme nonattainment for ozone and must cut NOx 45% within five years."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-40e0bfe8-6ac8-970b-8827-861277660ae8",
+      "prompt_sha256": "848bd8873801213dee4d96744bbf37a3ba225197c4c5bd0a1c2576f8b78c83cc",
+      "latency_seconds": 3.0367374169999835,
+      "api_usage": {
+        "prompt_tokens": 4429,
+        "completion_tokens": 292,
+        "total_tokens": 4721
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 289,
+      "output_text": "Long Beach’s Green Fleet presentation reports about 2,000 vehicles, ~200 purchased yearly, ~2 million gallons of fuel used, and ≥50% alternative-fuel purchases overall; 98% of purchases are alternative fuel versus market availability. Long Beach reached NAFA Tier 4 accreditation, among only 34 accredited U.S. fleets. About half its fuel is renewable. Renewable CNG costs ~32% less; renewable diesel cuts greenhouse gases 50–90% and NOx 9%. The city has 23 near-zero-engine trucks, five more coming; NOx is 90% below the national EPA standard, and renewable-natural-gas near-zero emissions equal an electric truck’s power-plant emissions. Hybrid light-truck/van upfit cuts CO2 20%, raises fuel economy 25% (plug-in 50% mpg); five pursuit-rated hybrid police cars, rated 38 mpg, are planned from September, saving ~$6,000 fuel and 28 tons greenhouse gas per vehicle. Battery-electric policy: use where feasible, subject to availability, limited exemptions; 84 eligible sedans, phased as they age out, initially sedans, expanding to trucks within two years. The $622,220 MSC Local Government Partnership grant supports clean transportation; participation is voluntary, funding reserved. The region is in extreme nonattainment for ozone and must cut NOx 45% within five years."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ddfc0916-cff3-9774-8c6e-3c634f2bb117",
+      "prompt_sha256": "3f831c55810841f6feb4a75d8741ffbb109ec794944986ae08eb52c41969e4c3",
+      "latency_seconds": 3.727179833000008,
+      "api_usage": {
+        "prompt_tokens": 4760,
+        "completion_tokens": 287,
+        "total_tokens": 5047
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 284,
+      "output_text": "Long Beach’s Green Fleet presentation reports ~2,000 vehicles, ~200 bought yearly, ~2 million gallons of fuel, and ≥50% alternative-fuel purchases overall; 98% of purchases are alternative fuel versus market availability. It reached NAFA Tier 4 accreditation, among only 34 U.S. fleets. About half its fuel is renewable. Renewable CNG costs ~32% less; renewable diesel cuts greenhouse gases 50–90% and NOx 9%. It has 23 near-zero-engine trucks, five more coming; NOx is 90% below the national EPA standard, and renewable-natural-gas near-zero emissions equal an electric truck’s power-plant emissions. Hybrid light-truck/van upfit cuts CO2 20%, raises fuel economy 25% (plug-in 50% mpg); five pursuit-rated hybrid police cars, rated 38 mpg, are planned from September, saving ~$6,000 fuel and 28 tons greenhouse gas per vehicle. Battery-electric policy: use where feasible, subject to availability, limited exemptions; 84 eligible sedans, phased as they age out, initially sedans, expanding to trucks within two years. The $622,220 MSC Local Government Partnership grant supports clean transportation; participation is voluntary, funding reserved. The region is in extreme nonattainment for ozone and must cut NOx 45% within five years."
+    }
+  ],
+  "llm_total_latency_seconds": 6.7639172499999916,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.95247950000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_299b835da532e0b2",
+  "goal_id": "MeetingBank_299b835da532e0b2_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 13046147100765683646,
+  "ratio": 0.05,
+  "source_tokens": 4114,
+  "limit_tokens": 205,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 205,
+  "retained_tokens": 205,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "299b835da532e0b2c2a41c90433f393a5133667e31ad3b0bcc58402d11d2696a",
+  "memory_sha256": "ab62318c7f44739ef3b4e956f69fc2077c42ced993f3874615d908ee4e971819",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 289,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:25Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] create_new_paste: build params with code=contents, lexer=\"python3\" if sys.version_info[0]>=3 else \"python\", expiry=\"1week\"; POST urlencoded ascii to https://bpaste.net; regex href=\"/raw/(\\w+)\" on utf-8 response; return \"%s/show/%s\" % (url, group) or \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; urlopen/urlencode imported from urllib (Py2) or urllib.request/urllib.parse (Py3).\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; changing lexer to text succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin, dest=pastebin, default=None, choices=failed|all, group=terminal reporting.\n[F2] pytest_configure: pastebin==\"all\" -> tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; tee_write patches tr._tw.write, encodes text to utf-8; skipped if terminalreporter plugin absent (e.g. xdist slave).\n[F3] pytest_unconfigure: if _pastebinfile exists -> seek(0), read sessionlog, close, del; del tr._tw.__dict__[\"write\"]; write_sep \"Sending information to Paste Service\"; create_new_paste(sessionlog).\n[F4] pytest_terminal_summary: returns unless option.pastebin==\"failed\"; if \"failed\" in tr.stats, per failed rep msg=reprfileloc of last reprentry else _getfailureheadline; toterminal into stringio; assert len(s); create_new_paste(s).\n[F5] failure_demo.py: helpers otherfunc(a,b) assert a==b; somefunc(x,y) calls otherfunc; otherfunc_multi(a,b) assert a==b; globf(x) returns x+1.\n[F6] failure_demo.py classes: TestFailing (test_simple f()=42 vs g()=43, test_simple_multiline otherfunc_multi(42,6*9), test_not assert not f()); TestSpecialisedExplanations (eq text/list/dict/set/dataclass/attrs, in/not-in text, long variants); TestRaises (raises TypeError int \"qwe\", raises IOError int \"3\", raise ValueError, tupleerror, some_error); TestMoreErrors (complex_error, unpack/type errors, startswith, global_func, instance, compare, try_finally); TestCustomAssertMsg (single_line, multiline, custom_repr).\n[F7] failure_demo.py module-level: test_generative parametrized (3,6) asserts param1*2<param2; test_attribute, test_attribute_instance, test_attribute_failure (property raises Exception), test_attribute_multiple, test_dynamic_compile_shows_nicely (imp.new_module \"abc-123\", _pytest._code.compile, module.foo()).\n[F8] MarkEvaluator: string conditions via cached_eval with globals os/sys/platform/config plus item.obj.__globals__; boolean conditions require reason=STRING else fail; no args -> result True; getexplanation returns reason or \"condition: \"+expr.\n[F9] tmpdir: TempPathFactory.getbasetemp uses --basetemp (ensure_reset_dir) else PYTEST_DEBUG_TEMPROOT or tempfile.gettempdir()/pytest-of-{user}, make_numbered_dir_with_cleanup keep=3; _mk_tmp truncates name to MAXVAL=30.\n[F10] README: pytest supports Python 2.7, 3.4+, PyPy 2.3, Jython 2.5 (untested); 315+ external plugins; MIT license, 2004-2019.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 778,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d7ded347-bce6-9a2e-a879-76d65bc44429",
+      "prompt_sha256": "af21f8c48952b74d7d376e7b0875637722442068f2c224e43c7552c73880a072",
+      "latency_seconds": 5.617523709000011,
+      "api_usage": {
+        "prompt_tokens": 10051,
+        "completion_tokens": 848,
+        "total_tokens": 10899
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 778,
+      "output_text": "Rules:\n[R1] create_new_paste: build params with code=contents, lexer=\"python3\" if sys.version_info[0]>=3 else \"python\", expiry=\"1week\"; POST urlencoded ascii to https://bpaste.net; regex href=\"/raw/(\\w+)\" on utf-8 response; return \"%s/show/%s\" % (url, group) or \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; urlopen/urlencode imported from urllib (Py2) or urllib.request/urllib.parse (Py3).\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; changing lexer to text succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin, dest=pastebin, default=None, choices=failed|all, group=terminal reporting.\n[F2] pytest_configure: pastebin==\"all\" -> tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; tee_write patches tr._tw.write, encodes text to utf-8; skipped if terminalreporter plugin absent (e.g. xdist slave).\n[F3] pytest_unconfigure: if _pastebinfile exists -> seek(0), read sessionlog, close, del; del tr._tw.__dict__[\"write\"]; write_sep \"Sending information to Paste Service\"; create_new_paste(sessionlog).\n[F4] pytest_terminal_summary: returns unless option.pastebin==\"failed\"; if \"failed\" in tr.stats, per failed rep msg=reprfileloc of last reprentry else _getfailureheadline; toterminal into stringio; assert len(s); create_new_paste(s).\n[F5] failure_demo.py: helpers otherfunc(a,b) assert a==b; somefunc(x,y) calls otherfunc; otherfunc_multi(a,b) assert a==b; globf(x) returns x+1.\n[F6] failure_demo.py classes: TestFailing (test_simple f()=42 vs g()=43, test_simple_multiline otherfunc_multi(42,6*9), test_not assert not f()); TestSpecialisedExplanations (eq text/list/dict/set/dataclass/attrs, in/not-in text, long variants); TestRaises (raises TypeError int \"qwe\", raises IOError int \"3\", raise ValueError, tupleerror, some_error); TestMoreErrors (complex_error, unpack/type errors, startswith, global_func, instance, compare, try_finally); TestCustomAssertMsg (single_line, multiline, custom_repr).\n[F7] failure_demo.py module-level: test_generative parametrized (3,6) asserts param1*2<param2; test_attribute, test_attribute_instance, test_attribute_failure (property raises Exception), test_attribute_multiple, test_dynamic_compile_shows_nicely (imp.new_module \"abc-123\", _pytest._code.compile, module.foo()).\n[F8] MarkEvaluator: string conditions via cached_eval with globals os/sys/platform/config plus item.obj.__globals__; boolean conditions require reason=STRING else fail; no args -> result True; getexplanation returns reason or \"condition: \"+expr.\n[F9] tmpdir: TempPathFactory.getbasetemp uses --basetemp (ensure_reset_dir) else PYTEST_DEBUG_TEMPROOT or tempfile.gettempdir()/pytest-of-{user}, make_numbered_dir_with_cleanup keep=3; _mk_tmp truncates name to MAXVAL=30.\n[F10] README: pytest supports Python 2.7, 3.4+, PyPy 2.3, Jython 2.5 (untested); 315+ external plugins; MIT license, 2004-2019."
+    }
+  ],
+  "llm_total_latency_seconds": 5.617523709000011,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.6187688330000185,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1610680063458862080,
+  "ratio": 0.1,
+  "source_tokens": 9025,
+  "limit_tokens": 902,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 902,
+  "retained_tokens": 778,
+  "budget_utilization": 0.8625277161862528,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "63f1485773c073fa33cdea343a73c7a87988624ff68b8fff18bd3c57b6ab544a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 778,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:25Z"
+}

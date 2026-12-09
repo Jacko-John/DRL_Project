@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q073",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "status": "ok",
+  "answer": "Based only on the provided SOURCE_CONTEXT, the block after `test_eq_attrs` and before `globf` is not described as a contiguous set of top-level test functions; the context instead describes attribute tests (`test_attribute`, `test_attribute_instance`, `test_attribute_failure`) and then cuts off. Among those described, `test_attribute` and `test_attribute_instance` define a class `Foo` with class-level `b = 1` (an integer), while `test_attribute_failure` defines `b` as a property. That gives 2 of 3 described functions, i.e. **2/3**, but the context does not fully establish the exact block boundaries, so a definitive fraction cannot be determined from the provided information alone.",
+  "finished_at": "2026-12-09T07:47:12Z"
+}

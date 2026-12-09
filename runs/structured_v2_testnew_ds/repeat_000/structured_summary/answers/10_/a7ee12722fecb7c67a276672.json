@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q020",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "Temporary assignments: `self.state.memo.title_styles = []` and `self.state.memo.section_level = 0`. Restoration assignments (in `finally`): `self.state.memo.title_styles = memo.title_styles` and `self.state.memo.section_level = memo.section_level`.\n\nAfter the method exits—whether `nested_parse` raises or the early `return [node]` is taken—the `finally` block guarantees `self.state.memo.title_styles` and `self.state.memo.section_level` are restored to their saved values.",
+  "finished_at": "2026-12-09T09:18:46Z"
+}

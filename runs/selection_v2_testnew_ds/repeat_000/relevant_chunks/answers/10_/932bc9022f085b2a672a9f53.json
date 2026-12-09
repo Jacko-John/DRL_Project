@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After migrations are announced, the status text written before the success suffix is `\"  Applying %s...\"` (with `ending=\"\"`). The flushing step is made effective by the `OutputWrapper.flush()` implementation that delegates to the wrapped stream (the source records the fix to `OutputWrapper`, which previously inherited `io.TextIOBase`'s no-op `flush()`). Pre-fix, `flush()` on `self.stdout`/`self.stderr` was a no-op because `OutputWrapper` subclassed `io.TextIOBase`, whose default `flush()` does nothing, so the buffered \"Applying ...\" text was not flushed and appeared only at the end.",
+  "finished_at": "2026-12-09T06:49:17Z"
+}

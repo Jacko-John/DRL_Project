@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q090",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "The two assigned expressions for the depth variable are `current_depth = 0` (superseded) and `current_depth -= 2` (controlling). The second assignment is controlling because it occurs after the `while parent:` loop that increments `current_depth` by 1 for each ancestor, i.e., it is the later assignment in the same path. The promotion-count expression using the source's current-depth definition is `current_depth -= 2`.",
+  "finished_at": "2026-12-09T06:49:56Z"
+}

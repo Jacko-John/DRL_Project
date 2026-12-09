@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q117",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "status": "ok",
+  "answer": "With the default `cv=None`, `cv_values_` must have shape **`(10, 3, 4)`**: 10 samples, 3 class responses, and 4 alphas after appending one more alpha.\n\n`class_weight='balanced'` does **not** change that shape; it only changes the sample weights used during fitting, not the number of samples, classes, or alphas. If `cv` were not `None`, `store_cv_values=True` would raise instead.",
+  "finished_at": "2026-12-07T14:07:03Z"
+}

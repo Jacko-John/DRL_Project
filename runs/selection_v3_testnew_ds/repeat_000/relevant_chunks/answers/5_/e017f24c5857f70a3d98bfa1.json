@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup method directly assigns these instance attributes: `_explicit_tearDown`, `_testcase`, and `_obj`.\n\nIn `runtest` and `teardown` combined, the direct assignments to those attributes are:\n\n- `_explicit_tearDown`: assigned in `teardown` (`self._explicit_tearDown = None`) and in `runtest` (`self._explicit_tearDown = self._testcase.tearDown`) — 2 assignments.\n- `_testcase`: assigned in `teardown` (`self._testcase = None`) — 1 assignment.\n- `_obj`: no direct assignments in `runtest`/`teardown` — 0 assignments.\n\nTotal = 3 assignments. The largest count is 2, belonging to `_explicit_tearDown`.\n\nFraction = 2/3.\n\n**Answer:** 2/3, for the attribute `_explicit_tearDown`.",
+  "finished_at": "2026-12-09T07:12:34Z"
+}

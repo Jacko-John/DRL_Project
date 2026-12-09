@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The CIS is a regional organization/alliance of former Soviet republics formed during the USSR’s dissolution. On Dec. 8, 1991, leaders of Russia, Belarus, and Ukraine met at Belovezhskaya Pushcha in Belarus and signed a document creating the CIS (the Belovezh Accords, which also ended the Soviet Union); it was open to all Soviet republics. Sources vary: 11 former republics created it; another lists 12 members (Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Russia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan). The Baltic states (Estonia, Latvia, Lithuania) never joined. Kazakhstan became an independent republic within the CIS in 1991. The Agreement on the status of the CIS Economic Court came into force in 1992 for Belarus, Russia, and Uzbekistan; 1993 for Armenia;",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 230,
+  "post_rewrite_output_tokens": 222,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 222,
+      "kept_tokens": 191,
+      "removed_token_start": 191,
+      "removed_token_end": 222,
+      "removed_char_start": 800,
+      "removed_char_end": 903,
+      "removed_text": " 1994 for Kazakhstan, Kyrgyzstan, and Tajikistan; 1995 for Moldova. In 2006 Armenia quit the Agreement."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-85a31689-6bc5-9bca-8ea4-ef5e3178a91e",
+      "prompt_sha256": "6ac41ff0401d3f64791df7fb82b96b3e88ded56e568d2b1cc671088b2406dcd9",
+      "latency_seconds": 2.565281374999998,
+      "api_usage": {
+        "prompt_tokens": 4004,
+        "completion_tokens": 222,
+        "total_tokens": 4226
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 230,
+      "output_text": "The CIS is a regional organization/alliance of former Soviet republics, formed during the USSR’s dissolution. On Dec. 8, 1991, leaders of Russia, Belarus, and Ukraine met at Belovezhskaya Pushcha in Belarus, agreed on many points, and signed a document creating the CIS (the Belovezh Accords, which also ended the Soviet Union); the alliance was open to all Soviet republics. Sources vary: 11 former republics created it; another lists 12 members (Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Russia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan). The Baltic states (Estonia, Latvia, Lithuania) never joined. Kazakhstan became an independent republic within the CIS in 1991. The Agreement on the status of the CIS Economic Court came into force in 1992 for Belarus, Russia, and Uzbekistan; 1993 for Armenia; 1994 for Kazakhstan, Kyrgyzstan, and Tajikistan; 1995 for Moldova. In 2006 Armenia quit the Agreement."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c2b287f1-3058-92e1-b550-929dda469f5e",
+      "prompt_sha256": "d54f739faca815efdc3700eaa82c584497bd41053eaba197b6fb1fc6b57cba91",
+      "latency_seconds": 1.8690852920000083,
+      "api_usage": {
+        "prompt_tokens": 4256,
+        "completion_tokens": 214,
+        "total_tokens": 4470
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 222,
+      "output_text": "The CIS is a regional organization/alliance of former Soviet republics formed during the USSR’s dissolution. On Dec. 8, 1991, leaders of Russia, Belarus, and Ukraine met at Belovezhskaya Pushcha in Belarus and signed a document creating the CIS (the Belovezh Accords, which also ended the Soviet Union); it was open to all Soviet republics. Sources vary: 11 former republics created it; another lists 12 members (Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Russia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan). The Baltic states (Estonia, Latvia, Lithuania) never joined. Kazakhstan became an independent republic within the CIS in 1991. The Agreement on the status of the CIS Economic Court came into force in 1992 for Belarus, Russia, and Uzbekistan; 1993 for Armenia; 1994 for Kazakhstan, Kyrgyzstan, and Tajikistan; 1995 for Moldova. In 2006 Armenia quit the Agreement."
+    }
+  ],
+  "llm_total_latency_seconds": 4.434366667000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.564885375000003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11672880116459810458,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 191,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "337a2a38dff995d8f1462846c9078ab5e868cd115117389c4991e91dd6013c04",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 230,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:11Z"
+}

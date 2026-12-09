@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Historical user report: `linear_model.RidgeClassifierCV` rejected `store_cv_values` with `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`, despite docs describing `cv_values_` when `store_cv_values=True` and `cv=None`. Reported environment: Windows, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, scikit-learn 0.19.1. Reproduction: `RidgeClassifierCV(alphas=np.arange(0.1, 1000, 0.1), normalize=True, store_cv_values=True).fit(x, y)`.\n\nObserved code path in `/testbed/sklearn/linear_model/ridge.py` (repo at f7e77544a, branch main):\n- `_RidgeGCV.__init__` accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `copy_X`, `gcv_mode`, `store_cv_values=False`.\n- `_RidgeGCV.fit` gcv_mode selection: None/'auto' uses 'eigen' if X sparse, n_features > n_samples, or sample weights present; otherwise 'svd'. Explicit 'svd' with non-uniform sample weights warns and forces 'eigen'. Invalid mode raises ValueError; SVD raises TypeError for sparse X.\n- GCV computes per-alpha squared errors, or values if a scorer is given, fills `cv_values` of shape `(n_samples * n_y, n_alphas)`, picks best alpha by mean-error argmin or scorer argmax, sets `alpha_`, `dual_coef_`, `coef_`, intercept. If `store_cv_values`, reshapes to `(n_samples, n_alphas)` for 1-d y or `(n_samples, n_y, n_alphas)` for 2-d y and assigns `cv_values_`.\n- `_BaseRidgeCV.__init__` accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`, `gcv_mode`, `store_cv_values=False`. Its `fit`: if `cv is None`, builds `_RidgeGCV` forwarding `store_cv_values`, copies `alpha_` and (if storing) `cv_values_`; else if `store_cv_values` is True raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")`, otherwise uses GridSearchCV over `Ridge`.\n- Before the fix, `RidgeClassifierCV.__init__` (subclass of `LinearClassifierMixin, _BaseRidgeCV`) had signature `(alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None)` and called super without `store_cv_values`; its docstring listed `cv_values_` but not the `store_cv_values` parameter. Its `fit` label-binarizes y (pos_label=1, neg_label=-1), applies class_weight via `compute_sample_weight` (defaulting sample_weight to 1.), then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`.\n\nFix applied (agent claims; edits observed):\n1. Added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it to `_BaseRidgeCV.__init__` with alphas, fit",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1069,
+  "post_rewrite_output_tokens": 1039,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1039,
+      "kept_tokens": 707,
+      "removed_token_start": 707,
+      "removed_token_end": 1039,
+      "removed_char_start": 2453,
+      "removed_char_end": 3619,
+      "removed_text": "_intercept, normalize, scoring, cv; `class_weight` still set separately.\n2. Added `store_cv_values` parameter documentation to the `RidgeClassifierCV` docstring (stores per-alpha CV values in `cv_values_`; only compatible with `cv=None`, i.e. GCV).\n3. Extended `test_ridgecv_store_cv_values` in `sklearn/linear_model/tests/test_ridge.py` with a `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` case.\n\nTest chronology: the first added test used binary `y = rng.randint(0, 2, n_samples)` and expected `(n_samples, n_alphas)`; it failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` because the classifier's binarized Y is 2-d, so stored shape was `(n_samples, 1, n_alphas)`. Changed to `y = rng.randint(0, 3, n_samples)` expecting `(n_samples, 3, n_alphas)`; then passed. Full `test_ridge.py`: 28 passed, 1 xfailed. Manual reproduction with 3-class y and 9999 alphas produced `cv_values_` shape `(100, 3, 9999)`.\n\nExisting behavior preserved: `store_cv_values=True` with `cv != None` still raises ValueError from `_BaseRidgeCV.fit`. Existing tests cover RidgeCV store_cv_values shapes for 1-d and 2-d y, class weights, and dense/sparse consistency."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-82cdc50f-b22b-9d86-bce7-7e3541424923",
+      "prompt_sha256": "5ab7e28f4099c4deb5e891db93131f466200fbd4e295a8582ab13c0c60955cb0",
+      "latency_seconds": 6.095435040999973,
+      "api_usage": {
+        "prompt_tokens": 14987,
+        "completion_tokens": 1111,
+        "total_tokens": 16098
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1069,
+      "output_text": "The reported issue (historical user claim): `linear_model.RidgeClassifierCV` rejects `store_cv_values`, raising `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`, even though its documentation describes `cv_values_` as available when `store_cv_values=True` and `cv=None`. Reported environment: Windows, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, scikit-learn 0.19.1. Reproduction used `RidgeClassifierCV(alphas=np.arange(0.1, 1000, 0.1), normalize=True, store_cv_values=True).fit(x, y)`.\n\nCode-path observations in `/testbed/sklearn/linear_model/ridge.py` (scikit-learn repo at commit f7e77544a, branch main):\n- `_RidgeGCV.__init__` accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `copy_X`, `gcv_mode`, `store_cv_values=False` and stores them.\n- `_RidgeGCV.fit` selects gcv_mode: if None/'auto', uses 'eigen' when X is sparse, n_features > n_samples, or sample weights are present; otherwise 'svd'. Explicit 'svd' with non-uniform sample weights warns and forces 'eigen'. Invalid mode raises ValueError. SVD raises TypeError for sparse X.\n- GCV computes per-alpha errors (squared) or values (if a scorer is given), fills `cv_values` of shape `(n_samples * n_y, n_alphas)`, picks best alpha by mean error argmin or scorer argmax, sets `alpha_`, `dual_coef_`, `coef_`, intercept. If `store_cv_values`, reshapes to `(n_samples, n_alphas)` for 1-d y or `(n_samples, n_y, n_alphas)` for 2-d y and assigns `cv_values_`.\n- `_BaseRidgeCV.__init__` accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`, `gcv_mode`, `store_cv_values=False`. Its `fit`: if `cv is None`, builds `_RidgeGCV` forwarding `store_cv_values`, copies `alpha_` and (if storing) `cv_values_`; else, if `store_cv_values` is True it raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")`, otherwise uses GridSearchCV over `Ridge`.\n- Before the fix, `RidgeClassifierCV.__init__` (subclass of `LinearClassifierMixin, _BaseRidgeCV`) had signature `(alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None)` and called super without `store_cv_values`; its docstring listed `cv_values_` but not the `store_cv_values` parameter. Its `fit` label-binarizes y (pos_label=1, neg_label=-1), applies class_weight via `compute_sample_weight` (defaulting sample_weight to 1.), then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`.\n\nFix applied (agent claims, file edits observed):\n1. Added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it to `_BaseRidgeCV.__init__` alongside alphas, fit_intercept, normalize, scoring, cv; `class_weight` still set separately.\n2. Added `store_cv_values` parameter documentation to the `RidgeClassifierCV` docstring (flag stores per-alpha CV values in `cv_values_`; only compatible with `cv=None`, i.e. GCV).\n3. Extended `test_ridgecv_store_cv_values` in `sklearn/linear_model/tests/test_ridge.py` with a `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` case.\n\nTest chronology: first added test used binary `y = rng.randint(0, 2, n_samples)` and expected shape `(n_samples, n_alphas)`; it failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` because the classifier's binarized Y is 2-d, so stored shape was `(n_samples, 1, n_alphas)`. Test was changed to `y = rng.randint(0, 3, n_samples)` expecting `(n_samples, 3, n_alphas)`; then passed. Full `test_ridge.py` run: 28 passed, 1 xfailed. Manual reproduction with 3-class y and 9999 alphas produced `cv_values_` shape `(100, 3, 9999)`.\n\nExisting behavior preserved: `store_cv_values=True` with `cv != None` still raises ValueError from `_BaseRidgeCV.fit`. Existing tests cover RidgeCV store_cv_values shapes for 1-d and 2-d y, class weights, and dense/sparse consistency."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7484859c-0f43-914f-a771-f7d5a6cacdc5",
+      "prompt_sha256": "086a511880dddb0b229d551863b5933f194891e4b738aa2e3a636494ce5fc360",
+      "latency_seconds": 4.690183542,
+      "api_usage": {
+        "prompt_tokens": 16128,
+        "completion_tokens": 1082,
+        "total_tokens": 17210
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1039,
+      "output_text": "Historical user report: `linear_model.RidgeClassifierCV` rejected `store_cv_values` with `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`, despite docs describing `cv_values_` when `store_cv_values=True` and `cv=None`. Reported environment: Windows, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, scikit-learn 0.19.1. Reproduction: `RidgeClassifierCV(alphas=np.arange(0.1, 1000, 0.1), normalize=True, store_cv_values=True).fit(x, y)`.\n\nObserved code path in `/testbed/sklearn/linear_model/ridge.py` (repo at f7e77544a, branch main):\n- `_RidgeGCV.__init__` accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `copy_X`, `gcv_mode`, `store_cv_values=False`.\n- `_RidgeGCV.fit` gcv_mode selection: None/'auto' uses 'eigen' if X sparse, n_features > n_samples, or sample weights present; otherwise 'svd'. Explicit 'svd' with non-uniform sample weights warns and forces 'eigen'. Invalid mode raises ValueError; SVD raises TypeError for sparse X.\n- GCV computes per-alpha squared errors, or values if a scorer is given, fills `cv_values` of shape `(n_samples * n_y, n_alphas)`, picks best alpha by mean-error argmin or scorer argmax, sets `alpha_`, `dual_coef_`, `coef_`, intercept. If `store_cv_values`, reshapes to `(n_samples, n_alphas)` for 1-d y or `(n_samples, n_y, n_alphas)` for 2-d y and assigns `cv_values_`.\n- `_BaseRidgeCV.__init__` accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`, `gcv_mode`, `store_cv_values=False`. Its `fit`: if `cv is None`, builds `_RidgeGCV` forwarding `store_cv_values`, copies `alpha_` and (if storing) `cv_values_`; else if `store_cv_values` is True raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")`, otherwise uses GridSearchCV over `Ridge`.\n- Before the fix, `RidgeClassifierCV.__init__` (subclass of `LinearClassifierMixin, _BaseRidgeCV`) had signature `(alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None)` and called super without `store_cv_values`; its docstring listed `cv_values_` but not the `store_cv_values` parameter. Its `fit` label-binarizes y (pos_label=1, neg_label=-1), applies class_weight via `compute_sample_weight` (defaulting sample_weight to 1.), then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`.\n\nFix applied (agent claims; edits observed):\n1. Added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it to `_BaseRidgeCV.__init__` with alphas, fit_intercept, normalize, scoring, cv; `class_weight` still set separately.\n2. Added `store_cv_values` parameter documentation to the `RidgeClassifierCV` docstring (stores per-alpha CV values in `cv_values_`; only compatible with `cv=None`, i.e. GCV).\n3. Extended `test_ridgecv_store_cv_values` in `sklearn/linear_model/tests/test_ridge.py` with a `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` case.\n\nTest chronology: the first added test used binary `y = rng.randint(0, 2, n_samples)` and expected `(n_samples, n_alphas)`; it failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` because the classifier's binarized Y is 2-d, so stored shape was `(n_samples, 1, n_alphas)`. Changed to `y = rng.randint(0, 3, n_samples)` expecting `(n_samples, 3, n_alphas)`; then passed. Full `test_ridge.py`: 28 passed, 1 xfailed. Manual reproduction with 3-class y and 9999 alphas produced `cv_values_` shape `(100, 3, 9999)`.\n\nExisting behavior preserved: `store_cv_values=True` with `cv != None` still raises ValueError from `_BaseRidgeCV.fit`. Existing tests cover RidgeCV store_cv_values shapes for 1-d and 2-d y, class weights, and dense/sparse consistency."
+    }
+  ],
+  "llm_total_latency_seconds": 10.785618582999973,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.793192332999979,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 13259862921968629757,
+  "ratio": 0.05,
+  "source_tokens": 14158,
+  "limit_tokens": 707,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 707,
+  "retained_tokens": 707,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "aef86251c41515456d4f0431c66548e4fde7d6775a9e82f550a03ebc42960975",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 1069,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:55Z"
+}

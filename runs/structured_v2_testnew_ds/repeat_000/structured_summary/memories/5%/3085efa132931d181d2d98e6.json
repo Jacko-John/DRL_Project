@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] TestCaseFunction.runtest: call maybe_wrap_pytest_function_for_tracing(self); if is_async_function(self.obj) run self._testcase(result=self); else, when config.getoption(\"usepdb\") and not _is_skipped(self.obj), save self._explicit_tearDown=self._testcase.tearDown and set tearDown to a no-op lambda, then setattr(self._testcase, self.name, self.obj), run self._testcase(result=self), and finally delattr(self._testcase, self.name); teardown() later calls _explicit_tearDown if set.\n\nApplicability conditions:\n[R1] TestCaseFunction.runtest: applies to unittest TestCaseFunction items; the tearDown postponement branch requires --pdb (usepdb) and a non-skipped object.\n\nExceptions:\n[R1] _is_skipped(self.obj) true (class marked @unittest.skip) -> tearDown is not postponed, so tearDown executes under --pdb.\n\nFacts and relationships:\n[F1] _is_skipped(obj)=bool(getattr(obj,\"__unittest_skip__\",False)); UnitTestCase.collect skips _inject_setup_teardown_fixtures and _inject_setup_class_fixture when skipped.\n[F2] _make_xunit_fixture: if _is_skipped(self) raise pytest.skip.Exception(self.__unittest_skip_why__, _use_item_location=True); cleanup runs on Exception during setup and in finally after teardown.\n[F3] TestCaseFunction.setup: _explicit_tearDown=None; _testcase=parent.obj(self.name); _obj=getattr(_testcase,self.name); _fillfixtures if _request.\n[F4] TestCaseFunction.teardown: call _explicit_tearDown then set None; _testcase=None; _obj=None.\n[F5] _addexcinfo unwraps _rawexcinfo, builds ExceptionInfo, appends to _excinfo; addError exits on exit.Exception; addSkip raises pytest.skip.Exception; addExpectedFailure uses xfail; addUnexpectedSuccess fails with \"Unexpected success\" (not XPASS).\n[F6] pytest_runtest_makereport: TestCaseFunction pops item._excinfo[0] into call.excinfo; unittest.SkipTest converted to pytest.skip (needed for nose).\n[F7] Twisted: pytest_runtest_protocol patches twisted.python.failure.Failure.__init__ to store _rawexcinfo, restores after yield; check_testcase_implements_trial_reporter classImplements(TestCaseFunction, IReporter) once",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 559,
+  "post_rewrite_output_tokens": 559,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 559,
+      "kept_tokens": 498,
+      "removed_token_start": 498,
+      "removed_token_end": 559,
+      "removed_char_start": 2084,
+      "removed_char_end": 2271,
+      "removed_text": ".\n[F8] Issue repro: pytest 7.1.2, Python 3.10.5, Ubuntu 20.04.4; class-level @unittest.skip(\"hello\") with failing tearDown gives \"sE\" and NameError under --pdb; without --pdb \"1 skipped\"."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-dc7d6cce-d044-9ee8-a146-b39bc3f86f15",
+      "prompt_sha256": "677f3cd04e7dbab6d58c31fbca44a5f883379d02f944965c2108efd9332f35c3",
+      "latency_seconds": 4.218523707999992,
+      "api_usage": {
+        "prompt_tokens": 11391,
+        "completion_tokens": 659,
+        "total_tokens": 12050
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 559,
+      "output_text": "Rules:\n[R1] TestCaseFunction.runtest: call maybe_wrap_pytest_function_for_tracing(self); if is_async_function(self.obj) run self._testcase(result=self); else, when config.getoption(\"usepdb\") and not _is_skipped(self.obj), save self._explicit_tearDown=self._testcase.tearDown and set tearDown to a no-op lambda, then setattr(self._testcase, self.name, self.obj), run self._testcase(result=self), and finally delattr(self._testcase, self.name); teardown() later calls _explicit_tearDown if set.\n\nApplicability conditions:\n[R1] TestCaseFunction.runtest: applies to unittest TestCaseFunction items; the tearDown postponement branch requires --pdb (usepdb) and a non-skipped object.\n\nExceptions:\n[R1] _is_skipped(self.obj) true (class marked @unittest.skip) -> tearDown is not postponed, so tearDown executes under --pdb.\n\nFacts and relationships:\n[F1] _is_skipped(obj)=bool(getattr(obj,\"__unittest_skip__\",False)); UnitTestCase.collect skips _inject_setup_teardown_fixtures and _inject_setup_class_fixture when skipped.\n[F2] _make_xunit_fixture: if _is_skipped(self) raise pytest.skip.Exception(self.__unittest_skip_why__, _use_item_location=True); cleanup runs on Exception during setup and in finally after teardown.\n[F3] TestCaseFunction.setup: _explicit_tearDown=None; _testcase=parent.obj(self.name); _obj=getattr(_testcase,self.name); _fillfixtures if _request.\n[F4] TestCaseFunction.teardown: call _explicit_tearDown then set None; _testcase=None; _obj=None.\n[F5] _addexcinfo unwraps _rawexcinfo, builds ExceptionInfo, appends to _excinfo; addError exits on exit.Exception; addSkip raises pytest.skip.Exception; addExpectedFailure uses xfail; addUnexpectedSuccess fails with \"Unexpected success\" (not XPASS).\n[F6] pytest_runtest_makereport: TestCaseFunction pops item._excinfo[0] into call.excinfo; unittest.SkipTest converted to pytest.skip (needed for nose).\n[F7] Twisted: pytest_runtest_protocol patches twisted.python.failure.Failure.__init__ to store _rawexcinfo, restores after yield; check_testcase_implements_trial_reporter classImplements(TestCaseFunction, IReporter) once.\n[F8] Issue repro: pytest 7.1.2, Python 3.10.5, Ubuntu 20.04.4; class-level @unittest.skip(\"hello\") with failing tearDown gives \"sE\" and NameError under --pdb; without --pdb \"1 skipped\"."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9a5909cc-91f2-9525-b0b6-d454963ff828",
+      "prompt_sha256": "590075c715b82fed8af3a674a88b1ba0b90262f29faa0596c27f1784e4b3f617",
+      "latency_seconds": 3.2689519580000024,
+      "api_usage": {
+        "prompt_tokens": 12080,
+        "completion_tokens": 659,
+        "total_tokens": 12739
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 559,
+      "output_text": "Rules:\n[R1] TestCaseFunction.runtest: call maybe_wrap_pytest_function_for_tracing(self); if is_async_function(self.obj) run self._testcase(result=self); else, when config.getoption(\"usepdb\") and not _is_skipped(self.obj), save self._explicit_tearDown=self._testcase.tearDown and set tearDown to a no-op lambda, then setattr(self._testcase, self.name, self.obj), run self._testcase(result=self), and finally delattr(self._testcase, self.name); teardown() later calls _explicit_tearDown if set.\n\nApplicability conditions:\n[R1] TestCaseFunction.runtest: applies to unittest TestCaseFunction items; the tearDown postponement branch requires --pdb (usepdb) and a non-skipped object.\n\nExceptions:\n[R1] _is_skipped(self.obj) true (class marked @unittest.skip) -> tearDown is not postponed, so tearDown executes under --pdb.\n\nFacts and relationships:\n[F1] _is_skipped(obj)=bool(getattr(obj,\"__unittest_skip__\",False)); UnitTestCase.collect skips _inject_setup_teardown_fixtures and _inject_setup_class_fixture when skipped.\n[F2] _make_xunit_fixture: if _is_skipped(self) raise pytest.skip.Exception(self.__unittest_skip_why__, _use_item_location=True); cleanup runs on Exception during setup and in finally after teardown.\n[F3] TestCaseFunction.setup: _explicit_tearDown=None; _testcase=parent.obj(self.name); _obj=getattr(_testcase,self.name); _fillfixtures if _request.\n[F4] TestCaseFunction.teardown: call _explicit_tearDown then set None; _testcase=None; _obj=None.\n[F5] _addexcinfo unwraps _rawexcinfo, builds ExceptionInfo, appends to _excinfo; addError exits on exit.Exception; addSkip raises pytest.skip.Exception; addExpectedFailure uses xfail; addUnexpectedSuccess fails with \"Unexpected success\" (not XPASS).\n[F6] pytest_runtest_makereport: TestCaseFunction pops item._excinfo[0] into call.excinfo; unittest.SkipTest converted to pytest.skip (needed for nose).\n[F7] Twisted: pytest_runtest_protocol patches twisted.python.failure.Failure.__init__ to store _rawexcinfo, restores after yield; check_testcase_implements_trial_reporter classImplements(TestCaseFunction, IReporter) once.\n[F8] Issue repro: pytest 7.1.2, Python 3.10.5, Ubuntu 20.04.4; class-level @unittest.skip(\"hello\") with failing tearDown gives \"sE\" and NameError under --pdb; without --pdb \"1 skipped\"."
+    }
+  ],
+  "llm_total_latency_seconds": 7.487475665999995,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.754288250000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 5794764806952222405,
+  "ratio": 0.05,
+  "source_tokens": 9973,
+  "limit_tokens": 498,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 498,
+  "retained_tokens": 498,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "0113bb04c9ffcc39ef8c3aa04e13f4c96e51a400942bfb8b7defc4997bcdaf39",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 559,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:37Z"
+}

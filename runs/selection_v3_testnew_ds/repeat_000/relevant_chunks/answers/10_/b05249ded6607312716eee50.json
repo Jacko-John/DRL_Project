@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup method directly assigns: `_explicit_tearDown`, `_testcase`, `_obj`.\n\nIn runtest and teardown combined, direct assignments to these:\n- `_explicit_tearDown`: teardown line 209 (`= None`), runtest line 320 (`= self._testcase.tearDown`) → 2\n- `_testcase`: teardown line 210 (`= None`) → 1\n- `_obj`: none directly assigned in runtest/teardown (only `setattr` used) → 0\n\nTotal = 3. Largest count = 2 (`_explicit_tearDown`). Fraction = 2/3.\n\n**Attribute: `_explicit_tearDown`; fraction: 2/3.**",
+  "finished_at": "2026-12-09T07:16:54Z"
+}

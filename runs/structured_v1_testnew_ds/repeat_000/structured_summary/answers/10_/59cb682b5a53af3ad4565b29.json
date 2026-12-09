@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q106",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "9999 distinct regularization-strength settings are evaluated: `alphas=np.arange(0.1, 1000, 0.1)` yields 9999 values, and the reported `cv_values_` shape `(100, 3, 9999)` has its last dimension equal to 9999, consistent with one stored CV value per alpha for each of 100 samples and 3 classes. This is cheap because `store_cv_values=True` with `cv=None` uses Generalized Cross-Validation (`_RidgeGCV`), which computes CV values for all alphas in a single eigendecomposition/SVD-based fit rather than refitting once per alpha.",
+  "finished_at": "2026-12-09T08:50:31Z"
+}

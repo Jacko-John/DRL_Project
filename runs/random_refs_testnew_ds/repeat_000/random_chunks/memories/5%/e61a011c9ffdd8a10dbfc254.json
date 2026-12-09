@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "memory": "class=\"headerlink\" href=\"#testing\" title=\"Permalink to this heading\">¶</a></h1>\r\n<p>&amp;REPLACE_ME;</p>\r\n<p>REPLACED</p>\r\n</div>\r\n[...]\r\n```\r\n\r\nNote that the dumping docname and source[0] shows that the function actually gets called for something-to-include.rst file and its content is correctly replaced in source[0], it just does not make it to the final HTML file for some reason.\n\n### Expected behavior\n\n`build/index.html` should contain:\r\n```html\r\n[...]\r\n<div class=\"section\" id=\"testing\">\r\n<h1>Testing<a class=\"headerlink\" href=\"#testing\" title=\"Permalink to this heading\">¶</a></h1>\r\n<p>REPLACED</p>\r\n<p>REPLACED</p>\r\n</div>\r\n[...]\r\n```\n\n### Your project\n\nhttps://git.yoctoproject.org/yocto-docs\n\n### Screenshots\n\n_No response_\n\n### OS\n\nLinux\n\n### Python version\n\n3.10\n\n### Sphinx version\n\n5.0.2\n\n### Sphinx extensions\n\nCustom extension using source-read event\n\n### Extra tools\n\n_No response_\n\n### Additional context\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 12415634427164661272,
+    "candidate_order": [
+      2,
+      14,
+      1,
+      8,
+      23,
+      17,
+      22,
+      21,
+      15,
+      18,
+      16,
+      0,
+      9,
+      6,
+      12,
+      4,
+      13,
+      24,
+      20,
+      7,
+      11,
+      19,
+      10,
+      3,
+      5
+    ],
+    "selected_order": [
+      2
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 2,
+      "char_start": 1851,
+      "char_end": 2777,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.1949862080000031,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 12415634427164661272,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 255,
+  "budget_utilization": 0.8069620253164557,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "5f637944b682d589fc1d9fe3da4de863558474704cf1950486831e84465588b6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 255,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:39Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Aviation definitions dominate: AIRMET is a pre-takeoff notice of potentially hazardous conditions (turbulence, icing, low visibility) along a planned route, compared with SIGMET, a notice of significant hazards (extreme turbulence, icing, poor visibility) over a large area. SIGMET has convective and non-convective types; non-convective criteria are severe turbulence, icing, or IMC due to dust, sand, or volcanic ash over a 3,000-square-mile (7,800 km2) area. Definitions vary by domain: intensional (genus and differentia) vs. extensional/denotative; operational definitions tie concepts to measurement (weight on a scale); culture has group-belief and high-culture senses; narcotics differ legally (USA includes cocaine) vs.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 230,
+  "post_rewrite_output_tokens": 232,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 232,
+      "kept_tokens": 168,
+      "removed_token_start": 168,
+      "removed_token_end": 232,
+      "removed_char_start": 728,
+      "removed_char_end": 1054,
+      "removed_text": " scientifically (excludes cocaine, marijuana, amphetamines). Competing claims: clean eating has many definitions; FNMA altered the Appraisal Institute's PUD definition; a mineral definition circularly uses \"minerals\" and wrongly includes petroleum and natural gas. No disfigurement definition was submitted in the jury charge."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5d6be53b-0f75-94dd-9f3e-779c7e91c1ed",
+      "prompt_sha256": "b54797fab51a6cb26b3a7b8ba6e79bd1e94db7305f91f67beb2abf901b0371f9",
+      "latency_seconds": 3.6519567089999896,
+      "api_usage": {
+        "prompt_tokens": 3658,
+        "completion_tokens": 228,
+        "total_tokens": 3886
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 230,
+      "output_text": "Aviation dominates: AIRMET is a pre-takeoff notice of potentially hazardous conditions (turbulence, icing, low visibility) along a planned route, compared with SIGMET, a notice of significant hazards (extreme turbulence, icing, poor visibility) over a large area; SIGMET has convective and non-convective types, the latter issued for severe turbulence, icing, or IMC due to dust, sand, or volcanic ash over a 3,000-square-mile (7,800 km2) area. Definitions also vary by domain: intensional (genus and differentia) vs. extensional/denotative; operational definitions tie concepts to measurement (weight on a scale); culture has group-belief and high-culture senses; narcotic legal vs. scientific definitions exclude cocaine, marijuana, amphetamines scientifically but include cocaine legally in the USA. Competing claims: clean eating has many definitions; FNMA altered the Appraisal Institute's PUD definition; a mineral definition circularly uses \"minerals\" and wrongly includes petroleum and natural gas. Disfigurement had no jury-charge definition."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-16e7556d-a86e-9cd1-af94-e7c8354b92d5",
+      "prompt_sha256": "74bc6195732d30cbdc93c4dd909ba2afc335856886162f15b75a9f1f6e0a98fb",
+      "latency_seconds": 2.7464060830000108,
+      "api_usage": {
+        "prompt_tokens": 3925,
+        "completion_tokens": 231,
+        "total_tokens": 4156
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 232,
+      "output_text": "Aviation definitions dominate: AIRMET is a pre-takeoff notice of potentially hazardous conditions (turbulence, icing, low visibility) along a planned route, compared with SIGMET, a notice of significant hazards (extreme turbulence, icing, poor visibility) over a large area. SIGMET has convective and non-convective types; non-convective criteria are severe turbulence, icing, or IMC due to dust, sand, or volcanic ash over a 3,000-square-mile (7,800 km2) area. Definitions vary by domain: intensional (genus and differentia) vs. extensional/denotative; operational definitions tie concepts to measurement (weight on a scale); culture has group-belief and high-culture senses; narcotics differ legally (USA includes cocaine) vs. scientifically (excludes cocaine, marijuana, amphetamines). Competing claims: clean eating has many definitions; FNMA altered the Appraisal Institute's PUD definition; a mineral definition circularly uses \"minerals\" and wrongly includes petroleum and natural gas. No disfigurement definition was submitted in the jury charge."
+    }
+  ],
+  "llm_total_latency_seconds": 6.398362792,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.214951958,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8114792257240026309,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 168,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "31c66bb082d81e228b1108eb518a25a7fafe3c293ea40c2b4f2fe6c8b22aad01",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 230,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:05:34Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q085",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "When the predicted GS performance overlaps the NS performance cone (i.e., the schemes perform similarly), ScaleGPM chooses **NS** to guarantee high confidence.\n\nThe GS performance shape that creates this decision: GS time = preprocessing + exact search, where exact search is modeled as nested loops whose total work is ∏|Z_j|·o_j over candidate-set cardinalities. This work grows **exponentially in pattern size k**, and GS variance also grows exponentially in k (so larger patterns may need larger p). Meanwhile, GS speed is **insensitive to c = 1/p within a wide stabilization window**, so a large p can be chosen for accuracy. Because of this exponential trend plus a stabilization window, the GS prediction can land near the NS performance cone (which itself is a cone bounded by upper = no breakpoint triggers and lower = first breakpoint triggers), producing overlap; in that overlap case the selection rule picks NS.",
+  "finished_at": "2026-12-09T08:14:59Z"
+}

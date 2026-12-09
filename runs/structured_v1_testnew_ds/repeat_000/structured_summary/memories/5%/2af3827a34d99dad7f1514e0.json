@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- User-reported issue: psql expects all options before the database name; `./manage.py dbshell -- -c \"select * from some_table;\"` caused psql warnings that `-c` and the query were ignored. Suggested fix: construct args so dbname comes last.\n- Original `django/db/backends/postgresql/client.py` `settings_to_cmd_args_env` appended dbname before `args.extend(parameters)`.\n- Agent edited it to `args.extend(parameters)` then `if dbname: args += [dbname]`.\n- Agent edited `tests/dbshell/test_postgresql.py` `test_parameters` expected value from `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`.\n- `test_sigint_handler` is decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`.\n- `BaseDatabaseClient.runshell` calls `settings_to_cmd_args_env`, merges env with `os.environ` if env is set, and runs `subprocess.run(args, env=env, check=True)`.\n- PostgreSQL `runshell` ignores SIGINT during the shell and restores the original handler afterward.\n- `python -m pytest` failed: no pytest module. `python -m django test ...` failed: settings not configured (no `DJANGO_SETTINGS_MODULE`).\n- `python tests/runtests.py dbshell.test_postgresql --verbosity 2` ran 10 tests: 9 ok, 1 skipped (`test_sigint_handler`, \"Requires a PostgreSQL connection\"); result OK (skipped=1).\n\nRules:\n- psql options/parameters must precede the database name in the args list.\n- Django test suite is run via `tests/runtests.py`, which sets `DJANGO_SETTINGS_MODULE` (default `test_sqlite`).\n\nApplicability conditions:\n- Ordering fix applies when dbname is present; parameters are inserted before it.\n- `test_sigint_handler` only runs with a PostgreSQL connection.\n\nExceptions:\n- If neither dbname nor service is set, dbname defaults to \"postgres\".\n- If service is set, no dbname is added (test_service expects `[\"psql\"]`).",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 447,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-28940898-af92-9806-b23f-897c1d1e5192",
+      "prompt_sha256": "ba56a9d05d1b272cefa6e357ff897c3d2b8b31790639d4c271c4a21c525cff84",
+      "latency_seconds": 3.377648208000039,
+      "api_usage": {
+        "prompt_tokens": 9871,
+        "completion_tokens": 499,
+        "total_tokens": 10370
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 447,
+      "output_text": "Facts and relationships:\n- User-reported issue: psql expects all options before the database name; `./manage.py dbshell -- -c \"select * from some_table;\"` caused psql warnings that `-c` and the query were ignored. Suggested fix: construct args so dbname comes last.\n- Original `django/db/backends/postgresql/client.py` `settings_to_cmd_args_env` appended dbname before `args.extend(parameters)`.\n- Agent edited it to `args.extend(parameters)` then `if dbname: args += [dbname]`.\n- Agent edited `tests/dbshell/test_postgresql.py` `test_parameters` expected value from `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`.\n- `test_sigint_handler` is decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`.\n- `BaseDatabaseClient.runshell` calls `settings_to_cmd_args_env`, merges env with `os.environ` if env is set, and runs `subprocess.run(args, env=env, check=True)`.\n- PostgreSQL `runshell` ignores SIGINT during the shell and restores the original handler afterward.\n- `python -m pytest` failed: no pytest module. `python -m django test ...` failed: settings not configured (no `DJANGO_SETTINGS_MODULE`).\n- `python tests/runtests.py dbshell.test_postgresql --verbosity 2` ran 10 tests: 9 ok, 1 skipped (`test_sigint_handler`, \"Requires a PostgreSQL connection\"); result OK (skipped=1).\n\nRules:\n- psql options/parameters must precede the database name in the args list.\n- Django test suite is run via `tests/runtests.py`, which sets `DJANGO_SETTINGS_MODULE` (default `test_sqlite`).\n\nApplicability conditions:\n- Ordering fix applies when dbname is present; parameters are inserted before it.\n- `test_sigint_handler` only runs with a PostgreSQL connection.\n\nExceptions:\n- If neither dbname nor service is set, dbname defaults to \"postgres\".\n- If service is set, no dbname is added (test_service expects `[\"psql\"]`)."
+    }
+  ],
+  "llm_total_latency_seconds": 3.377648208000039,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.3792780410000205,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2471640823240823915,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 447,
+  "budget_utilization": 0.9867549668874173,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "bb8a642881b509ab6c5a44940f247175db816d82427fae90eb947101aed33696",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 447,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:41:13Z"
+}

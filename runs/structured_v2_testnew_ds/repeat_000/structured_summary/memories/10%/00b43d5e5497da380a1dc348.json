@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Fix skipped unittest teardown under --pdb: in TestCaseFunction.runtest (src/_pytest/unittest.py), when config.getoption(\"usepdb\") is true, postpone tearDown only if the test is not skipped; the guard is `if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj)`, which sets self._explicit_tearDown = self._testcase.tearDown and replaces tearDown with a no-op lambda; teardown() later calls _explicit_tearDown if set.\n\nApplicability conditions:\n[R1] Skipped-class teardown fix: applies to unittest.TestCase classes decorated with @unittest.skip at class level (and function-level skips) run with --pdb; _is_skipped checks __unittest_skip__.\n\nExceptions:\n[R1] If the test is skipped (_is_skipped true) -> tearDown is not postponed, so the explicit tearDown is not invoked via _explicit_tearDown.\n\nFacts and relationships:\n[F1] issue=tearDown of unittest.TestCase classes marked @unittest.skip executed when running --pdb; related to #7215 (function-level skip variant).\n[F2] repro=test_repro_skip_class.py: @unittest.skip(\"hello\") class MyTestCase(unittest.TestCase) with setUp (xxx), test_one (pass), tearDown (xxx); normal run: 1 skipped; --pdb run: sE, NameError in tearDown at line 10.\n[F3] versions=Python 3.10.5; pytest 7.1.2; pluggy 1.0.0; Ubuntu 20.04.4 LTS.\n[F4] UnitTestCase.collect: skipped=_is_skipped(cls); if not skipped, injects setup/teardown fixtures (_inject_setup_teardown_fixtures, _inject_setup_class_fixture).\n[F5] _make_xunit_fixture: fixture raises pytest.skip.Exception(reason, _use_item_location=True) if _is_skipped(self); cleanup called on Exception during setup and in finally after teardown.\n[F6] _is_skipped(obj)=bool(getattr(obj, \"__unittest_skip__\", False)).\n[F7] TestCaseFunction.runtest: async functions handled by self._testcase(result=self); else sets self._testcase self.name to self.obj, calls testcase, finally delattr.\n[F8] compat.getimfunc returns func.__func__ or func; used in UnitTestCase.collect for callobj.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 489,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-64946c78-d3c8-97ae-a41a-4bc4d8a265fc",
+      "prompt_sha256": "15b513de2d641efe57b686699553c592a6f3ab72185093b590f4089cbc08bb2d",
+      "latency_seconds": 4.165327999999988,
+      "api_usage": {
+        "prompt_tokens": 11376,
+        "completion_tokens": 565,
+        "total_tokens": 11941
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 489,
+      "output_text": "Rules:\n[R1] Fix skipped unittest teardown under --pdb: in TestCaseFunction.runtest (src/_pytest/unittest.py), when config.getoption(\"usepdb\") is true, postpone tearDown only if the test is not skipped; the guard is `if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj)`, which sets self._explicit_tearDown = self._testcase.tearDown and replaces tearDown with a no-op lambda; teardown() later calls _explicit_tearDown if set.\n\nApplicability conditions:\n[R1] Skipped-class teardown fix: applies to unittest.TestCase classes decorated with @unittest.skip at class level (and function-level skips) run with --pdb; _is_skipped checks __unittest_skip__.\n\nExceptions:\n[R1] If the test is skipped (_is_skipped true) -> tearDown is not postponed, so the explicit tearDown is not invoked via _explicit_tearDown.\n\nFacts and relationships:\n[F1] issue=tearDown of unittest.TestCase classes marked @unittest.skip executed when running --pdb; related to #7215 (function-level skip variant).\n[F2] repro=test_repro_skip_class.py: @unittest.skip(\"hello\") class MyTestCase(unittest.TestCase) with setUp (xxx), test_one (pass), tearDown (xxx); normal run: 1 skipped; --pdb run: sE, NameError in tearDown at line 10.\n[F3] versions=Python 3.10.5; pytest 7.1.2; pluggy 1.0.0; Ubuntu 20.04.4 LTS.\n[F4] UnitTestCase.collect: skipped=_is_skipped(cls); if not skipped, injects setup/teardown fixtures (_inject_setup_teardown_fixtures, _inject_setup_class_fixture).\n[F5] _make_xunit_fixture: fixture raises pytest.skip.Exception(reason, _use_item_location=True) if _is_skipped(self); cleanup called on Exception during setup and in finally after teardown.\n[F6] _is_skipped(obj)=bool(getattr(obj, \"__unittest_skip__\", False)).\n[F7] TestCaseFunction.runtest: async functions handled by self._testcase(result=self); else sets self._testcase self.name to self.obj, calls testcase, finally delattr.\n[F8] compat.getimfunc returns func.__func__ or func; used in UnitTestCase.collect for callobj."
+    }
+  ],
+  "llm_total_latency_seconds": 4.165327999999988,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.166080625000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g08",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6831581534853251271,
+  "ratio": 0.1,
+  "source_tokens": 9973,
+  "limit_tokens": 997,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 997,
+  "retained_tokens": 489,
+  "budget_utilization": 0.49047141424272817,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "6d188d591bb9761b6538dafc41de747cd337e5aaecd013bb702cfc327cf5f985",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 489,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:33Z"
+}

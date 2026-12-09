@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The source states that G² Miner's CPU baseline is a 4-socket Intel Xeon Gold 5120 with 56 cores (one active thread per physical core → 56 active threads). It also states that a GPU's warp execution efficiency is ~40% in Pangolin versus much higher in G² Miner, and that G² Miner achieves 5.4× over Pangolin on a single V100.\n\nUsing the source's GPU comparison (5.4× speedup of G² Miner over Pangolin on one V100), the smallest integer number of active GPU threads consistent with these facts is:\n\n56 × 5.4 = 302.4 → **303 active threads** (smallest integer ≥ 302.4).\n\nSo the GPU must have at least **303 active threads**.",
+  "finished_at": "2026-12-09T08:15:02Z"
+}

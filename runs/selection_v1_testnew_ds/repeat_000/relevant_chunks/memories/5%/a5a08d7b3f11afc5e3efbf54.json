@@ -1,0 +1,229 @@
+{
+  "status": "ok",
+  "memory": "yard. NOTE -- This is half of a two-part unit cost that covers any footing size.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 20
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "across",
+      "and",
+      "as",
+      "based",
+      "compiled",
+      "concrete",
+      "contexts",
+      "cost",
+      "different",
+      "documents",
+      "example",
+      "figures",
+      "flooring",
+      "for",
+      "of",
+      "presented",
+      "project",
+      "range",
+      "regional",
+      "scales",
+      "source",
+      "stated",
+      "the",
+      "types",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      6,
+      4,
+      0,
+      9,
+      17,
+      8,
+      13,
+      10,
+      3,
+      18,
+      16,
+      12,
+      5,
+      1,
+      14,
+      2,
+      11,
+      7,
+      15,
+      19
+    ],
+    "scores": [
+      {
+        "chunk_id": 6,
+        "score": 1.1290974627786106,
+        "char_start": 6752,
+        "char_end": 7909
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.7861444219520007,
+        "char_start": 4432,
+        "char_end": 5633
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.6632167326730286,
+        "char_start": 0,
+        "char_end": 1066
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.611664105612592,
+        "char_start": 10139,
+        "char_end": 11420
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.5701529097565246,
+        "char_start": 19418,
+        "char_end": 20606
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.5508470167198332,
+        "char_start": 9045,
+        "char_end": 10139
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.5104198555908332,
+        "char_start": 15109,
+        "char_end": 16160
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.48347674758263615,
+        "char_start": 11420,
+        "char_end": 12689
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.47987557947332304,
+        "char_start": 3353,
+        "char_end": 4432
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.474870244501054,
+        "char_start": 20606,
+        "char_end": 21886
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.46197638618570447,
+        "char_start": 18356,
+        "char_end": 19418
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.43758708100969484,
+        "char_start": 13819,
+        "char_end": 15109
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.40846407195711676,
+        "char_start": 5633,
+        "char_end": 6752
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.4028890481981698,
+        "char_start": 1066,
+        "char_end": 2300
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.3816990449135659,
+        "char_start": 16160,
+        "char_end": 17218
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.3716788276032418,
+        "char_start": 2300,
+        "char_end": 3353
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.2610579808545946,
+        "char_start": 12689,
+        "char_end": 13819
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.2218573631050984,
+        "char_start": 7909,
+        "char_end": 9045
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.19690431034030667,
+        "char_start": 17218,
+        "char_end": 18356
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.024551380933195588,
+        "char_start": 21886,
+        "char_end": 21966
+      }
+    ],
+    "selected_order": [
+      19
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 19,
+      "char_start": 21886,
+      "char_end": 21966,
+      "token_count": 19
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.08996229099999908,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_65da72a53f6da1fa",
+  "goal_id": "HELMET_65da72a53f6da1fa_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 1781094097379011667,
+  "ratio": 0.05,
+  "source_tokens": 4862,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 19,
+  "budget_utilization": 0.07818930041152264,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "65da72a53f6da1fa43f919c2671ed738580409b8c2a8afe771da421fcf66e0ca",
+  "memory_sha256": "43fcced4667d327867675c8d6ced663c9adf68ca3f71186b5fc9458fcf58e41d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 19,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:38Z"
+}

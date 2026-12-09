@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "`verify_needs_extensions(app, config)` in `sphinx/extension.py` returns immediately if `config.needs_extensions is None`; otherwise it iterates `(extname, reqversion)` items. If `app.extensions.get(extname)` is absent, it warns that the extension is required by needs_extensions but not loaded and continues. If present, it raises `VersionRequirementError` when `extension.version == 'unknown version'` or `reqversion > extension.version`, with message: \"This project needs the extension %s at least in version %s and therefore cannot be built with the loaded version (%s).\" The bug: versions are compared as strings, so `'0.6' > '0.10'` lexically though `0.6 < 0.10` as versions; sphinx-gallery 0.10.0 is rejected against minimum 0.6.0 (Sphinx 4.1.2). Expected: 0.10.0 accepted for minimum 0.6. `Extension.__init__` stores `name`, `module`, `metadata = kwargs`, `version = kwargs.pop('version', 'unknown version')`, `parallel_read_safe = kwargs.pop('parallel_read_safe', None)` (None means unspecified, warned on parallel reading), and `parallel_write_safe = kwargs.pop('parallel_write_safe', True)`. `setup(app)` connects",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 329,
+  "post_rewrite_output_tokens": 312,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 312,
+      "kept_tokens": 284,
+      "removed_token_start": 284,
+      "removed_token_end": 312,
+      "removed_char_start": 1123,
+      "removed_char_end": 1243,
+      "removed_text": " `verify_needs_extensions` to `config-inited` at priority 800 and returns version `'builtin'`, both parallel flags True."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3dfa93aa-e241-9359-8247-fc724e8f6a73",
+      "prompt_sha256": "1f7fc48ed09cec631d37ae3b9aa80b09a5f5acac6590ce877db0eff59b097674",
+      "latency_seconds": 3.29417941600002,
+      "api_usage": {
+        "prompt_tokens": 3365,
+        "completion_tokens": 349,
+        "total_tokens": 3714
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 329,
+      "output_text": "`verify_needs_extensions(app, config)` in `sphinx/extension.py` returns immediately if `config.needs_extensions is None`; otherwise it iterates `config.needs_extensions.items()` as `(extname, reqversion)`. It looks up `app.extensions.get(extname)`: if absent, it logs a warning that the extension is required by needs_extensions but not loaded and continues. If present, it raises `VersionRequirementError` when `extension.version == 'unknown version'` or `reqversion > extension.version`, with message: \"This project needs the extension %s at least in version %s and therefore cannot be built with the loaded version (%s).\" The bug: this compares versions as strings, so `'0.6' > '0.10'` is true lexically though `0.6 < 0.10` as versions; e.g. sphinx-gallery 0.10.0 is rejected against minimum 0.6.0 (Sphinx 4.1.2). Expected: 0.10.0 accepted for minimum 0.6. `Extension.__init__` stores `name`, `module`, `metadata = kwargs`, `version = kwargs.pop('version', 'unknown version')`, `parallel_read_safe = kwargs.pop('parallel_read_safe', None)` (None means unspecified, warned on parallel reading), and `parallel_write_safe = kwargs.pop('parallel_write_safe', True)`. `setup(app)` connects `verify_needs_extensions` to `config-inited` at priority 800 and returns version `'builtin'`, both parallel flags True."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d527ce7a-88b0-98a6-a40c-7cdda0a63c7c",
+      "prompt_sha256": "acf69e8f2b8a00c3ab04ddf14e2ad462761eb33e4aa000af06c50cbce5f121b3",
+      "latency_seconds": 3.090997167000012,
+      "api_usage": {
+        "prompt_tokens": 3753,
+        "completion_tokens": 331,
+        "total_tokens": 4084
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 312,
+      "output_text": "`verify_needs_extensions(app, config)` in `sphinx/extension.py` returns immediately if `config.needs_extensions is None`; otherwise it iterates `(extname, reqversion)` items. If `app.extensions.get(extname)` is absent, it warns that the extension is required by needs_extensions but not loaded and continues. If present, it raises `VersionRequirementError` when `extension.version == 'unknown version'` or `reqversion > extension.version`, with message: \"This project needs the extension %s at least in version %s and therefore cannot be built with the loaded version (%s).\" The bug: versions are compared as strings, so `'0.6' > '0.10'` lexically though `0.6 < 0.10` as versions; sphinx-gallery 0.10.0 is rejected against minimum 0.6.0 (Sphinx 4.1.2). Expected: 0.10.0 accepted for minimum 0.6. `Extension.__init__` stores `name`, `module`, `metadata = kwargs`, `version = kwargs.pop('version', 'unknown version')`, `parallel_read_safe = kwargs.pop('parallel_read_safe', None)` (None means unspecified, warned on parallel reading), and `parallel_write_safe = kwargs.pop('parallel_write_safe', True)`. `setup(app)` connects `verify_needs_extensions` to `config-inited` at priority 800 and returns version `'builtin'`, both parallel flags True."
+    }
+  ],
+  "llm_total_latency_seconds": 6.385176583000032,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.390087166000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16622523053926390633,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 284,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "17228f8da0352b61e63b5d5af10d6db59d0740bc0c0ec4f594ca760adc0a5c0b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 329,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:12Z"
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "memory": "CreateDebate. FBFans is a privately-owned, single-topic, Chinese, unbalanced, social media dataset, and CreateDebate is a public, multiple-topic, English, balanced, forum dataset. Results using these two datasets show the applicability and superiority for different topics, languages, data distributions, and platforms.\nThe FBFans dataset contains data from anti-nuclear-power Chinese Facebook fan groups from September 2013 to August 2014, including posts and their author and liker IDs. There are a total of 2,496 authors, 505,137 likers, 33,686 commenters, and 505,412 unique users. Two annotators were asked to take into account only the post content to label the stance of the posts in the whole dataset as supportive, neutral, or unsupportive (hereafter denoted as Sup, Neu, and Uns). Sup/Uns posts were those in support of or against anti-reconstruction; Neu posts were those evincing a neutral standpoint on the topic, or were irrelevant. Raw agreement between annotators is 0.91, indicating high agreement. Specifically, Cohen’s Kappa for Neu and not Neu labeling is 0.58 (moderate), and for Sup or content, and comment information, the full UTCNN produces the highest f-scores on all Sup, Neu, and Uns stances among models that predict the Uns class, and the highest macro-average f-score overall. This shows its ability to balance a biased dataset and supports our claim that UTCNN successfully bridges content and user, topic, and comment information for stance classification on social media text. Another merit of UTCNN is that it does not require a balanced training data. This is supported by its outperforming other models though no oversampling technique is applied to the UTCNN related experiments as shown in this paper. Thus we can conclude that the user information provides strong clues and it is still rich even in the minority class.\nWe also investigate the semantic difference when a user acts as an author/liker or a commenter. We evaluated a variation in which all embeddings from the same user were forced to be identical (this is the UTCNN shared user embedding setting in Table TABREF22 ). This setting yielded only a 2.5% improvement over the model without comments, which is not statistically significant. However, when separating authors/likers and commenters embeddings (i.e., the UTCNN full model), we achieved much greater improvements (4.8%). We attribute this ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 23
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 776923051441206817,
+    "candidate_order": [
+      10,
+      18,
+      1,
+      8,
+      19,
+      9,
+      22,
+      11,
+      16,
+      12,
+      4,
+      5,
+      13,
+      17,
+      2,
+      0,
+      21,
+      3,
+      6,
+      20,
+      15,
+      14,
+      7
+    ],
+    "selected_order": [
+      10,
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 10,
+      "char_start": 12995,
+      "char_end": 14103,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 22775,
+      "char_end": 24066,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.148893833999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 776923051441206817,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 511,
+  "budget_utilization": 0.884083044982699,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "c59406f4dab63f3f02ec128b7c074336dc654924b5c57202d7ac1356764c5f25",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 511,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:26Z"
+}

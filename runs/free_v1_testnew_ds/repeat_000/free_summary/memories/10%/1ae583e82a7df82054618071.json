@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "`needs_extensions` in `sphinx/extension.py` compares versions as strings, so `'0.6' > '0.10'` is true, wrongly rejecting 0.10.0 when 0.6.0 is the minimum. The fix should compare versions semantically (e.g., `packaging.version.Version`) instead of lexicographically.\n\n`Extension.__init__` sets `metadata = kwargs`, then pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`), and `parallel_write_safe` (default `True`).\n\n`verify_needs_extensions(app, config)` returns early if `config.needs_extensions is None`. For each `extname, reqversion` in `config.needs_extensions.items()`: if the extension is not loaded, log the warning \"The %s extension is required by needs_extensions settings, but it is not loaded.\" and continue. If `extension.version == 'unknown version'` or `reqversion > extension.version`, raise `VersionRequirementError`: \"This project needs the extension %s at least in version %s and therefore cannot be built with the loaded version (%s).\"\n\n`setup(app)` connects `verify_needs_extensions` to `'config-inited'` with priority 800 and returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 370,
+  "post_rewrite_output_tokens": 311,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 311,
+      "kept_tokens": 284,
+      "removed_token_start": 284,
+      "removed_token_end": 311,
+      "removed_char_start": 1156,
+      "removed_char_end": 1309,
+      "removed_text": "_safe': True}`.\n\nThe patch should replace the string comparison with parsed-version comparison while preserving the `'unknown version'` failure behavior."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1a93cec9-eede-9207-a62f-be8997f791a6",
+      "prompt_sha256": "a88da42b2fdd32fd755fae17ff463aae5f1e8fbfb646d2239151ad8f9d781dba",
+      "latency_seconds": 4.00404466699996,
+      "api_usage": {
+        "prompt_tokens": 3282,
+        "completion_tokens": 389,
+        "total_tokens": 3671
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 370,
+      "output_text": "The `needs_extensions` check in `sphinx/extension.py` compares versions as strings, so `'0.6' > '0.10'` is treated as true, incorrectly rejecting newer versions like 0.10.0 when 0.6.0 is the minimum. The fix should compare versions semantically (e.g., using `packaging.version` or `sphinx.util.typing`/`Version` parsing) rather than lexicographically.\n\nKey facts:\n- `Extension.__init__` stores `metadata = kwargs`, then pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`), `parallel_write_safe` (default `True`).\n- `verify_needs_extensions(app, config)` returns early if `config.needs_extensions is None`.\n- For each `extname, reqversion` in `config.needs_extensions.items()`: if extension not loaded, log warning \"The %s extension is required by needs_extensions settings, but it is not loaded.\" and continue.\n- If `extension.version == 'unknown version'` or `reqversion > extension.version`, raise `VersionRequirementError` with message: \"This project needs the extension %s at least in version %s and therefore cannot be built with the loaded version (%s).\"\n- `setup(app)` connects `verify_needs_extensions` to `'config-inited'` with priority 800, returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`.\n\nThe patch should replace the string comparison `reqversion > extension.version` with a proper version comparison, likely importing `packaging.version.Version` (or `sphinx.util` equivalent) and comparing parsed versions, while preserving the `'unknown version'` failure behavior."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ab084aa3-cd81-98e9-9322-bd1effb07f3b",
+      "prompt_sha256": "9071ca408c52bf2d8733524830777010eab993c9d38c44b34c3ba6ce5287dee1",
+      "latency_seconds": 1.9110576670000228,
+      "api_usage": {
+        "prompt_tokens": 3701,
+        "completion_tokens": 330,
+        "total_tokens": 4031
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 311,
+      "output_text": "`needs_extensions` in `sphinx/extension.py` compares versions as strings, so `'0.6' > '0.10'` is true, wrongly rejecting 0.10.0 when 0.6.0 is the minimum. The fix should compare versions semantically (e.g., `packaging.version.Version`) instead of lexicographically.\n\n`Extension.__init__` sets `metadata = kwargs`, then pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`), and `parallel_write_safe` (default `True`).\n\n`verify_needs_extensions(app, config)` returns early if `config.needs_extensions is None`. For each `extname, reqversion` in `config.needs_extensions.items()`: if the extension is not loaded, log the warning \"The %s extension is required by needs_extensions settings, but it is not loaded.\" and continue. If `extension.version == 'unknown version'` or `reqversion > extension.version`, raise `VersionRequirementError`: \"This project needs the extension %s at least in version %s and therefore cannot be built with the loaded version (%s).\"\n\n`setup(app)` connects `verify_needs_extensions` to `'config-inited'` with priority 800 and returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`.\n\nThe patch should replace the string comparison with parsed-version comparison while preserving the `'unknown version'` failure behavior."
+    }
+  ],
+  "llm_total_latency_seconds": 5.915102333999982,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.3823900000000435,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16622523053926390633,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 284,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "f690a603b8a2cd05e89630f0c0713cabc52f0a4232ac4677d1312a40a2e2151b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 370,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:28Z"
+}

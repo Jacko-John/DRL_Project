@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The README's Brief History: Ondřej Čertík started SymPy in 2005, writing code in summer 2005 and more in summer 2006. Fabian Pedregosa joined February 2007, fixed many things, contributed documentation, and \"made it alive again.\" Five GSoC students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu—improved SymPy in summer 2007. Pearu Peterson joined summer 2007 and rewrote the core from scratch, making it 10x to 100x faster. Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007; most development has come from GSoC students. In 2011 Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead role. The full team list is in doc/src/aboutus.rst or the online aboutus page. Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old. `git shortlog -ns` lists developers sorted by commits; `--since=\"1 year\"` shows the top developers from the last year.\n\nCitation: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 976,
+  "post_rewrite_output_tokens": 958,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 958,
+      "kept_tokens": 371,
+      "removed_token_start": 371,
+      "removed_token_end": 958,
+      "removed_char_start": 1336,
+      "removed_char_end": 3263,
+      "removed_text": " RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) \"SymPy: symbolic computing in Python.\" PeerJ Computer Science 3:e103, doi 10.7717/peerj-cs.103; BibTeX key 10.7717/peerj-cs.103, January 2017, ISSN 2376-5992. SymPy is BSD licensed; citation is requested but not required.\n\nRepository: recommended install via Anaconda; also PyPI (`pip install sympy`) or `git clone https://github.com/sympy/sympy.git` then `python setup.py install`. Hard dependency: mpmath >= 0.19. Tests: `./setup.py test`, or `bin/test`/`bin/doctest`; master is tested by Travis CI; sympy-bot tests pull requests. Docs build via `cd doc; make html` into `_build/html`. Console: `bin/isympy` or `isympy`. ANTLR4 LaTeX parser/lexer lives in sympy/parsing/latex/_antlr; regenerate with `./setup.py antlr` after editing LaTeX.g4 (antlr4 tool, e.g. `conda install -c conda-forge antlr=4.7`). Clean via `./setup.py clean`, `git clean -Xdf`, `git clean -df`, or `git reset --hard`—all destructive; check with `git status`, `git diff`, `git clean -Xn`, `git clean -n` first. Issues at github.com/sympy/sympy/issues; mailing list and Gitter chat exist; contributors must follow the Code of Conduct.\n\nsrepr issue: `srepr` correctly prints list and tuple elements (`srepr([x,y])` → `[Symbol('x'), Symbol('y')]`; `srepr((x,y))` → `(Symbol('x'), Symbol('y'))`) but prints dict and set elements wrong: `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. The issue asks whether this is intended and notes fixing it would be easy. In sympy/printing/repr.py, ReprPrinter has `_print_list` and `_print_tuple` (single-element tuple gets trailing comma) but no `_print_dict` or `_print_set`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`. The printer's docstring states the key property: `eval(srepr(expr)) == expr` in an appropriate environment."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-523e203d-5a14-9d63-a6db-bac281fc590a",
+      "prompt_sha256": "d0ca41d5a447586f611caa0b705e73269a972a87986d3f3628a0363526f4243c",
+      "latency_seconds": 6.1415487919999805,
+      "api_usage": {
+        "prompt_tokens": 7990,
+        "completion_tokens": 991,
+        "total_tokens": 8981
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 976,
+      "output_text": "The README's Brief History says SymPy was started by Ondřej Čertík in 2005; he wrote code in summer 2005 and more in summer 2006. Fabian Pedregosa joined in February 2007, fixed many things, contributed documentation, and \"made it alive again.\" Five students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy during summer 2007 via Google Summer of Code. Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it 10x to 100x faster. Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011, Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead role. The full team list is in doc/src/aboutus.rst or the online aboutus page. Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old. `git shortlog -ns` lists developers sorted by commits; adding `--since=\"1 year\"` shows top developers from the last year.\n\nCitation: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) \"SymPy: symbolic computing in Python.\" PeerJ Computer Science 3:e103, doi 10.7717/peerj-cs.103. BibTeX key 10.7717/peerj-cs.103; volume 3, pages e103, ISSN 2376-5992, January 2017. SymPy is BSD licensed; citation is requested but not required.\n\nRepository: recommended install via Anaconda; also PyPI (`pip install sympy`) or `git clone https://github.com/sympy/sympy.git` then `python setup.py install`. Hard dependency: mpmath >= 0.19. Tests: `./setup.py test`, or `bin/test`/`bin/doctest`; master is tested by Travis CI; sympy-bot tests pull requests. Docs build via `cd doc; make html` into `_build/html`. Console: `bin/isympy` or `isympy`. ANTLR4 LaTeX parser/lexer lives in sympy/parsing/latex/_antlr; regenerate with `./setup.py antlr` after editing LaTeX.g4 (antlr4 tool, e.g. `conda install -c conda-forge antlr=4.7`). Clean via `./setup.py clean`, `git clean -Xdf`, `git clean -df`, or `git reset --hard`—all destructive; check with `git status`, `git diff`, `git clean -Xn`, `git clean -n` first. Issues at github.com/sympy/sympy/issues; mailing list and Gitter chat exist; contributors must follow the Code of Conduct.\n\nsrepr issue: `srepr` correctly prints list and tuple elements (`srepr([x,y])` → `[Symbol('x'), Symbol('y')]`; `srepr((x,y))` → `(Symbol('x'), Symbol('y'))`) but prints dict and set elements wrong: `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. The issue asks whether this is intended and notes fixing it would be easy. In sympy/printing/repr.py, ReprPrinter has `_print_list` and `_print_tuple` (single-element tuple gets trailing comma) but no `_print_dict` or `_print_set`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`. The printer's docstring states the key property: `eval(srepr(expr)) == expr` in an appropriate environment."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ed30eb20-4464-992a-a07d-2817e70e8e6f",
+      "prompt_sha256": "5cb224c5ab9a2ad4b713a3bf35db38411cc37ea8572747ff37775aa4a9a98df3",
+      "latency_seconds": 7.608613999999989,
+      "api_usage": {
+        "prompt_tokens": 9020,
+        "completion_tokens": 973,
+        "total_tokens": 9993
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 958,
+      "output_text": "The README's Brief History: Ondřej Čertík started SymPy in 2005, writing code in summer 2005 and more in summer 2006. Fabian Pedregosa joined February 2007, fixed many things, contributed documentation, and \"made it alive again.\" Five GSoC students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu—improved SymPy in summer 2007. Pearu Peterson joined summer 2007 and rewrote the core from scratch, making it 10x to 100x faster. Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007; most development has come from GSoC students. In 2011 Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead role. The full team list is in doc/src/aboutus.rst or the online aboutus page. Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old. `git shortlog -ns` lists developers sorted by commits; `--since=\"1 year\"` shows the top developers from the last year.\n\nCitation: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) \"SymPy: symbolic computing in Python.\" PeerJ Computer Science 3:e103, doi 10.7717/peerj-cs.103; BibTeX key 10.7717/peerj-cs.103, January 2017, ISSN 2376-5992. SymPy is BSD licensed; citation is requested but not required.\n\nRepository: recommended install via Anaconda; also PyPI (`pip install sympy`) or `git clone https://github.com/sympy/sympy.git` then `python setup.py install`. Hard dependency: mpmath >= 0.19. Tests: `./setup.py test`, or `bin/test`/`bin/doctest`; master is tested by Travis CI; sympy-bot tests pull requests. Docs build via `cd doc; make html` into `_build/html`. Console: `bin/isympy` or `isympy`. ANTLR4 LaTeX parser/lexer lives in sympy/parsing/latex/_antlr; regenerate with `./setup.py antlr` after editing LaTeX.g4 (antlr4 tool, e.g. `conda install -c conda-forge antlr=4.7`). Clean via `./setup.py clean`, `git clean -Xdf`, `git clean -df`, or `git reset --hard`—all destructive; check with `git status`, `git diff`, `git clean -Xn`, `git clean -n` first. Issues at github.com/sympy/sympy/issues; mailing list and Gitter chat exist; contributors must follow the Code of Conduct.\n\nsrepr issue: `srepr` correctly prints list and tuple elements (`srepr([x,y])` → `[Symbol('x'), Symbol('y')]`; `srepr((x,y))` → `(Symbol('x'), Symbol('y'))`) but prints dict and set elements wrong: `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. The issue asks whether this is intended and notes fixing it would be easy. In sympy/printing/repr.py, ReprPrinter has `_print_list` and `_print_tuple` (single-element tuple gets trailing comma) but no `_print_dict` or `_print_set`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`. The printer's docstring states the key property: `eval(srepr(expr)) == expr` in an appropriate environment."
+    }
+  ],
+  "llm_total_latency_seconds": 13.75016279199997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.75838733400002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g08",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 17222563910389945438,
+  "ratio": 0.05,
+  "source_tokens": 7431,
+  "limit_tokens": 371,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 371,
+  "retained_tokens": 371,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "4f7a2dd121997f2cf7e0352c141facd2d1f428bfedce754868357c3f795754b9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 976,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:50Z"
+}

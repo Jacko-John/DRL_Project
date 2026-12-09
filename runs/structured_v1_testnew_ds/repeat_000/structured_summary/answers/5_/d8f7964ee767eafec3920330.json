@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q031",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "The bug report says success should be indicated by **True**.\n\n- fcntl `lock` on success: before the fix, returned `ret == 0` where `ret` is `None`, so **False**.\n- fcntl `unlock` on success: same defect, **False**.\n- fallback `lock`: returns **False**.\n- fallback `unlock`: returns **True**.\n\nSo only **1 of 4** outcomes returns True.\n\n**Fraction: 1/4 (one outcome).**",
+  "finished_at": "2026-12-09T08:45:58Z"
+}

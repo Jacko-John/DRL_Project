@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] ScaleGPM approximate GPM: (a) online convergence detection (NS-online): draw samples in windows W, accumulate sum and squaredSum, compute mu=sum/n, var=squaredSum/n-mu*mu, sigma=sqrt(var/n), predicted error epsilon_hat=Phi^-1(1-delta/2)*sigma/mu; terminate when epsilon_hat<=user error bound epsilon, reporting mu as estimate; (b) eager-verify (NS-prune): apply symmetry breaking and matching order pruning at earliest point (e.g., sample v3 from intersection N(v0)&N(v2) for 4-cycle) instead of lazy closure check; (c) hybrid sampling: fast profiler estimates Ns (via NS-online on ~10% sparsified graph with 50% internal error, 99% confidence) and number of colors c; NS and GS cost models predict execution time; select cheaper scheme, but if GS prediction overlaps NS performance cone, choose NS for confidence; strict mode (default) uses only NS engine with online detection, bypassing profiling and cost models; loose mode uses hybrid.\n\nApplicability conditions:\n[R1] ScaleGPM scheme selection: NS-online requires unbiased NS estimator and finite mean/variance (CLT); eager-verify requires pruning that preserves one-to-one leaf-to-path mapping (symmetry breaking, matching order); GS engine requires pattern-specific exact search program, scaling factor p^-l (edge) or p^-(l-1) (color), and parameter c from profiler; hybrid thresholding applies only in loose mode.\n\nExceptions:\n[R1] If GS predicted performance overlaps NS performance cone -> ScaleGPM chooses NS to guarantee high confidence; if c extremely small (e.g., c<5) GS modeling is inaccurate and NS or exact counting is favored; for triangle on Fr, ScaleGPM-NS is slightly slower than Arya due to synchronization overhead.\n\nFacts and relationships:\n[F1] ScaleGPM components: fast profiler, NS cost model, GS cost model, NS engine (online detection + NS-prune), GS engine (first generalized color sparsification for arbitrary patterns); implemented C++/OpenMP; strict mode default.\n[F2] NS sampling: start sample edge e1 from E uniformly, extend by sampling neighbor edge from E_{j-1} neighborhood for j in [2,k-1], alpha=m*prod c_j; closure check; C'=sum C_i/N_s; Pr[match]=1/(m*prod c_j).\n[F3] GS: BES keeps each edge with prob p, expected count C'=p^l*C; Color Sparsification assigns color from {1..c}, keeps same-color edges, p=1/c, match prob p^(l-1); GS variance Var=C*(p^-l-1)+Cov, Cov=sum_{z=2}^{k-1} t_z*(p^(1-z)-1); Chernoff not directly applicable, use Chebyshev.\n[F4] ELP limitation: circular dependency between C and Ns; Arya lower bound Ns>=K*m*rho/(C*epsilon^2*delta); three ELP runs on LiveJ triangle 10% error predicted Ns=5,260, 26,510, 121,210 (25x performance difference); ELP fails to converge within 10 hours in some cases (e.g., 6-clique Fr).\n[F5] Hit rates: Arya 4-clique Twitter40 7,033 hits/1e8 samples (7e-5); Friendster 5 hits/1e8 (5e-8); Arya 4-clique Fr hit rate 1.7e-6%; ScaleGPM-NS hit rates 4-clique: Lj 7.3%, Tw 46%, Fr 31%; 6-clique: Lj 6.4%, Tw 46%, Fr 16%.\n[F6] Samples Ns: ScaleGPM-NS 4-clique Lj 8e4, Tw 2e5, Fr 5e4; 6-clique Lj 2.1e6, Tw 4.1e6, Fr 7.7e7; Arya 4-clique Lj 3.3e8, Tw 2.6e8, Fr 5.1e9.\n[F7] Runtime sec (10% error): 4-clique ScaleGPM-NS Lj 0.003, Tw 0.068, Fr 0.090; Arya Lj 94.2, Tw 9656.9, Fr 2057.7; GraphZero Lj 2.1, Tw 4004.5, Fr 73.1; 6-clique ScaleGPM-NS Lj 0.059, Tw 0.707, Fr 1.132; Arya TO; GraphZero Lj 2502.5, Tw TO, Fr 160.4.\n[F8] Hybrid GS-selected cases (sec): 8-clique Lj NS 3.0/GS 0.7; 9-clique Lj NS 17.4/GS 2.1; 8-clique Fr NS 1663.6/GS 43.4; 9-clique Fr NS 8358.0/GS 134.9; 5-house Tw NS 944.6/GS 200.1; GS geomean 13x over NS; switch NS->GS on Fr k=9 gives 61x.\n[F9] Overall: ScaleGPM geomean 565x (up to 610169x) over Arya; cliques geomean 2747x (up to 610169x) over Arya and 4045x (up to 65525x) over GraphZero; non-clique patterns 599x over Arya, 27641x over GraphZero; motifs 125x over Arya, 10563x over GraphZero; huge graphs 130x over Arya, 7245x over GraphZero.\n[F10] Graphs: lj 4.8M V/43M E avgdeg 17.7 maxdeg 20,333; tw 42M/2.4B avg 57.7 max 2,997,487; fr 66M/3.6B avg 55.1 max 5,214; uk 106M/6.6B avg 62.4 max 975,419; gsh 988M/51B avg 52.0 max 58,860,305; cw 978M/75B avg 76.4 max 75,611,696.\n[F11] NS cost model: t_tot=c*W_avg*Ns; performance cone with two slopes (upper: no breakpoint triggers, lower: first breakpoint); GS cost model: preprocessing |E|*(w1+p*w2), exact search prod |Z_j|*o_j; set intersection estimate |V|*p1*p2^(n-1), p1=2|E|p/|V|^2, p2=T|V|/(2|E|^2 p^4); set difference |V|/(|E|p).\n[F12] Parallel: NS embarrassingly parallel across samples with barrier per window W (set to ~10% of profiler Ns); GS partitions non-overlapping subgraphs, parallel over vertices; strong scaling 1-48 cores.\n[F13] Theorem 1: P(|mu-C|/C < epsilon_hat)=1-delta as n->infinity; NS-prune unbiased (Lemma 2); eager-verify ~order of magnitude lower error for same samples.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 1633,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5c1dea0c-0785-9002-8982-8c9e69d544ea",
+      "prompt_sha256": "489e909e40e597093eba10c2d025ce608aae7224e477667f32e5fe4d8dc23333",
+      "latency_seconds": 10.248738125,
+      "api_usage": {
+        "prompt_tokens": 142900,
+        "completion_tokens": 1655,
+        "total_tokens": 144555
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1633,
+      "output_text": "Rules:\n[R1] ScaleGPM approximate GPM: (a) online convergence detection (NS-online): draw samples in windows W, accumulate sum and squaredSum, compute mu=sum/n, var=squaredSum/n-mu*mu, sigma=sqrt(var/n), predicted error epsilon_hat=Phi^-1(1-delta/2)*sigma/mu; terminate when epsilon_hat<=user error bound epsilon, reporting mu as estimate; (b) eager-verify (NS-prune): apply symmetry breaking and matching order pruning at earliest point (e.g., sample v3 from intersection N(v0)&N(v2) for 4-cycle) instead of lazy closure check; (c) hybrid sampling: fast profiler estimates Ns (via NS-online on ~10% sparsified graph with 50% internal error, 99% confidence) and number of colors c; NS and GS cost models predict execution time; select cheaper scheme, but if GS prediction overlaps NS performance cone, choose NS for confidence; strict mode (default) uses only NS engine with online detection, bypassing profiling and cost models; loose mode uses hybrid.\n\nApplicability conditions:\n[R1] ScaleGPM scheme selection: NS-online requires unbiased NS estimator and finite mean/variance (CLT); eager-verify requires pruning that preserves one-to-one leaf-to-path mapping (symmetry breaking, matching order); GS engine requires pattern-specific exact search program, scaling factor p^-l (edge) or p^-(l-1) (color), and parameter c from profiler; hybrid thresholding applies only in loose mode.\n\nExceptions:\n[R1] If GS predicted performance overlaps NS performance cone -> ScaleGPM chooses NS to guarantee high confidence; if c extremely small (e.g., c<5) GS modeling is inaccurate and NS or exact counting is favored; for triangle on Fr, ScaleGPM-NS is slightly slower than Arya due to synchronization overhead.\n\nFacts and relationships:\n[F1] ScaleGPM components: fast profiler, NS cost model, GS cost model, NS engine (online detection + NS-prune), GS engine (first generalized color sparsification for arbitrary patterns); implemented C++/OpenMP; strict mode default.\n[F2] NS sampling: start sample edge e1 from E uniformly, extend by sampling neighbor edge from E_{j-1} neighborhood for j in [2,k-1], alpha=m*prod c_j; closure check; C'=sum C_i/N_s; Pr[match]=1/(m*prod c_j).\n[F3] GS: BES keeps each edge with prob p, expected count C'=p^l*C; Color Sparsification assigns color from {1..c}, keeps same-color edges, p=1/c, match prob p^(l-1); GS variance Var=C*(p^-l-1)+Cov, Cov=sum_{z=2}^{k-1} t_z*(p^(1-z)-1); Chernoff not directly applicable, use Chebyshev.\n[F4] ELP limitation: circular dependency between C and Ns; Arya lower bound Ns>=K*m*rho/(C*epsilon^2*delta); three ELP runs on LiveJ triangle 10% error predicted Ns=5,260, 26,510, 121,210 (25x performance difference); ELP fails to converge within 10 hours in some cases (e.g., 6-clique Fr).\n[F5] Hit rates: Arya 4-clique Twitter40 7,033 hits/1e8 samples (7e-5); Friendster 5 hits/1e8 (5e-8); Arya 4-clique Fr hit rate 1.7e-6%; ScaleGPM-NS hit rates 4-clique: Lj 7.3%, Tw 46%, Fr 31%; 6-clique: Lj 6.4%, Tw 46%, Fr 16%.\n[F6] Samples Ns: ScaleGPM-NS 4-clique Lj 8e4, Tw 2e5, Fr 5e4; 6-clique Lj 2.1e6, Tw 4.1e6, Fr 7.7e7; Arya 4-clique Lj 3.3e8, Tw 2.6e8, Fr 5.1e9.\n[F7] Runtime sec (10% error): 4-clique ScaleGPM-NS Lj 0.003, Tw 0.068, Fr 0.090; Arya Lj 94.2, Tw 9656.9, Fr 2057.7; GraphZero Lj 2.1, Tw 4004.5, Fr 73.1; 6-clique ScaleGPM-NS Lj 0.059, Tw 0.707, Fr 1.132; Arya TO; GraphZero Lj 2502.5, Tw TO, Fr 160.4.\n[F8] Hybrid GS-selected cases (sec): 8-clique Lj NS 3.0/GS 0.7; 9-clique Lj NS 17.4/GS 2.1; 8-clique Fr NS 1663.6/GS 43.4; 9-clique Fr NS 8358.0/GS 134.9; 5-house Tw NS 944.6/GS 200.1; GS geomean 13x over NS; switch NS->GS on Fr k=9 gives 61x.\n[F9] Overall: ScaleGPM geomean 565x (up to 610169x) over Arya; cliques geomean 2747x (up to 610169x) over Arya and 4045x (up to 65525x) over GraphZero; non-clique patterns 599x over Arya, 27641x over GraphZero; motifs 125x over Arya, 10563x over GraphZero; huge graphs 130x over Arya, 7245x over GraphZero.\n[F10] Graphs: lj 4.8M V/43M E avgdeg 17.7 maxdeg 20,333; tw 42M/2.4B avg 57.7 max 2,997,487; fr 66M/3.6B avg 55.1 max 5,214; uk 106M/6.6B avg 62.4 max 975,419; gsh 988M/51B avg 52.0 max 58,860,305; cw 978M/75B avg 76.4 max 75,611,696.\n[F11] NS cost model: t_tot=c*W_avg*Ns; performance cone with two slopes (upper: no breakpoint triggers, lower: first breakpoint); GS cost model: preprocessing |E|*(w1+p*w2), exact search prod |Z_j|*o_j; set intersection estimate |V|*p1*p2^(n-1), p1=2|E|p/|V|^2, p2=T|V|/(2|E|^2 p^4); set difference |V|/(|E|p).\n[F12] Parallel: NS embarrassingly parallel across samples with barrier per window W (set to ~10% of profiler Ns); GS partitions non-overlapping subgraphs, parallel over vertices; strong scaling 1-48 cores.\n[F13] Theorem 1: P(|mu-C|/C < epsilon_hat)=1-delta as n->infinity; NS-prune unbiased (Lemma 2); eager-verify ~order of magnitude lower error for same samples."
+    }
+  ],
+  "llm_total_latency_seconds": 10.248738125,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.7215865,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3061632624919189663,
+  "ratio": 0.05,
+  "source_tokens": 146227,
+  "limit_tokens": 7311,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 7311,
+  "retained_tokens": 1633,
+  "budget_utilization": 0.2233620571741212,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "a6b8b83b676566628bbb42bf73bda786f5afe14e1e191c3f8fa913abf33a3363",
+  "memory_sha256": "73f72283c74fd22cc6568f865f6cd60d31f4ff991ab4c5ca902bba93188f12a1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 1633,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:07:00Z"
+}

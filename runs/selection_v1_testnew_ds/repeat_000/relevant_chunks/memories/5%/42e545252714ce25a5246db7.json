@@ -1,0 +1,219 @@
+{
+  "status": "ok",
+  "memory": "of the terms in each question are labelled as essential.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 19
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "ablation",
+      "account",
+      "align",
+      "and",
+      "architecture",
+      "claims",
+      "et",
+      "experimental",
+      "findings",
+      "how",
+      "including",
+      "model",
+      "narrative",
+      "of",
+      "results",
+      "rr",
+      "s",
+      "setup",
+      "source",
+      "tabulated",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      16,
+      17,
+      9,
+      13,
+      3,
+      14,
+      11,
+      15,
+      0,
+      2,
+      1,
+      10,
+      12,
+      4,
+      7,
+      8,
+      5,
+      6,
+      18
+    ],
+    "scores": [
+      {
+        "chunk_id": 16,
+        "score": 1.381697917469554,
+        "char_start": 17056,
+        "char_end": 18205
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.1396414457159516,
+        "char_start": 18205,
+        "char_end": 19400
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.7077366302507353,
+        "char_start": 9978,
+        "char_end": 10909
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.6615602413223939,
+        "char_start": 13869,
+        "char_end": 14772
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.6497809799555068,
+        "char_start": 3822,
+        "char_end": 5094
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.6124727977732044,
+        "char_start": 14772,
+        "char_end": 15913
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.5448170629317859,
+        "char_start": 11826,
+        "char_end": 12855
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.5127793047341062,
+        "char_start": 15913,
+        "char_end": 17056
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.40204412143877766,
+        "char_start": 0,
+        "char_end": 1082
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.4014791825451784,
+        "char_start": 2459,
+        "char_end": 3822
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.36246865640362397,
+        "char_start": 1082,
+        "char_end": 2459
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.30798593510093464,
+        "char_start": 10909,
+        "char_end": 11826
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.2666149936601265,
+        "char_start": 12855,
+        "char_end": 13869
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.1283579166019054,
+        "char_start": 5094,
+        "char_end": 6037
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.12458087129642546,
+        "char_start": 8084,
+        "char_end": 8837
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.10460749236712032,
+        "char_start": 8837,
+        "char_end": 9978
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.10151592087956388,
+        "char_start": 6037,
+        "char_end": 7169
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.06827836346613082,
+        "char_start": 7169,
+        "char_end": 8084
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.05023252784208526,
+        "char_start": 19400,
+        "char_end": 19456
+      }
+    ],
+    "selected_order": [
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 18,
+      "char_start": 19400,
+      "char_end": 19456,
+      "token_count": 11
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.09611862500000257,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 4865356364046999921,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 11,
+  "budget_utilization": 0.048034934497816595,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "620ffd8f207d7aa05e41ca39d2b6384008f8bbc23bbabae33a357bc09423f3d6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 11,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:42Z"
+}

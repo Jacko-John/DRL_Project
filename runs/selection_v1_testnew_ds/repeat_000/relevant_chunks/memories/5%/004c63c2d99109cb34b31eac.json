@@ -1,0 +1,279 @@
+{
+  "status": "ok",
+  "memory": "You will be provided with a partial code base and an issue statement explaining a problem to resolve.\n<issue>\nAutodoc extension's mock file throws TypeError for generic-typed classes.\n**Describe the bug**\r\nWhen building the docs for a generically-typed class, a TypeError is thrown as Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. See the attached log: [sphinx-err-325ndteh.log](https://github.com/sphinx-doc/sphinx/files/4842672/sphinx-err-325ndteh.log)\r\n\r\n\r\n**To Reproduce**\r\n```\r\n$ git https://github.com/perrygoy/screenpy.git\r\n$ cd screenpy/docs\r\n$ python -m venv env\r\n$ source env/bin/activate\r\n$ pip install sphinx pyhamcrest selenium typing_extensions\r\n$ make html\r\n```\r\nObserve the docs command fails with a TypeError.\r\n\r\n**Expected behavior**\r\nDocs can still be built when generics are involved.\r\n\r\n**Your project**\r\nhttps://github.com/perrygoy/screenpy.git\r\n\r\n**Environment info**\r\n- OS: Mac 10.15.5 (19F101)\r\n- Python version: 3.7.7\r\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 27
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "autodoc",
+      "build",
+      "by",
+      "claims",
+      "classes",
+      "dependency",
+      "documentation",
+      "environment",
+      "failure",
+      "for",
+      "generically",
+      "implementation",
+      "information",
+      "issue",
+      "mock",
+      "module",
+      "project",
+      "references",
+      "report",
+      "reported",
+      "retaining",
+      "sphinx",
+      "testing",
+      "the",
+      "typed",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      3,
+      4,
+      1,
+      11,
+      5,
+      2,
+      6,
+      24,
+      20,
+      10,
+      14,
+      16,
+      17,
+      12,
+      26,
+      15,
+      8,
+      13,
+      9,
+      23,
+      19,
+      7,
+      22,
+      25,
+      18
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 2.5602291007133005,
+        "char_start": 0,
+        "char_end": 979
+      },
+      {
+        "chunk_id": 3,
+        "score": 2.244381383188987,
+        "char_start": 2737,
+        "char_end": 3912
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.6539849569495217,
+        "char_start": 3912,
+        "char_end": 4880
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.4728348016297466,
+        "char_start": 979,
+        "char_end": 1818
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.4541943926595857,
+        "char_start": 10545,
+        "char_end": 11609
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.4326710020695044,
+        "char_start": 4880,
+        "char_end": 5834
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.2514185482067024,
+        "char_start": 1818,
+        "char_end": 2737
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.2419813479390283,
+        "char_start": 5834,
+        "char_end": 6667
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.8254125568086992,
+        "char_start": 24308,
+        "char_end": 25415
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.6694424995355067,
+        "char_start": 19984,
+        "char_end": 20991
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.6201296786812904,
+        "char_start": 9481,
+        "char_end": 10545
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.5697807884579488,
+        "char_start": 13721,
+        "char_end": 14744
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.4963026695942556,
+        "char_start": 15893,
+        "char_end": 17032
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.4664594468181153,
+        "char_start": 17032,
+        "char_end": 18113
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.4534791701157013,
+        "char_start": 11609,
+        "char_end": 12586
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.4409085172908717,
+        "char_start": 26049,
+        "char_end": 26660
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.4330804099712917,
+        "char_start": 14744,
+        "char_end": 15893
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.3431239851927037,
+        "char_start": 7620,
+        "char_end": 8566
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.296924814680299,
+        "char_start": 12586,
+        "char_end": 13721
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.2511278754299068,
+        "char_start": 8566,
+        "char_end": 9481
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.23577015155364212,
+        "char_start": 23174,
+        "char_end": 24308
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.1853404199966742,
+        "char_start": 19064,
+        "char_end": 19984
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.18507412941502777,
+        "char_start": 6667,
+        "char_end": 7620
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.08370237912839455,
+        "char_start": 22085,
+        "char_end": 23174
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.08146636480254454,
+        "char_start": 25415,
+        "char_end": 26049
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.07128306920222648,
+        "char_start": 18113,
+        "char_end": 19064
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.0,
+        "char_start": 20991,
+        "char_end": 22085
+      }
+    ],
+    "selected_order": [
+      0
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 979,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.1870757499999982,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 14091421999585586497,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 255,
+  "budget_utilization": 0.7566765578635015,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "45e64ad2b6fbf471791661ef071e6a889ac774b27886424e4c11f02e26a7894f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 255,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:57Z"
+}

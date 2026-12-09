@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a4eeba309d49efc8_q138",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "The first source (TÜLU 2) reports that SFT enables evaluation in a **0-shot setting** for the chat model (e.g., MMLU 0-shot EM), whereas the base model is evaluated with few-shot prompting. The second source (Mistral 7B) reports a reference **window size W = 4096** and a theoretical attention span of **~131K tokens** (with 32 layers, k×W = 32×4096 ≈ 131K).\n\nWith layer depth unchanged at 32 layers:\n- W = 2048 → 32 × 2048 = **65,536 tokens**\n- W = 8192 → 32 × 8192 = **262,144 tokens**\n\nSo under the first source's SFT (0-shot) evaluation setting, the theoretical attention span ranges from **65,536 to 262,144 tokens**.",
+  "finished_at": "2026-12-09T08:10:37Z"
+}

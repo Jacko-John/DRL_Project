@@ -1,0 +1,634 @@
+{
+  "status": "ok",
+  "memory": "\n\n[Document 4]\nHampton is an independent city in the Commonwealth of Virginia in the United States. As of the 2010 census, the population was 137,436. As one of the seven major cities that compose the Hampton Roads metropolitan area, it is on the southeastern end of the Virginia Peninsula.\n\n[Document 7]\nIndependent voter. Not to be confused with Independent politician, Independence Party, Independent Party, America's Independent Party, or American Independent Party. An independent voter, often called an unaffiliated voter in the United States, is a voter who does not align themselves with a political party.\n\n\n\n\n\n\n\n\n\n\n\n[Document 30]\nWhat states are commonwealths? In the United States Massachusetts, Kentucky, Pennsylvania, and Virginia are styled commonwealths, not states, although functionally there is no difference.our U.S. states call themselves commonwealth: Kentucky, Massachusetts, Pennsylvania, and Virginia.\n\n[Document 31]\n\n\n\n\n\n\n\n\n\n\n",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 49
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "llm_rerank_bm25_shortlist_partial_fit_v3",
+    "selection_version": "v3",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "llm",
+    "fallback_reason": null,
+    "goal_terms": [
+      "account",
+      "attributes",
+      "cases",
+      "categories",
+      "commonwealth",
+      "demographic",
+      "described",
+      "descriptor",
+      "designated",
+      "institutional",
+      "local",
+      "municipalities",
+      "reported",
+      "shared",
+      "source",
+      "states",
+      "through",
+      "voter"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 49,
+      "prompt_tokens": 4176,
+      "chunk_ids": [
+        6,
+        48,
+        41,
+        27,
+        30,
+        32,
+        34,
+        2,
+        29,
+        19,
+        24,
+        47,
+        35,
+        5,
+        45,
+        39,
+        37,
+        40,
+        1,
+        43,
+        44,
+        46,
+        3,
+        13,
+        11,
+        28,
+        18,
+        25,
+        17,
+        26,
+        33,
+        20,
+        21,
+        38,
+        12,
+        7,
+        31,
+        22,
+        16,
+        9,
+        15,
+        23,
+        42,
+        4,
+        0,
+        36,
+        10,
+        8,
+        14
+      ],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "miss",
+      "new_call_count": 1,
+      "ranking": {
+        "returned_count": 50,
+        "valid_count": 48,
+        "invalid_or_unknown_count": 2,
+        "duplicated_count": 0,
+        "missing_count": 1,
+        "repaired": true
+      }
+    },
+    "candidate_order": [
+      30,
+      3,
+      6,
+      1,
+      45,
+      39,
+      4,
+      11,
+      44,
+      16,
+      23,
+      25,
+      28,
+      35,
+      48,
+      5,
+      46,
+      47,
+      37,
+      40,
+      38,
+      31,
+      27,
+      29,
+      32,
+      34,
+      18,
+      19,
+      33,
+      17,
+      36,
+      43,
+      42,
+      7,
+      21,
+      22,
+      26,
+      20,
+      14,
+      15,
+      10,
+      9,
+      8,
+      13,
+      24,
+      12,
+      2,
+      41,
+      0
+    ],
+    "scores": [
+      {
+        "chunk_id": 6,
+        "score": 6.347688485118477,
+        "char_start": 2136,
+        "char_end": 2475
+      },
+      {
+        "chunk_id": 48,
+        "score": 5.202517378117071,
+        "char_start": 17510,
+        "char_end": 17968
+      },
+      {
+        "chunk_id": 41,
+        "score": 4.2097948547016255,
+        "char_start": 15073,
+        "char_end": 15436
+      },
+      {
+        "chunk_id": 27,
+        "score": 3.952829336230143,
+        "char_start": 9724,
+        "char_end": 10150
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.7911964457593209,
+        "char_start": 10831,
+        "char_end": 11148
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.7863000852463033,
+        "char_start": 11474,
+        "char_end": 11759
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.7836807480333953,
+        "char_start": 12270,
+        "char_end": 12621
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.7658228856925319,
+        "char_start": 807,
+        "char_end": 1152
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.7315787491662389,
+        "char_start": 10465,
+        "char_end": 10831
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.7239414171315106,
+        "char_start": 6649,
+        "char_end": 7091
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.7144346872278198,
+        "char_start": 8570,
+        "char_end": 8923
+      },
+      {
+        "chunk_id": 47,
+        "score": 0.698340777674946,
+        "char_start": 16986,
+        "char_end": 17510
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.6855867458603089,
+        "char_start": 12621,
+        "char_end": 13050
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.6813016113397294,
+        "char_start": 1795,
+        "char_end": 2136
+      },
+      {
+        "chunk_id": 45,
+        "score": 0.6786278392068759,
+        "char_start": 16366,
+        "char_end": 16677
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.6605038831184615,
+        "char_start": 14302,
+        "char_end": 14633
+      },
+      {
+        "chunk_id": 37,
+        "score": 0.6555611740963694,
+        "char_start": 13463,
+        "char_end": 13968
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.6226125494054944,
+        "char_start": 14633,
+        "char_end": 15073
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.6038969737706033,
+        "char_start": 347,
+        "char_end": 807
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.5857627976763722,
+        "char_start": 15762,
+        "char_end": 16067
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.5771405882713229,
+        "char_start": 16067,
+        "char_end": 16366
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.5743226500351689,
+        "char_start": 16677,
+        "char_end": 16986
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.5715320957430037,
+        "char_start": 1152,
+        "char_end": 1442
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.5687685281605486,
+        "char_start": 4598,
+        "char_end": 4889
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.5527325392260598,
+        "char_start": 3829,
+        "char_end": 4213
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.545048922727551,
+        "char_start": 10150,
+        "char_end": 10465
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.5400441009622348,
+        "char_start": 6261,
+        "char_end": 6649
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.5375759995214933,
+        "char_start": 8923,
+        "char_end": 9310
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.5255663229364387,
+        "char_start": 5814,
+        "char_end": 6261
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.5195831569492422,
+        "char_start": 9310,
+        "char_end": 9724
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.49050073824488916,
+        "char_start": 11759,
+        "char_end": 12270
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.4592908601705331,
+        "char_start": 7091,
+        "char_end": 7401
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.4592908601705331,
+        "char_start": 7401,
+        "char_end": 7746
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.4162407341029025,
+        "char_start": 13968,
+        "char_end": 14302
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.388614815781583,
+        "char_start": 4213,
+        "char_end": 4598
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.38377513534783164,
+        "char_start": 2475,
+        "char_end": 2913
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.3705893708921209,
+        "char_start": 11148,
+        "char_end": 11474
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.36884629351968146,
+        "char_start": 7746,
+        "char_end": 8211
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.3163729269030951,
+        "char_start": 5493,
+        "char_end": 5814
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.2802383398095089,
+        "char_start": 3242,
+        "char_end": 3516
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.27206850389650616,
+        "char_start": 5180,
+        "char_end": 5493
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.2707529527609256,
+        "char_start": 8211,
+        "char_end": 8570
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.2668815419520426,
+        "char_start": 15436,
+        "char_end": 15762
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.2606694909866326,
+        "char_start": 1442,
+        "char_end": 1795
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.25244312448276074,
+        "char_start": 0,
+        "char_end": 347
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.25244312448276074,
+        "char_start": 13050,
+        "char_end": 13463
+      },
+      {
+        "chunk_id": 8,
+        "score": 0,
+        "char_start": 2913,
+        "char_end": 3242
+      },
+      {
+        "chunk_id": 10,
+        "score": 0,
+        "char_start": 3516,
+        "char_end": 3829
+      },
+      {
+        "chunk_id": 14,
+        "score": 0,
+        "char_start": 4889,
+        "char_end": 5180
+      }
+    ],
+    "selected_order": [
+      3,
+      6,
+      13,
+      15,
+      16,
+      20,
+      30,
+      35,
+      38,
+      43,
+      44,
+      46
+    ],
+    "partial_fill_count": 10
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 1152,
+      "char_end": 1442,
+      "token_count": 64
+    },
+    {
+      "chunk_id": 6,
+      "char_start": 2136,
+      "char_end": 2462,
+      "token_count": 62,
+      "partial": true,
+      "retained_char_end": 2462,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 13,
+      "char_start": 4598,
+      "char_end": 4600,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 4600,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 5180,
+      "char_end": 5182,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 5182,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 5493,
+      "char_end": 5495,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 5495,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 20,
+      "char_start": 7091,
+      "char_end": 7093,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 7093,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 30,
+      "char_start": 10831,
+      "char_end": 11148,
+      "token_count": 66
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 12621,
+      "char_end": 12623,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 12623,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 38,
+      "char_start": 13968,
+      "char_end": 13970,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 13970,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 43,
+      "char_start": 15762,
+      "char_end": 15764,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 15764,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 44,
+      "char_start": 16067,
+      "char_end": 16069,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 16069,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 46,
+      "char_start": 16677,
+      "char_end": 16679,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 16679,
+      "partial_boundary": "sentence"
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [
+    {
+      "stage": "selection",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4d626da4-9211-90c9-b6e8-56ed539d3407",
+      "prompt_sha256": "58714dd2a01c4670934711c47701902e19d1d3fb7e26b4c31d7cb2e3bb98a914",
+      "latency_seconds": 1.5255269999999825,
+      "api_usage": {
+        "prompt_tokens": 4253,
+        "completion_tokens": 155,
+        "total_tokens": 4408
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 154,
+      "output_text": "{\"ranking\": [30, 3, 6, 1, 45, 39, 4, 11, 44, 16, 23, 25, 28, 35, 48, 5, 46, 47, 37, 40, 38, 31, 50, 27, 29, 32, 34, 18, 19, 33, 17, 36, 43, 42, 7, 21, 22, 26, 20, 14, 15, 10, 9, 8, 13, 24, 12, 2, 41, 49] }"
+    }
+  ],
+  "llm_calls_shared": false,
+  "llm_total_latency_seconds": 1.5255269999999825,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 1.577358916999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 11340908758242013026,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 191,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "6a4657682126ed313b23f67d1d3551e7b7917f4eb677f356d4396206d1177966",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "442462b5c8060e93b1ff5a96538cd753e0a8a82a72fa21af3620abb898b6c927",
+  "generated_tokens": 191,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:07:05Z"
+}

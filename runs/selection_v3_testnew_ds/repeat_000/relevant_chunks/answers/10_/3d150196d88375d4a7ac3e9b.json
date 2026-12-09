@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q183",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "status": "ok",
+  "answer": "Under the original POSIX implementation, `lock()` returned `ret == 0` where `fcntl.flock()` returns `None` on success and raises `OSError` on failure—so both lock attempts would have returned `False` (the first exclusive lock on fd1 and the non-blocking exclusive lock on fd2).\n\nPost-fix, in the manual two-descriptor scenario: the first exclusive lock returned `True`, the non-blocking exclusive lock on the already-locked file returned `False`, and `unlock` on the first descriptor returned `True`.\n\nThe automated attempt could not run because `pytest` isn't installed in the environment.",
+  "finished_at": "2026-12-09T07:15:42Z"
+}

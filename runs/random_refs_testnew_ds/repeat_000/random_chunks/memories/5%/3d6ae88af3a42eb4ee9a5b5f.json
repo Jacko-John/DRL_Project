@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "memory": "votes for either vice mayor or Councilman Anderson's motion, whichever one of the two you want to vote for. Great. Thank you very much for that report. Next item.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 17
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 8763194613139737147,
+    "candidate_order": [
+      15,
+      12,
+      4,
+      3,
+      14,
+      0,
+      10,
+      16,
+      1,
+      11,
+      8,
+      5,
+      2,
+      7,
+      6,
+      13,
+      9
+    ],
+    "selected_order": [
+      16
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 19717,
+      "char_end": 19879,
+      "token_count": 36
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.08979179100001033,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_299b835da532e0b2",
+  "goal_id": "MeetingBank_299b835da532e0b2_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 8763194613139737147,
+  "ratio": 0.05,
+  "source_tokens": 4114,
+  "limit_tokens": 205,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 205,
+  "retained_tokens": 36,
+  "budget_utilization": 0.17560975609756097,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "299b835da532e0b2c2a41c90433f393a5133667e31ad3b0bcc58402d11d2696a",
+  "memory_sha256": "bb6e6916d1d280ec0d4a8886afc6deaa65b8cfa89e33f168d4f61d0e7f7023f2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 36,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:29Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] POSIX lock/unlock fix: in django/core/files/locks.py fcntl branch, replace ret=fcntl.flock(...); return ret==0 in lock(f,flags) and unlock(f) with try: fcntl.flock(_fd(f), flags or fcntl.LOCK_UN); except OSError: return False; else: return True.\n\nApplicability conditions:\n[R1] POSIX lock/unlock fix: applies only to the else branch after successful import fcntl (LOCK_SH/LOCK_NB/LOCK_EX set); not the os.name=='nt' msvcrt branch or the ImportError/AttributeError dummy branch.\n\nExceptions:\n[R1] fcntl.flock returns None on success and raises OSError on failure -> old ret==0 always returned False; new code returns True on success, False on OSError.\n\nFacts and relationships:\n[F1] Bug report (user, Step 2): POSIX locks always return False; non-blocking locks.LOCK_NB needs valid return value.\n[F2] Original code (Step 4): lock ret=fcntl.flock(_fd(f), flags); return ret==0; unlock ret=fcntl.flock(_fd(f), fcntl.LOCK_UN); return ret==0.\n[F3] Edit (Step 5): try/except OSError/else form applied to both lock and unlock; diff index c46b00b905..f71965d82a.\n[F4] Test attempt (Step 6): python -m pytest tests/core_tests/test_files failed: No module named pytest.\n[F5] Manual check (Step 7): lock EX=True; lock NB on new file=True; unlock=True.\n[F6] Manual check (Step 8): f1 lock EX=True; f2 lock NB on same file=False; f1 unlock=True.\n[F7] Agent claim (Step 9): fix complete and verified; test suite not run due to missing pytest.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 393,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b45874fc-9b38-9fc0-a41e-974899cab1f5",
+      "prompt_sha256": "92c28dc5dd7fbe2ab71f22dcd8026a6b020fac8746507724cd08da94d2cda57a",
+      "latency_seconds": 3.152173333999997,
+      "api_usage": {
+        "prompt_tokens": 4942,
+        "completion_tokens": 429,
+        "total_tokens": 5371
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 393,
+      "output_text": "Rules:\n[R1] POSIX lock/unlock fix: in django/core/files/locks.py fcntl branch, replace ret=fcntl.flock(...); return ret==0 in lock(f,flags) and unlock(f) with try: fcntl.flock(_fd(f), flags or fcntl.LOCK_UN); except OSError: return False; else: return True.\n\nApplicability conditions:\n[R1] POSIX lock/unlock fix: applies only to the else branch after successful import fcntl (LOCK_SH/LOCK_NB/LOCK_EX set); not the os.name=='nt' msvcrt branch or the ImportError/AttributeError dummy branch.\n\nExceptions:\n[R1] fcntl.flock returns None on success and raises OSError on failure -> old ret==0 always returned False; new code returns True on success, False on OSError.\n\nFacts and relationships:\n[F1] Bug report (user, Step 2): POSIX locks always return False; non-blocking locks.LOCK_NB needs valid return value.\n[F2] Original code (Step 4): lock ret=fcntl.flock(_fd(f), flags); return ret==0; unlock ret=fcntl.flock(_fd(f), fcntl.LOCK_UN); return ret==0.\n[F3] Edit (Step 5): try/except OSError/else form applied to both lock and unlock; diff index c46b00b905..f71965d82a.\n[F4] Test attempt (Step 6): python -m pytest tests/core_tests/test_files failed: No module named pytest.\n[F5] Manual check (Step 7): lock EX=True; lock NB on new file=True; unlock=True.\n[F6] Manual check (Step 8): f1 lock EX=True; f2 lock NB on same file=False; f1 unlock=True.\n[F7] Agent claim (Step 9): fix complete and verified; test suite not run due to missing pytest."
+    }
+  ],
+  "llm_total_latency_seconds": 3.152173333999997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.613327666999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 10378729059458733404,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 393,
+  "budget_utilization": 0.9424460431654677,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "bdac1d349eac393e2680d06e4dc5b5673a2a190379808c57d92ce811d2367264",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 393,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:39Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a4eeba309d49efc8_q057",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "1. **Sliding-window attention pieces in the last-layer theoretical attention span:** The source states each token can attend to at most **W = 3** tokens from the previous layer, and after **k** attention layers information can move forward by up to **k × W** tokens. The reported last-layer theoretical attention span is **k × W = 3k** tokens (with W = 3). Splitting a very large prompt into pieces of size **W = 3**, the number of whole pieces contained in the span is **(3k) / 3 = k pieces**.\n\n2. **Pieces needed to cover one sample at the extended maximum length for the V2 training mixture:** The extended maximum length is **8,192 tokens**. Using the same piece size **W = 3**, the number of pieces needed is **8,192 / 3 = 2,730.67**, so **2,731 pieces** are needed to cover one sample (2,730 whole pieces plus a partial final piece).\n\n**Counts:** **k whole pieces** (last-layer span), and **2,731 pieces** (to cover an 8,192-token sample at piece size 3).",
+  "finished_at": "2026-12-09T06:16:18Z"
+}

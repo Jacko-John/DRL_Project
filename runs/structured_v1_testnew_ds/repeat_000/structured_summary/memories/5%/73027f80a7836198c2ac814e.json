@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Water Works round three: sewer-rate-funded water quality grants; executive portion (~$2M) goes through Grant Ranking Committee.\n- 23 recommended projects total $1.86M, leveraging $6.8M match; 11 new organizations, two Native American-led.\n- 80 proposals; 23 advanced. One wastewater-division project was replaced; $113K went to last two projects.\n- 21% in Seattle, ~45% multiple districts, ~30%+ outside Seattle.\n\nRules:\n- Committee reviews applications and considers geography; applicants report districts.\n\nApplicability conditions:\n- Biennial cycle awards all",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 161,
+  "post_rewrite_output_tokens": 158,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 158,
+      "kept_tokens": 132,
+      "removed_token_start": 132,
+      "removed_token_end": 158,
+      "removed_char_start": 589,
+      "removed_char_end": 717,
+      "removed_text": " 2017–2018 funding; two-step application.\n\nExceptions:\n- Management preferred outside entities, prompting committee reconvening."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-bbd34554-6334-9605-95d8-f4b1b83a42ec",
+      "prompt_sha256": "5a8857756d599ae399bcfefb8c3b664bcfca65677adcb7375b8612a612421c2a",
+      "latency_seconds": 3.406135667000001,
+      "api_usage": {
+        "prompt_tokens": 2905,
+        "completion_tokens": 162,
+        "total_tokens": 3067
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 161,
+      "output_text": "Facts and relationships:\n- Water Works round three: sewer-rate-funded water quality grants; executive portion (~$2M) goes through Grant Ranking Committee.\n- 23 recommended projects total $1.86M, leveraging $6.8M match; 11 new organizations, two Native American-led.\n- 80 proposals; 23 best advanced. One wastewater-division project was replaced; $113K went to last two projects.\n- 21% of projects in Seattle, ~45% multiple districts, ~30%+ outside Seattle.\n\nRules:\n- Committee reviews applications and considers geography; applicants report districts.\n\nApplicability conditions:\n- Biennial cycle awards all 2017–2018 funding; two-step application.\n\nExceptions:\n- Management preferred outside entities, prompting committee reconvening."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-36a99451-136f-9597-ba32-3740edc05198",
+      "prompt_sha256": "194823467d5464fa28e104e91e072659ca339a91ef5a8241fe9b8f425f1c35db",
+      "latency_seconds": 2.217009458000007,
+      "api_usage": {
+        "prompt_tokens": 3097,
+        "completion_tokens": 159,
+        "total_tokens": 3256
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 158,
+      "output_text": "Facts and relationships:\n- Water Works round three: sewer-rate-funded water quality grants; executive portion (~$2M) goes through Grant Ranking Committee.\n- 23 recommended projects total $1.86M, leveraging $6.8M match; 11 new organizations, two Native American-led.\n- 80 proposals; 23 advanced. One wastewater-division project was replaced; $113K went to last two projects.\n- 21% in Seattle, ~45% multiple districts, ~30%+ outside Seattle.\n\nRules:\n- Committee reviews applications and considers geography; applicants report districts.\n\nApplicability conditions:\n- Biennial cycle awards all 2017–2018 funding; two-step application.\n\nExceptions:\n- Management preferred outside entities, prompting committee reconvening."
+    }
+  ],
+  "llm_total_latency_seconds": 5.623145125000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.625679833999982,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14673355207317299656,
+  "ratio": 0.05,
+  "source_tokens": 2651,
+  "limit_tokens": 132,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 132,
+  "retained_tokens": 132,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "6c75365fe571218db1b36217faf15c7b940d797ed7679e8b8dff33c9bc0e484c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 161,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:49Z"
+}

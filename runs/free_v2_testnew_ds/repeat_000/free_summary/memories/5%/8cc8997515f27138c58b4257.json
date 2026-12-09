@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "`verify_needs_extensions` (sphinx/extension.py) returns early if `config.needs_extensions` is None; else iterates `(extname, reqversion)`. Missing extension: warning and continue. Raises `VersionRequirementError` if `extension.version == 'unknown version'` or `reqversion > extension.version`; message says project needs extension at least in version `reqversion` and cannot be built with loaded version. Bug: string comparison makes '0.6' > '0.10', wrongly rejecting sphinx-gallery 0.10.0 against minimum 0.6.0. `Extension.__init__` stores `metadata=kwargs`, pops `version` (default",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 233,
+  "post_rewrite_output_tokens": 186,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 186,
+      "kept_tokens": 142,
+      "removed_token_start": 142,
+      "removed_token_end": 186,
+      "removed_char_start": 583,
+      "removed_char_end": 764,
+      "removed_text": " 'unknown version'), `parallel_read_safe` (None), `parallel_write_safe` (True). `setup` connects `config-inited` at priority 800; returns version 'builtin', both parallel-safe True."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c25dcadd-cb76-9223-8210-5ab98b2786ee",
+      "prompt_sha256": "96f1979b112ef1fec69b714b4545d0f076b4ee788867d0bb99755deaffc4f4a0",
+      "latency_seconds": 3.001684958999988,
+      "api_usage": {
+        "prompt_tokens": 3365,
+        "completion_tokens": 245,
+        "total_tokens": 3610
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 233,
+      "output_text": "`verify_needs_extensions` (sphinx/extension.py) returns early if `config.needs_extensions` is None; otherwise it iterates `(extname, reqversion)` pairs. If the extension is absent from `app.extensions`, it logs a warning (\"required by needs_extensions settings, but it is not loaded\") and continues. It raises `VersionRequirementError` if `extension.version == 'unknown version'` or `reqversion > extension.version`; the message states the project needs the extension at least in version `reqversion` and cannot be built with the loaded version. Bug: comparison is string-like, so '0.6' > '0.10' although 0.6 < 0.10; sphinx-gallery 0.10.0 is wrongly rejected against minimum 0.6.0. `Extension.__init__` stores `metadata=kwargs`, pops `version` (default 'unknown version'), `parallel_read_safe` (default None), `parallel_write_safe` (default True). `setup` connects `config-inited` at priority 800 and returns version 'builtin', both parallel-safe True."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-25bd0d04-b347-9fea-a834-4a9618502977",
+      "prompt_sha256": "5987297d8e57e5a18a7b02a690b6ca7c1a90e93aea2bb47b3a2e86b4a2dacbaa",
+      "latency_seconds": 4.607043874999988,
+      "api_usage": {
+        "prompt_tokens": 3649,
+        "completion_tokens": 197,
+        "total_tokens": 3846
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 186,
+      "output_text": "`verify_needs_extensions` (sphinx/extension.py) returns early if `config.needs_extensions` is None; else iterates `(extname, reqversion)`. Missing extension: warning and continue. Raises `VersionRequirementError` if `extension.version == 'unknown version'` or `reqversion > extension.version`; message says project needs extension at least in version `reqversion` and cannot be built with loaded version. Bug: string comparison makes '0.6' > '0.10', wrongly rejecting sphinx-gallery 0.10.0 against minimum 0.6.0. `Extension.__init__` stores `metadata=kwargs`, pops `version` (default 'unknown version'), `parallel_read_safe` (None), `parallel_write_safe` (True). `setup` connects `config-inited` at priority 800; returns version 'builtin', both parallel-safe True."
+    }
+  ],
+  "llm_total_latency_seconds": 7.608728833999976,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.730784583000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 9143243103311643164,
+  "ratio": 0.05,
+  "source_tokens": 2843,
+  "limit_tokens": 142,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 142,
+  "retained_tokens": 142,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "bb450d37c9634f4d4a22a71ddd247665502eda9ac6ab4fb5862620219c24f2c0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 233,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:09Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "For each phase group, the completion status suffix is:\n\n- Applying: `\" OK\"` (plus elapsed time if verbosity > 1), or `\" FAKED\"`.\n- Unapplying: `\" OK\"` (plus elapsed time if verbosity > 1), or `\" FAKED\"`.\n- Rendering model states: `\" DONE\"` (plus elapsed time).\n\nStart calls: they write with `ending=\"\"` (no newline) and then call `flush()`.\n\nCompletion calls: they invoke the SUCCESS style wrapper (`style_func` SUCCESS) when writing the status suffix.",
+  "finished_at": "2026-12-09T08:46:03Z"
+}

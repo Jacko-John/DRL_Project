@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The issue is that `source-read` modifications to included files are discarded because the `Include` directive in `sphinx/directives/other.py` delegates to docutils' `BaseInclude`, which reads the file directly from disk rather than using Sphinx's already-read (and event-modified) source. The fix is to make Sphinx's `Include` directive read the included file through the environment's source cache (which has had `source-read` applied) and pass that content to the base directive via the `content` mechanism, while still handling path resolution and `note_included`.\n\nKey facts to preserve:\n- `Include` subclasses both `BaseInclude` and `SphinxDirective`.\n- `run()` special-cases docutils \"standard\" includes whose argument starts with `<` and ends with `>`: these skip path processing and call `super().run()` directly.\n- Otherwise it resolves the path with `self.env.relfn2path(self.arguments[0])`, replaces the argument with the absolute filename, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- The bug: `source-read` fires for the included docname and `source[0]` is correctly modified, but the modification never reaches output because the base include re-reads from disk.\n- Expected behavior: replacements applied via `source-read` to included files should appear in the final HTML.\n- `setup()` registers `include` to this `Include` class and returns `parallel_read_safe`/`parallel_write_safe` True.\n\nOther directives in the file (for context): `TocTree` (builds `addnodes.toctree` with entries/includefiles, handles glob, explicit titles, suffix removal, exclusion warnings, duplicates, `reversed`), `Author`, `SeeAlso`, `TabularColumns`, `Centered`, `Acks`, `HList` (distributes bullet list items across columns), and `Only` (nested-section promotion: resets `memo.title_styles`/`section_level`, parses with `match_titles=True`, computes depths and raises nested sections by appending to an ancestor, restoring memo in `finally`).\n\nThe patch should modify `Include.run()` to fetch the source text from the environment (e.g., via `self.env.doc2path`/source cache) and feed it as content to the base include, so event-modified content is used.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 498,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8fe62e09-b97f-9d09-96cb-4642c596bab6",
+      "prompt_sha256": "082419a4b17b76216b817e27d218f85f1d9497088b49111e61fdbfdb0705e8c6",
+      "latency_seconds": 5.531187415999966,
+      "api_usage": {
+        "prompt_tokens": 7146,
+        "completion_tokens": 508,
+        "total_tokens": 7654
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 498,
+      "output_text": "The issue is that `source-read` modifications to included files are discarded because the `Include` directive in `sphinx/directives/other.py` delegates to docutils' `BaseInclude`, which reads the file directly from disk rather than using Sphinx's already-read (and event-modified) source. The fix is to make Sphinx's `Include` directive read the included file through the environment's source cache (which has had `source-read` applied) and pass that content to the base directive via the `content` mechanism, while still handling path resolution and `note_included`.\n\nKey facts to preserve:\n- `Include` subclasses both `BaseInclude` and `SphinxDirective`.\n- `run()` special-cases docutils \"standard\" includes whose argument starts with `<` and ends with `>`: these skip path processing and call `super().run()` directly.\n- Otherwise it resolves the path with `self.env.relfn2path(self.arguments[0])`, replaces the argument with the absolute filename, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- The bug: `source-read` fires for the included docname and `source[0]` is correctly modified, but the modification never reaches output because the base include re-reads from disk.\n- Expected behavior: replacements applied via `source-read` to included files should appear in the final HTML.\n- `setup()` registers `include` to this `Include` class and returns `parallel_read_safe`/`parallel_write_safe` True.\n\nOther directives in the file (for context): `TocTree` (builds `addnodes.toctree` with entries/includefiles, handles glob, explicit titles, suffix removal, exclusion warnings, duplicates, `reversed`), `Author`, `SeeAlso`, `TabularColumns`, `Centered`, `Acks`, `HList` (distributes bullet list items across columns), and `Only` (nested-section promotion: resets `memo.title_styles`/`section_level`, parses with `match_titles=True`, computes depths and raises nested sections by appending to an ancestor, restoring memo in `finally`).\n\nThe patch should modify `Include.run()` to fetch the source text from the environment (e.g., via `self.env.doc2path`/source cache) and feed it as content to the base include, so event-modified content is used."
+    }
+  ],
+  "llm_total_latency_seconds": 5.531187415999966,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.533859625000048,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 17124251495335686895,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 498,
+  "budget_utilization": 0.7879746835443038,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "af8046424f6567ef04027cbd902f8556a9d97b112aadf2a752491eaf92f14715",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 498,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:37:43Z"
+}

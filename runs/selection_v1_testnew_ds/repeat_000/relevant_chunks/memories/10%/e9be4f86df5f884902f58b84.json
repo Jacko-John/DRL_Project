@@ -1,0 +1,205 @@
+{
+  "status": "ok",
+  "memory": "[Document 1]\n10 most extreme places on Earth. Numerous definitions can be applied to the term commonwealth. In its loosest form, the term means for the common or public good, and is often a state formed for the common good of the people.It can also apply to a group of nations that have a loose alliance for the good of all members of each nation. Several US states have commonwealth designation.0 most extreme places on Earth. Numerous definitions can be applied to the term commonwealth. In its loosest form, the term means for the common or public good, and is often a state formed for the common good of the people.\n\n[Document 2]\nenosis - the union of Greece and Cyprus (which is the goal of a group of Greek Cypriots) union - a political unit formed from previously independent people or organizations; the Soviet Union.\n\n[Document 3]\nPennsylvania Time. Current time now in Time Zone: America New York (USA Eastern Time) Pennsylvania (the Commonwealth of Pennsylvania) is one of four states of the United States of America that is called a commonwealth. Pennsylvania is called the Keystone State. The US postal abbreviation for Pennsylvania is PA.\n\n[Document 4]\nHampton is an independent city in commonwealth, territory, county, city, municipality, town, township or village.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 16
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "agreement",
+      "and",
+      "commonwealth",
+      "court",
+      "diverged",
+      "economic",
+      "evolved",
+      "how",
+      "in",
+      "independent",
+      "its",
+      "membership",
+      "of",
+      "over",
+      "participation",
+      "s",
+      "source",
+      "states",
+      "the",
+      "time",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      10,
+      3,
+      2,
+      4,
+      7,
+      12,
+      11,
+      8,
+      5,
+      9,
+      1,
+      14,
+      13,
+      6,
+      15
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 0.929363642412906,
+        "char_start": 0,
+        "char_end": 1201
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.8680444453832482,
+        "char_start": 11872,
+        "char_end": 13001
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.7160125033687917,
+        "char_start": 3510,
+        "char_end": 4670
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.6676927565120723,
+        "char_start": 2355,
+        "char_end": 3510
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.6671791111024444,
+        "char_start": 4670,
+        "char_end": 5796
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.5951207950063164,
+        "char_start": 8372,
+        "char_end": 9593
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.5912665308441691,
+        "char_start": 14253,
+        "char_end": 15489
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.5675686403904331,
+        "char_start": 13001,
+        "char_end": 14253
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.5621723932078786,
+        "char_start": 9593,
+        "char_end": 10655
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.5296912829532716,
+        "char_start": 5796,
+        "char_end": 7082
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.5111859071978485,
+        "char_start": 10655,
+        "char_end": 11872
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.5001983821289615,
+        "char_start": 1201,
+        "char_end": 2355
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.4690824539753194,
+        "char_start": 16642,
+        "char_end": 17889
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.39799464268896595,
+        "char_start": 15489,
+        "char_end": 16642
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.3524880130395104,
+        "char_start": 7082,
+        "char_end": 8372
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.030791106710338356,
+        "char_start": 17889,
+        "char_end": 17968
+      }
+    ],
+    "selected_order": [
+      0,
+      15
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1201,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 17889,
+      "char_end": 17968,
+      "token_count": 17
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.057706416000002037,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 252564533777373933,
+  "ratio": 0.1,
+  "source_tokens": 3830,
+  "limit_tokens": 383,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 383,
+  "retained_tokens": 272,
+  "budget_utilization": 0.7101827676240209,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "86e3fc763c27f33d70495184d1ac143c57628e3d6e9bcc9e5c9cdd093895f8cc",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 272,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:38Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "**Applying phase:** start writes `\"  Applying %s...\" % migration` with `ending=\"\"` and then calls `self.stdout.flush()`; completion writes SUCCESS `\" OK\"` (or `\" FAKED\"` if fake), plus elapsed time when `compute_time` (verbosity > 1).\n\n**Unapplying phase:** start writes `\"  Unapplying %s...\"` with `ending=\"\"` and then calls `self.stdout.flush()`; completion writes SUCCESS `\" OK\"` (or `\" FAKED\"` if fake), plus elapsed time when applicable.\n\n**Rendering model states phase:** start writes `\"  Rendering model states...\"` with `ending=\"\"` and flushes; completion writes SUCCESS `\" DONE\"`, plus elapsed time when applicable.\n\nIn all three completion calls, the SUCCESS style wrapper is invoked.",
+  "finished_at": "2026-12-09T07:46:13Z"
+}

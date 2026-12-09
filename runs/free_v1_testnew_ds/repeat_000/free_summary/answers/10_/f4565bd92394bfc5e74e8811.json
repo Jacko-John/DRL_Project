@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q122",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The three-part condition selecting GCV mode in `_RidgeGCV.fit` is: `gcv_mode` is `'auto'`/None → `'eigen'` if **sparse X**, **`n_features > n_samples`**, or **sample weights present**; otherwise `'svd'`.\n\nWith a one-dimensional array-valued `sample_weight`, the active part is **sample weights present**, so the auto branch selects **`'eigen'`** decomposition mode.\n\nThe exact boolean guard later in the fit method for entering the block that shapes/stores `cv_values_` is: **`if self.store_cv_values:`**.",
+  "finished_at": "2026-12-09T07:46:22Z"
+}

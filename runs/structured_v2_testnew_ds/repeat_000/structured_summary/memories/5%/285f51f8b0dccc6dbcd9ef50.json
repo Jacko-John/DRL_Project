@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Determinants of health: factors contributing to current health state; may be biological, socioeconomic, psychosocial, behavioral, or social; five population determinants recognized: genes/biology, individual behavior, social environment, physical environment, health services.\n\nApplicability conditions:\n[R1] Social determinants of health: circumstances of birth, growth, living, work, aging, and illness systems; shaped by economics, social policies, politics, and distribution of money, power, resources.\n\nExceptions:\n[R1] No single definition of social determinants of health -> commonalities recognized by governmental and non-governmental organizations.\n\nFacts and relationships:\n[F1] WHO definition=complete physical, mental, social well-being, not merely absence of disease/infirmity; unamended since 1948.\n[F2] Health triangle=physical, mental",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 222,
+  "post_rewrite_output_tokens": 217,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 217,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 217,
+      "removed_char_start": 863,
+      "removed_char_end": 1077,
+      "removed_text": ", social health.\n[F3] Wellness covers mental, emotional, physical, spiritual, social, relationship health.\n[F4] Chronic stress hypothesized as major influence on social determinants via direct and indirect effects."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-55ac5409-fc47-91ad-ac05-69db3f41b923",
+      "prompt_sha256": "b8a58f819a354efc463e36dc868bbf5a4158b7adbab4a72ed697e372064a48e4",
+      "latency_seconds": 2.7039657920000053,
+      "api_usage": {
+        "prompt_tokens": 4035,
+        "completion_tokens": 218,
+        "total_tokens": 4253
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 222,
+      "output_text": "Rules:\n[R1] Determinants of health: factors contributing to a person's current health state; may be biological, socioeconomic, psychosocial, behavioral, or social; scientists generally recognize five population determinants: genes/biology, individual behavior, social environment, physical environment, health services.\n\nApplicability conditions:\n[R1] Social determinants of health: circumstances of birth, growth, living, work, aging, and illness systems; shaped by economics, social policies, politics, and distribution of money, power, resources.\n\nExceptions:\n[R1] No single definition of social determinants of health -> commonalities recognized by governmental and non-governmental organizations.\n\nFacts and relationships:\n[F1] WHO definition=complete physical, mental, social well-being, not merely absence of disease/infirmity; unamended since 1948.\n[F2] Health triangle=physical, mental, social health.\n[F3] Wellness covers mental, emotional, physical, spiritual, social, relationship health.\n[F4] Chronic stress hypothesized as major influence on social determinants via direct and indirect effects."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7fd78c66-78c5-9468-8e42-2c59d12bd58d",
+      "prompt_sha256": "155f817d886373ab7b983897f039ced374d33bf6a6a6503d306d5f0648c33684",
+      "latency_seconds": 1.8100745830000022,
+      "api_usage": {
+        "prompt_tokens": 4283,
+        "completion_tokens": 213,
+        "total_tokens": 4496
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 217,
+      "output_text": "Rules:\n[R1] Determinants of health: factors contributing to current health state; may be biological, socioeconomic, psychosocial, behavioral, or social; five population determinants recognized: genes/biology, individual behavior, social environment, physical environment, health services.\n\nApplicability conditions:\n[R1] Social determinants of health: circumstances of birth, growth, living, work, aging, and illness systems; shaped by economics, social policies, politics, and distribution of money, power, resources.\n\nExceptions:\n[R1] No single definition of social determinants of health -> commonalities recognized by governmental and non-governmental organizations.\n\nFacts and relationships:\n[F1] WHO definition=complete physical, mental, social well-being, not merely absence of disease/infirmity; unamended since 1948.\n[F2] Health triangle=physical, mental, social health.\n[F3] Wellness covers mental, emotional, physical, spiritual, social, relationship health.\n[F4] Chronic stress hypothesized as major influence on social determinants via direct and indirect effects."
+    }
+  ],
+  "llm_total_latency_seconds": 4.5140403750000075,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.953358542000004,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2808343697430647327,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "a841c0f20d42abb46ea8b869383ab894cbafc4cb005a16f7032846111f750605",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 222,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:02Z"
+}

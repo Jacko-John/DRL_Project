@@ -1,0 +1,265 @@
+{
+  "status": "ok",
+  "memory": "= 0\n330         try:\n331             self.state.nested_parse(self.content, self.content_offset,\n332                                     node, match_titles=True)\n333             title_styles = memo.title_styles\n334             if (not surrounding_title_styles or\n335                     not title_styles or\n336                     title_styles[0] not in surrounding_title_styles or\n337                     not self.state.parent):\n338                 # No nested sections so no special handling needed.\n339                 return [node]\n340             # Calculate the depths of the current and nested sections.\n341             current_depth = 0\n342             parent = self.state.parent\n343             while parent:\n344                 current_depth += 1\n345                 parent = parent.parent\n346             current_depth -= 2\n347             title_style = title_styles[0]\n348             nested_depth = len(surrounding_title_styles)\n349             if title_style in surrounding_title_styles:\n350                 nested_depth = surrounding_title_styles.index(title_style)\n351             # Use these depths to determine where the nested sections should\n352             # be placed in the doctree.\n353             n_sects_to_raise = current_depth - nested_depth + 1\n354             parent = cast(nodes.Element, self.state.parent)\n355             for Author)\n385     directives.register_directive('moduleauthor', Author)\n386     directives.register_directive('codeauthor', Author)\n387     directives.register_directive('seealso', SeeAlso)\n388     directives.register_directive('tabularcolumns', TabularColumns)\n389     directives.register_directive('centered', Centered)\n390     directives.register_directive('acks', Acks)\n391     directives.register_directive('hlist', HList)\n392     directives.register_directive('only', Only)\n393     directives.register_directive('include', Include)\n394 \n395     # register the standard rst class directive under a different name\n396     # only for backwards compatibility now\n397     directives.register_directive('cssclass', Class)\n398     # new standard name when default-domain with \"class\" is in effect\n399     directives.register_directive('rst-class', Class)\n400 \n401     return {\n402         'version': 'builtin',\n403         'parallel_read_safe': True,\n404         'parallel_write_safe': True,\n405     }\n406 \n[end of sphinx/directives/other.py]\n</code>\n\nHere is an example of a patch file. It consists of changes to the code base. It specifies the file names, the ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "behavior",
+      "content",
+      "directive",
+      "directives",
+      "distribution",
+      "how",
+      "implementations",
+      "in",
+      "manage",
+      "nested",
+      "other",
+      "parsing",
+      "promotion",
+      "py",
+      "section",
+      "sphinx",
+      "state",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      22,
+      20,
+      8,
+      10,
+      6,
+      0,
+      3,
+      9,
+      2,
+      5,
+      17,
+      4,
+      1,
+      21,
+      19,
+      7,
+      18,
+      12,
+      23,
+      14,
+      16,
+      15,
+      11,
+      13,
+      24
+    ],
+    "scores": [
+      {
+        "chunk_id": 22,
+        "score": 2.349601133080658,
+        "char_start": 23307,
+        "char_end": 24466
+      },
+      {
+        "chunk_id": 20,
+        "score": 1.408275613223074,
+        "char_start": 20791,
+        "char_end": 22148
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.399899558652008,
+        "char_start": 7610,
+        "char_end": 8590
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.2929484234722326,
+        "char_start": 9609,
+        "char_end": 10593
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.1936633222351603,
+        "char_start": 5512,
+        "char_end": 6461
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.8763072363934763,
+        "char_start": 0,
+        "char_end": 859
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8353578868827402,
+        "char_start": 2777,
+        "char_end": 3627
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.8208967067459229,
+        "char_start": 8590,
+        "char_end": 9609
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.7423434771810731,
+        "char_start": 1851,
+        "char_end": 2777
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.7423434771810731,
+        "char_start": 4592,
+        "char_end": 5512
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.704414803427258,
+        "char_start": 17432,
+        "char_end": 18565
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.611067730776323,
+        "char_start": 3627,
+        "char_end": 4592
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.6053832562409843,
+        "char_start": 859,
+        "char_end": 1851
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.5928273262652489,
+        "char_start": 22148,
+        "char_end": 23307
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.5663789589019391,
+        "char_start": 19655,
+        "char_end": 20791
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.5586142115948862,
+        "char_start": 6461,
+        "char_end": 7610
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.5379540236047573,
+        "char_start": 18565,
+        "char_end": 19655
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.49012732879132026,
+        "char_start": 11601,
+        "char_end": 12877
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.43485119618746115,
+        "char_start": 24466,
+        "char_end": 25126
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.4219390071849269,
+        "char_start": 14188,
+        "char_end": 15280
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.3520619450980295,
+        "char_start": 16361,
+        "char_end": 17432
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.24317211730806296,
+        "char_start": 15280,
+        "char_end": 16361
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.10048078787078374,
+        "char_start": 10593,
+        "char_end": 11601
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.09179818696424456,
+        "char_start": 12877,
+        "char_end": 14188
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.04909581562095504,
+        "char_start": 25126,
+        "char_end": 25993
+      }
+    ],
+    "selected_order": [
+      20,
+      22
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 20,
+      "char_start": 20791,
+      "char_end": 22148,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 22,
+      "char_start": 23307,
+      "char_end": 24466,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.170444707999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 10196463409137657015,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 510,
+  "budget_utilization": 0.8069620253164557,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "71e69e921af221b5566700691a465bd07e00c494eb8ef844a8eb51fcbfb7bdb6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 510,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:57Z"
+}

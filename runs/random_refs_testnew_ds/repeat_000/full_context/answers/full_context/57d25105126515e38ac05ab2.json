@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_56e8aa266f9a3a76_q092",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "status": "ok",
+  "answer": "For settings `{\"NAME\": \"dbname\", \"USER\": \"some:user\", \"PASSWORD\": \"some:password\", \"HOST\": \"::1\", \"PORT\": \"444\"}` with parameters `[\"--help\"]`, the patched client returns:\n\n`([\"psql\", \"-U\", \"some:user\", \"-h\", \"::1\", \"-p\", \"444\", \"--help\", \"dbname\"], {\"PGPASSWORD\": \"some:password\"})`\n\nThis follows from the reordered code (`args.extend(parameters)` before appending `dbname`) and the test_column expectations for the option ordering.",
+  "finished_at": "2026-12-09T05:48:28Z"
+}

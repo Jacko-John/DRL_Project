@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The tox environments are py3.13–py3.9, pypy310, style, typing, and docs. The speedups support predicate excludes implementations in {\"PyPy\", \"Jython\", \"GraalVM\"}. The only tox environment whose interpreter implementation appears in that exclusion set is **pypy310** (PyPy). For pypy310, setup builds without the C extension, and at runtime the import logic falls back to the native implementation: `._native._escape_inner`.",
+  "finished_at": "2026-12-09T07:42:21Z"
+}

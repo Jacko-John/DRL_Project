@@ -1,0 +1,4464 @@
+{
+  "status": "ok",
+  "memory": "mining. It has been studied for decades, and is widely used in various areas, including network science, biological analysis, and graph databases. Given a graph $G$, DSD aims to find a subgraph $D$ of $G$ with the highest density (e.g., the number of edges over the number of vertices in $D$ ). Because DSD is difficult to solve, we propose a new solution paradigm in this paper. Our main observation is that the densest subgraph can be accurately found through a $k$-core (a kind of dense subgraph of $G$ ), with theoretical guarantees. Based on this intuition, we develop efficient exact and approximation solutions for DSD. Moreover, our solutions are able to find the densest subgraphs for a wide range of graph density definitions, including clique-based- and general pattern-based density. We have performed extensive experimental evaluation on both real and synthetic datasets. Our results show that our algorithms are up to four orders of magnitude faster than existing approaches.\n\n\n## PVLDB Reference Format:\n\nYixiang Fang, Kaiqiang Yu, Reynold Cheng, Laks V.S. Lakshmanan, Xuemin Lin. Efficient Algorithms for Densest Subgraph Discovery. PVLDB, $E)$ and a pattern $\\Psi\\left(V_{\\Psi}, E_{\\Psi}\\right)$, a subgraph $S\\left(V_{S}, E_{S}\\right) \\subseteq G$ is a pattern instance of $\\Psi$, if $S$ is isomorphic to $\\Psi$.\n\nDEFinition 9 (PATTERN-DEGREE). Given a graph $G(V, E)$ and a pattern $\\Psi$, the pattern-degree of a vertex $v$, or $\\operatorname{deg}_{G}(v, \\Psi)$, is the number of pattern instances of $\\Psi$ containing $v$.\n\nClearly, $G$ is subgraph isomorphic to $\\Psi$ iff it has a subgraph $S\\left(V_{S}, E_{S}\\right)$ that is isomorphic to $\\Psi$. Note that $S$ may not be a vertex-induced subgraph, although we note that our algorithms can be easily adapted for the vertex-induced case. Due to symmetry, for a single subgraph $S$ of $G$, there may be multiple mappings witnessing that $\\Psi$ is isomorphic to $S$, which are automorphisms, but in this case we do not distinguish between different automorphisms of $S$ and instead count instances based on the edge set.\n\nDefinition 10 (PAtTERn-density). Given a graph $G(V$, $E)$ and a pattern $\\Psi\\left(V_{\\Psi}, E_{\\Psi}\\right)$, the pattern-density of $G$ w.r.t. $\\Psi$ is $\\rho(G, \\Psi)=\\frac{\\mu(G, \\Psi)}{|V|}$, where $\\mu(G, \\Psi)$ is the number of pattern instances of $\\Psi$ in $G$.\n\nProblem 2 (PDS PRoblem). Given a graph $G(V, E)$ and a pattern $\\Psi\\left(V_{\\Psi}, E_{\\Psi}\\right)$, return the subgraph $D$ of $G(V, E)$, whose pattern-density $\\rho(D, \\Psi)$ is the highest.\n\nFor example, consider the graph in Figure 6 (a) and let $\\Psi$ be the diamond pattern (Figure 1 b)). Then, the subgraph of $\\{A, D, E, F\\}$ is the densest subgraph, which contains three pattern instances (Figure 6 (c)) and has the highest pattern-density.\n\n### 7.2 Algorithms for PDS Problem\n\nApproximation methods. To compute the approximate PDS's, we can directly adapt algorithm PeelApp by replacing the steps of computing clique instances (clique-degrees) by pattern instances (pattern-degrees). The correctness is guaranteed by Lemma 10 Similarly, IncApp and CoreApp can be adapted.\n\nLemmA 10. Given a graph $G$ and a pattern $\\Psi\\left(V_{\\Psi}, E_{\\Psi}\\right)$, the subgraph $S^{*}$ returned by PeelApp is a $\\frac{1}{\\left|V_{\\Psi}\\right|}$-approximation solution to the PDS problem w.r.t. pattern-density for pattern $\\Psi$.\n\nPRoOF SKETCH. We can prove the lemma by generalizing Lemma 8 and Theorem 1 for supporting an arbitrary pattern.\n\nExact methods. The algorithm Exact in Section 4.1 cannot be trivially extended for computing the exact PDS's since it relies on ( $h-1$ )-cliques. Nevertheless, we can adapt the exact CDS algorithm in [65], which follows the framework of Exact but introduces a different flow network construction method, for computing the exact PDS's by replacing the steps of computing clique instances (clique-degrees) by pattern instances (pattern-degrees). We denote this algorithm by PExact, and its pseudocodes are presented in the technical report [27]. Theorem 2 shows its correctness.\n\nTHEOREM 2. Given a graph $G$ and a pattern $\\Psi\\left(V_{\\Psi}, E_{\\Psi}\\right)$, the algorithm PExact correctly finds the PDS of $G$ w.r.t. patterndensity of $\\Psi$.\n\nPRoof. Please refer to the technical report [27].\n\nOur core-based techniques can be used for improving PExact. Specifically, we adopt the $k$-pattern-core in Section 5.4 and use the three optimization techniques in Section 6.1 In addition, we propose a new optimization strategy, which relies on the following key observation: for a general pattern $\\Psi$, different pattern instances may share the same set of vertices, but PExact creates a node for each of them when building the flow network. For example, consider the graph in Figure 6 a). If the pattern is a diamond, then the three pattern instances in Figure 6.c) share the same set of {max }}$-core contains $96.8 \\%$ of the vertices in the graph. This affects the pruning effectiveness of CoreApp, rendering a lower performance gain. All in all, our core-based algorithms favor real-world graphs.\n\n4 Densities of CDS's. We next show the clique-densities of CDS's for different $h$-cliques $(h \\geq 3)$. Specifically, for each dataset, we first use CoreExact to compute its exact CDS's for different cliques, then compute the $h$-clique-densities of its EDS, and finally report the $h$-clique-densities of its EDS and CDS's in Table 5 Due to the space limitation, we only show the results on four small datasets (where S-DBLP is a sub-graph of the DBLP dataset used in Section 8.2. . We remark that for Yeast dataset, the EDS does not contain any $4,5,6$-clique, so its $h$-clique-density is 0.0 $(h \\geq 4)$. As we can see, for S-DBLP and Netscience, their Chengxiang Zhai), who are linked to their former students or postdocs. For this PDS, over half of the researchers worked in Prof. Han's lab before. Similarly, for Yeast, different PDS's can capture different semantics [27.\n4 Densities of PDS's. In this experiment, we analyze the patterndensities of PDS's for different patterns. Again, for each dataset, we first compute its exact EDS and PDS's for all patterns, and then report the pattern-densities of its EDS and PDS's in Table 5 Due to the space limitation, we only show results of 2-star and diamond. As we can observe, for most of the datasets, the pattern-density values of PDS's are higher than those on the EDS.\n\n## 9. CONCLUSIONS\n\nThe densest subgraph discovery (DSD) problem is fundamental to many graph applications. In this paper, we develop new algorithms to discover edge- and $h$-clique-based densest subgraphs, which are well studied in the literature. Our main observation is that densest subgraphs can be derived efficiently from $k$-cores. We extend $k$-core to Figure 19. b) is an example $(3, \\Psi)$-core: each vertex participates in at least three 3 -star pattern instances.\n\nGiven an $x$-star pattern, we now discuss how to efficiently perform these two key steps for a vertex $v$ during the decomposition process. Assume that $v$ has $y$ neighbors, and let $v$ 's $i$-th $(1 \\leq i \\leq y)$ neighbor be $u$.\n1.1 Computing $v$ 's pattern-degree. There are two disjoint cases: (1) $v$ is the star-vertex and (2) $v$ is a tail-vertex. For case (1), the number of pattern instances is $\\binom{y}{x}$, since any $x$ neighbors of $v$ can form a $x$-star with $v$. For case (2), the number of pattern instances is $\\left.\\sum \\begin{array}{c}z_{i}-1 \\\\ x-1\\end{array}\\right)$, where $z_{i}$ is $u$ 's degree, since $v$ and any other $1 \\leq i are initially sorted on the basis of their degrees and stored in a min-heap. The top element is popped and assigned the lowest rank (set to the number of vertices currently in the graph). When a vertex is removed from the graph, the degrees of its neighbors are updated and the process repeats until no vertices remain in the graph. Each edge is directed from a lower-ranked vertex to a higher-ranked vertex. This ordering is attractive because it produces the lowest maximum-degree in the graph, allowing the counting phase to theoretically perform closer to its optimal bound. However, the algorithm's vertex removal and degree update step make it inherently sequential.\n\nWe find that using a degree-based ordering both requires less computation than a core ordering and can be parallelized. The degree ordering considers vertices' original degrees and does not require a sequential process of eliminating vertices one-byone. To directionalize the graph based on the degree ordering (Algorithm 3), we compare the degree of the two vertices connected by each edge. The edge is directed from the lowerdegree vertex to the higher-degree vertex. If the two degrees are equal, then the edge is directed from the vertex with the lower vertex identifier to that with the higher vertex identifier. While each edge can theoretically be considered in parallel, we find by increasing the number of threads (and cores) from 1 to 48 . All other comparisons are performed using all available threads (96). We perform at least 2 trials and record the mean for each data point.\n\n## A. Ordering Comparison\n\nAs seen in Table II, a degree-based ordering may not always produce the lowest maximum-degree value. However, its lightweight computation and parallelizability generally lead to overall lower total execution times for clique counting. In Table II, we also break down the ordering and counting times for counting triangles $(\\mathrm{k}=3)$ in each graph and see how each ordering impacts the total execution time. Both orderings are applied on our optimized code running on 96 threads and the fastest total time is denoted in bold.\n\nThe ordering time and total execution time are greatly improved with the parallel degree-based ordering. Additionally, we observe that the counting time for the degree-based ordering is also less in most cases. To understand this, we make a simple model for algorithmic work and animate it with data from our executions. For triangles, the total work is given by the sum of the product of each vertex's degree with the sum of each of it's neighbor's degrees as the algorithm traverses those edges [13] X. Chen, R. Dathathri, G. Gill, and K. Pingali, \"Pangolin: An efficient and flexible graph mining system on cpu and gpu,\" Proceedings of the VLDB Endowment, vol. 13, no. 8, pp. 1190-1205, 2020.\n\n[14] K. Jamshidi, R. Mahadasa, and K. Vora, \"Peregrine: a pattern-aware graph mining system,\" in Proceedings of the Fifteenth European Conference on Computer Systems, 2020, pp. 1-16.\n\n[15] C. H. Teixeira, A. J. Fonseca, M. Serafini, G. Siganos, M. J. Zaki, and A. Aboulnaga, \"Arabesque: a system for distributed graph mining,\" in Proceedings of the 25th Symposium on Operating Systems Principles, 2015, pp. 425-440.\n\n[16] V. Dias, C. H. Teixeira, D. Guedes, W. Meira, and S. Parthasarathy, \"Fractal: A general-purpose graph ![](https://cdn.mathpix.com/cropped/2024_06_04_a6c7c1bdf190dc69e7f5g-05.jpg?height=211&width=502&top_left_y=759&top_left_x=1386)\n\n(d) Edge-centric parallelization of pivoting approach in Figure 1(e)\nFigure 4: Parallelization schemes\n\nThe advantage of the vertex-centric scheme over the edge-centric scheme is that it extracts an induced sub-graph for each vertex's tree as opposed to each edge's subtree. Hence, the vertex-centric scheme amortizes the cost of extracting the induced sub-graph over the traversal of a larger tree. The advantage of the edge-centric scheme over the vertex-centric scheme is that it extracts more induced sub-graphs that are smaller in size. Hence, the edge-centric scheme exposes finer-grain parallelism which makes it more robust against load imbalance. It also results in shorter adjacency lists. We compare the performance of the vertex-centric and edge-centric schemes in Section 4.3.\n\nParallelization of work within each thread block differs between the graph orientation approach and the pivoting approach. In the graph orientation approach, we partition the blocks into groups of threads and each group independently traverses one Section 3.6.\n\n### 3.4 Binary Encoding of Induced Sub-graphs\n\nRecall from Section 2.4 that the first step a thread block performs before traversing its tree or subtree is to extract an induced subgraph. In the vertex-centric scheme, the induced sub-graph consists of the vertex's neighbors, whereas in the edge-centric scheme, the induced sub-graph consists of the common neighbors of the edge's endpoints. We use a directed induced sub-graph for the graph orientation approach, and an undirected induced sub-graph for the pivoting approach. The block's induced sub-graph is used by all threads in the block to perform the adjacency list intersection operations throughout the tree traversal.\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_a6c7c1bdf190dc69e7f5g-06.jpg?height=230&width=336&top_left_y=286&top_left_x=1138)\n\n(a) Example graph\n\nparallelization schemes and apply various optimizations such as binary encoding and sub-warp partitioning to reduce memory consumption and efficiently utilize parallel execution resources. To the best of our knowledge, our work is the first GPU solution specialized for $k$-clique counting.\n\nOur evaluation shows that our best GPU implementation substantially outperforms the best state-of-the-art parallel CPU implementation. Our efficient memory management strategies enable us to process very large graphs with billions of edges for arbitrary values of $k$. We also analyze the trade-offs between parallelization schemes, and show that the binary encoding and sub-warp partitioning optimizations yield significant performance gains.\n\n## ACKNOWLEDGMENTS\n\nThe authors would also like to thank the anonymous reviewers for their constructive feedback during the review process. This work was supported in part by the IBM-Illinois Center for Cognitive Computing Systems Research (C3SR).\n\n## REFERENCES\n\n[1] Nesreen K Ahmed, Jennifer Neville, Ryan A Rossi, Nick G Duffield, and Theodore L Willke. 2017. Graphlet decomposition: Framework, algorithms, and applications. Knowledge and Information Systems 50, 3 (2017), 689-722.\n\n[2] Mohammad Al Hasan and Vachik S Dave. 2018. different vertices or edges, respectively. In some parts of the literature, they also imply that a parallel worker is restricted to accessing only its vertex's incident edges or its edge's endpoints respectively. In our usage of the terms, we do not assume this restriction.\n\n\n\nEfficient and Scalable Graph Pattern Mining on GPUs\n# Efficient and Scalable Graph Pattern Mining on GPUs \n\nXuhao Chen<br>MIT CSAIL\n\nArvind<br>MIT CSAIL\n\n\n#### Abstract\n\nGraph Pattern Mining (GPM) extracts higher-order information in a large graph by searching for small patterns of interest. GPM applications are computationally expensive, and thus attractive for GPU acceleration. Unfortunately, due to the complexity of GPM algorithms and parallel hardware, hand optimizing GPM applications suffers programming complexity, while existing GPM frameworks sacrifice efficiency for programmability. Moreover, little work has been done on GPU to scale GPM computation to large problem sizes.\n\nWe describe $\\mathrm{G}^{2}$ Miner, the first GPM framework that runs efficiently on multiple GPUs. $\\mathrm{G}^{2}$ Miner uses patternaware, input-aware and architecture-aware search strategies to achieve high efficiency on GPUs. To simplify programming, it provides a code generator that automatically generates pattern-aware CUDA code. block in many domains, e.g., protein function prediction $[6,29,83]$, network alignment $[62,76]$, spam detection $[9,34,37]$, chemoinformatics $[31,57,84]$, sociometric studies [36,48], image segmentation [119]. Graph machine learning tasks can also benefit from GPM, including anomaly\nData Graph $G$\n![](https://cdn.mathpix.com/cropped/2024_06_04_b45f03c206dd823b04bag-01.jpg?height=176&width=298&top_left_y=870&top_left_x=1206)\n\nMatched subgraphs\n\nFigure 1: Graph Pattern Mining example. The pattern $\\mathcal{P}$ is a triangle, and 3 triangles are found in the data graph $\\mathcal{G}$.\n\ndetection $[4,78]$, entity resolution [12], community detection [90], role discovery [88] and relational classification [61].\n\nGPM is extremely compute intensive, since it searches a space that is exponential in the pattern size. For example, Peregrine [53], a state-of-the-art GPM system on CPU, takes 9 hours to mine the 4 -cycle pattern (see Fig. 3) in the Friendster graph on a 56-core CPU machine. GPUs provide much higher compute throughput and memory bandwidth than CPUs, and thus are attractive for GPM acceleration.\n\nHowever, implementing GPM on GPU efficiently is challenging. This is because it requires sophisticated optimizations by leveraging information in the GPU hardware architecture, the pattern(s) of interest, and the input data graph.\n\n- Architecture Awareness: A GPU usually has smaller memory capacity than a CPU and requires more fine-grain data parallelism to be fully utilized. More threads, however, require more memory to accommodate intermediate data! The search order, BFS or DFS, offers a similar tradeoff between memory and parallelism and therefore, GPM on GPU requires careful orchestration of parallelism and memory usage to maximize efficiency. GPUs are also much more sensitive to thread divergence and workload imbalance [18] than CPUs. This necessitates a more sophisticated task-tohardware mapping for GPU than that for CPU.\n- Pattern Awareness: State-of-the-art GPM systems on CPU use pattern aware search plans that prune the search space using pattern information. This has been shown to be ordersof-magnitude faster than the pattern-oblivious search [53]. This pattern-aware The pattern analyzer does analysis on the pattern and generates a pattern-specific search plan, based on which, the code generator ( $\\$ 5$ ) automatically generates pattern-specific CUDA kernels for GPUs. The kernels contain invocations to the device functions defined in the GPU primitive library (§6) which includes efficiently implemented set operations. The generated kernels, the GPU primitive library, and the runtime are compiled together by the NVCC compiler to generate the executable that runs on multi-GPU.\n\nAt runtime, the graph loader reads in the data graph, extracts input information (e,g., maximum degree and label distribution) and performs pattern-specific preprocessing on the data graph. The pattern, input and architecture information is fed to the runtime (§7) which heuristically handles GPU memory allocation, data transfer, and multi-GPU scheduling. This paper makes the following contributions:\n\n- $\\mathrm{G}^{2}$ Miner is the first pattern-aware, input data-graph-aware and architecture-aware framework for GPM, and it is the first GPM system that automates CUDA code generation for arbitrary patterns to simplify programming.\n\ni.e., $v_{3} \\in \\mathcal{N}$ $\\left(v_{1}\\right) \\cap \\mathcal{N}\\left(v_{2}\\right)$. The same constraint should also be applied to $v_{4}$. For a given pattern $\\mathcal{P}$, there exist multiple valid matching orders. To choose the best performing matching order, prior works $[7,21,22,53,59,73,74,93]$ have proposed various cost models to predict the performance of matching orders, and choose the one with the highest expected performance.\n\nSymmetry order is a partial order enforced among data vertices for symmetry breaking, which removes redundant subgraph enumerations (a.k.a automorphism [26]), and thus guar-\n\n```\nAlgorithm 2 Pseudo code for finding Pattern $\\mathcal{P}$ in BFS order\n    for each level $i \\in[1, \\mathcal{P}$.size $]$ do $\\triangleright$ level $i$ from 1 to the pattern size\n        for each subgraph $s g \\in S L_{i}$ in parallel do $\\quad \\triangle S L_{i}$ : subgraph list\n            for each vertex benefit of work efficiency of using DFS.\n\n## $4 G^{2}$ Miner System Overview and Interface\n\nWe propose $\\mathrm{G}^{2}$ Miner (Fig. 2) to address the challenges in $\\S 3$. It hides away GPU programming complexity, and takes into\n\nListing 1: $k$-Clique Listing ( $k$-CL) user code in $\\mathrm{G}^{2}$ Miner\n\n```\nGraph G = loadDataGraph(\"graph.csr\");\nPattern p= generateClique (}*)\\mathrm{ ;\nlist(G, p); // count(G, p) for counting\n```\n\nListing 2: Subgraph Listing (SL) user code in $\\mathrm{G}^{2}$ Miner\n\nPattern p(\"pattern.el\", EdgeInduced);\n\nlist $(G, p)$;\n\naccount the properties of the pattern, input data graph and hardware architecture to achieve high efficiency on GPU. We first describe how to program in $\\mathrm{G}^{2}$ Miner in $\\S 4.1$, and then introduce the system interface for extracting information out of the input, pattern and architecture (\\$4.2). Lastly we give an overview of the optimizations in $\\S $k$-FSM) user code in $\\mathrm{G}^{2}$ Miner\n\n```\nVoid updateSupport(Subgraph s) {\n    map(s.getPattern(), s.getDomain());\n}\nbool patternFilter(Pattern p) {\n    return p.getDomainSupport() >= threshold;\n}\nSet<Pattern> patterns = generateAll }(k\n    EdgeInduced, patternFilter);\nlist(G, patterns, PATTERN_ONLY);\n```\n\n\n### 4.2 System Interface\n\nThe pattern specified by user API is fed to a pattern analyzer to extract useful pattern information. Meanwhile, the GPU hardware information is taken by $\\mathrm{G}^{2}$ Miner to enable optimizations in the runtime, code generator and GPU primitives. At runtime, the data graph is loaded by a graph loader which collects input information and also performs preprocessing.\n\nPattern Analyzer. The pattern analyzer generates: (1) a search plan with a matching order and a symmetry order, which is used by the code generator; (2) reuse opportunities using buffers (e.g., $W$ in Algorithm 1), used by the code generator and the runtime; (3) other important properties of the pattern, e.g., whether the pattern is a clique or hub-pattern ( $\\$ $\\mathrm{G}^{2}$ Miner based on detecting the conditions, except for $\\mathrm{M}$ and $\\mathrm{N}$ (the last two rows). $\\mathrm{M}$ and $\\mathrm{N}$ are particularly used for implicit-pattern problems like FSM, for which the system cannot infer the conditions automatically. Thus, $\\mathrm{M}$ and $\\mathrm{N}$ are user-activated by specifying a flag.\n\nNext, we describe these optimizations in detail, in the three major components of $\\mathrm{G}^{2}$ Miner: the code generator ( $\\S 5$ ), the device function library (\\$6) and the runtime scheduler (§7).\n\n## 5 Pattern-specific GPU Code Generation\n\n$\\mathrm{G}^{2}$ Miner includes a pattern-aware code generator that automatically generate CUDA code specific to the pattern. Prior work $[73,74]$ has explored how to generate pattern-specific CPU code based on the matching order and symmetry order, but code generation is more challenging for GPU.\n\nGenerating pattern-specific CPU code is relatively straightforward. For example, to generate Algorithm 1 for diamond, the matching order in Fig. 5 (a) is used to generate the 4 nested for loops, and the symmetry order is then (Line 5). Note that this pruning opportunity is pattern specific and is not always available. For example, there is no such opportunity for 4-cycle. Our pattern analyzer detects the opportunities by using automatic pattern decomposition [21,82], and based on the detection, our code generator can accordingly generate the CUDA kernel.\n\n(2) Local Graph Search (LGS). This is a pruning scheme used for hub-patterns. A hub-pattern contains at least one hu.b vertex that is connected to all other vertices. For example, any vertex in a clique is a hub vertex. The key idea of LGS is, instead of searching a massive data graph $\\mathcal{G}$, we can construct a small local graph for each vertex in $\\mathcal{G}$ and search in the local graphs. For a hub pattern with a hub vertex $u_{1}$, we match the first data vertex $v_{1}$ to $u_{1}$, and the entire sub-tree rooted by $v_{1}$ is confined within $v_{1}$ 's 1-hop neighborhood. Fig. 7 shows an example of constructing a local graph. Search in the local graph is faster because the vertex degrees in the local graph are smaller than those in the global A Two-Level Framework for Efficient Graph Pattern Mining. In Proceedings of the 35th ACM International Conference on Supercomputing, ICS '21, 2021.\n\n[26] Xuhao Chen, Roshan Dathathri, Gurbinder Gill, and Keshav Pingali. Pangolin: An efficient and flexible graph mining system on cpu and gpu. Proc. VLDB Endow., 13(8), August 2020.\n\n[27] Xuhao Chen, Tianhao Huang, Shuotao Xu, Thomas Bourgeat, Chanwoo Chung, and Arvind. Flexminer: A pattern-aware accelerator for graph pattern mining. In Proceedings of the International Symposium on Computer Architecture, 2021.\n\n[28] X. Cheng, C. Dale, and J. Liu. Dataset for statistics and social network of youtube videos. http://netsg.cs.sfu.ca/youtubedata/.\n\n[29] Young-Rae Cho and Aidong Zhang. Predicting protein function by frequent functional association pattern mining in protein interaction networks. IEEE Transactions on information technology in biomedicine, 14(1):3036, 2009 .\n\n[30] Maximilien Danisch, Oana OSDI' 22 paper: Efficient and Scalable Graph Pattern Mining on GPUs.\n\n\\section*{Scope}\n\nThe artifact can be used for evaluating and reproducing the main results of the paper, including Table 4, Table 5, Table 6, Table 7, Table 8 and Fig. 9, Fig. 10, Fig. 11, Fig. 12 in $\\$ 8$.\n\n\n\nAccurate and Fast Approximate Graph Pattern Mining at Scale\n# Accurate and Fast Approximate Graph Pattern Mining at Scale \n\nAnna Arpaci-Dusseau, Zixiang Zhou, Xuhao Chen<br>Massachusetts Institute of Technology<br>Cambridge, MA, USA<br>\\{annaad,zpeter,cxh\\}@mit.edu\n\n\n#### Abstract\n\nApproximate graph pattern mining (A-GPM) is an important data analysis tool for numerous graph-based applications. There exist sampling-based A-GPM systems to provide automation and generalization over a wide variety of use cases. Despite improved usability, there are two major obstacles that prevent existing A-GPM systems being adopted in practice. First, the termination mechanism that decides when to terminate sampling lacks theoretical backup on confidence, and performs significantly unstable and thus slow in practice. Second, they particularly suffer poor performance when dealing with the \"needle-in-the-hay\" cases, because a huge number of samples are required to converge, given the extremely low hit rate of their lazy-pruning strategy and fixed sampling schemes.\n\nWe build ScaleGPM, an accurate and fast A-GPM system that removes the two obstacles. First, we propose a novel on-the-fly convergence detection mechanism to achieve stable termination and provide theoretical guarantee on the confidence, with negligible online overhead. Second, we propose two techniques to deal with the \"needle-in-the-hay\" problem, eager-verify and hybrid sampling. Our eager-verify method drastically improves sampling hit rate by pruning unpromising candidates as early as possible. Hybrid sampling further improves performance by automatically choosing the better scheme between fine-grained and coarse-grained sampling schemes. Experiments show that our online convergence detection mechanism can precisely detect convergence, and results in stable and rapid termination with theoretically guaranteed confidence. We also show the effectiveness of eager-verify in improving the hit rate, and the scheme-selection mechanism in correctly choosing the better scheme for various cases. Overall, ScaleGPM achieves an geomean average of $565 \\times$ (up to $610169 \\times$ ) speedup over the Machinery.\n\nACM ISBN $978-x-x x x x-x x x x-x / Y Y / M M . . . \\$ 15.00$\n\nhttps://doi.org/10.1145/nnnnnnn.nnnnnnn\n\n## 1 INTRODUCTION\n\nGraph Pattern Mining (GPM) [24, 27, 32, 40, 53, 59, 63, 64], which searches for instances of small patterns (e.g., triangles) in a data graph, is a key building block in graph-based data mining. Despite its wide adoption in real-world applications, GPM is hard to scale to large problem size as it is computationally quite expensive [63]. Fortunately, many real-world use cases do not require exact GPM solutions. For instance, to characterize network structures in biochemistry, ecology and engineering [42], we need only to estimate the pattern (a.k.a motif) frequency distribution, instead of exactly counting motifs. Therefore we only need Approximate GPM (AGPM), which trades accuracy for speed, as long as some error bound is met in a given application context.\n\nThere have been A-GPM systems, e.g., ASAP [31] and Arya [70], that are built to simplify programming and improve usability. The system responsibility is two fold. First, they provide generalized sampling techniques for arbitrary patterns and programming APIs to support a wide variety of use cases. Second, they provide automated mechanisms to determine key sampling parameters, e.g., how many samples required to draw for a given error bound.\n\nHowever, existing A-GPM systems have two major limitations that prevent them from being adopted in practice. First, the automated termination mechanism to determine when it is confident enough to terminate sampling, does not have strong theoretical backup on confidence, and thus is significantly unstable and slow in practice (see $\\S 3.1$ for detail). In existing systems, sampling is terminated when the predicted number of samples $N_{s}$ have been drawn. They predict $N_{s}$ based on an offline error-latency profiling (ELP) procedure before launching the sampling. However, the ELP prediction of $N_{s}$ is dependent on the true count, which is supposed to be estimated on the $N_{S}$ samples, creating a circular dependency. Therefore, the ELP cannot theoretically guarantee confidence in bounding the error. Also, the ELP returns unstable predictions, i.e., huge variances or even failures in predicting $N_{s}$, which leads to poor performance.\n\nThe second limitation is the poor performance when dealing with the extremely sparse, a.k.a, needle-in-the-hay cases, where only a small number of matches of the pattern exist in a big graph (see Fig. 2). In this case, neighbor sampling (NS), the sampling scheme used in ASAP and Arya, fails to hit a match in most of the samples, leading to a very low sampling hit rate, e.g., $0.0000017 \\%$. This results in slow convergence as a huge number of samples are required to meet the error bound. In some extreme cases, we observe that Arya can be even slower than exact GPM solutions.\n\nTo address the unstable termination problem, we propose a novel on-the-fly convergence detection method for NS. Instead of offline predicting the termination condition before execution, our online method dynamically collects statistics and predicts errors during the sampling execution, until convergence. The convergence is\ndetected when the predicted error is below the user specified error bound. We prove formally in Theorem 1 that the probability of the true error being smaller than our predicted error is $1-\\delta$, for a given confidence $1-\\delta$. This provides us theoretical guarantee in confidence, which prior systems lack. Meanwhile, our detected termination points are stable across different runs while the ELP method in prior systems is highly unstable. Therefore, our online method can significantly accelerate the execution, because it needs much fewer samples than prior systems, while causing negligible online overhead as statistics can be trivially collected.\n\nAs for the low hit rate problem in NS, we find that the root cause is the delayed check on pattern closure in prior systems, which we call lazy-verify. We then introduce eager-verify that applying pruning at its earliest possible point to avoid unpromising candidates and thus improve hit rates. We prove theoretically that eager-verify is unbiased, and show that it drastically improves the sampling hit rate, which in turn significantly accelerate convergence. Furthermore, for extremely sparse cases where the fine-grained NS sampling scheme can not handle, we propose a hybrid sampling method by adaptively selecting the better sampling scheme, between NS and a coarse-grained scheme, graph sparsification (GS), for various graphs and patterns. For scheme selection, we build a cost model for each sampling scheme to estimate the execution time. With our models, hybrid sampling manages to always select the cheaper one from NS and GS for a wide variety of test cases.\n\nWe then build ScALEGPM, an accurate and fast A-GPM system that incorporates our proposed mechanisms: online convergence detection, eager-verify and hybrid sampling. ScaleGPM efficiently leverages parallel hardware and provides flexible modes to meet various accuracy requirements with confidence. Our experiments on a multicore CPU show that, with orders-of-magnitude reduction in required samples and improvement in hit rates, ScaleGPM achieves an average of $565 \\times$ (up to $610169 \\times$ ) speedup over the state-of-the-art A-GPM system, Arya. The hybrid method further improves performance by $61 \\times$ on extremely hard (i.e. sparse) cases Particularly, ScaleGPM handles billion-scale graphs in seconds where previous frameworks either run out of memory or fail to complete in hours. This paper makes the following contributions:\n\n- We conduct analysis and empirical study on sampling schemes, and identify the two major limitations and their root causes in existing A-GPM systems.\n- We propose a novel on-the-fly convergence detection method for the NS sampling scheme, which is the first to provide theoretical guarantee on confidence.\n- We introduce the eager-verify mechanism to improve hit rate of the NS scheme and thus achieve faster convergence speed.\n- We propose hybrid sampling to further improve performance, by adaptively selecting a better scheme based on cost models.\n- We build ScaleGPM that incorporates the above novel mechanisms, and evaluation shows that it significantly outperforms the state-of-the-art system, and efficiently handles huge graphs.\n\n\n## 2 BACKGROUND\n\n### 2.1 Approximate Graph Pattern Mining\n\nGraph Pattern Mining (GPM) finds subgraphs that match given pattern(s) $\\mathcal{P}$ in a given data graph $\\mathcal{G}$. There exist explicit GPM\n\n```\nAlgorithm 1 Neighbor Sampling\n    for each sampler $i \\in\\left[1, N_{s}\\right]$ do\n        $C_{i} \\leftarrow 0, \\alpha \\leftarrow m$\n        Sample an edge $e_{1}$ from $\\mathcal{E}$, let $E_{1} \\leftarrow\\left\\{e_{1}\\right\\}$\n        for $j$ in $[2, k-1]$ do\n            Sample a neighboring edge $e_{j}$ from $E_{j-1}$ 's neighborhood\n            $E_{j} \\leftarrow E_{j-1} $\\mathcal{G}^{\\prime}$\n    4: $C=C^{\\prime} \\times p^{-l}$ is the estimated count in $\\mathcal{G} \\quad \\triangleright l$ is \\# of edges in $\\mathcal{P}$\n```\n\n\n### 2.2 Sampling Schemes for GPM Problems\n\n2.2.1 Neighbor Sampling (NS). Algorithm 1 shows how neighbor sampling works. For each sample, it starts with sampling one edge from $\\mathcal{G}$ uniformly at random (Line 3 ), and then repetitively samples one more edge from the neighborhood of the currently sampled edges (Line 5), until the size (number of sampled vertices) is the same as the pattern. It then does closure check (Line 7), i.e., check in $\\mathcal{G}$ the existence of the closing edges, which form a match of the pattern together with existing edges. We can draw multiple samples (Line 1) in parallel, and average them for improved accuracy (Line 8)\n\nFor a given match $\\hat{M}$ where $\\hat{e_{1}}$ is the first edge, subgraph sampling is that a state-of-the-art exact counting algorithm can be applied on the sampled subgraph. But the cost is extra time and space to extract the subgraph(s), and the time complexity is still exponential in the size of pattern $k$. Subgraph sampling has only been used in A-GPM applications for specific patterns $[43,49-52,60,61]$.\n\n### 2.3 Approximate GPM Systems\n\nA-GPM systems, such as ASAP [31] and Arya [70], have been proposed to simplify A-GPM programming. These systems provide APIs to the users for them to easily compose various A-GPM applications. As opposed to those case-by-case customized implementations, an A-GPM system provides a generalized, sampling-based approximation method, for arbitrary patterns. Moreover, instead of hand tuning the key sampling parameters, e.g., the number of samples, in hand-implemented applications, these systems provide the Error-Latency Profile (ELP) method to automatically choose the values of the sampling parameters for each specific case, e.g., input data graph and pattern, to meet the user specified error bound.\n\nNevertheless, all the prior systems use fixed sampling schemes to make approximation. For example, ASAP uses the NS the confidence Originally, the required number of samples $N_{S}$ is derived from the Chernoff bound in ASAP [31] or Chebyshev's inequality in Arya [70]. For example, given $\\epsilon$ and $\\delta$, the lower bound in Arya is $N_{s} \\geq \\frac{K \\cdot m \\cdot \\rho}{C \\cdot \\epsilon^{2} \\delta}$, where $K$ is a constant, $m=|E|, \\rho$ is a pattern specific constant, and $C$ is the true count. The problem is, this bound contains the true count $C$, which is the output that is supposed to be estimated. Therefore, what ELP does is to essentially first estimate $C$ without theoretical confidence-error $(\\delta-\\epsilon)$ guarantees, then feed it into the lower bound to get $N_{S} . N_{S}$ is then used to do sampling and estimate a more accurate $C$. Note that ELP estimates $C$ by sampling in a sparsified graph and iteratively updating the parameters and the estimates until convergence. Although the bound inequation used to calculate $N_{S}$ contains $\\delta$, estimating $C$ by ELP has no involvement of $\\delta$. It means the estimation of $N_{S}$ loses connection to the confidence. The root cause is the circular dependency between $C$ and $N_{s}$, i.e., $C$ is used to estimate $N_{s}$, and $N_{s}$ is used to estimate $C$, which is fundamentally unavoidable in the ELP based approach.\n\nDue to the circular dependency, ELP provides only a heuristic rather than a strong theoretical bound. Another limitation of ELP is its own convergence speed. We observe that in some cases, ELP fails to converge within 10 hours (see details in Table 2).\n\n### 3.2 Characterizing Neighbor Sampling\n\nFor the sampling based approximation approach, the estimation difficulty depends on the density and distribution of the matches\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_58e410f9ce209d4dbfe9g-04.jpg?height=409&width=339&top_left_y=302&top_left_x=1115)\n\n(a) house on $f r$ with $0.1 \\%$ error\n\nthis case, the closure check fails frequently, which means a large number of samples $N_{s}$ is required to meet a certain error bound. Moreover, dense patterns are particularly problematic for Arya [70] which decomposes the pattern into sub-patterns, as a dense pattern would be split with many edgecuts, and checking closure is quite expensive. Arya thus suffers significant slowdown in those cases, and in some extreme cases it is even slower than the exact solution.\n\n### 3.3 Coarse-grain vs. Fine-grain Sampling\n\nA key difference between NS and GS is the granularity of each sample. Since each sample contains at most one match, we classify NS to be a fine-grain sampling scheme, as opposite to coarse-grain sampling schemes, each of whose samples can contain multiple matches. For NS, each sample is in the size of the pattern size $k$, and each sample task is lightweight. But we need a lot of samples, i.e., $N_{s} \\gg 1$, to get a meaningful estimation, since each sample contains at most one match. In contrast, subgraph sampling schemes, including GS, are coarse grained. In GS, a sample is a sparsified graph, which could potentially contain many matches in it. As the sample granularity in GS is much larger, it performs better than NS when given a sparse case, as it is more likely to hit matches\nin a big region of the graph. However, this advantage comes at the cost of several drawbacks. First, each sample in GS is a much larger computational task, and the complexity is exponential in the pattern size. Second, as multiple matches appear in the same sample, GS may yield worse variance than NS in the worst case.\n\nTo summarize, given the distinct characteristics in the input data (graph and pattern), none of these sampling schemes can always be the best solution. Fig. 3 compares the running time of NS with GS, when given the same error bound. On the left we mine the house pattern on the Friendster graph with an error bound of $0.1 \\%$, where GS is $6.7 \\times$ faster than N.S. On the right we mine the 5-path pattern in the Livej graph with an error bound of $2 \\%$, where GS is $10 \\times$ slower than NS.\n\n## 4 PROPOSED MECHANISMS\n\nTo achieve stable termination with confidence, we propose a novel on-the-fly convergence detection mechanism in $\\S 4.1$ that is fundamentally different from the existing ELP approach. To improve hit rate in NS, we introduce eager-verify and prove it unbiased in $\\S 4.2$. To further improve performance in handling needle-in-thehay cases, we propose a hybrid method that adaptively selects the best-performing sampling scheme. For scheme selection, we establish cost models (a.k.a. performance models) for the NS (§4.3) and GS (§4.4) scheme to estimate their execution time, and select the faster one. We only focus on the two schemes, but this hybrid method can be extended to include other schemes in the future.\n\n### 4.1 Online Convergence Detection\n\nDue to the circular dependency issue (\\$3.1), the ELP method breaks the theoretical guarantee on confidence. Also, it is fundamentally hard for ELP to establish confidence because it is done before execution, and there is little information we can leverage. Therefore, we propose an on-the-fly approach to establish confidence. This is based on our observation in NS sampling procedures, that the estimation errors tend to converge over time (see Fig. 10). Instead of predetermining the required number of samples offline (i.e. j}\\right)=\\frac{1}{N_{s}}\\left(\\sum_{i, j} \\mathbb{E}\\left(X_{i j}\\right)\\right)=$ $\\frac{1}{N_{s}} \\sum_{i, j} 1=C$. Therefore NS-prune is an unbiased estimator.\n\nNote that the scaling factor in NS-prune tends to be much smaller than that in NS-base, because it involves the sizes of intersection instead of union sets. This results in lower variances and more stable and faster convergence, as we will show in $\\S 6$.\n\n### 4.3 Cost Model for Neighbor Sampling\n\nIn NS, the total work is $\\sum_{i=1}^{N_{s}} W_{i}$, where $W_{i}$ is the work of the $i$-th sample $s_{i}$. Given that $N_{s} \\gg 1$ in the NS scheme, it is reasonable to assume that the NS execution time is linear in the number of samples $N_{s}$. So we can predict the execution time as $t_{t o t}=t_{\\text {avg }} *$ $N_{S}=c * give an overview of the ScaleGPM system in $\\S 5.1$, describe details of the GS engine in $\\S 5.2$ and our proposed profiling mechanism in $\\S 5.3$, and other implementation details in $\\S 5.4$.\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_58e410f9ce209d4dbfe9g-08.jpg?height=428&width=892&top_left_y=285&top_left_x=172)\n\nFigure 7: ScALEGPM system overview. The three red boxes are our proposed novel techniques: online convergence detection, early pruning and hybrid sampling. NS: neighbor sampling. GS: graph sparsification. The system execution flow is (1) fast profiler estimates input parameters (e.g., \\#colors, \\# samples), (2) cost models predict performance and select from NS and GS sampling schemes, and (3) the selected (NS or GS) engine is invoked to conduct sampling.\n\n### 5.1 System Overview and Interface\n\nFig. 7 illustrates the major components in our system. ScAlEGPM is composed of a fast profiler, two cost models and two execution engines for NS and and GS respectively. The cost models have been described in $\\S 4.3$ and $\\S 4.4$ respectively. The NS engine is enhanced with our novel convergence detection mechanism (§4.1) and is significantly improved by our proven unbiased optimizations (§4.2). Our GS engine is the first generalized color sparsification for arbitrary patterns, as all prior GS-based work are customized for specific patterns, e.g., triangle. To generalize the GS approach for an arbitrary pattern $\\mathcal{P}$, we need to (1) generate a pattern specific exact search program, (2) determine the scaling factor for $\\mathcal{P}$ and (3) determine the values of its key parameter, i.e., the sparsify probability $p$ or the number of colors $c\\left(c=\\frac{1}{p}\\right)$. For (1) we can leverage the state-of-art compiler based approach [39]. For (2) we explain in $\\S 5.2$. For (3) our fast profiler in $\\S 5.3$ determines it.\n\nTo meet various accuracy requirements in applications, ScALEGPM provides two modes for the user to choose, strict mode (default) and loose mode. The strict mode uses only the NS engine with online convergence detection to guarantee high confidence. In this mode the fast profiling and cost models are bypassed. The loose mode, however, employs our proposed hybrid approach. It uses the fast profiler and cost models to determine if the GS or NS engine is used. When comparing the predicted performance of NS and GS, ScALEGPM uses a thresholding mechanism to check if the predicted performance of GS overlaps with the performance cone of NS, i.e., it is either entirely above or entirely below the cone. If not, ScAleGPM chooses the faster one and activates the corresponding engine. Otherwise, the two schemes should perform similarly well, hence ScALEGPM chooses NS to guarantee high confidence.\n\n### 5.2 Tradeoff in the GS Engine\n\nFor simplicity, we discuss edge sparsification, while color sparsification is similar. The estimated count is $\\hat{C}=Y \\cdot p^{-l}$, where the random variable $Y$ denotes the number of matches in the sampled graph $G^{\\prime}$, which is sparsified from $G$ with probability $p$. For each match $M$ in $G$, the probability that $M$ of pairs of matches that share $z$ vertices. The variance depends on both the number of matches $C$ in $\\mathcal{G}$ and the number of pairs of matches that share one or more edges.\n\nApparently, the key knob to tune accuracy is $p$. As we increase $p$, the variance decreases and accuracy increases. Since GS speed is insensitive to the number of colors $c=\\frac{1}{p}$ within a wide stabilization window (Fig. 6), we can pick a large $p$ to achieve better accuracy. Note that the variance increases exponentially in the pattern size $k$. This means larger patterns are more difficult to estimate accurately, and so we may need a larger $p$, to guarantee the same error bound.\n\n### 5.3 Fast Profiling for Cost Models\n\nTo predict performance in our cost models, we need the number of samples $N_{S}$ for NS and the number of colors $c$ for GS. Our fast profiler is used to quickly determine the values of these parameters. Note that $N_{s}$ here is only used in the NS cost model, not used for NS sampling (as our NS-online does not need to predict $N_{S}$ ). The profiler first generates a In GS, because sparsification creates non-overlapping subgraph partitions, each partition can be searched independently. Within each partition, we further parallelize it over each vertex in the subgraph, which provides enough parallelism. In NS, as each sample is an independent task, it can be embarrassingly parallelized across samples. Note that our NS-online requires a barrier synchronization at the end of each interval $W$ (Line 3 in Algorithm 3). If $W$ is too small, we have limited parallelism and too much synchronization overhead. But if $W$ is too large, we may end up with drawing more samples than necessary. Thus, we want $W$ to be large enough to maximize parallelism and minimize synchronization overhead, and small enough to minimize redundant work. We set $W$ to be a fixed percent of the estimate of $N_{S}$ returned from the fast profiler (e.g. $10 \\%$ of $N_{S}$ ).\n\n## 6 EVALUATION\n\nWe implement ScaleGPM in C++ and OpenMP for parallelization. We use ScaleGPM-NS, ScaleGPM-GS, ScaleGPM-HY to represent the NS, GS, and hybrid mode of our system respectively. and motif counting (vertex-induced). For subgraph counting, we test on patterns including $k$-cliques, 5 -path, house, and dumbbell. We do not include even larger non-clique patterns, because we can not verify the errors as their exact counts are unknown for most of the graphs. In all the experiments, we time out at 10 hours. We then conservatively use 10 hours for the timed-out cases when calculating speedups.\n\nWe first compare the overall performance of ScALEGPM with state-of-the-art systems in $\\S 6.1$. We show how our convergence detection performs in $\\S 6.2$, and the accuracy the NS and GS cost models in §6.3. We discuss system efficiency in $\\S 6.4$.\n\n### 6.1 Sampling Performance vs. State-of-the-Art\n\nWe compare sampling performance with Arya and GraphZero. For the hybrid mode we discuss its profiling time in §6.4. For ScAlEGPMGS, we do include the preprocessing time spent on sparsifying the data graph. We use an error bound of $10 \\%$ and confidence of $99 \\%$, which is the common practice in ASAP and Arya.\n\nTable 2 compares the $k$-clique $(k=3,4,6)$ running time of ScAleGPM with Arya and GraphZero. Overall cliques, ScaleGPM achieves a geomean average speedup of $2747 \\times$ (up to $610169 \\times$ ) against Arya, and $4045 \\times$ over (up to $65525 \\times$ ) GraphZero respectively. In general, the speedup of ScAleGPM-NS over Arya comes from two parts. First, our online convergence detection gives stable and precise termination condition (demonstrated later in Fig. 8 and Fig. 9), while ELP in Arya could suggest very conservative termination conditions that do way more samples than necessary (see Fig. 11). Second, our NS-prune approach dramatically improves the hit rate over NS-base and thus the total number of samples is reduced. This is evidenced in Fig. 5 and further confirmed in Fig. 10. The significant speedups over Arya are expected because (1) Arya is based on pattern decomposition and cliques are hard to decompose, (2) cliques are more likely to fall in the cases, which shows that it is critical to use approximation for large (sparse) patterns. Arya enjoys fairly good speedups over GraphZero. This is because, compared to cliques, these patterns are easier to decompose, which is the case that favors Arya. However, for Fr, Arya still suffers extremely high $N_{S}$ and low hit rate, and hence runs more than 10 hours for 5-house and 6dumb.be 1 l. In all these cases, ScALEGPM significantly improves hit rates and reduces $N_{S}$, which lead to fast convergence speed. Across these patterns, ScAlEGPM achieves an geomean average of $599 \\times$ and $27641 \\times$ speedup against Arya and GraphZero respectively. Note that for Tw on house, as shown in Table 5a, ScaleGPM-HY selects the GS engine in this case, since GS is predicted to be faster, based on our prediction on the number of samples and time per sample.\n\nTable 4a reports the motif counting performance. Note that in motif counting, we look for vertex-induced subgraphs, unlike cases in Table 3 which search for edge-induced subgraphs. The key difference in computation is that we need both set intersection and set difference to find vertex-induced subgraphs, but only set intersection is needed for edge-induced subgraphs. Despite more computation needed, ScaleGPM is still significantly faster than Arya. Across motifs, ScaleGPM achieves a geomean speedup of $125 \\times$ speedup against Arya, and $10563 \\times$ speedup over GraphZero.\n\nTable 4b compares performance on huge graphs, i.e., uk2007 (uk) gsh-2015 (gsh) and clueweb12 (cw). Note that Arya mostly runs out of memory for cw because (1) it has to maintain the set union results (for each of the parallel threads) in memory, and (2) its internal representation of the graph stream is implemented in COO-like format, which is less compact than CSR. ScAleGPM achieves a geomean average $130 \\times$ compared to Arya and a $7245 \\times$ speedup compared to GraphZero.\n\nTable 5a shows the cases where ScAleGPM-HY selects the GS mode. Notably, for Fr and $k=9$ (sparse graph and big dense pattern) which is a needle-in-the-hay case for NS, ScAlEGPM successfully choose to use GS instead of NS. This switch from NS to GS brings us a $61 \\times$ performance improvement. Over all the cases where the GS engine is selected, the GS engine leads to a geomean average $13 \\times$ speedup over the NS engine.\n\nTable 5b shows Arya and ScaleGPM running time with varied error bounds. We observe that the performance gap between Arya and ScaleGPM remains huge (ranging from 31 to 49 thousand times) as we decrease the error bound.\n\nOverall, we achieve $565 \\times$ speedup over Arya, and four orders of magnitude speedup over GraphZero.\n\n### 6.2 Effectiveness of Convergence Detection\n\nFig. 8 compares the error predicted by ScALEGPM-NS with the actual error throughout the sampling procedure, to show the effectiveness of ScaleGPM-NS's online convergence detection. We\n\n| Pattern |  | 3-clique (triangle) |  | 4-clique |  |  | 6-clique |  |  |  |\n| :---: | ---: | ---: | ---: | ---: | are almost the same across three independent runs. Moreover, our online mechanism never fails, while ELP suffers convergence issue that may lead to endless preprocessing (e.g., for 6-clique in Table 2). We observe the same trend in stability on other graphs and patterns. This experiment further demonstrates that our method is highly reliable and can be adopted in practice.\n\nFig. 10 compares the convergence rate of NSS-prune and NS-base, both under our online detection framework. We observe that our proposed early-pruning mechanism employed in NS-prune result in roughly an order of magnitude lower error for the same number of samples. Therefore, with pruning, our system can converge much faster that ASAP and Arya, which is the other major reason why ScAleGPM achieves much better performance.\n\nFig. 11 shows the reduction on the number of samples $N_{s}$, by incrementally applying online convergence detection (orange) and eager-verify (green), against ELP in Arya (blue). Note that in Table 2 and Table 3 we report $N_{s}$ only for NS-online-prune, but here we breakdown the contributions of online detection and pruning. We observe that our online method reduces $N_{s}$ sharply over Arya effectiveness of our NS cost model. We see that our proposed performance cone correctly captures the running time of the NS engine at varying numbers of samples. Note that for Fr, a relatively sparse graph, the execution time approaches the bottom of the performance cone as expected. We find in practice, that GS and NS are often predicted to have very distinct performance, so the width of the cone is not an obstacle in making the correct choice. The fluctuation in the sparse case $4 \\mathrm{cl}$ ique-Fr is also expected, as sample hits are less frequent and thus more randomness is involved.\n\n### 6.4 System Efficiency\n\nTiming Breakdown. Fig. 14 shows the breakdown of the execution time spent on different components of ScaleGPM. We consider the profiling time, the GS preprocessing time, and the sampling time (either exact counting in GS or drawing samples in NS). We see that profiling remains a low percentage of the overall runtime. As for the sampling time, $\\mathrm{Lj}-8 \\mathrm{cl}$ ique requires less time using the GS engine, while Fr-dumbbell is processed faster using the NS engine, which aligns with our cost model prediction and thus ScAleGPM-HY makes the correct thresholding decision.\n\nScalability. Fig. 15 shows how the performance of GS engine and NS engine in ScALEGPM (error bound of $10 \\%$ ) scales in response to the increase of parallel cores (i.e., the number of threads). We evaluate the NS engine on 5path-L $j$ which is a case that favors the use of the NS engine (i.e., NS is faster than GS). GS is evaluated on 8clique-Fr as 8-clique is a dense pattern and is rare in Fr, preferably executed in GS. In both cases, we observe strong scaling that the execution time of both engines increases linearly as we range the number of cores from 1 to 48 .\n\n## 7 RELATED WORK\n\nThere exist many sampling methods other than neighbor sampling and graph sparsification. We discuss some of the typical methods in the following. We do not compare with them in $\\S 6$ because they do not provide either generalization or automated termination (with confidence). However, they can potentially be used to replace the GS engine in ScaleGPM. We leave it as a future work.\n\nColor Coding. It first colors each vertex in $\\mathcal{G}$ using a color randomly chosen ![](https://cdn.mathpix.com/cropped/2024_06_04_58e410f9ce209d4dbfe9g-12.jpg?height=404&width=1634&top_left_y=774&top_left_x=229)\n\nFigure 13: The quality of performance prediction for ScaleGPM's NS Engine. The red lines are our predictions, while blue dots are actual time.\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_58e410f9ce209d4dbfe9g-12.jpg?height=298&width=873&top_left_y=1255&top_left_x=192)\n\nFigure 14: End-to-end time breakdown of ScaleGPM.\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_58e410f9ce209d4dbfe9g-12.jpg?height=445&width=762&top_left_y=1629&top_left_x=215)\n\nFigure 15: ScaleGPM speedup scaling over single-thread.\n\nto reduce computation. Like GS, color-coding is also a coarse-grain scheme, which can be included in ScaleGPM.\n\nLoop Perforation. SampleMine [34] proposed to perforate the nested for loops in GPM programs, with a certain probability $p_{i}$ for the $i$-th loop. The count is then scaled based on the $p_{i}$. SampleMine can be thought of as a generalization of the vanilla NS scheme, as it collectively samples multiple candidates, instead of a single one, at a time. Although it has larger sampling granularity than the vanilla\nNS, its granularity is still limited by the egonet of a vertex or edge, similar to Egonet Sampling [49]. More importantly, SampleMine does not provide a systematic way for sampling termination, which is instead hand-tuned by executing the sampling procedure multiple times and manually observing convergence (i.e. small variance).\n\nOther Schemes and Approaches. Monte Carlo Markov Chain (MCMC) [10, 12, 26, 65] defines a random walk over the set of subgraphs until it reaches stationarity. MCMC has been used for motif counting. However, it has been shown that MCMC can be extremely inefficient as the random walk may take a huge amount of steps to reach stationarity [16-18].\n\n## 8 CONCLUSION\n\nApproximate graph pattern mining (A-GPM) systems can be the backbone to support numerous real-world data analytics applications. The key obstacles that prevent A-GPM systems from being adopted in practice is a) the lack of stable, confident termination mechanism and $b$ ) poor performance and scalability when dealing with the \"hard\" cases. We present ScaleGPM, an accurate, high performance and scalable A-GPM systems. ScaleGPM involves two key innovations that remove the obstacles. First, we propose a novel online convergence detection mechanism, which can provide theoretical guarantee on prediction confidence and also yield stable termination condition. Second, we introduce pruning techniques into sampling to improve its success rate, and propose a hybrid method to adaptively select the best-performing sampling scheme from two complementary schemes, based on our proposed cost models. The resulting system, ScaleGPM, achieves an average of $565 \\times$ speedup over the state-of-the-art A-GPM systems, and manages to rapidly mine billion-scale graphs.\n\n## REFERENCES\n\n[1] Ehab Abdelhamid, Ibrahim Abdelaziz, Panos Kalnis, Zuhair Khayyat, and Fuad Jamour. 2016. Scalemine: Scalable Parallel Frequent Subgraph [10] Suman K. Bera and C. Seshadhri. 2020. How to Count Triangles, without Seeing the Whole Graph. In Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery \\& Data Mining (Virtual Event, CA, USA) (KDD '20). Association for Computing Machinery, New York, NY, USA, 306-316. https: //doi.org/10.1145/3394486.3403073\n\n[11] Vandana Bhatia and Rinkle Rani. 2018. Ap-FSM: A parallel algorithm for approximate frequent subgraph mining using Pregel. Expert Systems with Applications 106 (2018), 217-232. https://doi.org/10.1016/j.eswa.2018.04.010\n\n[12] Mansurul A. Bhuiyan, Mahmudur Rahman, Mahmuda Rahman, and Mohammad Al Hasan. 2012. GUISE: Uniform Sampling of Graphlets for Large Graph Analysis. In 2012 IEEE 12th International Conference on Data Mining. 91-100. https://doi. org/10.1109/ICDM. Counting All 5-Vertex Subgraphs. In Proceedings of the 26th International Conference on World Wide Web (Perth, Australia) (WWW '17). International World Wide Web Conferences Steering Committee, Republic and Canton of Geneva, Switzerland, 1431-1440. https://doi.org/10.1145/3038912.3052597\n\n[47] Giulia Preti, Gianmarco De Francisci Morales, and Matteo Riondato. 2021. MaNI ACS: Approximate Mining of Frequent Subgraph Patterns through Sampling. In Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery \\& Data Mining (Virtual Event, Singapore) (KDD '21). Association for Computing Machin ery, New York, NY, USA, 1348-1358. https://doi.org/10.1145/3447548.3467344\n\n[48] Sumit Purohit, Sutanay Choudhury, and Lawrence B. Holder. 2017. Applicationspecific graph sampling for frequent subgraph mining and community detection. In 2017 IEEE International Conference on Big Data (Big Data). 1000-1005. https ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 580
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "approximate",
+      "based",
+      "between",
+      "convergence",
+      "cost",
+      "detection",
+      "graph",
+      "how",
+      "including",
+      "its",
+      "mining",
+      "pattern",
+      "process",
+      "s",
+      "sampling",
+      "scalegpm",
+      "schemes",
+      "selection",
+      "them",
+      "understand",
+      "works"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      469,
+      519,
+      468,
+      475,
+      554,
+      533,
+      486,
+      476,
+      528,
+      474,
+      493,
+      481,
+      495,
+      473,
+      520,
+      472,
+      326,
+      521,
+      547,
+      72,
+      490,
+      75,
+      571,
+      494,
+      324,
+      558,
+      529,
+      1,
+      550,
+      553,
+      97,
+      73,
+      444,
+      356,
+      211,
+      532,
+      489,
+      105,
+      166,
+      305,
+      190,
+      512,
+      531,
+      471,
+      353,
+      549,
+      257,
+      74,
+      552,
+      374,
+      364,
+      227,
+      523,
+      332,
+      525,
+      327,
+      343,
+      29,
+      71,
+      177,
+      565,
+      294,
+      478,
+      566,
+      508,
+      357,
+      106,
+      253,
+      255,
+      239,
+      263,
+      47,
+      542,
+      524,
+      185,
+      14,
+      477,
+      578,
+      68,
+      487,
+      548,
+      545,
+      483,
+      224,
+      250,
+      462,
+      291,
+      446,
+      290,
+      342,
+      466,
+      576,
+      546,
+      176,
+      479,
+      505,
+      338,
+      261,
+      98,
+      480,
+      530,
+      348,
+      362,
+      121,
+      48,
+      117,
+      370,
+      575,
+      470,
+      555,
+      169,
+      563,
+      151,
+      170,
+      104,
+      2,
+      488,
+      31,
+      562,
+      443,
+      264,
+      306,
+      126,
+      189,
+      439,
+      28,
+      496,
+      349,
+      259,
+      325,
+      337,
+      183,
+      228,
+      45,
+      363,
+      180,
+      282,
+      485,
+      7,
+      452,
+      557,
+      266,
+      269,
+      328,
+      431,
+      167,
+      386,
+      67,
+      372,
+      507,
+      492,
+      457,
+      36,
+      10,
+      200,
+      392,
+      150,
+      540,
+      78,
+      9,
+      237,
+      244,
+      293,
+      354,
+      90,
+      334,
+      118,
+      311,
+      226,
+      44,
+      165,
+      234,
+      543,
+      21,
+      203,
+      514,
+      539,
+      245,
+      232,
+      398,
+      11,
+      199,
+      142,
+      501,
+      304,
+      564,
+      23,
+      79,
+      463,
+      573,
+      569,
+      171,
+      312,
+      139,
+      54,
+      20,
+      216,
+      316,
+      135,
+      233,
+      13,
+      236,
+      86,
+      258,
+      379,
+      179,
+      64,
+      88,
+      254,
+      138,
+      570,
+      27,
+      456,
+      5,
+      215,
+      287,
+      450,
+      437,
+      109,
+      359,
+      344,
+      401,
+      385,
+      430,
+      136,
+      365,
+      181,
+      375,
+      16,
+      440,
+      116,
+      551,
+      336,
+      268,
+      46,
+      57,
+      384,
+      284,
+      230,
+      527,
+      231,
+      24,
+      560,
+      111,
+      206,
+      373,
+      18,
+      314,
+      201,
+      235,
+      267,
+      360,
+      38,
+      251,
+      178,
+      509,
+      34,
+      143,
+      281,
+      331,
+      15,
+      513,
+      286,
+      112,
+      383,
+      76,
+      115,
+      498,
+      292,
+      84,
+      26,
+      467,
+      132,
+      307,
+      148,
+      438,
+      335,
+      205,
+      397,
+      534,
+      191,
+      101,
+      330,
+      445,
+      260,
+      451,
+      225,
+      146,
+      464,
+      238,
+      515,
+      350,
+      81,
+      246,
+      270,
+      83,
+      43,
+      380,
+      80,
+      174,
+      442,
+      252,
+      279,
+      355,
+      210,
+      455,
+      283,
+      242,
+      168,
+      522,
+      491,
+      559,
+      381,
+      141,
+      70,
+      561,
+      574,
+      182,
+      265,
+      577,
+      460,
+      114,
+      77,
+      208,
+      318,
+      313,
+      209,
+      25,
+      511,
+      125,
+      280,
+      285,
+      42,
+      4,
+      537,
+      130,
+      262,
+      149,
+      103,
+      131,
+      59,
+      3,
+      572,
+      320,
+      377,
+      568,
+      352,
+      347,
+      308,
+      19,
+      119,
+      0,
+      8,
+      358,
+      341,
+      89,
+      340,
+      6,
+      17,
+      30,
+      391,
+      213,
+      133,
+      187,
+      51,
+      107,
+      366,
+      329,
+      378,
+      436,
+      50,
+      240,
+      192,
+      465,
+      127,
+      319,
+      434,
+      58,
+      345,
+      458,
+      393,
+      333,
+      351,
+      388,
+      567,
+      140,
+      110,
+      147,
+      459,
+      516,
+      52,
+      400,
+      256,
+      303,
+      536,
+      449,
+      85,
+      69,
+      108,
+      12,
+      518,
+      526,
+      214,
+      120,
+      556,
+      113,
+      56,
+      137,
+      497,
+      22,
+      95,
+      309,
+      175,
+      346,
+      289,
+      387,
+      99,
+      37,
+      196,
+      317,
+      448,
+      212,
+      55,
+      241,
+      278,
+      32,
+      186,
+      184,
+      63,
+      288,
+      369,
+      394,
+      441,
+      223,
+      243,
+      447,
+      461,
+      321,
+      172,
+      207,
+      541,
+      484,
+      435,
+      229,
+      323,
+      432,
+      482,
+      453,
+      310,
+      248,
+      506,
+      361,
+      371,
+      102,
+      247,
+      33,
+      315,
+      124,
+      454,
+      322,
+      35,
+      188,
+      403,
+      197,
+      204,
+      395,
+      382,
+      579,
+      65,
+      390,
+      402,
+      376,
+      249,
+      194,
+      128,
+      396,
+      517,
+      40,
+      41,
+      195,
+      91,
+      96,
+      222,
+      499,
+      504,
+      53,
+      66,
+      510,
+      87,
+      93,
+      82,
+      503,
+      129,
+      145,
+      49,
+      193,
+      62,
+      61,
+      367
+    ],
+    "scores": [
+      {
+        "chunk_id": 469,
+        "score": 3.388125621877144,
+        "char_start": 399227,
+        "char_end": 400585
+      },
+      {
+        "chunk_id": 519,
+        "score": 3.25105709902501,
+        "char_start": 446758,
+        "char_end": 447725
+      },
+      {
+        "chunk_id": 468,
+        "score": 3.2317449495586974,
+        "char_start": 398135,
+        "char_end": 399227
+      },
+      {
+        "chunk_id": 475,
+        "score": 2.9366401638073176,
+        "char_start": 406552,
+        "char_end": 407858
+      },
+      {
+        "chunk_id": 554,
+        "score": 2.882856840840417,
+        "char_start": 475937,
+        "char_end": 477169
+      },
+      {
+        "chunk_id": 533,
+        "score": 2.844966254210185,
+        "char_start": 460189,
+        "char_end": 461156
+      },
+      {
+        "chunk_id": 486,
+        "score": 2.4607302591017093,
+        "char_start": 417087,
+        "char_end": 418290
+      },
+      {
+        "chunk_id": 476,
+        "score": 2.3779827333031465,
+        "char_start": 407858,
+        "char_end": 408708
+      },
+      {
+        "chunk_id": 528,
+        "score": 2.307103900857513,
+        "char_start": 455142,
+        "char_end": 456174
+      },
+      {
+        "chunk_id": 474,
+        "score": 2.2559269930019252,
+        "char_start": 405179,
+        "char_end": 406552
+      },
+      {
+        "chunk_id": 493,
+        "score": 2.134023364736885,
+        "char_start": 424045,
+        "char_end": 425191
+      },
+      {
+        "chunk_id": 481,
+        "score": 2.071870370743227,
+        "char_start": 412500,
+        "char_end": 413392
+      },
+      {
+        "chunk_id": 495,
+        "score": 2.058846324642479,
+        "char_start": 426317,
+        "char_end": 427488
+      },
+      {
+        "chunk_id": 473,
+        "score": 1.9988577916839658,
+        "char_start": 403952,
+        "char_end": 405179
+      },
+      {
+        "chunk_id": 520,
+        "score": 1.8939429896240019,
+        "char_start": 447725,
+        "char_end": 448751
+      },
+      {
+        "chunk_id": 472,
+        "score": 1.8831253513298936,
+        "char_start": 402661,
+        "char_end": 403952
+      },
+      {
+        "chunk_id": 326,
+        "score": 1.8560681353910713,
+        "char_start": 280695,
+        "char_end": 281598
+      },
+      {
+        "chunk_id": 521,
+        "score": 1.8394062421173003,
+        "char_start": 448751,
+        "char_end": 449899
+      },
+      {
+        "chunk_id": 547,
+        "score": 1.828550422154483,
+        "char_start": 468649,
+        "char_end": 469850
+      },
+      {
+        "chunk_id": 72,
+        "score": 1.783264789995374,
+        "char_start": 61863,
+        "char_end": 62745
+      },
+      {
+        "chunk_id": 490,
+        "score": 1.7334794458527492,
+        "char_start": 421249,
+        "char_end": 422160
+      },
+      {
+        "chunk_id": 75,
+        "score": 1.7008130951782319,
+        "char_start": 64547,
+        "char_end": 65608
+      },
+      {
+        "chunk_id": 571,
+        "score": 1.6880992555218284,
+        "char_start": 490112,
+        "char_end": 491028
+      },
+      {
+        "chunk_id": 494,
+        "score": 1.6577301025784863,
+        "char_start": 425191,
+        "char_end": 426317
+      },
+      {
+        "chunk_id": 324,
+        "score": 1.574776719637815,
+        "char_start": 278424,
+        "char_end": 279732
+      },
+      {
+        "chunk_id": 558,
+        "score": 1.5243849608882065,
+        "char_start": 479683,
+        "char_end": 480500
+      },
+      {
+        "chunk_id": 529,
+        "score": 1.5224321638421787,
+        "char_start": 456174,
+        "char_end": 457151
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.5063595315550042,
+        "char_start": 761,
+        "char_end": 1917
+      },
+      {
+        "chunk_id": 550,
+        "score": 1.5025666898774752,
+        "char_start": 472117,
+        "char_end": 473209
+      },
+      {
+        "chunk_id": 553,
+        "score": 1.493355796181427,
+        "char_start": 474842,
+        "char_end": 475937
+      },
+      {
+        "chunk_id": 97,
+        "score": 1.4792994054394695,
+        "char_start": 83197,
+        "char_end": 84070
+      },
+      {
+        "chunk_id": 73,
+        "score": 1.4583402172352686,
+        "char_start": 62745,
+        "char_end": 63530
+      },
+      {
+        "chunk_id": 444,
+        "score": 1.453536292808074,
+        "char_start": 376659,
+        "char_end": 377616
+      },
+      {
+        "chunk_id": 356,
+        "score": 1.4484831769501967,
+        "char_start": 309738,
+        "char_end": 310820
+      },
+      {
+        "chunk_id": 211,
+        "score": 1.4167871452648788,
+        "char_start": 173714,
+        "char_end": 174974
+      },
+      {
+        "chunk_id": 532,
+        "score": 1.4148563461816395,
+        "char_start": 459181,
+        "char_end": 460189
+      },
+      {
+        "chunk_id": 489,
+        "score": 1.375121328724692,
+        "char_start": 420266,
+        "char_end": 421249
+      },
+      {
+        "chunk_id": 105,
+        "score": 1.3467550865423186,
+        "char_start": 89410,
+        "char_end": 90443
+      },
+      {
+        "chunk_id": 166,
+        "score": 1.3356741975482516,
+        "char_start": 129708,
+        "char_end": 130487
+      },
+      {
+        "chunk_id": 305,
+        "score": 1.335164703580162,
+        "char_start": 261652,
+        "char_end": 262922
+      },
+      {
+        "chunk_id": 190,
+        "score": 1.3255725023213263,
+        "char_start": 152613,
+        "char_end": 153974
+      },
+      {
+        "chunk_id": 512,
+        "score": 1.3033571124049326,
+        "char_start": 440752,
+        "char_end": 441547
+      },
+      {
+        "chunk_id": 531,
+        "score": 1.2913014928599322,
+        "char_start": 458116,
+        "char_end": 459181
+      },
+      {
+        "chunk_id": 471,
+        "score": 1.2881168199158772,
+        "char_start": 401690,
+        "char_end": 402661
+      },
+      {
+        "chunk_id": 353,
+        "score": 1.2859233743865128,
+        "char_start": 306708,
+        "char_end": 307631
+      },
+      {
+        "chunk_id": 549,
+        "score": 1.2740355615731174,
+        "char_start": 470931,
+        "char_end": 472117
+      },
+      {
+        "chunk_id": 257,
+        "score": 1.2543549648794028,
+        "char_start": 218157,
+        "char_end": 219326
+      },
+      {
+        "chunk_id": 74,
+        "score": 1.2467192580453903,
+        "char_start": 63530,
+        "char_end": 64547
+      },
+      {
+        "chunk_id": 552,
+        "score": 1.2339115595651104,
+        "char_start": 474083,
+        "char_end": 474842
+      },
+      {
+        "chunk_id": 374,
+        "score": 1.2144123045112847,
+        "char_start": 327495,
+        "char_end": 328596
+      },
+      {
+        "chunk_id": 364,
+        "score": 1.2055303382234703,
+        "char_start": 316863,
+        "char_end": 317990
+      },
+      {
+        "chunk_id": 227,
+        "score": 1.1772736279242528,
+        "char_start": 186965,
+        "char_end": 187689
+      },
+      {
+        "chunk_id": 523,
+        "score": 1.1674235453088482,
+        "char_start": 450623,
+        "char_end": 451713
+      },
+      {
+        "chunk_id": 332,
+        "score": 1.1596713548417514,
+        "char_start": 287055,
+        "char_end": 288213
+      },
+      {
+        "chunk_id": 525,
+        "score": 1.1379111330910971,
+        "char_start": 452551,
+        "char_end": 453633
+      },
+      {
+        "chunk_id": 327,
+        "score": 1.1195972410430972,
+        "char_start": 281598,
+        "char_end": 282907
+      },
+      {
+        "chunk_id": 343,
+        "score": 1.1152266789396537,
+        "char_start": 297018,
+        "char_end": 297951
+      },
+      {
+        "chunk_id": 29,
+        "score": 1.1058881847408597,
+        "char_start": 25619,
+        "char_end": 26384
+      },
+      {
+        "chunk_id": 71,
+        "score": 1.0994674795891721,
+        "char_start": 61036,
+        "char_end": 61863
+      },
+      {
+        "chunk_id": 177,
+        "score": 1.0913487101795218,
+        "char_start": 138870,
+        "char_end": 140220
+      },
+      {
+        "chunk_id": 565,
+        "score": 1.0887753812059866,
+        "char_start": 485250,
+        "char_end": 486119
+      },
+      {
+        "chunk_id": 294,
+        "score": 1.086860216394208,
+        "char_start": 255076,
+        "char_end": 255873
+      },
+      {
+        "chunk_id": 478,
+        "score": 1.0805453699769796,
+        "char_start": 409624,
+        "char_end": 410591
+      },
+      {
+        "chunk_id": 566,
+        "score": 1.071955725513187,
+        "char_start": 486119,
+        "char_end": 487034
+      },
+      {
+        "chunk_id": 508,
+        "score": 1.0667255859847788,
+        "char_start": 437666,
+        "char_end": 438572
+      },
+      {
+        "chunk_id": 357,
+        "score": 1.0629065270675544,
+        "char_start": 310820,
+        "char_end": 311826
+      },
+      {
+        "chunk_id": 106,
+        "score": 1.0558910241642,
+        "char_start": 90443,
+        "char_end": 91574
+      },
+      {
+        "chunk_id": 253,
+        "score": 1.055119974871241,
+        "char_start": 213600,
+        "char_end": 214972
+      },
+      {
+        "chunk_id": 255,
+        "score": 1.0511407266318886,
+        "char_start": 216249,
+        "char_end": 217519
+      },
+      {
+        "chunk_id": 239,
+        "score": 1.0478631391558555,
+        "char_start": 199415,
+        "char_end": 200589
+      },
+      {
+        "chunk_id": 263,
+        "score": 1.0441854384254543,
+        "char_start": 225049,
+        "char_end": 226261
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.0376949911677604,
+        "char_start": 40304,
+        "char_end": 41080
+      },
+      {
+        "chunk_id": 542,
+        "score": 1.033209883852463,
+        "char_start": 465248,
+        "char_end": 465794
+      },
+      {
+        "chunk_id": 524,
+        "score": 1.0277255429088028,
+        "char_start": 451713,
+        "char_end": 452551
+      },
+      {
+        "chunk_id": 185,
+        "score": 1.0263312254085377,
+        "char_start": 147518,
+        "char_end": 148690
+      },
+      {
+        "chunk_id": 14,
+        "score": 1.0234448282430997,
+        "char_start": 14016,
+        "char_end": 14917
+      },
+      {
+        "chunk_id": 477,
+        "score": 1.0123484140012158,
+        "char_start": 408708,
+        "char_end": 409624
+      },
+      {
+        "chunk_id": 578,
+        "score": 1.0076739046556429,
+        "char_start": 495919,
+        "char_end": 496729
+      },
+      {
+        "chunk_id": 68,
+        "score": 1.00422584164129,
+        "char_start": 57896,
+        "char_end": 58915
+      },
+      {
+        "chunk_id": 487,
+        "score": 1.0008507570104441,
+        "char_start": 418290,
+        "char_end": 419265
+      },
+      {
+        "chunk_id": 548,
+        "score": 0.991797366255439,
+        "char_start": 469850,
+        "char_end": 470931
+      },
+      {
+        "chunk_id": 545,
+        "score": 0.985739287630323,
+        "char_start": 466825,
+        "char_end": 467707
+      },
+      {
+        "chunk_id": 483,
+        "score": 0.9782818770655992,
+        "char_start": 414245,
+        "char_end": 415218
+      },
+      {
+        "chunk_id": 224,
+        "score": 0.9770091115453305,
+        "char_start": 184649,
+        "char_end": 185374
+      },
+      {
+        "chunk_id": 250,
+        "score": 0.9731614896090066,
+        "char_start": 210146,
+        "char_end": 211403
+      },
+      {
+        "chunk_id": 462,
+        "score": 0.9684502741779115,
+        "char_start": 392722,
+        "char_end": 393583
+      },
+      {
+        "chunk_id": 291,
+        "score": 0.9570123327456287,
+        "char_start": 251881,
+        "char_end": 252989
+      },
+      {
+        "chunk_id": 446,
+        "score": 0.9436589934694436,
+        "char_start": 378539,
+        "char_end": 379443
+      },
+      {
+        "chunk_id": 290,
+        "score": 0.9409300763493229,
+        "char_start": 250566,
+        "char_end": 251881
+      },
+      {
+        "chunk_id": 342,
+        "score": 0.9364864904310675,
+        "char_start": 296019,
+        "char_end": 297018
+      },
+      {
+        "chunk_id": 466,
+        "score": 0.9361168654173625,
+        "char_start": 396305,
+        "char_end": 397179
+      },
+      {
+        "chunk_id": 576,
+        "score": 0.935560793709781,
+        "char_start": 494321,
+        "char_end": 495179
+      },
+      {
+        "chunk_id": 546,
+        "score": 0.931905855083032,
+        "char_start": 467707,
+        "char_end": 468649
+      },
+      {
+        "chunk_id": 176,
+        "score": 0.9288817451342927,
+        "char_start": 137634,
+        "char_end": 138870
+      },
+      {
+        "chunk_id": 479,
+        "score": 0.9211698751458485,
+        "char_start": 410591,
+        "char_end": 411720
+      },
+      {
+        "chunk_id": 505,
+        "score": 0.9202898758194371,
+        "char_start": 434744,
+        "char_end": 435889
+      },
+      {
+        "chunk_id": 338,
+        "score": 0.911366647299587,
+        "char_start": 292599,
+        "char_end": 293550
+      },
+      {
+        "chunk_id": 261,
+        "score": 0.9104465443200436,
+        "char_start": 223173,
+        "char_end": 224015
+      },
+      {
+        "chunk_id": 98,
+        "score": 0.9080132765467978,
+        "char_start": 84070,
+        "char_end": 85181
+      },
+      {
+        "chunk_id": 480,
+        "score": 0.9015674618995958,
+        "char_start": 411720,
+        "char_end": 412500
+      },
+      {
+        "chunk_id": 530,
+        "score": 0.898724475077734,
+        "char_start": 457151,
+        "char_end": 458116
+      },
+      {
+        "chunk_id": 348,
+        "score": 0.8956982438829435,
+        "char_start": 301225,
+        "char_end": 302274
+      },
+      {
+        "chunk_id": 362,
+        "score": 0.8858716520047085,
+        "char_start": 314645,
+        "char_end": 315702
+      },
+      {
+        "chunk_id": 121,
+        "score": 0.8843467503924386,
+        "char_start": 102296,
+        "char_end": 103075
+      },
+      {
+        "chunk_id": 48,
+        "score": 0.8839472425635645,
+        "char_start": 41080,
+        "char_end": 42095
+      },
+      {
+        "chunk_id": 117,
+        "score": 0.8791358250542812,
+        "char_start": 99228,
+        "char_end": 100103
+      },
+      {
+        "chunk_id": 370,
+        "score": 0.8733939211172334,
+        "char_start": 323279,
+        "char_end": 324319
+      },
+      {
+        "chunk_id": 575,
+        "score": 0.8718604308416724,
+        "char_start": 493456,
+        "char_end": 494321
+      },
+      {
+        "chunk_id": 470,
+        "score": 0.868577159523334,
+        "char_start": 400585,
+        "char_end": 401690
+      },
+      {
+        "chunk_id": 555,
+        "score": 0.8657404403645759,
+        "char_start": 477169,
+        "char_end": 478054
+      },
+      {
+        "chunk_id": 169,
+        "score": 0.8653145924754005,
+        "char_start": 131818,
+        "char_end": 132739
+      },
+      {
+        "chunk_id": 563,
+        "score": 0.8643932014059978,
+        "char_start": 483743,
+        "char_end": 484457
+      },
+      {
+        "chunk_id": 151,
+        "score": 0.8639961652293948,
+        "char_start": 123989,
+        "char_end": 124372
+      },
+      {
+        "chunk_id": 170,
+        "score": 0.8617874573402732,
+        "char_start": 132739,
+        "char_end": 133540
+      },
+      {
+        "chunk_id": 104,
+        "score": 0.8606383530060732,
+        "char_start": 88394,
+        "char_end": 89410
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.8580626090910747,
+        "char_start": 1917,
+        "char_end": 2898
+      },
+      {
+        "chunk_id": 488,
+        "score": 0.8521549565333203,
+        "char_start": 419265,
+        "char_end": 420266
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.8497666713923069,
+        "char_start": 27371,
+        "char_end": 28233
+      },
+      {
+        "chunk_id": 562,
+        "score": 0.8472996215541326,
+        "char_start": 482819,
+        "char_end": 483743
+      },
+      {
+        "chunk_id": 443,
+        "score": 0.8433361511770254,
+        "char_start": 375729,
+        "char_end": 376659
+      },
+      {
+        "chunk_id": 264,
+        "score": 0.838188769056855,
+        "char_start": 226261,
+        "char_end": 227321
+      },
+      {
+        "chunk_id": 306,
+        "score": 0.8380305788123323,
+        "char_start": 262922,
+        "char_end": 263751
+      },
+      {
+        "chunk_id": 126,
+        "score": 0.8287032854068114,
+        "char_start": 105654,
+        "char_end": 106483
+      },
+      {
+        "chunk_id": 189,
+        "score": 0.827826064589475,
+        "char_start": 151499,
+        "char_end": 152613
+      },
+      {
+        "chunk_id": 439,
+        "score": 0.8212504736082038,
+        "char_start": 372273,
+        "char_end": 373076
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.8195101267826967,
+        "char_start": 24765,
+        "char_end": 25619
+      },
+      {
+        "chunk_id": 496,
+        "score": 0.8192902663795556,
+        "char_start": 427488,
+        "char_end": 428778
+      },
+      {
+        "chunk_id": 349,
+        "score": 0.8174869964415653,
+        "char_start": 302274,
+        "char_end": 303064
+      },
+      {
+        "chunk_id": 259,
+        "score": 0.8165934082190571,
+        "char_start": 220555,
+        "char_end": 221855
+      },
+      {
+        "chunk_id": 325,
+        "score": 0.8038308353248337,
+        "char_start": 279732,
+        "char_end": 280695
+      },
+      {
+        "chunk_id": 337,
+        "score": 0.8033288974875241,
+        "char_start": 291749,
+        "char_end": 292599
+      },
+      {
+        "chunk_id": 183,
+        "score": 0.7969910446775278,
+        "char_start": 145730,
+        "char_end": 146671
+      },
+      {
+        "chunk_id": 228,
+        "score": 0.7950720813184783,
+        "char_start": 187689,
+        "char_end": 188476
+      },
+      {
+        "chunk_id": 45,
+        "score": 0.7893397482572585,
+        "char_start": 38654,
+        "char_end": 39520
+      },
+      {
+        "chunk_id": 363,
+        "score": 0.7889932050099464,
+        "char_start": 315702,
+        "char_end": 316863
+      },
+      {
+        "chunk_id": 180,
+        "score": 0.7818749166516176,
+        "char_start": 142819,
+        "char_end": 143858
+      },
+      {
+        "chunk_id": 282,
+        "score": 0.7811169828890038,
+        "char_start": 241495,
+        "char_end": 242681
+      },
+      {
+        "chunk_id": 485,
+        "score": 0.7749368067061286,
+        "char_start": 416090,
+        "char_end": 417087
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.7710203876270127,
+        "char_start": 6633,
+        "char_end": 7599
+      },
+      {
+        "chunk_id": 452,
+        "score": 0.7697838437610065,
+        "char_start": 383971,
+        "char_end": 384865
+      },
+      {
+        "chunk_id": 557,
+        "score": 0.763768157537047,
+        "char_start": 478781,
+        "char_end": 479683
+      },
+      {
+        "chunk_id": 266,
+        "score": 0.7631029547811756,
+        "char_start": 228654,
+        "char_end": 229922
+      },
+      {
+        "chunk_id": 269,
+        "score": 0.7580143363296198,
+        "char_start": 232564,
+        "char_end": 233791
+      },
+      {
+        "chunk_id": 328,
+        "score": 0.7530078202302274,
+        "char_start": 282907,
+        "char_end": 284040
+      },
+      {
+        "chunk_id": 431,
+        "score": 0.751469186462621,
+        "char_start": 365037,
+        "char_end": 366080
+      },
+      {
+        "chunk_id": 167,
+        "score": 0.7488687850941694,
+        "char_start": 130487,
+        "char_end": 131176
+      },
+      {
+        "chunk_id": 386,
+        "score": 0.745845430707109,
+        "char_start": 339775,
+        "char_end": 340832
+      },
+      {
+        "chunk_id": 67,
+        "score": 0.7455577804965576,
+        "char_start": 56993,
+        "char_end": 57896
+      },
+      {
+        "chunk_id": 372,
+        "score": 0.7396526794909039,
+        "char_start": 325103,
+        "char_end": 326405
+      },
+      {
+        "chunk_id": 507,
+        "score": 0.7336223103485572,
+        "char_start": 436658,
+        "char_end": 437666
+      },
+      {
+        "chunk_id": 492,
+        "score": 0.7314547911419482,
+        "char_start": 423031,
+        "char_end": 424045
+      },
+      {
+        "chunk_id": 457,
+        "score": 0.7304864769433733,
+        "char_start": 388254,
+        "char_end": 389173
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.7301719950895674,
+        "char_start": 31219,
+        "char_end": 31958
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.7283946519451944,
+        "char_start": 9764,
+        "char_end": 10900
+      },
+      {
+        "chunk_id": 200,
+        "score": 0.7245399343662969,
+        "char_start": 162354,
+        "char_end": 163502
+      },
+      {
+        "chunk_id": 392,
+        "score": 0.7232149626732405,
+        "char_start": 344762,
+        "char_end": 345699
+      },
+      {
+        "chunk_id": 150,
+        "score": 0.7213024540843579,
+        "char_start": 123136,
+        "char_end": 123989
+      },
+      {
+        "chunk_id": 540,
+        "score": 0.7209734919409738,
+        "char_start": 464130,
+        "char_end": 464674
+      },
+      {
+        "chunk_id": 78,
+        "score": 0.7191034402045369,
+        "char_start": 67102,
+        "char_end": 67963
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.7174832639512186,
+        "char_start": 8611,
+        "char_end": 9764
+      },
+      {
+        "chunk_id": 237,
+        "score": 0.7150154237542246,
+        "char_start": 196983,
+        "char_end": 198394
+      },
+      {
+        "chunk_id": 244,
+        "score": 0.7145633511515945,
+        "char_start": 204361,
+        "char_end": 205439
+      },
+      {
+        "chunk_id": 293,
+        "score": 0.7066854902709037,
+        "char_start": 254097,
+        "char_end": 255076
+      },
+      {
+        "chunk_id": 354,
+        "score": 0.7062829242841587,
+        "char_start": 307631,
+        "char_end": 308643
+      },
+      {
+        "chunk_id": 90,
+        "score": 0.7000688589435707,
+        "char_start": 77991,
+        "char_end": 78857
+      },
+      {
+        "chunk_id": 334,
+        "score": 0.6980004250670447,
+        "char_start": 289030,
+        "char_end": 289800
+      },
+      {
+        "chunk_id": 118,
+        "score": 0.6928798186838268,
+        "char_start": 100103,
+        "char_end": 100811
+      },
+      {
+        "chunk_id": 311,
+        "score": 0.6928435631205956,
+        "char_start": 267075,
+        "char_end": 267876
+      },
+      {
+        "chunk_id": 226,
+        "score": 0.6806165253381637,
+        "char_start": 186260,
+        "char_end": 186965
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.6800222156427168,
+        "char_start": 37722,
+        "char_end": 38654
+      },
+      {
+        "chunk_id": 165,
+        "score": 0.6780774982123422,
+        "char_start": 128982,
+        "char_end": 129708
+      },
+      {
+        "chunk_id": 234,
+        "score": 0.6718661100384072,
+        "char_start": 193374,
+        "char_end": 194494
+      },
+      {
+        "chunk_id": 543,
+        "score": 0.6684544299374282,
+        "char_start": 465794,
+        "char_end": 466305
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.668282753887493,
+        "char_start": 19450,
+        "char_end": 20217
+      },
+      {
+        "chunk_id": 203,
+        "score": 0.6611821387955126,
+        "char_start": 165483,
+        "char_end": 166777
+      },
+      {
+        "chunk_id": 514,
+        "score": 0.6591506632454108,
+        "char_start": 442599,
+        "char_end": 443568
+      },
+      {
+        "chunk_id": 539,
+        "score": 0.6591092288963765,
+        "char_start": 463552,
+        "char_end": 464130
+      },
+      {
+        "chunk_id": 245,
+        "score": 0.6536427597606705,
+        "char_start": 205439,
+        "char_end": 206470
+      },
+      {
+        "chunk_id": 232,
+        "score": 0.6487178837383896,
+        "char_start": 191183,
+        "char_end": 192508
+      },
+      {
+        "chunk_id": 398,
+        "score": 0.6483546064022969,
+        "char_start": 348868,
+        "char_end": 349774
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.645088790892147,
+        "char_start": 10900,
+        "char_end": 11939
+      },
+      {
+        "chunk_id": 199,
+        "score": 0.6425173485006277,
+        "char_start": 161323,
+        "char_end": 162354
+      },
+      {
+        "chunk_id": 142,
+        "score": 0.6418201394788499,
+        "char_start": 117286,
+        "char_end": 117966
+      },
+      {
+        "chunk_id": 501,
+        "score": 0.6404133106645298,
+        "char_start": 431803,
+        "char_end": 432559
+      },
+      {
+        "chunk_id": 304,
+        "score": 0.6398905952119482,
+        "char_start": 260436,
+        "char_end": 261652
+      },
+      {
+        "chunk_id": 564,
+        "score": 0.6358874722362171,
+        "char_start": 484457,
+        "char_end": 485250
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.6335742485391783,
+        "char_start": 20962,
+        "char_end": 21758
+      },
+      {
+        "chunk_id": 79,
+        "score": 0.6310955514485183,
+        "char_start": 67963,
+        "char_end": 68752
+      },
+      {
+        "chunk_id": 463,
+        "score": 0.6310454739155567,
+        "char_start": 393583,
+        "char_end": 394448
+      },
+      {
+        "chunk_id": 573,
+        "score": 0.6303787443965345,
+        "char_start": 491856,
+        "char_end": 492682
+      },
+      {
+        "chunk_id": 569,
+        "score": 0.6281977472092203,
+        "char_start": 488706,
+        "char_end": 489391
+      },
+      {
+        "chunk_id": 171,
+        "score": 0.6269805954984287,
+        "char_start": 133540,
+        "char_end": 134400
+      },
+      {
+        "chunk_id": 312,
+        "score": 0.6232815684655804,
+        "char_start": 267876,
+        "char_end": 268735
+      },
+      {
+        "chunk_id": 139,
+        "score": 0.6216866481920246,
+        "char_start": 114998,
+        "char_end": 115755
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.6207319009599975,
+        "char_start": 46225,
+        "char_end": 47227
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.619778220069741,
+        "char_start": 18814,
+        "char_end": 19450
+      },
+      {
+        "chunk_id": 216,
+        "score": 0.6169833708348335,
+        "char_start": 179513,
+        "char_end": 180560
+      },
+      {
+        "chunk_id": 316,
+        "score": 0.6098511438059614,
+        "char_start": 271394,
+        "char_end": 272242
+      },
+      {
+        "chunk_id": 135,
+        "score": 0.6071052405163367,
+        "char_start": 112091,
+        "char_end": 112904
+      },
+      {
+        "chunk_id": 233,
+        "score": 0.606344626309416,
+        "char_start": 192508,
+        "char_end": 193374
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.6046736459434009,
+        "char_start": 13001,
+        "char_end": 14016
+      },
+      {
+        "chunk_id": 236,
+        "score": 0.5999347796409066,
+        "char_start": 195689,
+        "char_end": 196983
+      },
+      {
+        "chunk_id": 86,
+        "score": 0.597577676304087,
+        "char_start": 73883,
+        "char_end": 74971
+      },
+      {
+        "chunk_id": 258,
+        "score": 0.5964920097706551,
+        "char_start": 219326,
+        "char_end": 220555
+      },
+      {
+        "chunk_id": 379,
+        "score": 0.5928951913276325,
+        "char_start": 332954,
+        "char_end": 333798
+      },
+      {
+        "chunk_id": 179,
+        "score": 0.5922387233265574,
+        "char_start": 141533,
+        "char_end": 142819
+      },
+      {
+        "chunk_id": 64,
+        "score": 0.5913721681631456,
+        "char_start": 54366,
+        "char_end": 55166
+      },
+      {
+        "chunk_id": 88,
+        "score": 0.589108857048613,
+        "char_start": 76066,
+        "char_end": 76860
+      },
+      {
+        "chunk_id": 254,
+        "score": 0.5851390082042243,
+        "char_start": 214972,
+        "char_end": 216249
+      },
+      {
+        "chunk_id": 138,
+        "score": 0.5838555919235862,
+        "char_start": 114238,
+        "char_end": 114998
+      },
+      {
+        "chunk_id": 570,
+        "score": 0.583067423156708,
+        "char_start": 489391,
+        "char_end": 490112
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.5796863204144908,
+        "char_start": 23967,
+        "char_end": 24765
+      },
+      {
+        "chunk_id": 456,
+        "score": 0.5784171852321085,
+        "char_start": 387487,
+        "char_end": 388254
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.5780172488719433,
+        "char_start": 4652,
+        "char_end": 5712
+      },
+      {
+        "chunk_id": 215,
+        "score": 0.5773518094541736,
+        "char_start": 178142,
+        "char_end": 179513
+      },
+      {
+        "chunk_id": 287,
+        "score": 0.5731844292481225,
+        "char_start": 247440,
+        "char_end": 248609
+      },
+      {
+        "chunk_id": 450,
+        "score": 0.569245954510003,
+        "char_start": 382128,
+        "char_end": 383068
+      },
+      {
+        "chunk_id": 437,
+        "score": 0.5690531892471012,
+        "char_start": 370285,
+        "char_end": 371348
+      },
+      {
+        "chunk_id": 109,
+        "score": 0.5630293432392406,
+        "char_start": 93065,
+        "char_end": 93887
+      },
+      {
+        "chunk_id": 359,
+        "score": 0.5614556249328828,
+        "char_start": 312673,
+        "char_end": 313361
+      },
+      {
+        "chunk_id": 344,
+        "score": 0.5609636823535425,
+        "char_start": 297951,
+        "char_end": 298770
+      },
+      {
+        "chunk_id": 401,
+        "score": 0.5572747856042359,
+        "char_start": 350957,
+        "char_end": 351734
+      },
+      {
+        "chunk_id": 385,
+        "score": 0.5553049133368136,
+        "char_start": 338662,
+        "char_end": 339775
+      },
+      {
+        "chunk_id": 430,
+        "score": 0.5547050403598367,
+        "char_start": 364139,
+        "char_end": 365037
+      },
+      {
+        "chunk_id": 136,
+        "score": 0.554026134608317,
+        "char_start": 112904,
+        "char_end": 113520
+      },
+      {
+        "chunk_id": 365,
+        "score": 0.5498896302204689,
+        "char_start": 317990,
+        "char_end": 318963
+      },
+      {
+        "chunk_id": 181,
+        "score": 0.5469134273572104,
+        "char_start": 143858,
+        "char_end": 144767
+      },
+      {
+        "chunk_id": 375,
+        "score": 0.5460142219954612,
+        "char_start": 328596,
+        "char_end": 329705
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.5440058903964379,
+        "char_start": 15796,
+        "char_end": 16600
+      },
+      {
+        "chunk_id": 440,
+        "score": 0.5418082294934732,
+        "char_start": 373076,
+        "char_end": 373972
+      },
+      {
+        "chunk_id": 116,
+        "score": 0.5369537648315603,
+        "char_start": 98471,
+        "char_end": 99228
+      },
+      {
+        "chunk_id": 551,
+        "score": 0.5348553771077305,
+        "char_start": 473209,
+        "char_end": 474083
+      },
+      {
+        "chunk_id": 336,
+        "score": 0.534820129340165,
+        "char_start": 290741,
+        "char_end": 291749
+      },
+      {
+        "chunk_id": 268,
+        "score": 0.5338444702445647,
+        "char_start": 231243,
+        "char_end": 232564
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.5331505864823384,
+        "char_start": 39520,
+        "char_end": 40304
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.5314480895331106,
+        "char_start": 48846,
+        "char_end": 49586
+      },
+      {
+        "chunk_id": 384,
+        "score": 0.5271948664104973,
+        "char_start": 337602,
+        "char_end": 338662
+      },
+      {
+        "chunk_id": 284,
+        "score": 0.5262469903005329,
+        "char_start": 243794,
+        "char_end": 244830
+      },
+      {
+        "chunk_id": 230,
+        "score": 0.521423807096611,
+        "char_start": 189251,
+        "char_end": 190129
+      },
+      {
+        "chunk_id": 527,
+        "score": 0.5209433479001908,
+        "char_start": 454245,
+        "char_end": 455142
+      },
+      {
+        "chunk_id": 231,
+        "score": 0.5141990894503501,
+        "char_start": 190129,
+        "char_end": 191183
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.5127194936760073,
+        "char_start": 21758,
+        "char_end": 22602
+      },
+      {
+        "chunk_id": 560,
+        "score": 0.5117197532236976,
+        "char_start": 481299,
+        "char_end": 482046
+      },
+      {
+        "chunk_id": 111,
+        "score": 0.5108796050757675,
+        "char_start": 94657,
+        "char_end": 95397
+      },
+      {
+        "chunk_id": 206,
+        "score": 0.5085389893806653,
+        "char_start": 168590,
+        "char_end": 169599
+      },
+      {
+        "chunk_id": 373,
+        "score": 0.5031006470239832,
+        "char_start": 326405,
+        "char_end": 327495
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.5006752856686347,
+        "char_start": 17228,
+        "char_end": 17992
+      },
+      {
+        "chunk_id": 314,
+        "score": 0.4964907396374116,
+        "char_start": 269696,
+        "char_end": 270616
+      },
+      {
+        "chunk_id": 201,
+        "score": 0.4963268715338109,
+        "char_start": 163502,
+        "char_end": 164607
+      },
+      {
+        "chunk_id": 235,
+        "score": 0.49416605372427813,
+        "char_start": 194494,
+        "char_end": 195689
+      },
+      {
+        "chunk_id": 267,
+        "score": 0.4885180041972003,
+        "char_start": 229922,
+        "char_end": 231243
+      },
+      {
+        "chunk_id": 360,
+        "score": 0.47915596025207735,
+        "char_start": 313361,
+        "char_end": 313986
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.4763980709546539,
+        "char_start": 32700,
+        "char_end": 33417
+      },
+      {
+        "chunk_id": 251,
+        "score": 0.4744783789587535,
+        "char_start": 211403,
+        "char_end": 212620
+      },
+      {
+        "chunk_id": 178,
+        "score": 0.47394623077382886,
+        "char_start": 140220,
+        "char_end": 141533
+      },
+      {
+        "chunk_id": 509,
+        "score": 0.469066130617422,
+        "char_start": 438572,
+        "char_end": 439309
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.46829956726862015,
+        "char_start": 29724,
+        "char_end": 30445
+      },
+      {
+        "chunk_id": 143,
+        "score": 0.46773552496971565,
+        "char_start": 117966,
+        "char_end": 118674
+      },
+      {
+        "chunk_id": 281,
+        "score": 0.46684069047247784,
+        "char_start": 240528,
+        "char_end": 241495
+      },
+      {
+        "chunk_id": 331,
+        "score": 0.4639708200448809,
+        "char_start": 285947,
+        "char_end": 287055
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.46227313418295757,
+        "char_start": 14917,
+        "char_end": 15796
+      },
+      {
+        "chunk_id": 513,
+        "score": 0.46109967888546644,
+        "char_start": 441547,
+        "char_end": 442599
+      },
+      {
+        "chunk_id": 286,
+        "score": 0.4586558112798212,
+        "char_start": 246102,
+        "char_end": 247440
+      },
+      {
+        "chunk_id": 112,
+        "score": 0.4545334530312576,
+        "char_start": 95397,
+        "char_end": 96178
+      },
+      {
+        "chunk_id": 383,
+        "score": 0.4520557393430935,
+        "char_start": 336609,
+        "char_end": 337602
+      },
+      {
+        "chunk_id": 76,
+        "score": 0.45076732088687893,
+        "char_start": 65608,
+        "char_end": 66276
+      },
+      {
+        "chunk_id": 115,
+        "score": 0.4495238544434287,
+        "char_start": 97670,
+        "char_end": 98471
+      },
+      {
+        "chunk_id": 498,
+        "score": 0.4487538702719158,
+        "char_start": 429691,
+        "char_end": 430563
+      },
+      {
+        "chunk_id": 292,
+        "score": 0.4477933796117799,
+        "char_start": 252989,
+        "char_end": 254097
+      },
+      {
+        "chunk_id": 84,
+        "score": 0.4416706785592443,
+        "char_start": 72018,
+        "char_end": 72884
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.4404274067777777,
+        "char_start": 23254,
+        "char_end": 23967
+      },
+      {
+        "chunk_id": 467,
+        "score": 0.4373330962399787,
+        "char_start": 397179,
+        "char_end": 398135
+      },
+      {
+        "chunk_id": 132,
+        "score": 0.43273761330075217,
+        "char_start": 110013,
+        "char_end": 110692
+      },
+      {
+        "chunk_id": 307,
+        "score": 0.4323628654118491,
+        "char_start": 263751,
+        "char_end": 264548
+      },
+      {
+        "chunk_id": 148,
+        "score": 0.4309583208939521,
+        "char_start": 121452,
+        "char_end": 122420
+      },
+      {
+        "chunk_id": 438,
+        "score": 0.4300906445551887,
+        "char_start": 371348,
+        "char_end": 372273
+      },
+      {
+        "chunk_id": 335,
+        "score": 0.4290243321468477,
+        "char_start": 289800,
+        "char_end": 290741
+      },
+      {
+        "chunk_id": 205,
+        "score": 0.42894962258473535,
+        "char_start": 167633,
+        "char_end": 168590
+      },
+      {
+        "chunk_id": 397,
+        "score": 0.42464321303763913,
+        "char_start": 347884,
+        "char_end": 348868
+      },
+      {
+        "chunk_id": 534,
+        "score": 0.42233550944479953,
+        "char_start": 461156,
+        "char_end": 461640
+      },
+      {
+        "chunk_id": 191,
+        "score": 0.42213073753152025,
+        "char_start": 153974,
+        "char_end": 154938
+      },
+      {
+        "chunk_id": 101,
+        "score": 0.4218046409681881,
+        "char_start": 86489,
+        "char_end": 87124
+      },
+      {
+        "chunk_id": 330,
+        "score": 0.41970238373204816,
+        "char_start": 285160,
+        "char_end": 285947
+      },
+      {
+        "chunk_id": 445,
+        "score": 0.4176297926026733,
+        "char_start": 377616,
+        "char_end": 378539
+      },
+      {
+        "chunk_id": 260,
+        "score": 0.41686622117838756,
+        "char_start": 221855,
+        "char_end": 223173
+      },
+      {
+        "chunk_id": 451,
+        "score": 0.4162433183191398,
+        "char_start": 383068,
+        "char_end": 383971
+      },
+      {
+        "chunk_id": 225,
+        "score": 0.4145329133037851,
+        "char_start": 185374,
+        "char_end": 186260
+      },
+      {
+        "chunk_id": 146,
+        "score": 0.4137422833675924,
+        "char_start": 120002,
+        "char_end": 120629
+      },
+      {
+        "chunk_id": 464,
+        "score": 0.41209663601524604,
+        "char_start": 394448,
+        "char_end": 395365
+      },
+      {
+        "chunk_id": 238,
+        "score": 0.4086304569600697,
+        "char_start": 198394,
+        "char_end": 199415
+      },
+      {
+        "chunk_id": 515,
+        "score": 0.4073245989301503,
+        "char_start": 443568,
+        "char_end": 444454
+      },
+      {
+        "chunk_id": 350,
+        "score": 0.40626354680992127,
+        "char_start": 303064,
+        "char_end": 304324
+      },
+      {
+        "chunk_id": 81,
+        "score": 0.40545718112435486,
+        "char_start": 69613,
+        "char_end": 70462
+      },
+      {
+        "chunk_id": 246,
+        "score": 0.4052348000666507,
+        "char_start": 206470,
+        "char_end": 207458
+      },
+      {
+        "chunk_id": 270,
+        "score": 0.39669222927755965,
+        "char_start": 233791,
+        "char_end": 234377
+      },
+      {
+        "chunk_id": 83,
+        "score": 0.39507499961311665,
+        "char_start": 71112,
+        "char_end": 72018
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.39495677166095,
+        "char_start": 36773,
+        "char_end": 37722
+      },
+      {
+        "chunk_id": 380,
+        "score": 0.3943540001596962,
+        "char_start": 333798,
+        "char_end": 334729
+      },
+      {
+        "chunk_id": 80,
+        "score": 0.3927722755144559,
+        "char_start": 68752,
+        "char_end": 69613
+      },
+      {
+        "chunk_id": 174,
+        "score": 0.38771797947307185,
+        "char_start": 135691,
+        "char_end": 136541
+      },
+      {
+        "chunk_id": 442,
+        "score": 0.3829206803989445,
+        "char_start": 374808,
+        "char_end": 375729
+      },
+      {
+        "chunk_id": 252,
+        "score": 0.38258162263776335,
+        "char_start": 212620,
+        "char_end": 213600
+      },
+      {
+        "chunk_id": 279,
+        "score": 0.37844967777537336,
+        "char_start": 238346,
+        "char_end": 239488
+      },
+      {
+        "chunk_id": 355,
+        "score": 0.3782434369727143,
+        "char_start": 308643,
+        "char_end": 309738
+      },
+      {
+        "chunk_id": 210,
+        "score": 0.3776156903608266,
+        "char_start": 172580,
+        "char_end": 173714
+      },
+      {
+        "chunk_id": 455,
+        "score": 0.3760182224771903,
+        "char_start": 386539,
+        "char_end": 387487
+      },
+      {
+        "chunk_id": 283,
+        "score": 0.3752148726977744,
+        "char_start": 242681,
+        "char_end": 243794
+      },
+      {
+        "chunk_id": 242,
+        "score": 0.37146111879504917,
+        "char_start": 202516,
+        "char_end": 203471
+      },
+      {
+        "chunk_id": 168,
+        "score": 0.3704318415420917,
+        "char_start": 131176,
+        "char_end": 131818
+      },
+      {
+        "chunk_id": 522,
+        "score": 0.3698170686762078,
+        "char_start": 449899,
+        "char_end": 450623
+      },
+      {
+        "chunk_id": 491,
+        "score": 0.3675298089728986,
+        "char_start": 422160,
+        "char_end": 423031
+      },
+      {
+        "chunk_id": 559,
+        "score": 0.36698691282606116,
+        "char_start": 480500,
+        "char_end": 481299
+      },
+      {
+        "chunk_id": 381,
+        "score": 0.36605406048459893,
+        "char_start": 334729,
+        "char_end": 335771
+      },
+      {
+        "chunk_id": 141,
+        "score": 0.36557396304480533,
+        "char_start": 116432,
+        "char_end": 117286
+      },
+      {
+        "chunk_id": 70,
+        "score": 0.3650249135542974,
+        "char_start": 59985,
+        "char_end": 61036
+      },
+      {
+        "chunk_id": 561,
+        "score": 0.36487070545291383,
+        "char_start": 482046,
+        "char_end": 482819
+      },
+      {
+        "chunk_id": 574,
+        "score": 0.3610487567027999,
+        "char_start": 492682,
+        "char_end": 493456
+      },
+      {
+        "chunk_id": 182,
+        "score": 0.3581488611614791,
+        "char_start": 144767,
+        "char_end": 145730
+      },
+      {
+        "chunk_id": 265,
+        "score": 0.3557370029882181,
+        "char_start": 227321,
+        "char_end": 228654
+      },
+      {
+        "chunk_id": 577,
+        "score": 0.35112173518767353,
+        "char_start": 495179,
+        "char_end": 495919
+      },
+      {
+        "chunk_id": 460,
+        "score": 0.3499355393886701,
+        "char_start": 390914,
+        "char_end": 391817
+      },
+      {
+        "chunk_id": 114,
+        "score": 0.34970606711497987,
+        "char_start": 96913,
+        "char_end": 97670
+      },
+      {
+        "chunk_id": 77,
+        "score": 0.34952075611714456,
+        "char_start": 66276,
+        "char_end": 67102
+      },
+      {
+        "chunk_id": 208,
+        "score": 0.3440373511060279,
+        "char_start": 170513,
+        "char_end": 171400
+      },
+      {
+        "chunk_id": 318,
+        "score": 0.3430986233286386,
+        "char_start": 273047,
+        "char_end": 273939
+      },
+      {
+        "chunk_id": 313,
+        "score": 0.34294403185168865,
+        "char_start": 268735,
+        "char_end": 269696
+      },
+      {
+        "chunk_id": 209,
+        "score": 0.33856402085238213,
+        "char_start": 171400,
+        "char_end": 172580
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.3383264615715663,
+        "char_start": 22602,
+        "char_end": 23254
+      },
+      {
+        "chunk_id": 511,
+        "score": 0.33788280692617445,
+        "char_start": 440125,
+        "char_end": 440752
+      },
+      {
+        "chunk_id": 125,
+        "score": 0.3376084602053005,
+        "char_start": 104904,
+        "char_end": 105654
+      },
+      {
+        "chunk_id": 280,
+        "score": 0.3359458433024121,
+        "char_start": 239488,
+        "char_end": 240528
+      },
+      {
+        "chunk_id": 285,
+        "score": 0.3341085166557068,
+        "char_start": 244830,
+        "char_end": 246102
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.3336553030024491,
+        "char_start": 35777,
+        "char_end": 36773
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.3325354163001111,
+        "char_start": 3790,
+        "char_end": 4652
+      },
+      {
+        "chunk_id": 537,
+        "score": 0.32744711924872727,
+        "char_start": 462632,
+        "char_end": 463111
+      },
+      {
+        "chunk_id": 130,
+        "score": 0.32553601027934304,
+        "char_start": 108601,
+        "char_end": 109341
+      },
+      {
+        "chunk_id": 262,
+        "score": 0.324789111726148,
+        "char_start": 224015,
+        "char_end": 225049
+      },
+      {
+        "chunk_id": 149,
+        "score": 0.32069832847124685,
+        "char_start": 122420,
+        "char_end": 123136
+      },
+      {
+        "chunk_id": 103,
+        "score": 0.3203370077168463,
+        "char_start": 87621,
+        "char_end": 88394
+      },
+      {
+        "chunk_id": 131,
+        "score": 0.31602229326670306,
+        "char_start": 109341,
+        "char_end": 110013
+      },
+      {
+        "chunk_id": 59,
+        "score": 0.3145227857232836,
+        "char_start": 50417,
+        "char_end": 51181
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.3141749996397872,
+        "char_start": 2898,
+        "char_end": 3790
+      },
+      {
+        "chunk_id": 572,
+        "score": 0.3133825793156851,
+        "char_start": 491028,
+        "char_end": 491856
+      },
+      {
+        "chunk_id": 320,
+        "score": 0.3122822938871828,
+        "char_start": 274854,
+        "char_end": 275708
+      },
+      {
+        "chunk_id": 377,
+        "score": 0.3122633334879409,
+        "char_start": 330711,
+        "char_end": 331779
+      },
+      {
+        "chunk_id": 568,
+        "score": 0.3120609733678855,
+        "char_start": 487905,
+        "char_end": 488706
+      },
+      {
+        "chunk_id": 352,
+        "score": 0.30996867820326995,
+        "char_start": 305489,
+        "char_end": 306708
+      },
+      {
+        "chunk_id": 347,
+        "score": 0.3088747600566643,
+        "char_start": 300600,
+        "char_end": 301225
+      },
+      {
+        "chunk_id": 308,
+        "score": 0.30844711213872933,
+        "char_start": 264548,
+        "char_end": 265352
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.30753013620391073,
+        "char_start": 17992,
+        "char_end": 18814
+      },
+      {
+        "chunk_id": 119,
+        "score": 0.3058872277081599,
+        "char_start": 100811,
+        "char_end": 101506
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.30225685590181894,
+        "char_start": 0,
+        "char_end": 761
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.2995047397251396,
+        "char_start": 7599,
+        "char_end": 8611
+      },
+      {
+        "chunk_id": 358,
+        "score": 0.29912987843083677,
+        "char_start": 311826,
+        "char_end": 312673
+      },
+      {
+        "chunk_id": 341,
+        "score": 0.29872175928374806,
+        "char_start": 295225,
+        "char_end": 296019
+      },
+      {
+        "chunk_id": 89,
+        "score": 0.2943719623917545,
+        "char_start": 76860,
+        "char_end": 77991
+      },
+      {
+        "chunk_id": 340,
+        "score": 0.28701281242474513,
+        "char_start": 294355,
+        "char_end": 295225
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.28694672877405303,
+        "char_start": 5712,
+        "char_end": 6633
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.28587318283578994,
+        "char_start": 16600,
+        "char_end": 17228
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.28430910594844605,
+        "char_start": 26384,
+        "char_end": 27371
+      },
+      {
+        "chunk_id": 391,
+        "score": 0.28336060240056815,
+        "char_start": 343952,
+        "char_end": 344762
+      },
+      {
+        "chunk_id": 213,
+        "score": 0.28202492084579783,
+        "char_start": 176105,
+        "char_end": 177105
+      },
+      {
+        "chunk_id": 133,
+        "score": 0.28143148173267646,
+        "char_start": 110692,
+        "char_end": 111472
+      },
+      {
+        "chunk_id": 187,
+        "score": 0.2812902290431229,
+        "char_start": 149572,
+        "char_end": 150565
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.2808901933142623,
+        "char_start": 43683,
+        "char_end": 44520
+      },
+      {
+        "chunk_id": 107,
+        "score": 0.279537657538379,
+        "char_start": 91574,
+        "char_end": 92404
+      },
+      {
+        "chunk_id": 366,
+        "score": 0.27682265017225743,
+        "char_start": 318963,
+        "char_end": 320100
+      },
+      {
+        "chunk_id": 329,
+        "score": 0.2741319586427717,
+        "char_start": 284040,
+        "char_end": 285160
+      },
+      {
+        "chunk_id": 378,
+        "score": 0.2733847639650929,
+        "char_start": 331779,
+        "char_end": 332954
+      },
+      {
+        "chunk_id": 436,
+        "score": 0.2732580697410896,
+        "char_start": 369166,
+        "char_end": 370285
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.27058529558074484,
+        "char_start": 42779,
+        "char_end": 43683
+      },
+      {
+        "chunk_id": 240,
+        "score": 0.27027266133920574,
+        "char_start": 200589,
+        "char_end": 201619
+      },
+      {
+        "chunk_id": 192,
+        "score": 0.2696392376088042,
+        "char_start": 154938,
+        "char_end": 155644
+      },
+      {
+        "chunk_id": 465,
+        "score": 0.2690109517998571,
+        "char_start": 395365,
+        "char_end": 396305
+      },
+      {
+        "chunk_id": 127,
+        "score": 0.26679512537121985,
+        "char_start": 106483,
+        "char_end": 107346
+      },
+      {
+        "chunk_id": 319,
+        "score": 0.26175491398233963,
+        "char_start": 273939,
+        "char_end": 274854
+      },
+      {
+        "chunk_id": 434,
+        "score": 0.2611387328641452,
+        "char_start": 367222,
+        "char_end": 368019
+      },
+      {
+        "chunk_id": 58,
+        "score": 0.25517778456570217,
+        "char_start": 49586,
+        "char_end": 50417
+      },
+      {
+        "chunk_id": 345,
+        "score": 0.25285470105025476,
+        "char_start": 298770,
+        "char_end": 299644
+      },
+      {
+        "chunk_id": 458,
+        "score": 0.24984807968999256,
+        "char_start": 389173,
+        "char_end": 390018
+      },
+      {
+        "chunk_id": 393,
+        "score": 0.24702136034462174,
+        "char_start": 345699,
+        "char_end": 346261
+      },
+      {
+        "chunk_id": 333,
+        "score": 0.24699609765104438,
+        "char_start": 288213,
+        "char_end": 289030
+      },
+      {
+        "chunk_id": 351,
+        "score": 0.24519107773215934,
+        "char_start": 304324,
+        "char_end": 305489
+      },
+      {
+        "chunk_id": 388,
+        "score": 0.24363060487223911,
+        "char_start": 341868,
+        "char_end": 342862
+      },
+      {
+        "chunk_id": 567,
+        "score": 0.24304435188851353,
+        "char_start": 487034,
+        "char_end": 487905
+      },
+      {
+        "chunk_id": 140,
+        "score": 0.24212507417866178,
+        "char_start": 115755,
+        "char_end": 116432
+      },
+      {
+        "chunk_id": 110,
+        "score": 0.23892127010592806,
+        "char_start": 93887,
+        "char_end": 94657
+      },
+      {
+        "chunk_id": 147,
+        "score": 0.2368843125368152,
+        "char_start": 120629,
+        "char_end": 121452
+      },
+      {
+        "chunk_id": 459,
+        "score": 0.23685024043882186,
+        "char_start": 390018,
+        "char_end": 390914
+      },
+      {
+        "chunk_id": 516,
+        "score": 0.23060859295360664,
+        "char_start": 444454,
+        "char_end": 445411
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.22999600619247043,
+        "char_start": 44520,
+        "char_end": 45336
+      },
+      {
+        "chunk_id": 400,
+        "score": 0.22987251104247775,
+        "char_start": 350424,
+        "char_end": 350957
+      },
+      {
+        "chunk_id": 256,
+        "score": 0.22984837949747924,
+        "char_start": 217519,
+        "char_end": 218157
+      },
+      {
+        "chunk_id": 303,
+        "score": 0.22346270333808185,
+        "char_start": 259604,
+        "char_end": 260436
+      },
+      {
+        "chunk_id": 536,
+        "score": 0.2225731017545992,
+        "char_start": 462088,
+        "char_end": 462632
+      },
+      {
+        "chunk_id": 449,
+        "score": 0.22150816949613814,
+        "char_start": 381225,
+        "char_end": 382128
+      },
+      {
+        "chunk_id": 85,
+        "score": 0.2175668614369033,
+        "char_start": 72884,
+        "char_end": 73883
+      },
+      {
+        "chunk_id": 69,
+        "score": 0.21533625284149063,
+        "char_start": 58915,
+        "char_end": 59985
+      },
+      {
+        "chunk_id": 108,
+        "score": 0.21321997367433893,
+        "char_start": 92404,
+        "char_end": 93065
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.210846225709757,
+        "char_start": 11939,
+        "char_end": 13001
+      },
+      {
+        "chunk_id": 518,
+        "score": 0.20923954400830122,
+        "char_start": 446040,
+        "char_end": 446758
+      },
+      {
+        "chunk_id": 526,
+        "score": 0.20901900159520978,
+        "char_start": 453633,
+        "char_end": 454245
+      },
+      {
+        "chunk_id": 214,
+        "score": 0.2089093849367636,
+        "char_start": 177105,
+        "char_end": 178142
+      },
+      {
+        "chunk_id": 120,
+        "score": 0.2061760855732786,
+        "char_start": 101506,
+        "char_end": 102296
+      },
+      {
+        "chunk_id": 556,
+        "score": 0.20599006455516264,
+        "char_start": 478054,
+        "char_end": 478781
+      },
+      {
+        "chunk_id": 113,
+        "score": 0.205137099961469,
+        "char_start": 96178,
+        "char_end": 96913
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.20498465365938787,
+        "char_start": 48125,
+        "char_end": 48846
+      },
+      {
+        "chunk_id": 137,
+        "score": 0.20461819122686803,
+        "char_start": 113520,
+        "char_end": 114238
+      },
+      {
+        "chunk_id": 497,
+        "score": 0.2038209647351542,
+        "char_start": 428778,
+        "char_end": 429691
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.20148038426807985,
+        "char_start": 20217,
+        "char_end": 20962
+      },
+      {
+        "chunk_id": 95,
+        "score": 0.2001805305757562,
+        "char_start": 81377,
+        "char_end": 82470
+      },
+      {
+        "chunk_id": 309,
+        "score": 0.19297751307148175,
+        "char_start": 265352,
+        "char_end": 266183
+      },
+      {
+        "chunk_id": 175,
+        "score": 0.19080744717249043,
+        "char_start": 136541,
+        "char_end": 137634
+      },
+      {
+        "chunk_id": 346,
+        "score": 0.18683871200065558,
+        "char_start": 299644,
+        "char_end": 300600
+      },
+      {
+        "chunk_id": 289,
+        "score": 0.18451825442430717,
+        "char_start": 249338,
+        "char_end": 250566
+      },
+      {
+        "chunk_id": 387,
+        "score": 0.18396106681346877,
+        "char_start": 340832,
+        "char_end": 341868
+      },
+      {
+        "chunk_id": 99,
+        "score": 0.18204909132250643,
+        "char_start": 85181,
+        "char_end": 85871
+      },
+      {
+        "chunk_id": 37,
+        "score": 0.18032432333926163,
+        "char_start": 31958,
+        "char_end": 32700
+      },
+      {
+        "chunk_id": 196,
+        "score": 0.18029575659914016,
+        "char_start": 158897,
+        "char_end": 159990
+      },
+      {
+        "chunk_id": 317,
+        "score": 0.17820944406652306,
+        "char_start": 272242,
+        "char_end": 273047
+      },
+      {
+        "chunk_id": 448,
+        "score": 0.17728444399400622,
+        "char_start": 380334,
+        "char_end": 381225
+      },
+      {
+        "chunk_id": 212,
+        "score": 0.1663657916415799,
+        "char_start": 174974,
+        "char_end": 176105
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.16143354655100878,
+        "char_start": 47227,
+        "char_end": 48125
+      },
+      {
+        "chunk_id": 241,
+        "score": 0.15882086300035445,
+        "char_start": 201619,
+        "char_end": 202516
+      },
+      {
+        "chunk_id": 278,
+        "score": 0.15770631685822248,
+        "char_start": 237485,
+        "char_end": 238346
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.1549856085651794,
+        "char_start": 28233,
+        "char_end": 29004
+      },
+      {
+        "chunk_id": 186,
+        "score": 0.15398253970085932,
+        "char_start": 148690,
+        "char_end": 149572
+      },
+      {
+        "chunk_id": 184,
+        "score": 0.15003361184404113,
+        "char_start": 146671,
+        "char_end": 147518
+      },
+      {
+        "chunk_id": 63,
+        "score": 0.14733002206083434,
+        "char_start": 53721,
+        "char_end": 54366
+      },
+      {
+        "chunk_id": 288,
+        "score": 0.14730151068996836,
+        "char_start": 248609,
+        "char_end": 249338
+      },
+      {
+        "chunk_id": 369,
+        "score": 0.1450016843591331,
+        "char_start": 322123,
+        "char_end": 323279
+      },
+      {
+        "chunk_id": 394,
+        "score": 0.14495927070107736,
+        "char_start": 346261,
+        "char_end": 346717
+      },
+      {
+        "chunk_id": 441,
+        "score": 0.14331021063823757,
+        "char_start": 373972,
+        "char_end": 374808
+      },
+      {
+        "chunk_id": 223,
+        "score": 0.14222860868234183,
+        "char_start": 183716,
+        "char_end": 184649
+      },
+      {
+        "chunk_id": 243,
+        "score": 0.140763927420838,
+        "char_start": 203471,
+        "char_end": 204361
+      },
+      {
+        "chunk_id": 447,
+        "score": 0.1395196991364491,
+        "char_start": 379443,
+        "char_end": 380334
+      },
+      {
+        "chunk_id": 461,
+        "score": 0.1395196991364491,
+        "char_start": 391817,
+        "char_end": 392722
+      },
+      {
+        "chunk_id": 321,
+        "score": 0.1390095705576969,
+        "char_start": 275708,
+        "char_end": 276575
+      },
+      {
+        "chunk_id": 172,
+        "score": 0.13647464102813295,
+        "char_start": 134400,
+        "char_end": 135135
+      },
+      {
+        "chunk_id": 207,
+        "score": 0.13482856878037852,
+        "char_start": 169599,
+        "char_end": 170513
+      },
+      {
+        "chunk_id": 541,
+        "score": 0.13347483204590044,
+        "char_start": 464674,
+        "char_end": 465248
+      },
+      {
+        "chunk_id": 484,
+        "score": 0.13132592939202775,
+        "char_start": 415218,
+        "char_end": 416090
+      },
+      {
+        "chunk_id": 435,
+        "score": 0.1303220733291364,
+        "char_start": 368019,
+        "char_end": 369166
+      },
+      {
+        "chunk_id": 229,
+        "score": 0.12731148168259843,
+        "char_start": 188476,
+        "char_end": 189251
+      },
+      {
+        "chunk_id": 323,
+        "score": 0.12692715526013923,
+        "char_start": 277407,
+        "char_end": 278424
+      },
+      {
+        "chunk_id": 432,
+        "score": 0.12676320492961,
+        "char_start": 366080,
+        "char_end": 366759
+      },
+      {
+        "chunk_id": 482,
+        "score": 0.1248354600358866,
+        "char_start": 413392,
+        "char_end": 414245
+      },
+      {
+        "chunk_id": 453,
+        "score": 0.12207368654353119,
+        "char_start": 384865,
+        "char_end": 385747
+      },
+      {
+        "chunk_id": 310,
+        "score": 0.1213867349657831,
+        "char_start": 266183,
+        "char_end": 267075
+      },
+      {
+        "chunk_id": 248,
+        "score": 0.12138311911114814,
+        "char_start": 208099,
+        "char_end": 209034
+      },
+      {
+        "chunk_id": 506,
+        "score": 0.11819686285190052,
+        "char_start": 435889,
+        "char_end": 436658
+      },
+      {
+        "chunk_id": 361,
+        "score": 0.11732326815119842,
+        "char_start": 313986,
+        "char_end": 314645
+      },
+      {
+        "chunk_id": 371,
+        "score": 0.11418901798697158,
+        "char_start": 324319,
+        "char_end": 325103
+      },
+      {
+        "chunk_id": 102,
+        "score": 0.11287034478145695,
+        "char_start": 87124,
+        "char_end": 87621
+      },
+      {
+        "chunk_id": 247,
+        "score": 0.11227471875163064,
+        "char_start": 207458,
+        "char_end": 208099
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.10820291646518201,
+        "char_start": 29004,
+        "char_end": 29724
+      },
+      {
+        "chunk_id": 315,
+        "score": 0.10394938950668446,
+        "char_start": 270616,
+        "char_end": 271394
+      },
+      {
+        "chunk_id": 124,
+        "score": 0.10191876440472057,
+        "char_start": 104120,
+        "char_end": 104904
+      },
+      {
+        "chunk_id": 454,
+        "score": 0.10115561247148594,
+        "char_start": 385747,
+        "char_end": 386539
+      },
+      {
+        "chunk_id": 322,
+        "score": 0.10077461069405315,
+        "char_start": 276575,
+        "char_end": 277407
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.09829059219560951,
+        "char_start": 30445,
+        "char_end": 31219
+      },
+      {
+        "chunk_id": 188,
+        "score": 0.09694408211951824,
+        "char_start": 150565,
+        "char_end": 151499
+      },
+      {
+        "chunk_id": 403,
+        "score": 0.08812776147051257,
+        "char_start": 352747,
+        "char_end": 353375
+      },
+      {
+        "chunk_id": 197,
+        "score": 0.08717544668127072,
+        "char_start": 159990,
+        "char_end": 160874
+      },
+      {
+        "chunk_id": 204,
+        "score": 0.08302182140426108,
+        "char_start": 166777,
+        "char_end": 167633
+      },
+      {
+        "chunk_id": 395,
+        "score": 0.08259496190849226,
+        "char_start": 346717,
+        "char_end": 347197
+      },
+      {
+        "chunk_id": 382,
+        "score": 0.07623271667305703,
+        "char_start": 335771,
+        "char_end": 336609
+      },
+      {
+        "chunk_id": 579,
+        "score": 0.07350331822037832,
+        "char_start": 496729,
+        "char_end": 496807
+      },
+      {
+        "chunk_id": 65,
+        "score": 0.07327469148234095,
+        "char_start": 55166,
+        "char_end": 56088
+      },
+      {
+        "chunk_id": 390,
+        "score": 0.07251599336649463,
+        "char_start": 343407,
+        "char_end": 343952
+      },
+      {
+        "chunk_id": 402,
+        "score": 0.07089289523497024,
+        "char_start": 351734,
+        "char_end": 352747
+      },
+      {
+        "chunk_id": 376,
+        "score": 0.06988441006465392,
+        "char_start": 329705,
+        "char_end": 330711
+      },
+      {
+        "chunk_id": 249,
+        "score": 0.06914020137455675,
+        "char_start": 209034,
+        "char_end": 210146
+      },
+      {
+        "chunk_id": 194,
+        "score": 0.06509563275255754,
+        "char_start": 156576,
+        "char_end": 157868
+      },
+      {
+        "chunk_id": 128,
+        "score": 0.06392264239278034,
+        "char_start": 107346,
+        "char_end": 107975
+      },
+      {
+        "chunk_id": 396,
+        "score": 0.061876585387885104,
+        "char_start": 347197,
+        "char_end": 347884
+      },
+      {
+        "chunk_id": 517,
+        "score": 0.061876585387885104,
+        "char_start": 445411,
+        "char_end": 446040
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.06163440604221179,
+        "char_start": 34221,
+        "char_end": 34977
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.057318833342279274,
+        "char_start": 34977,
+        "char_end": 35777
+      },
+      {
+        "chunk_id": 195,
+        "score": 0.053015779145641255,
+        "char_start": 157868,
+        "char_end": 158897
+      },
+      {
+        "chunk_id": 91,
+        "score": 0.04769525095814578,
+        "char_start": 78857,
+        "char_end": 79476
+      },
+      {
+        "chunk_id": 96,
+        "score": 0.04558482283445378,
+        "char_start": 82470,
+        "char_end": 83197
+      },
+      {
+        "chunk_id": 222,
+        "score": 0.04473269493420188,
+        "char_start": 183056,
+        "char_end": 183716
+      },
+      {
+        "chunk_id": 499,
+        "score": 0.04208787757953083,
+        "char_start": 430563,
+        "char_end": 431174
+      },
+      {
+        "chunk_id": 504,
+        "score": 0.04030984427762126,
+        "char_start": 433998,
+        "char_end": 434744
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.03710112807324478,
+        "char_start": 45336,
+        "char_end": 46225
+      },
+      {
+        "chunk_id": 66,
+        "score": 0.03686704921863981,
+        "char_start": 56088,
+        "char_end": 56993
+      },
+      {
+        "chunk_id": 510,
+        "score": 0.03675165911018916,
+        "char_start": 439309,
+        "char_end": 440125
+      },
+      {
+        "chunk_id": 87,
+        "score": 0.03445888707968662,
+        "char_start": 74971,
+        "char_end": 76066
+      },
+      {
+        "chunk_id": 93,
+        "score": 0.025826433461838865,
+        "char_start": 80077,
+        "char_end": 80705
+      },
+      {
+        "chunk_id": 82,
+        "score": 0.02268361646946809,
+        "char_start": 70462,
+        "char_end": 71112
+      },
+      {
+        "chunk_id": 503,
+        "score": 0.021769804029705273,
+        "char_start": 433325,
+        "char_end": 433998
+      },
+      {
+        "chunk_id": 129,
+        "score": 0.021307547464260113,
+        "char_start": 107975,
+        "char_end": 108601
+      },
+      {
+        "chunk_id": 145,
+        "score": 0.020873539719845888,
+        "char_start": 119320,
+        "char_end": 120002
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.0205448020140706,
+        "char_start": 42095,
+        "char_end": 42779
+      },
+      {
+        "chunk_id": 193,
+        "score": 0.0199313855909213,
+        "char_start": 155644,
+        "char_end": 156576
+      },
+      {
+        "chunk_id": 62,
+        "score": 0.019236697573153574,
+        "char_start": 52874,
+        "char_end": 53721
+      },
+      {
+        "chunk_id": 61,
+        "score": 0.018318672870585237,
+        "char_start": 51964,
+        "char_end": 52874
+      },
+      {
+        "chunk_id": 367,
+        "score": 0.016477085946146348,
+        "char_start": 320100,
+        "char_end": 321253
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.0,
+        "char_start": 33417,
+        "char_end": 34221
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.0,
+        "char_start": 51181,
+        "char_end": 51964
+      },
+      {
+        "chunk_id": 92,
+        "score": 0.0,
+        "char_start": 79476,
+        "char_end": 80077
+      },
+      {
+        "chunk_id": 94,
+        "score": 0.0,
+        "char_start": 80705,
+        "char_end": 81377
+      },
+      {
+        "chunk_id": 100,
+        "score": 0.0,
+        "char_start": 85871,
+        "char_end": 86489
+      },
+      {
+        "chunk_id": 122,
+        "score": 0.0,
+        "char_start": 103075,
+        "char_end": 103635
+      },
+      {
+        "chunk_id": 123,
+        "score": 0.0,
+        "char_start": 103635,
+        "char_end": 104120
+      },
+      {
+        "chunk_id": 134,
+        "score": 0.0,
+        "char_start": 111472,
+        "char_end": 112091
+      },
+      {
+        "chunk_id": 144,
+        "score": 0.0,
+        "char_start": 118674,
+        "char_end": 119320
+      },
+      {
+        "chunk_id": 152,
+        "score": 0.0,
+        "char_start": 124372,
+        "char_end": 124739
+      },
+      {
+        "chunk_id": 153,
+        "score": 0.0,
+        "char_start": 124739,
+        "char_end": 125079
+      },
+      {
+        "chunk_id": 154,
+        "score": 0.0,
+        "char_start": 125079,
+        "char_end": 125422
+      },
+      {
+        "chunk_id": 155,
+        "score": 0.0,
+        "char_start": 125422,
+        "char_end": 125765
+      },
+      {
+        "chunk_id": 156,
+        "score": 0.0,
+        "char_start": 125765,
+        "char_end": 126098
+      },
+      {
+        "chunk_id": 157,
+        "score": 0.0,
+        "char_start": 126098,
+        "char_end": 126459
+      },
+      {
+        "chunk_id": 158,
+        "score": 0.0,
+        "char_start": 126459,
+        "char_end": 126852
+      },
+      {
+        "chunk_id": 159,
+        "score": 0.0,
+        "char_start": 126852,
+        "char_end": 127202
+      },
+      {
+        "chunk_id": 160,
+        "score": 0.0,
+        "char_start": 127202,
+        "char_end": 127547
+      },
+      {
+        "chunk_id": 161,
+        "score": 0.0,
+        "char_start": 127547,
+        "char_end": 127882
+      },
+      {
+        "chunk_id": 162,
+        "score": 0.0,
+        "char_start": 127882,
+        "char_end": 128237
+      },
+      {
+        "chunk_id": 163,
+        "score": 0.0,
+        "char_start": 128237,
+        "char_end": 128617
+      },
+      {
+        "chunk_id": 164,
+        "score": 0.0,
+        "char_start": 128617,
+        "char_end": 128982
+      },
+      {
+        "chunk_id": 173,
+        "score": 0.0,
+        "char_start": 135135,
+        "char_end": 135691
+      },
+      {
+        "chunk_id": 198,
+        "score": 0.0,
+        "char_start": 160874,
+        "char_end": 161323
+      },
+      {
+        "chunk_id": 202,
+        "score": 0.0,
+        "char_start": 164607,
+        "char_end": 165483
+      },
+      {
+        "chunk_id": 217,
+        "score": 0.0,
+        "char_start": 180560,
+        "char_end": 181062
+      },
+      {
+        "chunk_id": 218,
+        "score": 0.0,
+        "char_start": 181062,
+        "char_end": 181542
+      },
+      {
+        "chunk_id": 219,
+        "score": 0.0,
+        "char_start": 181542,
+        "char_end": 182049
+      },
+      {
+        "chunk_id": 220,
+        "score": 0.0,
+        "char_start": 182049,
+        "char_end": 182542
+      },
+      {
+        "chunk_id": 221,
+        "score": 0.0,
+        "char_start": 182542,
+        "char_end": 183056
+      },
+      {
+        "chunk_id": 271,
+        "score": 0.0,
+        "char_start": 234377,
+        "char_end": 234802
+      },
+      {
+        "chunk_id": 272,
+        "score": 0.0,
+        "char_start": 234802,
+        "char_end": 235219
+      },
+      {
+        "chunk_id": 273,
+        "score": 0.0,
+        "char_start": 235219,
+        "char_end": 235649
+      },
+      {
+        "chunk_id": 274,
+        "score": 0.0,
+        "char_start": 235649,
+        "char_end": 236074
+      },
+      {
+        "chunk_id": 275,
+        "score": 0.0,
+        "char_start": 236074,
+        "char_end": 236547
+      },
+      {
+        "chunk_id": 276,
+        "score": 0.0,
+        "char_start": 236547,
+        "char_end": 237031
+      },
+      {
+        "chunk_id": 277,
+        "score": 0.0,
+        "char_start": 237031,
+        "char_end": 237485
+      },
+      {
+        "chunk_id": 295,
+        "score": 0.0,
+        "char_start": 255873,
+        "char_end": 256304
+      },
+      {
+        "chunk_id": 296,
+        "score": 0.0,
+        "char_start": 256304,
+        "char_end": 256743
+      },
+      {
+        "chunk_id": 297,
+        "score": 0.0,
+        "char_start": 256743,
+        "char_end": 257159
+      },
+      {
+        "chunk_id": 298,
+        "score": 0.0,
+        "char_start": 257159,
+        "char_end": 257597
+      },
+      {
+        "chunk_id": 299,
+        "score": 0.0,
+        "char_start": 257597,
+        "char_end": 258043
+      },
+      {
+        "chunk_id": 300,
+        "score": 0.0,
+        "char_start": 258043,
+        "char_end": 258572
+      },
+      {
+        "chunk_id": 301,
+        "score": 0.0,
+        "char_start": 258572,
+        "char_end": 259151
+      },
+      {
+        "chunk_id": 302,
+        "score": 0.0,
+        "char_start": 259151,
+        "char_end": 259604
+      },
+      {
+        "chunk_id": 339,
+        "score": 0.0,
+        "char_start": 293550,
+        "char_end": 294355
+      },
+      {
+        "chunk_id": 368,
+        "score": 0.0,
+        "char_start": 321253,
+        "char_end": 322123
+      },
+      {
+        "chunk_id": 389,
+        "score": 0.0,
+        "char_start": 342862,
+        "char_end": 343407
+      },
+      {
+        "chunk_id": 399,
+        "score": 0.0,
+        "char_start": 349774,
+        "char_end": 350424
+      },
+      {
+        "chunk_id": 404,
+        "score": 0.0,
+        "char_start": 353375,
+        "char_end": 353756
+      },
+      {
+        "chunk_id": 405,
+        "score": 0.0,
+        "char_start": 353756,
+        "char_end": 354137
+      },
+      {
+        "chunk_id": 406,
+        "score": 0.0,
+        "char_start": 354137,
+        "char_end": 354595
+      },
+      {
+        "chunk_id": 407,
+        "score": 0.0,
+        "char_start": 354595,
+        "char_end": 355101
+      },
+      {
+        "chunk_id": 408,
+        "score": 0.0,
+        "char_start": 355101,
+        "char_end": 355611
+      },
+      {
+        "chunk_id": 409,
+        "score": 0.0,
+        "char_start": 355611,
+        "char_end": 356117
+      },
+      {
+        "chunk_id": 410,
+        "score": 0.0,
+        "char_start": 356117,
+        "char_end": 356627
+      },
+      {
+        "chunk_id": 411,
+        "score": 0.0,
+        "char_start": 356627,
+        "char_end": 357133
+      },
+      {
+        "chunk_id": 412,
+        "score": 0.0,
+        "char_start": 357133,
+        "char_end": 357639
+      },
+      {
+        "chunk_id": 413,
+        "score": 0.0,
+        "char_start": 357639,
+        "char_end": 358050
+      },
+      {
+        "chunk_id": 414,
+        "score": 0.0,
+        "char_start": 358050,
+        "char_end": 358431
+      },
+      {
+        "chunk_id": 415,
+        "score": 0.0,
+        "char_start": 358431,
+        "char_end": 358812
+      },
+      {
+        "chunk_id": 416,
+        "score": 0.0,
+        "char_start": 358812,
+        "char_end": 359179
+      },
+      {
+        "chunk_id": 417,
+        "score": 0.0,
+        "char_start": 359179,
+        "char_end": 359560
+      },
+      {
+        "chunk_id": 418,
+        "score": 0.0,
+        "char_start": 359560,
+        "char_end": 359941
+      },
+      {
+        "chunk_id": 419,
+        "score": 0.0,
+        "char_start": 359941,
+        "char_end": 360322
+      },
+      {
+        "chunk_id": 420,
+        "score": 0.0,
+        "char_start": 360322,
+        "char_end": 360699
+      },
+      {
+        "chunk_id": 421,
+        "score": 0.0,
+        "char_start": 360699,
+        "char_end": 361080
+      },
+      {
+        "chunk_id": 422,
+        "score": 0.0,
+        "char_start": 361080,
+        "char_end": 361461
+      },
+      {
+        "chunk_id": 423,
+        "score": 0.0,
+        "char_start": 361461,
+        "char_end": 361846
+      },
+      {
+        "chunk_id": 424,
+        "score": 0.0,
+        "char_start": 361846,
+        "char_end": 362227
+      },
+      {
+        "chunk_id": 425,
+        "score": 0.0,
+        "char_start": 362227,
+        "char_end": 362608
+      },
+      {
+        "chunk_id": 426,
+        "score": 0.0,
+        "char_start": 362608,
+        "char_end": 362994
+      },
+      {
+        "chunk_id": 427,
+        "score": 0.0,
+        "char_start": 362994,
+        "char_end": 363377
+      },
+      {
+        "chunk_id": 428,
+        "score": 0.0,
+        "char_start": 363377,
+        "char_end": 363758
+      },
+      {
+        "chunk_id": 429,
+        "score": 0.0,
+        "char_start": 363758,
+        "char_end": 364139
+      },
+      {
+        "chunk_id": 433,
+        "score": 0.0,
+        "char_start": 366759,
+        "char_end": 367222
+      },
+      {
+        "chunk_id": 500,
+        "score": 0.0,
+        "char_start": 431174,
+        "char_end": 431803
+      },
+      {
+        "chunk_id": 502,
+        "score": 0.0,
+        "char_start": 432559,
+        "char_end": 433325
+      },
+      {
+        "chunk_id": 535,
+        "score": 0.0,
+        "char_start": 461640,
+        "char_end": 462088
+      },
+      {
+        "chunk_id": 538,
+        "score": 0.0,
+        "char_start": 463111,
+        "char_end": 463552
+      },
+      {
+        "chunk_id": 544,
+        "score": 0.0,
+        "char_start": 466305,
+        "char_end": 466825
+      }
+    ],
+    "selected_order": [
+      1,
+      72,
+      73,
+      74,
+      75,
+      97,
+      105,
+      166,
+      190,
+      211,
+      227,
+      257,
+      261,
+      305,
+      324,
+      326,
+      327,
+      332,
+      343,
+      353,
+      356,
+      364,
+      374,
+      444,
+      468,
+      469,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      481,
+      486,
+      489,
+      490,
+      493,
+      494,
+      495,
+      512,
+      519,
+      520,
+      521,
+      523,
+      525,
+      528,
+      529,
+      531,
+      532,
+      533,
+      547,
+      549,
+      550,
+      552,
+      553,
+      554,
+      558,
+      571
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 1,
+      "char_start": 761,
+      "char_end": 1917,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 72,
+      "char_start": 61863,
+      "char_end": 62745,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 73,
+      "char_start": 62745,
+      "char_end": 63530,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 74,
+      "char_start": 63530,
+      "char_end": 64547,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 75,
+      "char_start": 64547,
+      "char_end": 65608,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 97,
+      "char_start": 83197,
+      "char_end": 84070,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 105,
+      "char_start": 89410,
+      "char_end": 90443,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 166,
+      "char_start": 129708,
+      "char_end": 130487,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 190,
+      "char_start": 152613,
+      "char_end": 153974,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 211,
+      "char_start": 173714,
+      "char_end": 174974,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 227,
+      "char_start": 186965,
+      "char_end": 187689,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 257,
+      "char_start": 218157,
+      "char_end": 219326,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 261,
+      "char_start": 223173,
+      "char_end": 224015,
+      "token_count": 205
+    },
+    {
+      "chunk_id": 305,
+      "char_start": 261652,
+      "char_end": 262922,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 324,
+      "char_start": 278424,
+      "char_end": 279732,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 326,
+      "char_start": 280695,
+      "char_end": 281598,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 327,
+      "char_start": 281598,
+      "char_end": 282907,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 332,
+      "char_start": 287055,
+      "char_end": 288213,
+      "token_count": 221
+    },
+    {
+      "chunk_id": 343,
+      "char_start": 297018,
+      "char_end": 297951,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 353,
+      "char_start": 306708,
+      "char_end": 307631,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 356,
+      "char_start": 309738,
+      "char_end": 310820,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 364,
+      "char_start": 316863,
+      "char_end": 317990,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 374,
+      "char_start": 327495,
+      "char_end": 328596,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 444,
+      "char_start": 376659,
+      "char_end": 377616,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 468,
+      "char_start": 398135,
+      "char_end": 399227,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 469,
+      "char_start": 399227,
+      "char_end": 400585,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 471,
+      "char_start": 401690,
+      "char_end": 402661,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 472,
+      "char_start": 402661,
+      "char_end": 403952,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 473,
+      "char_start": 403952,
+      "char_end": 405179,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 474,
+      "char_start": 405179,
+      "char_end": 406552,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 475,
+      "char_start": 406552,
+      "char_end": 407858,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 476,
+      "char_start": 407858,
+      "char_end": 408708,
+      "token_count": 245
+    },
+    {
+      "chunk_id": 481,
+      "char_start": 412500,
+      "char_end": 413392,
+      "token_count": 245
+    },
+    {
+      "chunk_id": 486,
+      "char_start": 417087,
+      "char_end": 418290,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 489,
+      "char_start": 420266,
+      "char_end": 421249,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 490,
+      "char_start": 421249,
+      "char_end": 422160,
+      "token_count": 241
+    },
+    {
+      "chunk_id": 493,
+      "char_start": 424045,
+      "char_end": 425191,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 494,
+      "char_start": 425191,
+      "char_end": 426317,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 495,
+      "char_start": 426317,
+      "char_end": 427488,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 512,
+      "char_start": 440752,
+      "char_end": 441547,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 519,
+      "char_start": 446758,
+      "char_end": 447725,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 520,
+      "char_start": 447725,
+      "char_end": 448751,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 521,
+      "char_start": 448751,
+      "char_end": 449899,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 523,
+      "char_start": 450623,
+      "char_end": 451713,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 525,
+      "char_start": 452551,
+      "char_end": 453633,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 528,
+      "char_start": 455142,
+      "char_end": 456174,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 529,
+      "char_start": 456174,
+      "char_end": 457151,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 531,
+      "char_start": 458116,
+      "char_end": 459181,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 532,
+      "char_start": 459181,
+      "char_end": 460189,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 533,
+      "char_start": 460189,
+      "char_end": 461156,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 547,
+      "char_start": 468649,
+      "char_end": 469850,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 549,
+      "char_start": 470931,
+      "char_end": 472117,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 550,
+      "char_start": 472117,
+      "char_end": 473209,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 552,
+      "char_start": 474083,
+      "char_end": 474842,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 553,
+      "char_start": 474842,
+      "char_end": 475937,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 554,
+      "char_start": 475937,
+      "char_end": 477169,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 558,
+      "char_start": 479683,
+      "char_end": 480500,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 571,
+      "char_start": 490112,
+      "char_end": 491028,
+      "token_count": 252
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 59.080925500000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 5267101231683711344,
+  "ratio": 0.1,
+  "source_tokens": 146227,
+  "limit_tokens": 14622,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 14622,
+  "retained_tokens": 14614,
+  "budget_utilization": 0.9994528792230885,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "a6b8b83b676566628bbb42bf73bda786f5afe14e1e191c3f8fa913abf33a3363",
+  "memory_sha256": "9cf6a300a4c7a3b7791d5f117c30c38730accdb93247149b1e59688b57b913e1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 14614,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:11:02Z"
+}

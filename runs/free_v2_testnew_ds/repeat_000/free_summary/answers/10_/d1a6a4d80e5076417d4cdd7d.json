@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_7e2d8dae9230aebb_q069",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "status": "ok",
+  "answer": "The per-word component list includes GloVe word embeddings, POS embeddings, named-entity embeddings, relation embeddings, and three handcrafted features (word match, log term frequency, and the essential-term feature). The later concatenation referenced is [Hq; we], which includes the essential-term feature vector we but not the other per-word components (word, POS, NER, relation embeddings, word match, log term frequency). The item not included is therefore the essential-term feature's companions—specifically, the word/POS/NER/relation embeddings and the word-match and log-term-frequency features are absent from [Hq; we]; only we is concatenated. This does not remove them from the model because those components are already incorporated earlier: they form WQ (and WC, WP) at the input layer, which is consumed by the BiLSTM to produce Hq, so they are represented in Hq before the [Hq; we] concatenation.",
+  "finished_at": "2026-12-09T08:16:32Z"
+}

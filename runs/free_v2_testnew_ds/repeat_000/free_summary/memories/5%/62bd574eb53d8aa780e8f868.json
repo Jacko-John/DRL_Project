@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The `--pastebin` feature submits pytest output to `bpaste.net` via `create_new_paste(contents)` in `src/_pytest/pastebin.py`. The decisive defect: request params are `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, `\"expiry\": \"1week\"`; for some contents this raises `HTTP Error 400: Bad Request`, and changing the lexer from `python3` to `text` makes the call succeed. Rationale: uploaded pytest console output is arbitrary text, not Python code. This is the underlying cause of problems in issue #5764. The fix is to use `\"text\"` as the lexer (the source does not establish whether the Python-2 `\"python\"` branch should also change).\n\nMechanics: `create_new_paste` imports `urlopen`/`urlencode` (urllib vs urllib.request/parse by Python version), posts `urlencode(params).encode(\"ascii\")` to `https://bpaste.net`, then regex-searches the decoded response for `href=\"/raw/(\\w+)\"`, returning `\"%s/show/%s\" % (url, m.group(1))` or `\"bad response: \" + response`. `--pastebin` accepts choices `failed`/`all` (default None). For `all`, `pytest_configure` (trylast) tees terminal-reporter writes into a `tempfile.TemporaryFile(\"w+b\")`, encoding text to utf-8; `pytest_unconfigure` reads it, closes/deletes it, undoes the write patch, and pastes. For `failed`, `pytest_terminal_summary` pastes each failed report's terminal output, using `reprfileloc` of the last traceback entry or `_getfailureheadline` on AttributeError.\n\nThe demonstration file `doc/en/example/assertion/failure_demo.py` exercises assertion introspection: helpers `otherfunc(a,b)`/`otherfunc_multi(a,b)` assert `a == b`, `somefunc(x,y)` calls `otherfunc`, `globf(x)` returns `x+1`; parametrized `test_generative` asserts `param1",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 637,
+  "post_rewrite_output_tokens": 635,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 635,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 635,
+      "removed_char_start": 1726,
+      "removed_char_end": 2394,
+      "removed_text": "*2 < param2` with `(3,6)`. Classes: `TestFailing` (`test_simple` f()=42 vs g()=43; `test_simple_multiline` calls `otherfunc_multi(42, 6*9)`; `test_not` asserts `not f()`); `TestSpecialisedExplanations` (text/list/dict/set equality, long and multiline variants, `in`/`not in` checks, dataclass and attrs equality); module-level attribute tests (including a property raising \"Failed to get attrib\"); `TestRaises` (raises, raise, tuple/unpack errors, dynamic compile via `_pytest._code.compile`); `TestMoreErrors` (nested calls, unpack/type errors, startswith, isinstance, compare, try/finally); `TestCustomAssertMsg` (single-line, multiline, custom `__repr__` messages)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1b9c56ab-30d6-9cba-930f-71418e43d563",
+      "prompt_sha256": "e956bb4cedf9936de65c675a3b882e3cfb200a6edf0cb6aaf99b765f035cfab6",
+      "latency_seconds": 9.552296750000039,
+      "api_usage": {
+        "prompt_tokens": 9773,
+        "completion_tokens": 688,
+        "total_tokens": 10461
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 637,
+      "output_text": "The `--pastebin` feature submits pytest output to `bpaste.net` via `create_new_paste(contents)` in `src/_pytest/pastebin.py`. The decisive defect: the request params set `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"` (with `\"code\": contents`, `\"expiry\": \"1week\"`), and for some contents this raises `HTTP Error 400: Bad Request`; changing the lexer from `python3` to `text` makes the call succeed. Rationale: uploaded pytest console output is arbitrary text, not Python code. This is the underlying cause of problems in issue #5764. The fix is to use `\"text\"` as the lexer (the source does not establish whether the Python-2 `\"python\"` branch should also change).\n\nMechanics: `create_new_paste` imports `urlopen`/`urlencode` (urllib vs urllib.request/parse by Python version), posts `urlencode(params).encode(\"ascii\")` to `https://bpaste.net`, then regex-searches the decoded response for `href=\"/raw/(\\w+)\"`, returning `\"%s/show/%s\" % (url, m.group(1))` or `\"bad response: \" + response`. `--pastebin` accepts choices `failed`/`all` (default None). For `all`, `pytest_configure` (trylast) tees terminal-reporter writes into a `tempfile.TemporaryFile(\"w+b\")`, encoding text to utf-8; `pytest_unconfigure` reads it, closes/deletes it, undoes the write patch, and pastes. For `failed`, `pytest_terminal_summary` pastes each failed report's terminal output, using `reprfileloc` of the last traceback entry or `_getfailureheadline` on AttributeError.\n\nThe demonstration file `doc/en/example/assertion/failure_demo.py` exercises assertion introspection: helpers `otherfunc(a,b)`/`otherfunc_multi(a,b)` assert `a == b`, `somefunc(x,y)` calls `otherfunc`, `globf(x)` returns `x+1`; parametrized `test_generative` asserts `param1*2 < param2` with `(3,6)`. Classes: `TestFailing` (`test_simple` f()=42 vs g()=43; `test_simple_multiline` calls `otherfunc_multi(42, 6*9)`; `test_not` asserts `not f()`); `TestSpecialisedExplanations` (text/list/dict/set equality, long and multiline variants, `in`/`not in` checks, dataclass and attrs equality); module-level attribute tests (including a property raising \"Failed to get attrib\"); `TestRaises` (raises, raise, tuple/unpack errors, dynamic compile via `_pytest._code.compile`); `TestMoreErrors` (nested calls, unpack/type errors, startswith, isinstance, compare, try/finally); `TestCustomAssertMsg` (single-line, multiline, custom `__repr__` messages)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-376a8b2b-df70-9ae1-a989-c6b253300095",
+      "prompt_sha256": "958ecccf743dda4fc888c4bab1a4be0f53704992f142f1bcb6ffbe6e4c4373f0",
+      "latency_seconds": 8.055418416000009,
+      "api_usage": {
+        "prompt_tokens": 10500,
+        "completion_tokens": 684,
+        "total_tokens": 11184
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 635,
+      "output_text": "The `--pastebin` feature submits pytest output to `bpaste.net` via `create_new_paste(contents)` in `src/_pytest/pastebin.py`. The decisive defect: request params are `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, `\"expiry\": \"1week\"`; for some contents this raises `HTTP Error 400: Bad Request`, and changing the lexer from `python3` to `text` makes the call succeed. Rationale: uploaded pytest console output is arbitrary text, not Python code. This is the underlying cause of problems in issue #5764. The fix is to use `\"text\"` as the lexer (the source does not establish whether the Python-2 `\"python\"` branch should also change).\n\nMechanics: `create_new_paste` imports `urlopen`/`urlencode` (urllib vs urllib.request/parse by Python version), posts `urlencode(params).encode(\"ascii\")` to `https://bpaste.net`, then regex-searches the decoded response for `href=\"/raw/(\\w+)\"`, returning `\"%s/show/%s\" % (url, m.group(1))` or `\"bad response: \" + response`. `--pastebin` accepts choices `failed`/`all` (default None). For `all`, `pytest_configure` (trylast) tees terminal-reporter writes into a `tempfile.TemporaryFile(\"w+b\")`, encoding text to utf-8; `pytest_unconfigure` reads it, closes/deletes it, undoes the write patch, and pastes. For `failed`, `pytest_terminal_summary` pastes each failed report's terminal output, using `reprfileloc` of the last traceback entry or `_getfailureheadline` on AttributeError.\n\nThe demonstration file `doc/en/example/assertion/failure_demo.py` exercises assertion introspection: helpers `otherfunc(a,b)`/`otherfunc_multi(a,b)` assert `a == b`, `somefunc(x,y)` calls `otherfunc`, `globf(x)` returns `x+1`; parametrized `test_generative` asserts `param1*2 < param2` with `(3,6)`. Classes: `TestFailing` (`test_simple` f()=42 vs g()=43; `test_simple_multiline` calls `otherfunc_multi(42, 6*9)`; `test_not` asserts `not f()`); `TestSpecialisedExplanations` (text/list/dict/set equality, long and multiline variants, `in`/`not in` checks, dataclass and attrs equality); module-level attribute tests (including a property raising \"Failed to get attrib\"); `TestRaises` (raises, raise, tuple/unpack errors, dynamic compile via `_pytest._code.compile`); `TestMoreErrors` (nested calls, unpack/type errors, startswith, isinstance, compare, try/finally); `TestCustomAssertMsg` (single-line, multiline, custom `__repr__` messages)."
+    }
+  ],
+  "llm_total_latency_seconds": 17.607715166000048,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 18.028076457999987,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1704140691932076844,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "989c0225abba938691d4ec973ec681484ccac6d08c221af5db54d49ffb146cff",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 637,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:10:02Z"
+}

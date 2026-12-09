@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- User-reported issue (historical claim): `RidgeClassifierCV` docs claim `store_cv_values` support, but passing it raises `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`; reported on sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows 10.\n- Observed in `/testbed/sklearn/linear_model/ridge.py`: `_BaseRidgeCV.__init__` accepts `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values` and stores `self.store_cv_values`.\n- Observed: `_BaseRidgeCV.fit` with `cv is None` creates `_RidgeGCV(..., gcv_mode=self.gcv_mode, store_cv_values=self.store_cv_values)`, fits it, sets `self.alpha_`, and if `self.store_cv_values` sets `self.cv_values_ = estimator.cv_values_`.\n- Observed: `_RidgeGCV.fit` computes `cv_values` of shape `(n_samples * n_y, len(alphas))`; if `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-d y or `(n_samples, n_y, len(alphas))` otherwise.\n- Observed: `RidgeClassifierCV` inherits `LinearClassifierMixin, _BaseRidgeCV`; its `fit` binarizes y via `LabelBinarizer(pos_label=1, neg_label=-1)`, applies class weights to sample_weight, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`.\n- Observed before fix: `RidgeClassifierCV.__init__` had no `store_cv_values` and did not forward it to super.\n- Agent fix (claimed, then observed in file): added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it via super; added docstring entry for `store_cv_values`.\n- Agent test change: extended `test_ridgecv_store_cv_values` with `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` on 3-class y, expecting shape `(n_samples, 3, n_alphas)`.\n- Observed test results: initial 2-class version failed with `(8, 1, 3) != (8, 3)`; after changing to 3 classes, test passed; full `test_ridge.py` passed (28 passed, 1 xfailed); reproduction script printed `cv_values_ shape: (100, 3, 9999)`.\n\nRules:\n- `store_cv_values` is only compatible with `cv=None` (Generalized Cross-Validation); `_BaseRidgeCV.fit` raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")` otherwise.\n- `cv_values_` contains mean squared errors by default, or `{loss,score}_func` values if provided.\n- GCV mode selection: `'auto'`/None uses `'eigen'` if X sparse, `n_features > n_samples`, or sample weights present; else `'svd'`; `'svd'` with non-uniform sample weights warns and forces `'eigen'`; `'svd'` raises TypeError for sparse X; invalid",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 822,
+  "post_rewrite_output_tokens": 822,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 822,
+      "kept_tokens": 707,
+      "removed_token_start": 707,
+      "removed_token_end": 822,
+      "removed_char_start": 2466,
+      "removed_char_end": 2904,
+      "removed_text": " mode raises ValueError.\n\nApplicability conditions:\n- `cv_values_` shape is `[n_samples, n_alphas]` for 1-d y and `[n_samples, n_responses, n_alphas]` for multi-output; for `RidgeClassifierCV`, binarized multi-class y yields the 3-d shape.\n- `normalize` is ignored when `fit_intercept=False`.\n\nExceptions:\n- `store_cv_values=True` with `cv != None` is rejected with ValueError.\n- SVD GCV path does not support sparse matrices (TypeError)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-36e152a1-8b99-9f35-acf8-58baf1629e3e",
+      "prompt_sha256": "bacd1acec46b6483871c3e38b020e56c20285ddc40e21d449e5e58b5f3a742f3",
+      "latency_seconds": 6.660698792000005,
+      "api_usage": {
+        "prompt_tokens": 15014,
+        "completion_tokens": 871,
+        "total_tokens": 15885
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 822,
+      "output_text": "Facts and relationships:\n- User-reported issue (historical claim): `RidgeClassifierCV` docs claim `store_cv_values` support, but passing it raises `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`; reported on sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows 10.\n- Observed in `/testbed/sklearn/linear_model/ridge.py`: `_BaseRidgeCV.__init__` accepts `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values` and stores `self.store_cv_values`.\n- Observed: `_BaseRidgeCV.fit` with `cv is None` creates `_RidgeGCV(..., gcv_mode=self.gcv_mode, store_cv_values=self.store_cv_values)`, fits it, sets `self.alpha_`, and if `self.store_cv_values` sets `self.cv_values_ = estimator.cv_values_`.\n- Observed: `_RidgeGCV.fit` computes `cv_values` of shape `(n_samples * n_y, len(alphas))`; if `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-d y or `(n_samples, n_y, len(alphas))` otherwise.\n- Observed: `RidgeClassifierCV` inherits `LinearClassifierMixin, _BaseRidgeCV`; its `fit` binarizes y via `LabelBinarizer(pos_label=1, neg_label=-1)`, applies class weights to sample_weight, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`.\n- Observed before fix: `RidgeClassifierCV.__init__` had no `store_cv_values` and did not forward it to super.\n- Agent fix (claimed, then observed in file): added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it via super; added docstring entry for `store_cv_values`.\n- Agent test change: extended `test_ridgecv_store_cv_values` with `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` on 3-class y, expecting shape `(n_samples, 3, n_alphas)`.\n- Observed test results: initial 2-class version failed with `(8, 1, 3) != (8, 3)`; after changing to 3 classes, test passed; full `test_ridge.py` passed (28 passed, 1 xfailed); reproduction script printed `cv_values_ shape: (100, 3, 9999)`.\n\nRules:\n- `store_cv_values` is only compatible with `cv=None` (Generalized Cross-Validation); `_BaseRidgeCV.fit` raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")` otherwise.\n- `cv_values_` contains mean squared errors by default, or `{loss,score}_func` values if provided.\n- GCV mode selection: `'auto'`/None uses `'eigen'` if X sparse, `n_features > n_samples`, or sample weights present; else `'svd'`; `'svd'` with non-uniform sample weights warns and forces `'eigen'`; `'svd'` raises TypeError for sparse X; invalid mode raises ValueError.\n\nApplicability conditions:\n- `cv_values_` shape is `[n_samples, n_alphas]` for 1-d y and `[n_samples, n_responses, n_alphas]` for multi-output; for `RidgeClassifierCV`, binarized multi-class y yields the 3-d shape.\n- `normalize` is ignored when `fit_intercept=False`.\n\nExceptions:\n- `store_cv_values=True` with `cv != None` is rejected with ValueError.\n- SVD GCV path does not support sparse matrices (TypeError)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ae37f8d7-db62-9268-ae1a-391fd4806a94",
+      "prompt_sha256": "4e3cde167ed2e802780bb7853f3879a2222697d4f8c6a3468b5c4168cd13c809",
+      "latency_seconds": 3.8193235000000527,
+      "api_usage": {
+        "prompt_tokens": 15915,
+        "completion_tokens": 871,
+        "total_tokens": 16786
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 822,
+      "output_text": "Facts and relationships:\n- User-reported issue (historical claim): `RidgeClassifierCV` docs claim `store_cv_values` support, but passing it raises `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`; reported on sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows 10.\n- Observed in `/testbed/sklearn/linear_model/ridge.py`: `_BaseRidgeCV.__init__` accepts `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values` and stores `self.store_cv_values`.\n- Observed: `_BaseRidgeCV.fit` with `cv is None` creates `_RidgeGCV(..., gcv_mode=self.gcv_mode, store_cv_values=self.store_cv_values)`, fits it, sets `self.alpha_`, and if `self.store_cv_values` sets `self.cv_values_ = estimator.cv_values_`.\n- Observed: `_RidgeGCV.fit` computes `cv_values` of shape `(n_samples * n_y, len(alphas))`; if `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-d y or `(n_samples, n_y, len(alphas))` otherwise.\n- Observed: `RidgeClassifierCV` inherits `LinearClassifierMixin, _BaseRidgeCV`; its `fit` binarizes y via `LabelBinarizer(pos_label=1, neg_label=-1)`, applies class weights to sample_weight, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`.\n- Observed before fix: `RidgeClassifierCV.__init__` had no `store_cv_values` and did not forward it to super.\n- Agent fix (claimed, then observed in file): added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it via super; added docstring entry for `store_cv_values`.\n- Agent test change: extended `test_ridgecv_store_cv_values` with `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` on 3-class y, expecting shape `(n_samples, 3, n_alphas)`.\n- Observed test results: initial 2-class version failed with `(8, 1, 3) != (8, 3)`; after changing to 3 classes, test passed; full `test_ridge.py` passed (28 passed, 1 xfailed); reproduction script printed `cv_values_ shape: (100, 3, 9999)`.\n\nRules:\n- `store_cv_values` is only compatible with `cv=None` (Generalized Cross-Validation); `_BaseRidgeCV.fit` raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")` otherwise.\n- `cv_values_` contains mean squared errors by default, or `{loss,score}_func` values if provided.\n- GCV mode selection: `'auto'`/None uses `'eigen'` if X sparse, `n_features > n_samples`, or sample weights present; else `'svd'`; `'svd'` with non-uniform sample weights warns and forces `'eigen'`; `'svd'` raises TypeError for sparse X; invalid mode raises ValueError.\n\nApplicability conditions:\n- `cv_values_` shape is `[n_samples, n_alphas]` for 1-d y and `[n_samples, n_responses, n_alphas]` for multi-output; for `RidgeClassifierCV`, binarized multi-class y yields the 3-d shape.\n- `normalize` is ignored when `fit_intercept=False`.\n\nExceptions:\n- `store_cv_values=True` with `cv != None` is rejected with ValueError.\n- SVD GCV path does not support sparse matrices (TypeError)."
+    }
+  ],
+  "llm_total_latency_seconds": 10.480022292000058,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.13460699999996,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2392189462093765517,
+  "ratio": 0.05,
+  "source_tokens": 14158,
+  "limit_tokens": 707,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 707,
+  "retained_tokens": 707,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "00d40a37666669103f2bc9173f246efb0a75a72658beb6357d0b99ac7cd44fc7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 822,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:07Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, pytest shows the full chained traceback: all exceptions, with \"The above exception was the direct cause...\" for `raise ... from` and \"During handling of the above exception...\" without `from`.\n- With xdist (`-n auto`), only the last exception is shown.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n- `BaseReport._to_json` serializes reports; `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each reprentry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and returns `reprcrash`, `reprtraceback`, `sections`.\n- `BaseReport._from_json` rebuilds `ReprEntry`/`ReprEntryNative` entries and constructs `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, adding sections.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json` or `CollectReport._from_json`.\n- `TestReport.from_item_and_call`: no excinfo → passed, longrepr None; non-ExceptionInfo excinfo → failed, longrepr=exc",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 437,
+  "post_rewrite_output_tokens": 454,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 454,
+      "kept_tokens": 305,
+      "removed_token_start": 305,
+      "removed_token_end": 454,
+      "removed_char_start": 1176,
+      "removed_char_end": 1791,
+      "removed_text": "info; skip → skipped via `excinfo._getreprcrash()`; call failures use `item.repr_failure(excinfo)`; setup/teardown use `item._repr_failure_py`.\n\nRules:\n- Serialization must preserve chained exception information so xdist displays full chains.\n- Unknown reprentry types trigger `_report_unserialization_failure` (RuntimeError with report details).\n\nApplicability conditions:\n- Applies to `TestReport` and `CollectReport` serialization via `_to_json`/`_from_json`.\n\nExceptions:\n- `longrepr` without `toterminal` is serialized as-is; with `toterminal` but lacking `reprtraceback`/`reprcrash`, it is converted to `str`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-23c0d2f6-d61d-9307-80b1-b22c62b99d3d",
+      "prompt_sha256": "4ce9bf51a9fbf7c6de4677bb0e690130ac86ca42a0c3283b412e8d7949d4278a",
+      "latency_seconds": 5.238441707999982,
+      "api_usage": {
+        "prompt_tokens": 6899,
+        "completion_tokens": 465,
+        "total_tokens": 7364
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 437,
+      "output_text": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, pytest displays the full chained traceback (all exceptions, with \"The above exception was the direct cause...\" for `raise ... from`, and \"During handling of the above exception...\" without `from`).\n- With xdist (`-n auto`), only the last exception is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n- `BaseReport._to_json` serializes reports; `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each reprentry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and returns `reprcrash`, `reprtraceback`, `sections`.\n- `BaseReport._from_json` reconstructs `ReprEntry`/`ReprEntryNative` entries and builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, adding sections.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json` or `CollectReport._from_json`.\n- `TestReport.from_item_and_call` sets outcome passed/failed/skipped; skip uses `excinfo._getreprcrash()`; call failures use `item.repr_failure(excinfo)`, setup/teardown use `item._repr_failure_py`.\n\nRules:\n- Serialization must preserve chained exception information so xdist displays full chains.\n- Unknown reprentry types trigger `_report_unserialization_failure` (RuntimeError with report details).\n\nApplicability conditions:\n- Applies to `TestReport` and `CollectReport` serialization via `_to_json`/`_from_json`.\n\nExceptions:\n- `longrepr` without `toterminal` is serialized as-is; with `toterminal` but lacking `reprtraceback`/`reprcrash`, it is converted to `str`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-53bc29d9-ee6b-9419-9982-47ffc109e0dd",
+      "prompt_sha256": "f9b138b0a8838427b29a677f2b1e98976a2ea977d2499fb7cb4e8c2131b07e53",
+      "latency_seconds": 2.8814908329999867,
+      "api_usage": {
+        "prompt_tokens": 7394,
+        "completion_tokens": 483,
+        "total_tokens": 7877
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 454,
+      "output_text": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, pytest shows the full chained traceback: all exceptions, with \"The above exception was the direct cause...\" for `raise ... from` and \"During handling of the above exception...\" without `from`.\n- With xdist (`-n auto`), only the last exception is shown.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n- `BaseReport._to_json` serializes reports; `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each reprentry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and returns `reprcrash`, `reprtraceback`, `sections`.\n- `BaseReport._from_json` rebuilds `ReprEntry`/`ReprEntryNative` entries and constructs `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, adding sections.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json` or `CollectReport._from_json`.\n- `TestReport.from_item_and_call`: no excinfo → passed, longrepr None; non-ExceptionInfo excinfo → failed, longrepr=excinfo; skip → skipped via `excinfo._getreprcrash()`; call failures use `item.repr_failure(excinfo)`; setup/teardown use `item._repr_failure_py`.\n\nRules:\n- Serialization must preserve chained exception information so xdist displays full chains.\n- Unknown reprentry types trigger `_report_unserialization_failure` (RuntimeError with report details).\n\nApplicability conditions:\n- Applies to `TestReport` and `CollectReport` serialization via `_to_json`/`_from_json`.\n\nExceptions:\n- `longrepr` without `toterminal` is serialized as-is; with `toterminal` but lacking `reprtraceback`/`reprcrash`, it is converted to `str`."
+    }
+  ],
+  "llm_total_latency_seconds": 8.119932540999969,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.087768124999968,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15080949231673087202,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 305,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "76dd5e0bfcc2fa18d75b42a82fc7ee936746a265ca5f217343250f778c7f36b0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 437,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:56Z"
+}

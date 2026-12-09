@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "memory": "infirmity.\n\n[Document 34]\nThe other components of health (Greenberg, 2004, p. 7) that are just as important as physical health include the following: • Social health-The ability to interact well with people and the environment and to have satisfying personal relationships. • Mental health-The ability to learn and grow intellectually.\n\n[Document 35]\nWhat They Do. Social Work Officers deliver professional social work services in a military setting to support the morale, efficiency and mental health of Forces members and their families.Social Work Officers offer clinical social work services similar to community mental health and social services agencies.hat They Do. Social Work Officers deliver professional social work services in a military setting to support the morale, efficiency and mental health of Forces members and their families.\n\n[Document 36]\nThe following mental health professionals can provide counseling and with proper training,",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 256,
+      "removed_char_start": 953,
+      "removed_char_end": 1369,
+      "removed_text": " assessments; however, cannot prescribe medication: Clinical Social Worker – A counselor with a masters degree in social work from an accredited graduate program.\n\n[Document 37]\nLicensed Clinical Social Worker | LCSW. The Licensed Clinical Social Worker or LCSW, is a sub-sector within the field of Social Work. LCSW's work with clients in order to help deal with issues involving mental and emotional health. There ",
+      "chunk_id": 9
+    }
+  ],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 1675623914614511805,
+    "candidate_order": [
+      9,
+      13,
+      6,
+      1,
+      3,
+      2,
+      0,
+      11,
+      4,
+      12,
+      8,
+      7,
+      10,
+      5
+    ],
+    "selected_order": [
+      9
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 9,
+      "char_start": 11432,
+      "char_end": 12801,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 12385
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.05811783400000081,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 1675623914614511805,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "73e1744b181475b320078dae70c58c984caf884816778a908453234dc3e7c7f6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 175,
+  "truncated": true,
+  "finished_at": "2026-12-08T16:52:25Z"
+}

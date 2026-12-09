@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup-assigned attributes are `_explicit_tearDown`, `_testcase`, `_obj`, and the fixtures. In `runtest` and `teardown` combined, the direct assignments are:\n\n- `_testcase`: assigned in `runtest` (`self._testcase = self.parent.obj(self.name)`) and in `teardown` (`self._testcase = None`) → 2\n- `_obj`: assigned in `teardown` (`self._obj = None`) → 1\n- `_explicit_tearDown`: assigned in `teardown` (`self._explicit_tearDown = None`) → 1\n\nTotal = 4 assignments. The largest count is 2 for `_testcase`, so the fraction is **2/4 = 1/2**, and the attribute is **`_testcase`**.",
+  "finished_at": "2026-12-09T07:43:05Z"
+}

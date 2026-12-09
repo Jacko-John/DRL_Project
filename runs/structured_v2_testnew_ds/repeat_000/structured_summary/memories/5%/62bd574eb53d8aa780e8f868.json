@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] create_new_paste: build params code=contents, lexer=\"python3\" if sys.version_info[0]>=3 else \"python\", expiry=\"1week\"; POST urlencode(params).encode(\"ascii\") to https://bpaste.net; regex href=\"/raw/(\\w+)\" on decoded response; return \"%s/show/%s\" % (url, group) or \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; called from pytest_unconfigure (pastebin=all) and pytest_terminal_summary (pastebin=failed, per failed rep).\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; lexer=\"text\" succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin, dest=pastebin, default=None, choices=failed|all, group=terminal reporting.\n[F2] pytest_configure: only pastebin==\"all\"; requires terminalreporter (tr not None); tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; patches tr._tw.write with tee_write.\n[F3] pytest_unconfigure: if _pastebinfile, seek(0), read sessionlog, close, del; del tr._tw.__dict__[\"write\"]; writes sep \"Sending information to Paste Service\"; writes \"pastebin session-log: %s\\n\".\n[F4] pytest_terminal_summary: returns unless option.pastebin==\"failed\"; only if \"failed\" in tr.stats; msg from rep.longrepr.reprtraceback.reprentries[-1].reprfileloc else tr._getfailureheadline(rep); asserts len(s); writes \"%s --> %s\".\n[F5] failure_demo.py: helpers otherfunc(a,b) assert a==b; somefunc(x,y) calls otherfunc; otherfunc_multi(a,b) assert a==b; globf(x) returns x+1.\n[F6] failure_demo.py classes: TestFailing, TestSpecialisedExplanations, TestRaises, TestMoreErrors, TestCustomAssertMsg; module-level test_generative (parametrize param1,param2=(3,6)), test",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 523,
+  "post_rewrite_output_tokens": 514,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 514,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 514,
+      "removed_char_start": 1683,
+      "removed_char_end": 1867,
+      "removed_text": "_attribute*, test_dynamic_compile_shows_nicely.\n[F7] README: supports Python 2.7, Python 3.4+, PyPy 2.3, Jython 2.5 (untested); 315+ external plugins; MIT license, copyright 2004-2019."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5b40aefa-c2c6-94d0-a6f6-5454bfc75f3b",
+      "prompt_sha256": "5861a317f8510a14357e4005b4d6b2ff633cb415ebe687abd383446858cc8e58",
+      "latency_seconds": 4.627725124999984,
+      "api_usage": {
+        "prompt_tokens": 10051,
+        "completion_tokens": 561,
+        "total_tokens": 10612
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 523,
+      "output_text": "Rules:\n[R1] create_new_paste: build params with code=contents, lexer=\"python3\" if sys.version_info[0]>=3 else \"python\", expiry=\"1week\"; POST urlencode(params).encode(\"ascii\") to https://bpaste.net; regex href=\"/raw/(\\w+)\" on decoded response; return \"%s/show/%s\" % (url, group) or \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; called from pytest_unconfigure (pastebin=all) and pytest_terminal_summary (pastebin=failed, per failed rep).\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; changing lexer to \"text\" succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin, dest=pastebin, default=None, choices=failed|all, group=terminal reporting.\n[F2] pytest_configure: only when pastebin==\"all\"; requires terminalreporter plugin (tr not None); creates tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; patches tr._tw.write with tee_write.\n[F3] pytest_unconfigure: if config has _pastebinfile, seek(0), read sessionlog, close, del; del tr._tw.__dict__[\"write\"]; writes sep \"Sending information to Paste Service\"; writes \"pastebin session-log: %s\\n\".\n[F4] pytest_terminal_summary: returns unless option.pastebin==\"failed\"; only if \"failed\" in tr.stats; msg from rep.longrepr.reprtraceback.reprentries[-1].reprfileloc else tr._getfailureheadline(rep); asserts len(s); writes \"%s --> %s\".\n[F5] failure_demo.py: helpers otherfunc(a,b) assert a==b; somefunc(x,y) calls otherfunc; otherfunc_multi(a,b) assert a==b; globf(x) returns x+1.\n[F6] failure_demo.py classes: TestFailing, TestSpecialisedExplanations, TestRaises, TestMoreErrors, TestCustomAssertMsg; module-level test_generative (parametrize param1,param2=(3,6)), test_attribute*, test_dynamic_compile_shows_nicely.\n[F7] README: pytest supports Python 2.7, Python 3.4+, PyPy 2.3, Jython 2.5 (untested); 315+ external plugins; MIT license, copyright 2004-2019."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5251836f-fdb9-941c-b743-08f02e32a919",
+      "prompt_sha256": "a0cf0f28568e1e4f8a17b90689e23f59cd0590d50d7b71436bfabe28925c4b30",
+      "latency_seconds": 3.119513541999993,
+      "api_usage": {
+        "prompt_tokens": 10642,
+        "completion_tokens": 552,
+        "total_tokens": 11194
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 514,
+      "output_text": "Rules:\n[R1] create_new_paste: build params code=contents, lexer=\"python3\" if sys.version_info[0]>=3 else \"python\", expiry=\"1week\"; POST urlencode(params).encode(\"ascii\") to https://bpaste.net; regex href=\"/raw/(\\w+)\" on decoded response; return \"%s/show/%s\" % (url, group) or \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; called from pytest_unconfigure (pastebin=all) and pytest_terminal_summary (pastebin=failed, per failed rep).\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; lexer=\"text\" succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin, dest=pastebin, default=None, choices=failed|all, group=terminal reporting.\n[F2] pytest_configure: only pastebin==\"all\"; requires terminalreporter (tr not None); tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; patches tr._tw.write with tee_write.\n[F3] pytest_unconfigure: if _pastebinfile, seek(0), read sessionlog, close, del; del tr._tw.__dict__[\"write\"]; writes sep \"Sending information to Paste Service\"; writes \"pastebin session-log: %s\\n\".\n[F4] pytest_terminal_summary: returns unless option.pastebin==\"failed\"; only if \"failed\" in tr.stats; msg from rep.longrepr.reprtraceback.reprentries[-1].reprfileloc else tr._getfailureheadline(rep); asserts len(s); writes \"%s --> %s\".\n[F5] failure_demo.py: helpers otherfunc(a,b) assert a==b; somefunc(x,y) calls otherfunc; otherfunc_multi(a,b) assert a==b; globf(x) returns x+1.\n[F6] failure_demo.py classes: TestFailing, TestSpecialisedExplanations, TestRaises, TestMoreErrors, TestCustomAssertMsg; module-level test_generative (parametrize param1,param2=(3,6)), test_attribute*, test_dynamic_compile_shows_nicely.\n[F7] README: supports Python 2.7, Python 3.4+, PyPy 2.3, Jython 2.5 (untested); 315+ external plugins; MIT license, copyright 2004-2019."
+    }
+  ],
+  "llm_total_latency_seconds": 7.747238666999976,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.800881000000004,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3468494466115362786,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "48b1d4006a0a0a3b545bef305e9263f05503531ddd0b6d37bc5d7315bce54b67",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 523,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:26Z"
+}

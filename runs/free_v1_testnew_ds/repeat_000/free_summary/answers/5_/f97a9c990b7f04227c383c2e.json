@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q085",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "When GS's predicted performance overlaps NS's performance cone (i.e., it is not entirely above or below it), ScaleGPM chooses the NS engine, to guarantee high confidence.\n\nThe GS performance shape that creates this decision: GS cost is modeled as preprocessing work |E|·(w₁ + p·w₂) plus exact-search work modeled as nested loops Π|Z_j|·o_j, with candidate-set cardinalities estimated (set difference bounded by average degree |V|/|E|; set intersection via GraphPi-style estimation |V|·p₁·p₂^(n−1), adjusted for sparsified graphs). Because GS speed is insensitive to the number of colors c = 1/p within a wide stabilization window, and its variance grows exponentially in pattern size k, its predicted performance can fall in an overlapping region with NS's performance cone (which has two slopes: upper bound with no breakpoint triggered, lower bound with the first breakpoint). The thresholding mechanism checks this overlap; if GS's predicted performance is entirely above or below the cone, the faster scheme is chosen, otherwise NS is chosen.",
+  "finished_at": "2026-12-09T07:38:55Z"
+}

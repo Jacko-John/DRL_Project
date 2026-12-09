@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] POSIX fcntl lock/unlock fix: replace ret=fcntl.flock(...); return ret==0 with try: flock; except OSError: return False; else: return True, for both lock(f,flags) and unlock(f) (LOCK_UN).\n\nApplicability conditions:\n[R1] POSIX fcntl lock/unlock fix: applies in else branch where import fcntl succeeds (non-nt os.name).\n\nExceptions:\n[R1] fcntl import fails (ImportError/AttributeError) -> LOCK_EX=LOCK_SH=LOCK_NB=0; dummy lock returns False, unlock returns True.\n\nFacts and relationships:\n[F1] defect: fcntl.flock returns None on success, raises OSError on failure; ret==0 always False.\n[F2] nt branch: lock/unlock return bool(LockFileEx/UnlockFileEx); LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2.\n[F3] observed after fix: lock EX=True; lock NB on",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 261,
+  "post_rewrite_output_tokens": 256,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 208,
+      "removed_token_start": 208,
+      "removed_token_end": 256,
+      "removed_char_start": 748,
+      "removed_char_end": 919,
+      "removed_text": " new file=True; unlock=True.\n[F4] observed: f1 lock EX=True; f2 lock NB on locked file=False; f1 unlock=True.\n[F5] pytest not installed in testbed env; test suite not run."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-36f4f27c-191e-9ec2-bdd7-0900a42b9860",
+      "prompt_sha256": "6c1c1ce930d2626a9c3f81f5bd88a3995711f1bf89db9ca6204e302c4ececfde",
+      "latency_seconds": 2.5360497080000073,
+      "api_usage": {
+        "prompt_tokens": 4938,
+        "completion_tokens": 286,
+        "total_tokens": 5224
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 261,
+      "output_text": "Rules:\n[R1] POSIX fcntl lock/unlock fix: replace `ret=fcntl.flock(...); return ret==0` with try: flock; except OSError: return False; else: return True, for both lock(f,flags) and unlock(f) (LOCK_UN).\n\nApplicability conditions:\n[R1] POSIX fcntl lock/unlock fix: applies in the else branch where `import fcntl` succeeds (non-nt os.name).\n\nExceptions:\n[R1] fcntl import fails (ImportError/AttributeError) -> LOCK_EX=LOCK_SH=LOCK_NB=0; dummy lock returns False, unlock returns True.\n\nFacts and relationships:\n[F1] defect: fcntl.flock returns None on success, raises OSError on failure; ret==0 always False.\n[F2] nt branch: lock/unlock return bool(LockFileEx/UnlockFileEx); LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2.\n[F3] observed after fix: lock EX=True; lock NB on new file=True; unlock=True.\n[F4] observed: f1 lock EX=True; f2 lock NB on locked file=False; f1 unlock=True.\n[F5] pytest not installed in testbed env; test suite not run."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-49399885-a4d6-92c9-aeef-fa9525ad729c",
+      "prompt_sha256": "c78d93a46acdbcab4e237fc7c927a460bb1a87d5859a8453801e1dca71217e6e",
+      "latency_seconds": 1.8991134999999986,
+      "api_usage": {
+        "prompt_tokens": 5254,
+        "completion_tokens": 281,
+        "total_tokens": 5535
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 256,
+      "output_text": "Rules:\n[R1] POSIX fcntl lock/unlock fix: replace ret=fcntl.flock(...); return ret==0 with try: flock; except OSError: return False; else: return True, for both lock(f,flags) and unlock(f) (LOCK_UN).\n\nApplicability conditions:\n[R1] POSIX fcntl lock/unlock fix: applies in else branch where import fcntl succeeds (non-nt os.name).\n\nExceptions:\n[R1] fcntl import fails (ImportError/AttributeError) -> LOCK_EX=LOCK_SH=LOCK_NB=0; dummy lock returns False, unlock returns True.\n\nFacts and relationships:\n[F1] defect: fcntl.flock returns None on success, raises OSError on failure; ret==0 always False.\n[F2] nt branch: lock/unlock return bool(LockFileEx/UnlockFileEx); LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2.\n[F3] observed after fix: lock EX=True; lock NB on new file=True; unlock=True.\n[F4] observed: f1 lock EX=True; f2 lock NB on locked file=False; f1 unlock=True.\n[F5] pytest not installed in testbed env; test suite not run."
+    }
+  ],
+  "llm_total_latency_seconds": 4.435163208000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.91506820799998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 10165597511804009853,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 208,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "4920aef6ca241aaae8d9d591ca1493f32c93373980daebcc4c7c183bcef310db",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 261,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:38Z"
+}

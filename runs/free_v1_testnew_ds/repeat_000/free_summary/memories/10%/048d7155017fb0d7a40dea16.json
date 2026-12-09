@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The reported Sphinx autodoc documentation-build failure concerns generically-typed classes: building docs for such a class throws a TypeError because Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. Expected behavior: docs can still be built when generics are involved.\n\nReproduction: clone `https://github.com/perrygoy/screenpy.git`, go to `screenpy/docs`, create/activate a venv, `pip install sphinx pyhamcrest selenium typing_extensions`, then `make html`; the docs command fails with TypeError. The reporter notes it might instead be a lack of knowledge about making Sphinx-friendly generic typing. Environment: Mac 10.15.5 (19F101); Python 3.7.7; Sphinx 3.1.1; extensions `sphinx.ext.autodoc`, `sphinx.ext.intersphinx`, `sphinx.ext.coverage`, `sphinx.ext.ifconfig`, `sphinx.ext.napoleon`. Attached log: `sphinx-err-325ndteh.log`.\n\nREADME claims: Sphinx creates intelligent, beautiful documentation for Python projects (or other documents of multiple reStructuredText sources), written by Georg Brandl; originally for the new Python documentation, with excellent Python facilities, C/C++ support, and more languages planned. It uses reStructuredText and Docutils. Features: HTML (including HTML Help, Epub, Qt Help), plain text, manual pages, LaTeX/direct PDF via rst2pdf; extensive cross-references (semantic markup and automatic links for functions, classes, glossary terms, etc.); hierarchical structure with automatic links to siblings, parents, children; automatic general and module indices; Pygments highlighting; flexible HTML via Jinja 2; extensions (e.g., automatic snippet testing, inclusion of formatted docstrings); Setuptools integration. Install from PyPI via `pip install -U sphinx`; beta via `pip install -U --pre sphinx`; development installs per contributors guide. Docs at sphinx-doc.org. Bugs/features/source on GitHub; less-defined questions on the mailing list; code of conduct applies. Testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation); local testing per contributors guide. Releases signed with keys 498D6B9E and 5EBA0E07.\n\nMock module (`sphinx/ext/autodoc/mock.py`): `_MockObject` (used by `autodoc_mock_imports`) has `__display_name__ = '_MockObject'` and `__sphinx_mock__ = True`. `__new__` checks `len(args) == 3 and isinstance(args[1], tuple)`; takes `superclass = args[1][-1].__class__`; if that superclass is `cls` (subclassing MockObject), returns `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`; otherwise `super().__new__(cls)`. `__init__` sets `__qualname__ = ''`. `__len__` returns 0; `__contains__` returns False; `__iter__` returns `iter([])`; `__m",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1259,
+  "post_rewrite_output_tokens": 1217,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1217,
+      "kept_tokens": 675,
+      "removed_token_start": 675,
+      "removed_token_end": 1217,
+      "removed_char_start": 2760,
+      "removed_char_end": 4842,
+      "removed_text": "ro_entries__` returns `(self.__class__,)`; `__getitem__` and `__getattr__` return `_make_subclass(key, self.__display_name__, self.__class__)()`; `__call__` passes through unchanged if `args` and `type(args[0])` is in `[type, FunctionType, MethodType]` (appears to be a decorator), else returns self; `__repr__` returns `__display_name__`.\n\n`_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}`, updates with `attributes or {}`, and returns `type(name, (superclass,), attrs)`. The `module + '.' + name` concatenation is where a TypeVar name can cause the TypeError.\n\n`_MockModule(ModuleType)` (used by `autodoc_mock_imports`) has `__file__ = os.devnull`, `__sphinx_mock__ = True`; `__init__` calls super and sets `__all__ = []` and `__path__ = []`; `__getattr__` returns `_make_subclass(name, self.__name__)()`; `__repr__` returns `__name__`.\n\n`MockLoader(Loader)` stores its finder; `create_module` logs debug \"[autodoc] adding a mock module as %s!\", appends `spec.name` to `finder.mocked_modules`, and returns `_MockModule(spec.name)`; `exec_module` does nothing. `MockFinder(MetaPathFinder)` stores `modnames`, creates `MockLoader(self)`, and `mocked_modules = []`; `find_spec(fullname, path, target=None)` returns `ModuleSpec(fullname, self.loader)` if any modname equals fullname or fullname starts with `modname + '.'`, else None; `invalidate_caches` pops each mocked module from `sys.modules`. The `mock(modnames)` context manager inserts a `MockFinder` at the front of `sys.meta_path`, yields, and in `finally` removes the finder and invalidates its caches.\n\nOther supplied files are unrelated context: `linkcode` adds `[source]` links via `linkcode_resolve` (raising `LinkcodeError` if not callable) and registers `doctree-read`; `fileutil` copies assets/templates; `math` handles equation numbering and displaymath wrapping; `template` provides Jinja-based renderers (BaseRenderer, FileRenderer, SphinxRenderer, LaTeXRenderer, ReSTRenderer, SphinxTemplateLoader)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1d00885-295f-9980-8f17-16d2dd8d76a0",
+      "prompt_sha256": "a357a92558cba17311123535a92bde2a14b8e393d8e67725322a51d030bd1f2c",
+      "latency_seconds": 9.635858750000011,
+      "api_usage": {
+        "prompt_tokens": 7356,
+        "completion_tokens": 1340,
+        "total_tokens": 8696
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1259,
+      "output_text": "The reported Sphinx autodoc documentation-build failure concerns generically-typed classes: when building docs for such a class, a TypeError is thrown because Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. Expected behavior: docs can still be built when generics are involved.\n\nReproduction: clone `https://github.com/perrygoy/screenpy.git`, go to `screenpy/docs`, create/activate a venv, `pip install sphinx pyhamcrest selenium typing_extensions`, then `make html`; the docs command fails with TypeError. The reporter notes it might instead be a lack of knowledge about making Sphinx-friendly generic typing.\n\nEnvironment: OS Mac 10.15.5 (19F101); Python 3.7.7; Sphinx 3.1.1; extensions `sphinx.ext.autodoc`, `sphinx.ext.intersphinx`, `sphinx.ext.coverage`, `sphinx.ext.ifconfig`, `sphinx.ext.napoleon`. An attached log was named `sphinx-err-325ndteh.log`.\n\nProject documentation claims (README): Sphinx is a tool for creating intelligent, beautiful documentation for Python projects (or other documents of multiple reStructuredText sources), written by Georg Brandl; originally created for the new Python documentation, with excellent Python facilities, C/C++ support, and more languages planned. It uses reStructuredText as markup, leveraging reStructuredText and Docutils. Features: output formats HTML (including HTML Help, Epub, Qt Help), plain text, manual pages, LaTeX/direct PDF via rst2pdf; extensive cross-references (semantic markup and automatic links for functions, classes, glossary terms, etc.); hierarchical structure with automatic links to siblings, parents, children; automatic general and module indices; code handling with Pygments highlighting; flexible HTML via Jinja 2; extensions (e.g., automatic snippet testing, inclusion of formatted docstrings); Setuptools integration. Install from PyPI via `pip install -U sphinx`; beta releases via `pip install -U --pre sphinx`; development installs per the contributors guide. Docs at sphinx-doc.org. Bugs/features/source on GitHub; less-defined questions on the mailing list; code of conduct applies. Testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation); local testing per contributors guide. Releases are signed with keys 498D6B9E and 5EBA0E07.\n\nMock module implementation (`sphinx/ext/autodoc/mock.py`): `_MockObject` (used by `autodoc_mock_imports`) has `__display_name__ = '_MockObject'` and `__sphinx_mock__ = True`. Its `__new__` checks `len(args) == 3 and isinstance(args[1], tuple)`; takes `superclass = args[1][-1].__class__`; if that superclass is `cls` (subclassing MockObject), returns `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`; otherwise `super().__new__(cls)`. `__init__` sets `__qualname__ = ''`. `__len__` returns 0; `__contains__` returns False; `__iter__` returns `iter([])`; `__mro_entries__` returns `(self.__class__,)`; `__getitem__` and `__getattr__` return `_make_subclass(key, self.__display_name__, self.__class__)()`; `__call__` passes through unchanged if `args` and `type(args[0])` is in `[type, FunctionType, MethodType]` (appears to be a decorator), else returns self; `__repr__` returns `__display_name__`.\n\n`_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}`, updates with `attributes or {}`, and returns `type(name, (superclass,), attrs)`. This `module + '.' + name` concatenation is where a TypeVar name can cause the TypeError.\n\n`_MockModule(ModuleType)` (used by `autodoc_mock_imports`) has `__file__ = os.devnull`, `__sphinx_mock__ = True`; `__init__` calls super and sets `__all__ = []` and `__path__ = []`; `__getattr__` returns `_make_subclass(name, self.__name__)()`; `__repr__` returns `__name__`.\n\n`MockLoader(Loader)` stores its finder; `create_module` logs debug \"[autodoc] adding a mock module as %s!\", appends `spec.name` to `finder.mocked_modules`, and returns `_MockModule(spec.name)`; `exec_module` does nothing. `MockFinder(MetaPathFinder)` stores `modnames`, creates `MockLoader(self)`, and `mocked_modules = []`; `find_spec(fullname, path, target=None)` returns `ModuleSpec(fullname, self.loader)` if any modname equals fullname or fullname starts with `modname + '.'`, else None; `invalidate_caches` pops each mocked module from `sys.modules`. The `mock(modnames)` context manager inserts a `MockFinder` at the front of `sys.meta_path`, yields, and in `finally` removes the finder and invalidates its caches.\n\nOther supplied files (linkcode, fileutil, math, template) are unrelated context: `linkcode` adds `[source]` links via `linkcode_resolve` (raising `LinkcodeError` if not callable) and registers `doctree-read`; `fileutil` copies assets/templates; `math` handles equation numbering and displaymath wrapping; `template` provides Jinja-based renderers (BaseRenderer, FileRenderer, SphinxRenderer, LaTeXRenderer, ReSTRenderer, SphinxTemplateLoader)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-90b09826-0a61-9c16-aabd-3f81b4081277",
+      "prompt_sha256": "43ff423b2679d422403357da12b4c78df49839f4173fd292e429961812ca4d29",
+      "latency_seconds": 7.478456792000031,
+      "api_usage": {
+        "prompt_tokens": 8726,
+        "completion_tokens": 1298,
+        "total_tokens": 10024
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1217,
+      "output_text": "The reported Sphinx autodoc documentation-build failure concerns generically-typed classes: building docs for such a class throws a TypeError because Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. Expected behavior: docs can still be built when generics are involved.\n\nReproduction: clone `https://github.com/perrygoy/screenpy.git`, go to `screenpy/docs`, create/activate a venv, `pip install sphinx pyhamcrest selenium typing_extensions`, then `make html`; the docs command fails with TypeError. The reporter notes it might instead be a lack of knowledge about making Sphinx-friendly generic typing. Environment: Mac 10.15.5 (19F101); Python 3.7.7; Sphinx 3.1.1; extensions `sphinx.ext.autodoc`, `sphinx.ext.intersphinx`, `sphinx.ext.coverage`, `sphinx.ext.ifconfig`, `sphinx.ext.napoleon`. Attached log: `sphinx-err-325ndteh.log`.\n\nREADME claims: Sphinx creates intelligent, beautiful documentation for Python projects (or other documents of multiple reStructuredText sources), written by Georg Brandl; originally for the new Python documentation, with excellent Python facilities, C/C++ support, and more languages planned. It uses reStructuredText and Docutils. Features: HTML (including HTML Help, Epub, Qt Help), plain text, manual pages, LaTeX/direct PDF via rst2pdf; extensive cross-references (semantic markup and automatic links for functions, classes, glossary terms, etc.); hierarchical structure with automatic links to siblings, parents, children; automatic general and module indices; Pygments highlighting; flexible HTML via Jinja 2; extensions (e.g., automatic snippet testing, inclusion of formatted docstrings); Setuptools integration. Install from PyPI via `pip install -U sphinx`; beta via `pip install -U --pre sphinx`; development installs per contributors guide. Docs at sphinx-doc.org. Bugs/features/source on GitHub; less-defined questions on the mailing list; code of conduct applies. Testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation); local testing per contributors guide. Releases signed with keys 498D6B9E and 5EBA0E07.\n\nMock module (`sphinx/ext/autodoc/mock.py`): `_MockObject` (used by `autodoc_mock_imports`) has `__display_name__ = '_MockObject'` and `__sphinx_mock__ = True`. `__new__` checks `len(args) == 3 and isinstance(args[1], tuple)`; takes `superclass = args[1][-1].__class__`; if that superclass is `cls` (subclassing MockObject), returns `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`; otherwise `super().__new__(cls)`. `__init__` sets `__qualname__ = ''`. `__len__` returns 0; `__contains__` returns False; `__iter__` returns `iter([])`; `__mro_entries__` returns `(self.__class__,)`; `__getitem__` and `__getattr__` return `_make_subclass(key, self.__display_name__, self.__class__)()`; `__call__` passes through unchanged if `args` and `type(args[0])` is in `[type, FunctionType, MethodType]` (appears to be a decorator), else returns self; `__repr__` returns `__display_name__`.\n\n`_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}`, updates with `attributes or {}`, and returns `type(name, (superclass,), attrs)`. The `module + '.' + name` concatenation is where a TypeVar name can cause the TypeError.\n\n`_MockModule(ModuleType)` (used by `autodoc_mock_imports`) has `__file__ = os.devnull`, `__sphinx_mock__ = True`; `__init__` calls super and sets `__all__ = []` and `__path__ = []`; `__getattr__` returns `_make_subclass(name, self.__name__)()`; `__repr__` returns `__name__`.\n\n`MockLoader(Loader)` stores its finder; `create_module` logs debug \"[autodoc] adding a mock module as %s!\", appends `spec.name` to `finder.mocked_modules`, and returns `_MockModule(spec.name)`; `exec_module` does nothing. `MockFinder(MetaPathFinder)` stores `modnames`, creates `MockLoader(self)`, and `mocked_modules = []`; `find_spec(fullname, path, target=None)` returns `ModuleSpec(fullname, self.loader)` if any modname equals fullname or fullname starts with `modname + '.'`, else None; `invalidate_caches` pops each mocked module from `sys.modules`. The `mock(modnames)` context manager inserts a `MockFinder` at the front of `sys.meta_path`, yields, and in `finally` removes the finder and invalidates its caches.\n\nOther supplied files are unrelated context: `linkcode` adds `[source]` links via `linkcode_resolve` (raising `LinkcodeError` if not callable) and registers `doctree-read`; `fileutil` copies assets/templates; `math` handles equation numbering and displaymath wrapping; `template` provides Jinja-based renderers (BaseRenderer, FileRenderer, SphinxRenderer, LaTeXRenderer, ReSTRenderer, SphinxTemplateLoader)."
+    }
+  ],
+  "llm_total_latency_seconds": 17.114315542000043,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 17.489263583000024,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 9483053208230914553,
+  "ratio": 0.1,
+  "source_tokens": 6751,
+  "limit_tokens": 675,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 675,
+  "retained_tokens": 675,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "b8205e9439dd905210add9d5dc12c35c8d81bbd9d72957138a3fbfcd9ff47184",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 1259,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:38:05Z"
+}

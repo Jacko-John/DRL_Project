@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Songkran is Thai New Year, officially observed 13–15 April yearly; it falls at the end of the dry season and during Thailand’s hot season, and celebrations notoriously feature boisterous water throwing.\n- Songkran is the most important event of the year for Thai people; it is a time of fun, new-year ritual, and respect for water, the most important element in Southeast Asian agricultural culture.\n- The larger Songkran Festival as celebrated today comprises four days: the first two are the “Troot Festival”; the second two immediately follow and are for relaxation and merriment after family and religious duties.\n- Thailand is nearly 94–95% Theravada Buddhist, with Muslim (5–6%), Christian (1%), Mahayana Buddhist, and other minorities.\n- Songkran and Loy Krathong are celebrated nationwide; other festivals are specific to cities or provinces.\n\nRules:\n- Exact festival dates can vary yearly because they depend on the lunar calendar and the night of the full moon.\n\nApplicability conditions:\n- Nationwide celebration applies to Songkran and Loy Krathong.\n\nExceptions",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 250,
+  "post_rewrite_output_tokens": 235,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 235,
+      "kept_tokens": 234,
+      "removed_token_start": 234,
+      "removed_token_end": 235,
+      "removed_char_start": 1100,
+      "removed_char_end": 1101,
+      "removed_text": ":"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-37c1ea81-3d57-99d9-a908-2e1bdc3c558a",
+      "prompt_sha256": "dd769c76a02b158e282c27bd58c25c25f7c744db51249bbd41fc00ce43aefd04",
+      "latency_seconds": 3.746371291999992,
+      "api_usage": {
+        "prompt_tokens": 4900,
+        "completion_tokens": 251,
+        "total_tokens": 5151
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 250,
+      "output_text": "Facts and relationships:\n- Songkran is Thai New Year, officially observed 13–15 April yearly; it falls at the end of the dry season and during Thailand’s hot season, and celebrations notoriously feature boisterous water throwing.\n- Songkran is the most important event of the year for Thai people; it is a time of fun, new-year ritual, and respect for water, the most important element in Southeast Asian agricultural culture.\n- The larger Songkran Festival as celebrated today comprises four days: the first two are the “Troot Festival”; the second two immediately follow and are for relaxation and merriment after family and religious duties.\n- Thailand is nearly 94–95% Theravada Buddhist, with Muslim (5–6%), Christian (1%), Mahayana Buddhist, and other minorities.\n- Thai festivals and Buddhist holidays may vary yearly because dates depend on the lunar calendar and the full moon.\n- Songkran and Loy Krathong are celebrated nationwide; other festivals are specific to cities or provinces.\n\nRules:\n- Exact festival dates can vary yearly based on the lunar calendar and full moon.\n\nApplicability conditions:\n- Nationwide celebration applies to Songkran and Loy Krathong.\n\nExceptions:"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5ca58bc2-9477-95d7-bc1d-0c61e1d750e8",
+      "prompt_sha256": "22ecb6c2b2e09fbfa533be80ea0026050ca63baa535e12b03549d7019991226c",
+      "latency_seconds": 2.4588240420000034,
+      "api_usage": {
+        "prompt_tokens": 5181,
+        "completion_tokens": 236,
+        "total_tokens": 5417
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 235,
+      "output_text": "Facts and relationships:\n- Songkran is Thai New Year, officially observed 13–15 April yearly; it falls at the end of the dry season and during Thailand’s hot season, and celebrations notoriously feature boisterous water throwing.\n- Songkran is the most important event of the year for Thai people; it is a time of fun, new-year ritual, and respect for water, the most important element in Southeast Asian agricultural culture.\n- The larger Songkran Festival as celebrated today comprises four days: the first two are the “Troot Festival”; the second two immediately follow and are for relaxation and merriment after family and religious duties.\n- Thailand is nearly 94–95% Theravada Buddhist, with Muslim (5–6%), Christian (1%), Mahayana Buddhist, and other minorities.\n- Songkran and Loy Krathong are celebrated nationwide; other festivals are specific to cities or provinces.\n\nRules:\n- Exact festival dates can vary yearly because they depend on the lunar calendar and the night of the full moon.\n\nApplicability conditions:\n- Nationwide celebration applies to Songkran and Loy Krathong.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 6.2051953339999955,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.207701791999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_2633407ab0db0559",
+  "goal_id": "HELMET_2633407ab0db0559_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1045607942805836509,
+  "ratio": 0.05,
+  "source_tokens": 4690,
+  "limit_tokens": 234,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 234,
+  "retained_tokens": 234,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "2633407ab0db055981def38e9a7b09dbb73252602a7e2772740fc95b279f6410",
+  "memory_sha256": "6452cbae61a154c106ac259c81513d67b988382586de5ed9e9d4241846e43022",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 250,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:37:45Z"
+}

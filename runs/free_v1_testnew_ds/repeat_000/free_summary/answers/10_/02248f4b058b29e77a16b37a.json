@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q197",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "The capture path in full-session mode (`--pastebin=all`) replaces `tr._tw.write` with `tee_write`, which first calls the original `oldwrite(s, **kwargs)` and then, if `s` is `six.text_type`, encodes it to UTF-8 before writing to the `tempfile.TemporaryFile(\"w+b\")` (the comment notes it is a utf-8 encoded binary file). So the byte-level guarantee is that captured terminal text is UTF-8 encoded, preserving non-ASCII characters as UTF-8 bytes. On unconfigure, the file is read back as `sessionlog` and passed to `create_new_paste(sessionlog)`, i.e. the paste-creation function receives UTF-8-encoded bytes (not a text string).",
+  "finished_at": "2026-12-09T07:46:28Z"
+}

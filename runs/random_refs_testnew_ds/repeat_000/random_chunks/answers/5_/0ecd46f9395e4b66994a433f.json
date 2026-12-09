@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "Based on the source context, for a 4-clique pattern with \\(N_s\\) samples:\n\n- **Total sampled edges across the run:** Each sample starts with one edge and repeatedly samples one more edge until the sample size equals the pattern size. For a 4-clique (4 vertices), each sample contains 3 edges, so across \\(N_s\\) samples the total is \\(3N_s\\) sampled edges.\n\n- **Maximum total number of matches:** The source states that for a pattern of size \\(k\\), the number of buffers satisfies \\(X \\le k-3\\). For \\(k=4\\), this gives \\(X \\le 1\\), so the maximum total number of matches is \\(N_s\\) (one match per sample).\n\n- **Difference (edge total minus match total):** \\(3N_s - N_s = 2N_s\\).\n\n- **Execution-time expression:** The source's cost model describes total work as a sequence of nested loops \\(M=(X_1,\\ldots,X_n)\\) with \\(X_j=(o_j,i_j)\\), where \\(i_j=|Z_i|\\) is the candidate-set size at level \\(j\\) and \\(o_i\\) is the work to generate the next candidate set, giving total work \\(\\sum_j o_j \\cdot i_j\\) (the nested-loop work expression).",
+  "finished_at": "2026-12-08T16:53:55Z"
+}

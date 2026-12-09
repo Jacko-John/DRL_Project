@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Comprehensive Plan docket setting: public/department/council amendments are evaluated against Resolution 37 criteria; qualifying items go to OPCD and Planning Commission for review and 2021 recommendations.\n\nApplicability conditions:\n[R1] Docket setting: six potential amendments plus executive-identified items.\n\nExceptions:\n[R1] Tree canopy target-date change -> deferred to Urban Forest Management Plan and new tree ordinance.\n\nFacts and relationships:\n[F1] Single-family rename: proposed title=neighborhood residential; requested 2018 companion",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 144,
+  "post_rewrite_output_tokens": 144,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 144,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 144,
+      "removed_char_start": 560,
+      "removed_char_end": 681,
+      "removed_text": " resolution and 2019 docket; not in 2020 transmitted legislation; docketed third time.\n[F2] Resolution 31917 adopted 9-0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e4acebeb-c636-9d00-8681-e7e001ecdbc8",
+      "prompt_sha256": "e2bfed12640c08a96defcbdfe3ed393b8ad4391cd9a96991815712fd14f81c89",
+      "latency_seconds": 2.01012187500001,
+      "api_usage": {
+        "prompt_tokens": 2771,
+        "completion_tokens": 146,
+        "total_tokens": 2917
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 144,
+      "output_text": "Rules:\n[R1] Comprehensive Plan docket setting: public/department/council amendments are evaluated against Resolution 37 criteria; qualifying items go to OPCD and Planning Commission for review and 2021 recommendations.\n\nApplicability conditions:\n[R1] Docket setting: six potential amendments plus executive-identified items.\n\nExceptions:\n[R1] Tree canopy target-date change -> deferred to Urban Forest Management Plan and new tree ordinance.\n\nFacts and relationships:\n[F1] Single-family rename: proposed title=neighborhood residential; requested 2018 companion resolution and 2019 docket; not in 2020 transmitted legislation; docketed third time.\n[F2] Resolution 31917 adopted 9-0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7d6687d5-4e0f-94c0-9f08-c13f82677068",
+      "prompt_sha256": "3079860eb300dbee7947ae8392ec30cc13a9a9c707f98c9a2705b37a636cff1e",
+      "latency_seconds": 1.5134774999999934,
+      "api_usage": {
+        "prompt_tokens": 2947,
+        "completion_tokens": 146,
+        "total_tokens": 3093
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 144,
+      "output_text": "Rules:\n[R1] Comprehensive Plan docket setting: public/department/council amendments are evaluated against Resolution 37 criteria; qualifying items go to OPCD and Planning Commission for review and 2021 recommendations.\n\nApplicability conditions:\n[R1] Docket setting: six potential amendments plus executive-identified items.\n\nExceptions:\n[R1] Tree canopy target-date change -> deferred to Urban Forest Management Plan and new tree ordinance.\n\nFacts and relationships:\n[F1] Single-family rename: proposed title=neighborhood residential; requested 2018 companion resolution and 2019 docket; not in 2020 transmitted legislation; docketed third time.\n[F2] Resolution 31917 adopted 9-0."
+    }
+  ],
+  "llm_total_latency_seconds": 3.5235993750000034,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.826060417000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3427299882525691871,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "97d7b32de3b1885695957fa2bbb3eef4317f611a08d09fce976ad990d8189518",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 144,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:21Z"
+}

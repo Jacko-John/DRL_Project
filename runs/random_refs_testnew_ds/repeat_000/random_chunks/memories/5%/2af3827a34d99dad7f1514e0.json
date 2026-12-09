@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "memory": "\"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_3b9b6e07d2ef4e57ab826f36\"}]}\n\n[Step 11; source=agent; statements are historical claims]\n{\"message\": \"\", \"observation\": {\"results\": [{\"content\": \"\", \"source_call_id\": \"call_bd9cdd5fe7684db4975bf55d\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"cd /testbed && find tests -path \\\"*backends*postgresql*\\\" -name \\\"*client*\\\"\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_bd9cdd5fe7684db4975bf55d\"}]}\n\n[Step 12; source=agent; statements are historical claims]\n{\"message\": \"\", \"observation\": {\"results\": [{\"content\": ),\\n   112\\t            (\\n   113\\t                [\\\"psql\\\"],\\n   114\\t                {\\\"PGSERVICE\\\": \\\"django_test\\\", \\\"PGPASSFILE\\\": \\\"~/.custompgpass\\\"},\\n   115\\t            ),\\n   116\\t        )\\n   117\\t\\n   118\\t    def test_column(self):\\n   119\\t        self.assertEqual(\\n   120\\t            self.settings_to_cmd_args_env(\\n   121\\t                {\\n   122\\t                    \\\"NAME\\\": \\\"dbname\\\",\\n   123\\t                    \\\"USER\\\": \\\"some:user\\\",\\n   124\\t                    \\\"PASSWORD\\\": \\\"some:password\\\",\\n   125\\t                    \\\"HOST\\\": \\\"::1\\\",\\n   126\\t                    \\\"PORT\\\": \\\"444\\\",\\n   127\\t                }\\n   128\\t            ),\\n   129\\t            (\\n   130\\t                [\\\"psql\\\", \\\"-U\\\", \\\"some:user\\\", \\\"-h\\\", \\\"::1\\\", \\\"-p\\\", \\\"444\\\", \\\"dbname\\\"],\\n   131\\t                {\\\"PGPASSWORD\\\": ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 37
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 1043643525947437365,
+    "candidate_order": [
+      19,
+      1,
+      17,
+      28,
+      7,
+      34,
+      9,
+      32,
+      0,
+      22,
+      26,
+      12,
+      35,
+      3,
+      18,
+      24,
+      20,
+      4,
+      5,
+      33,
+      31,
+      8,
+      13,
+      14,
+      36,
+      29,
+      16,
+      10,
+      15,
+      30,
+      11,
+      23,
+      21,
+      25,
+      6,
+      2,
+      27
+    ],
+    "selected_order": [
+      12,
+      19
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 12,
+      "char_start": 10630,
+      "char_end": 11252,
+      "token_count": 196
+    },
+    {
+      "chunk_id": 19,
+      "char_start": 16712,
+      "char_end": 17559,
+      "token_count": 249
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.3612222499999973,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 1043643525947437365,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 444,
+  "budget_utilization": 0.9801324503311258,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "91bf9ee6229d5dec09a5517580cf8789a62d56c2ab17724f072a446a2f2c2e3c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 444,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:35Z"
+}

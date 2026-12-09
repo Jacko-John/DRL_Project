@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q158",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "With `ending` omitted, `OutputWrapper` uses its default newline ending. So the changed call sends:\n\n`  Applying myapp.0002_auto_20200817_1030...\\n`\n\nto the wrapped output, and the following `flush()` flushes that complete line. The later success marker therefore appears on the next line, after the newline.\n\nIn the source’s original callback, `ending=\"\"` suppresses that newline, so the flushed start text is:\n\n`  Applying myapp.0002_auto_20200817_1030...`\n\nand the success marker is appended to that same line.",
+  "finished_at": "2026-12-07T14:27:30Z"
+}

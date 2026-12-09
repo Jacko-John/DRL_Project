@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] RidgeClassifierCV store_cv_values fix: add store_cv_values=False to RidgeClassifierCV.__init__ (after class_weight=None) and forward it via super().__init__(alphas, fit_intercept, normalize, scoring, cv, store_cv_values=store_cv_values); add matching docstring parameter text; _BaseRidgeCV.fit then passes it to _RidgeGCV when cv is None and copies estimator.cv_values_ to self.cv_values_.\n\nApplicability conditions:\n[R1] RidgeClassifierCV store_cv_values: only effective with cv=None (Generalized Cross-Validation); cv_values_ shape is (n_samples, n_alphas) for 1-d y and (n_samples, n_y, n_alphas) for 2-d y.\n\nExceptions:\n[R1] cv!=None and store_cv_values=True -> ValueError(\"cv!=None and store_cv_values=True are incompatible\") raised in _BaseRidgeCV.fit.\n\nFacts and relationships:\n[F1] issue: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10-10.0.14393-SP0; RidgeClassifierCV(store_cv_values=True) gave TypeError: __init__() got an unexpected keyword argument 'store_cv_values'; docs already listed cv_values_ as optional.\n[F2] pre-fix code: RidgeClassifierCV.__init__(alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None) forwarded all but store_cv_values; _BaseRidgeCV.__init__ already had gcv_mode=None, store_cv_values=False.\n[F3] _RidgeGCV: gcv_mode auto -> eigen if sparse or n_features>n_samples or sample_weight given, else svd; svd with non-uniform sample weights warns and forces eigen; bad gcv_mode -> ValueError.\n[F4] test_ridgecv_store_cv_values: n_samples=8, n_features=5, alphas=[1e-1,1e0,1e1], RandomState(42); RidgeCV shapes (8,3) and (8,3,3) passed.\n[F5] first added test used y=rng.randint(0,2,n_samples) expecting (8,3) -> failed: AssertionError Tuples differ: (8, 1, 3) != (8, 3).\n[F6] revised test: y=rng.randint(0,3,n_samples), expects (n_samples,3,n_alphas) -> passed (1 passed).\n[F7] repro after fix: n=100, x randn(100,30), y randint(0,3), alphas=np.arange(0.1,1000,0.1), normalize=True -> cv_values_ shape (100, 3, 9999), OK.\n[F8] full test_ridge.py after fix: 28 passed, 1 xfailed, 22 warnings.\n[F9] repo: /testbed, branch main, HEAD f7e77544a SWE-bench; untracked Dockerfile.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 667,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ed747602-3cd2-9351-a57a-5dfd79dc22cf",
+      "prompt_sha256": "5465a4bf866aad42ee59230401cfe9e07cfb25c6d2883a33fdde13b927f94064",
+      "latency_seconds": 4.501359207999997,
+      "api_usage": {
+        "prompt_tokens": 15349,
+        "completion_tokens": 696,
+        "total_tokens": 16045
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 667,
+      "output_text": "Rules:\n[R1] RidgeClassifierCV store_cv_values fix: add store_cv_values=False to RidgeClassifierCV.__init__ (after class_weight=None) and forward it via super().__init__(alphas, fit_intercept, normalize, scoring, cv, store_cv_values=store_cv_values); add matching docstring parameter text; _BaseRidgeCV.fit then passes it to _RidgeGCV when cv is None and copies estimator.cv_values_ to self.cv_values_.\n\nApplicability conditions:\n[R1] RidgeClassifierCV store_cv_values: only effective with cv=None (Generalized Cross-Validation); cv_values_ shape is (n_samples, n_alphas) for 1-d y and (n_samples, n_y, n_alphas) for 2-d y.\n\nExceptions:\n[R1] cv!=None and store_cv_values=True -> ValueError(\"cv!=None and store_cv_values=True are incompatible\") raised in _BaseRidgeCV.fit.\n\nFacts and relationships:\n[F1] issue: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10-10.0.14393-SP0; RidgeClassifierCV(store_cv_values=True) gave TypeError: __init__() got an unexpected keyword argument 'store_cv_values'; docs already listed cv_values_ as optional.\n[F2] pre-fix code: RidgeClassifierCV.__init__(alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None) forwarded all but store_cv_values; _BaseRidgeCV.__init__ already had gcv_mode=None, store_cv_values=False.\n[F3] _RidgeGCV: gcv_mode auto -> eigen if sparse or n_features>n_samples or sample_weight given, else svd; svd with non-uniform sample weights warns and forces eigen; bad gcv_mode -> ValueError.\n[F4] test_ridgecv_store_cv_values: n_samples=8, n_features=5, alphas=[1e-1,1e0,1e1], RandomState(42); RidgeCV shapes (8,3) and (8,3,3) passed.\n[F5] first added test used y=rng.randint(0,2,n_samples) expecting (8,3) -> failed: AssertionError Tuples differ: (8, 1, 3) != (8, 3).\n[F6] revised test: y=rng.randint(0,3,n_samples), expects (n_samples,3,n_alphas) -> passed (1 passed).\n[F7] repro after fix: n=100, x randn(100,30), y randint(0,3), alphas=np.arange(0.1,1000,0.1), normalize=True -> cv_values_ shape (100, 3, 9999), OK.\n[F8] full test_ridge.py after fix: 28 passed, 1 xfailed, 22 warnings.\n[F9] repo: /testbed, branch main, HEAD f7e77544a SWE-bench; untracked Dockerfile."
+    }
+  ],
+  "llm_total_latency_seconds": 4.501359207999997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.990279250000015,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15047936957458201552,
+  "ratio": 0.1,
+  "source_tokens": 14158,
+  "limit_tokens": 1415,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1415,
+  "retained_tokens": 667,
+  "budget_utilization": 0.4713780918727915,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "9942aa0c68d202339f66a25b9430bfc66d4b611f0c6026476e80bbce430391fe",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 667,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:48Z"
+}

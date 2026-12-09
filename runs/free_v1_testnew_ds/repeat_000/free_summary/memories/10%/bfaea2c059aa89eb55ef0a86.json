@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "SymPy's `ReprPrinter` in `sympy/printing/repr.py` generates executable `srepr` strings; the key invariant is that `eval(srepr(expr)) == expr` in an appropriate environment. `srepr(expr, **settings)` simply returns `ReprPrinter(settings).doprint(expr)`. The printer's `printmethod` is `\"_sympyrepr\"`, and its default settings are `order=None` and `perm_cyclic=True`.\n\nThe issue: `srepr` handles `list` and `tuple` correctly—`srepr([x, y])` gives `[Symbol('x'), Symbol('y')]` and `srepr((x, y))` gives `(Symbol('x'), Symbol('y'))`—but `dict` and `set` are printed wrong: `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`, rather than executable element representations. The reporter asks whether this is intended and notes that fixing it would be easy.\n\nRelevant existing machinery: `reprify(args, sep)` prints each item via `self.doprint(item)` and joins with `sep`. `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`. `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1, else `\"(%s)\" % self.reprify(expr, \", \")`. `_print_str` returns `repr(expr)`. There are no `_print_dict` or `_print_set` methods in the supplied code, so dicts and sets fall through to the fallback `emptyPrinter`, which returns `str(expr)` for objects lacking `__srepr__`, `args`, or `__module__`/`__name__`—explaining the non-executable output. A fix would add `_print_dict` and `_print_set` methods that reprify their elements (for dicts, both keys and values) so the output is executable.\n\nOther printer behaviors worth preserving: `emptyPrinter` returns strings unchanged, uses `__srepr__` if present, otherwise reconstructs `ClassName(args...)` from `expr.args`, prints modules/names as `<'module.name'>`, and falls back to `str(expr)`. `_print_Add` and `_print_Mul` use `*[args]` unpacking when there are more than 255 arguments (Issue #10259, Python < 3.7); `_print_Mul` uses `as_ordered_factors()` unless `order` is `'old'` or `'none'`, in which case it uses `Mul.make_args`. `_print_Symbol` includes assumption attributes and adds `dummy_index` for Dummies. `_print_Float` uses `mlib_to_str` with `repr_dps(expr._prec)` and emits `ClassName('value', precision=N)`. `_print_Half` returns `'Rational(1, 2)'`; `_print_Integer` returns `'Integer(%i)' % expr.p`; `_print_Rational` prints numerator and denominator. `_print_Permutation` honors the deprecated `Permutation.print_cyclic` (warning, issue 15201, deprecated since 1.6) or the `perm_cyclic` setting, with special handling for empty permutations and singleton cycles. Matrices are printed via `_print_MatrixBase`, with a special case when exactly one dimension is zero.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 716,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-bcaf6182-6691-993a-a440-70eb38af3692",
+      "prompt_sha256": "6cab840dac273b57a905b3ef9a6677661959d828c3cecb8dede9b2698334327e",
+      "latency_seconds": 6.329485665999982,
+      "api_usage": {
+        "prompt_tokens": 7893,
+        "completion_tokens": 773,
+        "total_tokens": 8666
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 716,
+      "output_text": "SymPy's `ReprPrinter` in `sympy/printing/repr.py` generates executable `srepr` strings; the key invariant is that `eval(srepr(expr)) == expr` in an appropriate environment. `srepr(expr, **settings)` simply returns `ReprPrinter(settings).doprint(expr)`. The printer's `printmethod` is `\"_sympyrepr\"`, and its default settings are `order=None` and `perm_cyclic=True`.\n\nThe issue: `srepr` handles `list` and `tuple` correctly—`srepr([x, y])` gives `[Symbol('x'), Symbol('y')]` and `srepr((x, y))` gives `(Symbol('x'), Symbol('y'))`—but `dict` and `set` are printed wrong: `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`, rather than executable element representations. The reporter asks whether this is intended and notes that fixing it would be easy.\n\nRelevant existing machinery: `reprify(args, sep)` prints each item via `self.doprint(item)` and joins with `sep`. `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`. `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1, else `\"(%s)\" % self.reprify(expr, \", \")`. `_print_str` returns `repr(expr)`. There are no `_print_dict` or `_print_set` methods in the supplied code, so dicts and sets fall through to the fallback `emptyPrinter`, which returns `str(expr)` for objects lacking `__srepr__`, `args`, or `__module__`/`__name__`—explaining the non-executable output. A fix would add `_print_dict` and `_print_set` methods that reprify their elements (for dicts, both keys and values) so the output is executable.\n\nOther printer behaviors worth preserving: `emptyPrinter` returns strings unchanged, uses `__srepr__` if present, otherwise reconstructs `ClassName(args...)` from `expr.args`, prints modules/names as `<'module.name'>`, and falls back to `str(expr)`. `_print_Add` and `_print_Mul` use `*[args]` unpacking when there are more than 255 arguments (Issue #10259, Python < 3.7); `_print_Mul` uses `as_ordered_factors()` unless `order` is `'old'` or `'none'`, in which case it uses `Mul.make_args`. `_print_Symbol` includes assumption attributes and adds `dummy_index` for Dummies. `_print_Float` uses `mlib_to_str` with `repr_dps(expr._prec)` and emits `ClassName('value', precision=N)`. `_print_Half` returns `'Rational(1, 2)'`; `_print_Integer` returns `'Integer(%i)' % expr.p`; `_print_Rational` prints numerator and denominator. `_print_Permutation` honors the deprecated `Permutation.print_cyclic` (warning, issue 15201, deprecated since 1.6) or the `perm_cyclic` setting, with special handling for empty permutations and singleton cycles. Matrices are printed via `_print_MatrixBase`, with a special case when exactly one dimension is zero."
+    }
+  ],
+  "llm_total_latency_seconds": 6.329485665999982,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.379712834000031,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 833315083158320867,
+  "ratio": 0.1,
+  "source_tokens": 7431,
+  "limit_tokens": 743,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 743,
+  "retained_tokens": 716,
+  "budget_utilization": 0.9636608344549125,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "f1623bce0805a9e7028d47cb6d98eb30b7ce29b2479840653188720db879052b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 716,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:38:01Z"
+}

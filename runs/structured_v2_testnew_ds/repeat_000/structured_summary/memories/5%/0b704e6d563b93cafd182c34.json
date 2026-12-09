@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Green Fleet update: fleet manager presents progress; clean transportation presentation required for $622,000 emission reduction grant.\n\nApplicability conditions:\n[R1] Green Fleet update: contract with Mobile Source Air Pollution Reduction Review Committee, not to exceed 622,220.\n\nExceptions:\n[R1] Public comment question on Edison coal-fired kilowatt share -> no answer; council continued comment.\n\nFacts and relationships:\n[F1] fleet: ~2000 vehicles; ~200/year purchased; ~2M gal fuel/year; alt-fuel purchases 50%+; 98% of purchases alt-fuel.\n[F2] NAFA: Tier four; one of 34 accredited US fleets.\n[F3] renewable CNG: since Aug last year; ~32% cheaper; ~half city fuel renewable.\n[F4] renewable diesel: 50-90% GHG reduction; 9% NOx reduction.\n[F5] near-zero trucks: 23 today, 5 more; NOx",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 265,
+  "post_rewrite_output_tokens": 262,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 262,
+      "kept_tokens": 205,
+      "removed_token_start": 205,
+      "removed_token_end": 262,
+      "removed_char_start": 800,
+      "removed_char_end": 992,
+      "removed_text": " 90% below EPA standard.\n[F6] BEV: 84 eligible sedans; task force first met May; sedans first, trucks within two years.\n[F7] AQMD: extreme nonattainment ozone; NOx must fall 45% in five years."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6a4f76fa-ca12-968c-81f6-69f39b29fa8b",
+      "prompt_sha256": "d0c092bcd21110cabaae572eb54826fd6e01079a94a0f2508b0bae0172a2c125",
+      "latency_seconds": 2.459768582999999,
+      "api_usage": {
+        "prompt_tokens": 4708,
+        "completion_tokens": 270,
+        "total_tokens": 4978
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 265,
+      "output_text": "Rules:\n[R1] Green Fleet update: fleet manager presents progress, then clean transportation presentation required for $622,000 emission reduction grant.\n\nApplicability conditions:\n[R1] Green Fleet update: contract with Mobile Source Air Pollution Reduction Review Committee, not to exceed 622,220.\n\nExceptions:\n[R1] Public comment question on Edison coal-fired kilowatt share -> no answer; council continued comment.\n\nFacts and relationships:\n[F1] fleet: ~2000 vehicles; ~200 purchased/year; ~2M gallons fuel/year; alt-fuel purchase rate 50%+; 98% of purchases alt-fuel.\n[F2] NAFA: Tier four, one of 34 accredited US fleets.\n[F3] renewable CNG: since Aug last year; ~32% cheaper; ~half city fuel renewable.\n[F4] renewable diesel: 50-90% GHG reduction, 9% NOx reduction.\n[F5] near-zero trucks: 23 today, 5 more; NOx 90% below EPA standard.\n[F6] BEV: 84 eligible sedans; task force first met May; focus sedans, then trucks within two years.\n[F7] AQMD: extreme nonattainment ozone; NOx must fall 45% in five years."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d9110da4-1acd-9e0c-a224-ecf858b8a19b",
+      "prompt_sha256": "e1ce7946180a6ae347ee35a1ed1bfba72887608faad689c86342be5c5cd45620",
+      "latency_seconds": 1.7968355419999966,
+      "api_usage": {
+        "prompt_tokens": 5008,
+        "completion_tokens": 267,
+        "total_tokens": 5275
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 262,
+      "output_text": "Rules:\n[R1] Green Fleet update: fleet manager presents progress; clean transportation presentation required for $622,000 emission reduction grant.\n\nApplicability conditions:\n[R1] Green Fleet update: contract with Mobile Source Air Pollution Reduction Review Committee, not to exceed 622,220.\n\nExceptions:\n[R1] Public comment question on Edison coal-fired kilowatt share -> no answer; council continued comment.\n\nFacts and relationships:\n[F1] fleet: ~2000 vehicles; ~200/year purchased; ~2M gal fuel/year; alt-fuel purchases 50%+; 98% of purchases alt-fuel.\n[F2] NAFA: Tier four; one of 34 accredited US fleets.\n[F3] renewable CNG: since Aug last year; ~32% cheaper; ~half city fuel renewable.\n[F4] renewable diesel: 50-90% GHG reduction; 9% NOx reduction.\n[F5] near-zero trucks: 23 today, 5 more; NOx 90% below EPA standard.\n[F6] BEV: 84 eligible sedans; task force first met May; sedans first, trucks within two years.\n[F7] AQMD: extreme nonattainment ozone; NOx must fall 45% in five years."
+    }
+  ],
+  "llm_total_latency_seconds": 4.2566041249999955,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.89933608299998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_299b835da532e0b2",
+  "goal_id": "MeetingBank_299b835da532e0b2_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3363124016418100284,
+  "ratio": 0.05,
+  "source_tokens": 4114,
+  "limit_tokens": 205,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 205,
+  "retained_tokens": 205,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "299b835da532e0b2c2a41c90433f393a5133667e31ad3b0bcc58402d11d2696a",
+  "memory_sha256": "cd40a3522ea473457536f18b17df7d91526ab86da91739ca7b07b4b3e643a6be",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 265,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:09Z"
+}

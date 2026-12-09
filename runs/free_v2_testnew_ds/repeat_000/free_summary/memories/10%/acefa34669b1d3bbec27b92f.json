@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The agent validated a PostgreSQL dbshell parameter-ordering fix by editing `django/db/backends/postgresql/client.py` and `tests/dbshell/test_postgresql.py`, then running the dbshell test module. The post-edit run (`python tests/runtests.py dbshell.test_postgresql --verbosity 2`) reported \"Found 10 test(s)\", \"Ran 10 tests in 0.030s\", and \"OK (skipped=1)\". The single skip was `test_sigint_handler`, skipped with reason \"Requires a PostgreSQL connection\"; its decorator is `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`. The other nine passed: test_accent, test_basic, test_column, test_crash_password_does_not_leak, test_nopass, test_parameters, test_passfile, test_service, test_ssl_certificate. The run also printed \"Testing against Django installed in '/testbed/django' with up to 2 processes\", \"Importing application dbshell\", \"Skipping setup of unused database(s): default, other.\", and \"System check identified no issues (0 silenced).\"\n\nThe fix: original code appended dbname before user parameters (`if dbname: args += [dbname]` then `args.extend(parameters)`), producing `psql dbname -c ...`; the edit swapped these so `args.extend(parameters)` precedes `if dbname: args += [dbname]`, yielding `psql -c \"select ...\" dbname`. The test edit changed `test_parameters`'s expected value from `([\"psql\", \"dbname\", \"--help\"], None)` to `([\"psql\", \"--help\", \"dbname\"], None)` for input `({\"NAME\": \"dbname\"}, [\"--help\"])`. The agent's summary claims the fix is complete and all 10 tests pass with 1 skipped; these are agent claims, while the test output is a tool observation.\n\nSettings context that made validation possible: an initial `python -m pytest tests/dbshell/test_postgresql.py -q` failed with \"No module named pytest\". A direct `python -m django test dbshell.test_postgresql --verbosity 2` failed with `ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.` The working invocation used Django's own runner, `tests/runtests.py`, which sets `DJANGO_SETTINGS_MODULE` (defaulting to `test_sqlite` via `os.environ.setdefault` at tests/runtests.py:728, with options.settings assigned from it at line 729). The repo was on branch main at commit ec9331c1d7 (\"SWE-bench\"), with only an untracked Dockerfile; the environment was `/opt/miniconda3/envs/testbed` (Python 3.9).\n\nOther test expectations in `tests/dbshell/test_postgresql.py` (unchanged) place dbname last: e.g. test_basic expects `[\"psql\", \"-U\", \"someuser\", \"-h\", \"somehost\", \"-p\", \"444\", \"dbname\"]` with env `{\"PGPASSWORD\": \"somepassword\"}`; test_service expects `([\"psql\"], {\"PGSERVICE\": \"django_test\"})`; test_passfile expects `PGPASSFILE` env and, with service, `([\"psql\"], {\"PGSERVICE\": \"django_test\", \"PGPASSFILE\": \"~/.custompgpass\"})`. In client.py, if neither dbname nor service is set, dbname defaults to \"postgres\"; options (passfile, service, sslmode, sslrootcert, sslcert, sslkey) are passed via environment variables rather than args. The user's issue report described psql 10.21 warning that extra command-line arguments \"-c\" and \"select * from some_table;\" were ignored when passed after the database name.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 794,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b5cc5267-6c83-9f33-9890-65eee8b1faf2",
+      "prompt_sha256": "2d55946c22a111ce5c61ab2c87f313478c01a05997f8bd4e8b7996ddbf02bd35",
+      "latency_seconds": 5.396267082999998,
+      "api_usage": {
+        "prompt_tokens": 9927,
+        "completion_tokens": 883,
+        "total_tokens": 10810
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 794,
+      "output_text": "The agent validated a PostgreSQL dbshell parameter-ordering fix by editing `django/db/backends/postgresql/client.py` and `tests/dbshell/test_postgresql.py`, then running the dbshell test module. The post-edit run (`python tests/runtests.py dbshell.test_postgresql --verbosity 2`) reported \"Found 10 test(s)\", \"Ran 10 tests in 0.030s\", and \"OK (skipped=1)\". The single skip was `test_sigint_handler`, skipped with reason \"Requires a PostgreSQL connection\"; its decorator is `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`. The other nine passed: test_accent, test_basic, test_column, test_crash_password_does_not_leak, test_nopass, test_parameters, test_passfile, test_service, test_ssl_certificate. The run also printed \"Testing against Django installed in '/testbed/django' with up to 2 processes\", \"Importing application dbshell\", \"Skipping setup of unused database(s): default, other.\", and \"System check identified no issues (0 silenced).\"\n\nThe fix: original code appended dbname before user parameters (`if dbname: args += [dbname]` then `args.extend(parameters)`), producing `psql dbname -c ...`; the edit swapped these so `args.extend(parameters)` precedes `if dbname: args += [dbname]`, yielding `psql -c \"select ...\" dbname`. The test edit changed `test_parameters`'s expected value from `([\"psql\", \"dbname\", \"--help\"], None)` to `([\"psql\", \"--help\", \"dbname\"], None)` for input `({\"NAME\": \"dbname\"}, [\"--help\"])`. The agent's summary claims the fix is complete and all 10 tests pass with 1 skipped; these are agent claims, while the test output is a tool observation.\n\nSettings context that made validation possible: an initial `python -m pytest tests/dbshell/test_postgresql.py -q` failed with \"No module named pytest\". A direct `python -m django test dbshell.test_postgresql --verbosity 2` failed with `ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.` The working invocation used Django's own runner, `tests/runtests.py`, which sets `DJANGO_SETTINGS_MODULE` (defaulting to `test_sqlite` via `os.environ.setdefault` at tests/runtests.py:728, with options.settings assigned from it at line 729). The repo was on branch main at commit ec9331c1d7 (\"SWE-bench\"), with only an untracked Dockerfile; the environment was `/opt/miniconda3/envs/testbed` (Python 3.9).\n\nOther test expectations in `tests/dbshell/test_postgresql.py` (unchanged) place dbname last: e.g. test_basic expects `[\"psql\", \"-U\", \"someuser\", \"-h\", \"somehost\", \"-p\", \"444\", \"dbname\"]` with env `{\"PGPASSWORD\": \"somepassword\"}`; test_service expects `([\"psql\"], {\"PGSERVICE\": \"django_test\"})`; test_passfile expects `PGPASSFILE` env and, with service, `([\"psql\"], {\"PGSERVICE\": \"django_test\", \"PGPASSFILE\": \"~/.custompgpass\"})`. In client.py, if neither dbname nor service is set, dbname defaults to \"postgres\"; options (passfile, service, sslmode, sslrootcert, sslcert, sslkey) are passed via environment variables rather than args. The user's issue report described psql 10.21 warning that extra command-line arguments \"-c\" and \"select * from some_table;\" were ignored when passed after the database name."
+    }
+  ],
+  "llm_total_latency_seconds": 5.396267082999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.5728829169999585,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14537825141802447857,
+  "ratio": 0.1,
+  "source_tokens": 9061,
+  "limit_tokens": 906,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 906,
+  "retained_tokens": 794,
+  "budget_utilization": 0.8763796909492274,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "cb8ed1766e1384bea2e615e7b77c2432c1d36e06df8098628aaf8cda6fca83c0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 794,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:41Z"
+}

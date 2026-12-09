@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_d0b2f3b2ab202c17_q162",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "status": "ok",
+  "answer": "The module is `sphinx/extension.py`. Its `verify_needs_extensions` routine compares versions as strings, so `'1.10' > '1.2'` is false (since `'1'` equals `'1'`, then `'.'` equals `'.'`, and `'1' < '2'`), meaning the requirement is satisfied and no error is produced.",
+  "finished_at": "2026-12-09T08:14:13Z"
+}

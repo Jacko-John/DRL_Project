@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The issue reported that pytest's `--pastebin` uploader submits output to bpaste.net with `lexer=python3`, causing \"HTTP Error 400: Bad Request\" for some contents; changing the lexer to `text` succeeds. The reporter argued uploaded pytest console output is arbitrary text, not Python code, and `text` is appropriate regardless; this was described as the underlying cause of problems in #5764.\n\nIn the observed `/testbed/src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, searches the decoded response for `href=\"/raw/(\\w+)\"`, and returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise it returns `\"bad response: \" + response`.\n\nThe agent changed the lexer to hardcoded `\"text\"` and updated `testing/test_pastebin.py::TestPaste.test_create_new_paste` to assert `\"lexer=text\"` in the decoded request data instead of the version-dependent lexer. That test mocks `urlopen`, returns HTML containing `href=\"/raw/3c0c6750bd\"`, and checks the result is `https://bpaste.net",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 353,
+  "post_rewrite_output_tokens": 351,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 351,
+      "kept_tokens": 295,
+      "removed_token_start": 295,
+      "removed_token_end": 351,
+      "removed_char_start": 1180,
+      "removed_char_end": 1357,
+      "removed_text": "/show/3c0c6750bd`, one call, bytes data, URL `https://bpaste.net`, and `code=full-paste-contents` and `expiry=1week` in the data. The agent reported all 4 pastebin tests passed."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-71ab7ae5-9b6c-9518-8a81-18004aba8024",
+      "prompt_sha256": "2452c6140b3399ef3ea87bbed93cdab28ef486b10d76215622e4ee79f8ba4143",
+      "latency_seconds": 2.784738417000028,
+      "api_usage": {
+        "prompt_tokens": 6234,
+        "completion_tokens": 379,
+        "total_tokens": 6613
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 353,
+      "output_text": "The issue reported that pytest's `--pastebin` uploader submits output to bpaste.net with `lexer=python3`, causing \"HTTP Error 400: Bad Request\" for some contents; changing the lexer to `text` succeeds. The reporter argued the uploaded pytest console output is arbitrary text, not Python code, and that `text` is appropriate regardless. This was described as the underlying cause of problems in #5764.\n\nIn the observed `/testbed/src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, searches the decoded response for `href=\"/raw/(\\w+)\"`, and returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise it returns `\"bad response: \" + response`.\n\nThe agent changed the lexer to hardcoded `\"text\"` and updated `testing/test_pastebin.py::TestPaste.test_create_new_paste` to assert `\"lexer=text\"` in the decoded request data instead of the version-dependent lexer. That test mocks `urlopen`, returns HTML containing `href=\"/raw/3c0c6750bd\"`, and checks the result is `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, URL `https://bpaste.net`, and `code=full-paste-contents` and `expiry=1week` in the data. The agent reported all 4 pastebin tests passed."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-acf1eb72-4608-9523-a1fa-66f9a8154715",
+      "prompt_sha256": "ab8cdc12262fd78c909b60dfd77fa3bccd0e83e714e7f874514b21d5eb886fa9",
+      "latency_seconds": 2.099674958000037,
+      "api_usage": {
+        "prompt_tokens": 6643,
+        "completion_tokens": 377,
+        "total_tokens": 7020
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 351,
+      "output_text": "The issue reported that pytest's `--pastebin` uploader submits output to bpaste.net with `lexer=python3`, causing \"HTTP Error 400: Bad Request\" for some contents; changing the lexer to `text` succeeds. The reporter argued uploaded pytest console output is arbitrary text, not Python code, and `text` is appropriate regardless; this was described as the underlying cause of problems in #5764.\n\nIn the observed `/testbed/src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, searches the decoded response for `href=\"/raw/(\\w+)\"`, and returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise it returns `\"bad response: \" + response`.\n\nThe agent changed the lexer to hardcoded `\"text\"` and updated `testing/test_pastebin.py::TestPaste.test_create_new_paste` to assert `\"lexer=text\"` in the decoded request data instead of the version-dependent lexer. That test mocks `urlopen`, returns HTML containing `href=\"/raw/3c0c6750bd\"`, and checks the result is `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, URL `https://bpaste.net`, and `code=full-paste-contents` and `expiry=1week` in the data. The agent reported all 4 pastebin tests passed."
+    }
+  ],
+  "llm_total_latency_seconds": 4.884413375000065,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.074905457999989,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5046861125312812952,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 295,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "02356830560788336205cfc1688e64f8cc54abce4b6acc9658816f2bb438250d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 353,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:51Z"
+}

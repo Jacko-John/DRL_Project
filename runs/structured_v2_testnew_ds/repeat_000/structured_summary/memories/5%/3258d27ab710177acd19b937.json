@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Testing providers: README Testing section states continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes like TeX compilation); local test instructions refer to the contributors guide.\n\nApplicability conditions:\n[R1] Testing providers: applies to the README Testing section only; local testing is out of scope and deferred to the contributors guide.\n\nExceptions:\n\nFacts and relationships:\n[F1] badges: PyPI version target=pypi.org/project/Sphinx; docs status target=sphinx-doc.org; Travis alt=Build Status (Travis CI); AppVeyor alt=Build Status (AppVeyor); CircleCI alt=Build Status (CircleCI); Codecov alt=Code Coverage Status (Codecov); License alt=BSD 3 Clause\n[F2] provider_links: Travis=https://travis-ci.org/sphinx-doc/sphinx; AppVeyor=https://ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI=https://circleci.com/gh/sphinx-doc/sphinx; contributors_guide=http://www.sphinx-doc.org/en/master/internals/contributing.html\n[F3] release_keys: 498D6B9E; 5EBA0E07\n[F4] issue: mock._make_subclass concatenates str to TypeVar -> TypeError for generic-typed classes; env OS=Mac 10.15.5 (19F101), Python=3.7.7, Sphinx=3.1.1; extensions=autodoc, intersphinx, coverage, ifconfig, napoleon",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 335,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1fc9f859-4d7f-97d6-a1f9-0d52a5952e4a",
+      "prompt_sha256": "621911c5cbcc1e3d4d4e306c25d4ec5ab5499648153fec9e92d3dfd5a16fdfc1",
+      "latency_seconds": 2.787178541000003,
+      "api_usage": {
+        "prompt_tokens": 7708,
+        "completion_tokens": 354,
+        "total_tokens": 8062
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 335,
+      "output_text": "Rules:\n[R1] Testing providers: README Testing section states continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes like TeX compilation); local test instructions refer to the contributors guide.\n\nApplicability conditions:\n[R1] Testing providers: applies to the README Testing section only; local testing is out of scope and deferred to the contributors guide.\n\nExceptions:\n\nFacts and relationships:\n[F1] badges: PyPI version target=pypi.org/project/Sphinx; docs status target=sphinx-doc.org; Travis alt=Build Status (Travis CI); AppVeyor alt=Build Status (AppVeyor); CircleCI alt=Build Status (CircleCI); Codecov alt=Code Coverage Status (Codecov); License alt=BSD 3 Clause\n[F2] provider_links: Travis=https://travis-ci.org/sphinx-doc/sphinx; AppVeyor=https://ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI=https://circleci.com/gh/sphinx-doc/sphinx; contributors_guide=http://www.sphinx-doc.org/en/master/internals/contributing.html\n[F3] release_keys: 498D6B9E; 5EBA0E07\n[F4] issue: mock._make_subclass concatenates str to TypeVar -> TypeError for generic-typed classes; env OS=Mac 10.15.5 (19F101), Python=3.7.7, Sphinx=3.1.1; extensions=autodoc, intersphinx, coverage, ifconfig, napoleon"
+    }
+  ],
+  "llm_total_latency_seconds": 2.787178541000003,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.787815834000014,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14180088868534005801,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 335,
+  "budget_utilization": 0.9940652818991098,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "38adbe5b18f378c76da26b74c32b4f8fdb4f0ca0e4c462de8313348e6c3c0b28",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 335,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:14Z"
+}

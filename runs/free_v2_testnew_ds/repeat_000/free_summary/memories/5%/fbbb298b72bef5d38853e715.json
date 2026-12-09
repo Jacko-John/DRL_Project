@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Fix validated:** `RidgeClassifierCV` now accepts `store_cv_values` and stores `cv_values_`. Root cause was constructor forwarding: `RidgeClassifierCV.__init__` lacked the parameter, so the documented flag raised `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`, though parent `_BaseRidgeCV` already supported it (used by `RidgeCV`).\n\n**Changes (agent claims; edits observed):**\n1. `sklearn/linear_model/ridge.py`: added `store_cv_values=False` to `RidgeClassifierCV.__init__` (signature: `alphas=(0.1, 1.0, 10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None, store_cv_values=False`) and forwarded it via `super().__init__(..., cv=cv, store_cv_values=store_cv_values)`; `class_weight` still set locally.\n2. Added missing `store_cv_values` docstring entry (only compatible with `cv=None`, i.e. Generalized Cross-Validation).\n3. `sklearn/linear_model/tests/test_ridge.py`: extended `test_ridgecv_store_cv_values` with a `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` case.\n\n**Code path (observed):**\n- `_BaseRidgeCV.__init__` stores `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values`.\n- `_BaseRidgeCV.fit`: if `cv is None`, builds `_RidgeGCV(self.alphas, ..., gcv_mode=self.gcv_mode, store_cv_values=self.store_cv_values)`, fits it, copies `alpha_` and (if `store_cv_values`) `cv_values_`. If `cv != None` and `store_cv_values=True`, raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")`; otherwise uses `GridSearchCV(Ridge(...), {'alpha': self.alphas}, cv=..., scoring=...)`.\n- `RidgeClassifierCV.fit` binarizes labels with `LabelBinarizer(pos_label=1, neg_label=-1)`, applies `class_weight` via `compute_sample_weight`, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)` — multi-class becomes a multi-output (2-D `Y`) problem.\n- `_RidgeGCV.fit`: `gcv_mode` auto → `'eigen'` if sparse, `n_features > n_samples`, or sample weights present, else `'svd'`; explicit `'svd'` with weights warns and forces `'eigen'`. Computes `cv_values = np.zeros((n_samples * n_y, len(alphas)))`; per alpha, `_errors` (squared LOO error, no scorer) or `_values` (predictions, scorer given); best alpha = `argmin` of mean errors or `argmax` of scorer output. If `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-D y or `(n_samples, n_y, len(alphas))` for 2-D y and sets `cv_values_`.\n\n**Test chronology:** First added test used binary `y` (`randint(0, 2)`) expecting `(n_samples, n_alphas)`; failed with",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 970,
+  "post_rewrite_output_tokens": 926,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 926,
+      "kept_tokens": 707,
+      "removed_token_start": 707,
+      "removed_token_end": 926,
+      "removed_char_start": 2521,
+      "removed_char_end": 3183,
+      "removed_text": " `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` because `LabelBinarizer` yields 2-D `Y` (n_y=1) for binary targets. Changed to 3-class `y` (`randint(0, 3)`) expecting `(n_samples, 3, n_alphas)`; passed. Full `test_ridge.py`: 28 passed, 1 xfailed. Reproduction with `alphas=np.arange(0.1, 1000, 0.1)`, `normalize=True`, `store_cv_values=True`, 3-class y printed `cv_values_ shape: (100, 3, 9999)` and OK.\n\n**Caveat:** agent summary says the test verifies `(n_samples, n_responses, n_alphas)` for multi-class; actual test uses 3 classes expecting `(n_samples, 3, n_alphas)`. Binary classifiers therefore produce a middle dimension of 1, not 2-D `cv_values_`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-45653db6-6ebb-9bba-8c83-1d385a2bd4fa",
+      "prompt_sha256": "22fcbf8649ceae80ed7bbfe462abfbe03c8a837856c90b97ae28a3f282646386",
+      "latency_seconds": 9.257336832999954,
+      "api_usage": {
+        "prompt_tokens": 15070,
+        "completion_tokens": 1017,
+        "total_tokens": 16087
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 970,
+      "output_text": "**Fix validated:** `RidgeClassifierCV` now accepts `store_cv_values` and stores `cv_values_`. The root cause was constructor parameter forwarding: `RidgeClassifierCV.__init__` lacked `store_cv_values`, so the documented flag raised `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`, even though its parent `_BaseRidgeCV` already supported the parameter (used by `RidgeCV`).\n\n**Changes (agent claims, file edits observed):**\n1. `sklearn/linear_model/ridge.py`: added `store_cv_values=False` to `RidgeClassifierCV.__init__` (signature now `alphas=(0.1, 1.0, 10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None, store_cv_values=False`) and forwarded it via `super().__init__(..., cv=cv, store_cv_values=store_cv_values)`; `class_weight` still set locally.\n2. Added the missing `store_cv_values` docstring entry to `RidgeClassifierCV` (same wording as `RidgeCV`: only compatible with `cv=None`, i.e. Generalized Cross-Validation).\n3. `sklearn/linear_model/tests/test_ridge.py`: extended `test_ridgecv_store_cv_values` with a `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` case.\n\n**Code path traced (observed in source):**\n- `_BaseRidgeCV.__init__` stores `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values`.\n- `_BaseRidgeCV.fit`: if `cv is None`, builds `_RidgeGCV(self.alphas, ..., gcv_mode=self.gcv_mode, store_cv_values=self.store_cv_values)`, fits it, copies `alpha_` and (if `store_cv_values`) `cv_values_`. If `cv != None` and `store_cv_values=True`, raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")`; otherwise uses `GridSearchCV(Ridge(...), {'alpha': self.alphas}, cv=..., scoring=...)`.\n- `RidgeClassifierCV.fit` binarizes labels with `LabelBinarizer(pos_label=1, neg_label=-1)`, applies `class_weight` via `compute_sample_weight`, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)` — so multi-class becomes a multi-output (2-D `Y`) problem.\n- `_RidgeGCV.fit`: `gcv_mode` auto → `'eigen'` if sparse, `n_features > n_samples`, or sample weights present, else `'svd'`; explicit `'svd'` with weights warns and forces `'eigen'`. Computes `cv_values = np.zeros((n_samples * n_y, len(alphas)))`; per alpha, `_errors` (squared LOO error, when no scorer) or `_values` (predictions, when scorer given); best alpha = `argmin` of mean errors or `argmax` of scorer output. If `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-D y or `(n_samples, n_y, len(alphas))` for 2-D y and sets `cv_values_`.\n\n**Test chronology:** First added test used binary `y` (`randint(0, 2)`) and expected `(n_samples, n_alphas)`; it failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` because `LabelBinarizer` yields a 2-D `Y` (n_y=1) for binary targets. Test was changed to 3-class `y` (`randint(0, 3)`) expecting `(n_samples, 3, n_alphas)`; then passed. Full `test_ridge.py`: 28 passed, 1 xfailed. Reproduction script with `alphas=np.arange(0.1, 1000, 0.1)`, `normalize=True`, `store_cv_values=True`, 3-class y printed `cv_values_ shape: (100, 3, 9999)` and OK.\n\n**Caveat:** the agent's summary says the test verifies shape `(n_samples, n_responses, n_alphas)` for multi-class; the actual edited test uses 3 classes and expects `(n_samples, 3, n_alphas)`. Binary classifiers therefore produce a middle dimension of 1, not a 2-D `cv_values_`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1c0e2491-7d70-9db9-8df0-ea1ab680769b",
+      "prompt_sha256": "9e6fcf114be00e8f1f4b604a544df09fb9810f2e08ef0cb1b5e88907452f2c18",
+      "latency_seconds": 7.151263874999984,
+      "api_usage": {
+        "prompt_tokens": 16126,
+        "completion_tokens": 972,
+        "total_tokens": 17098
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 926,
+      "output_text": "**Fix validated:** `RidgeClassifierCV` now accepts `store_cv_values` and stores `cv_values_`. Root cause was constructor forwarding: `RidgeClassifierCV.__init__` lacked the parameter, so the documented flag raised `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`, though parent `_BaseRidgeCV` already supported it (used by `RidgeCV`).\n\n**Changes (agent claims; edits observed):**\n1. `sklearn/linear_model/ridge.py`: added `store_cv_values=False` to `RidgeClassifierCV.__init__` (signature: `alphas=(0.1, 1.0, 10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None, store_cv_values=False`) and forwarded it via `super().__init__(..., cv=cv, store_cv_values=store_cv_values)`; `class_weight` still set locally.\n2. Added missing `store_cv_values` docstring entry (only compatible with `cv=None`, i.e. Generalized Cross-Validation).\n3. `sklearn/linear_model/tests/test_ridge.py`: extended `test_ridgecv_store_cv_values` with a `RidgeClassifierCV(alphas=alphas, store_cv_values=True)` case.\n\n**Code path (observed):**\n- `_BaseRidgeCV.__init__` stores `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values`.\n- `_BaseRidgeCV.fit`: if `cv is None`, builds `_RidgeGCV(self.alphas, ..., gcv_mode=self.gcv_mode, store_cv_values=self.store_cv_values)`, fits it, copies `alpha_` and (if `store_cv_values`) `cv_values_`. If `cv != None` and `store_cv_values=True`, raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")`; otherwise uses `GridSearchCV(Ridge(...), {'alpha': self.alphas}, cv=..., scoring=...)`.\n- `RidgeClassifierCV.fit` binarizes labels with `LabelBinarizer(pos_label=1, neg_label=-1)`, applies `class_weight` via `compute_sample_weight`, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)` — multi-class becomes a multi-output (2-D `Y`) problem.\n- `_RidgeGCV.fit`: `gcv_mode` auto → `'eigen'` if sparse, `n_features > n_samples`, or sample weights present, else `'svd'`; explicit `'svd'` with weights warns and forces `'eigen'`. Computes `cv_values = np.zeros((n_samples * n_y, len(alphas)))`; per alpha, `_errors` (squared LOO error, no scorer) or `_values` (predictions, scorer given); best alpha = `argmin` of mean errors or `argmax` of scorer output. If `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-D y or `(n_samples, n_y, len(alphas))` for 2-D y and sets `cv_values_`.\n\n**Test chronology:** First added test used binary `y` (`randint(0, 2)`) expecting `(n_samples, n_alphas)`; failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` because `LabelBinarizer` yields 2-D `Y` (n_y=1) for binary targets. Changed to 3-class `y` (`randint(0, 3)`) expecting `(n_samples, 3, n_alphas)`; passed. Full `test_ridge.py`: 28 passed, 1 xfailed. Reproduction with `alphas=np.arange(0.1, 1000, 0.1)`, `normalize=True`, `store_cv_values=True`, 3-class y printed `cv_values_ shape: (100, 3, 9999)` and OK.\n\n**Caveat:** agent summary says the test verifies `(n_samples, n_responses, n_alphas)` for multi-class; actual test uses 3 classes expecting `(n_samples, 3, n_alphas)`. Binary classifiers therefore produce a middle dimension of 1, not 2-D `cv_values_`."
+    }
+  ],
+  "llm_total_latency_seconds": 16.408600707999938,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 17.219687625000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 13259862921968629757,
+  "ratio": 0.05,
+  "source_tokens": 14158,
+  "limit_tokens": 707,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 707,
+  "retained_tokens": 707,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "462340b1c3e15b07cb42c1d942b5c373713b9406da923fdaf87c50ed70d26f61",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 970,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:08:39Z"
+}

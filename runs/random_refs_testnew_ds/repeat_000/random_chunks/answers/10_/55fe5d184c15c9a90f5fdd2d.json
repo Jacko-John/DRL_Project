@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q006",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "The rejection text is `\"Error evaluating expression: %r\"` (raised via `fail` when the required metadata field is missing). The expression type that bypasses rejection is a `bool` (boolean expressions are evaluated directly without checking the metadata field). The fallback text in `getexplanation` is `\"expression evaluated to %r\"`. The apparent conflict is resolved by scope: the rejection branch applies to non-boolean expression types (e.g., string expressions requiring the metadata field), while the bypass branch applies specifically to `bool`-typed expressions.",
+  "finished_at": "2026-12-09T05:36:24Z"
+}

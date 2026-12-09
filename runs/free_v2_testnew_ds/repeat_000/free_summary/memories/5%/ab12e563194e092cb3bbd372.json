@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "CIS formed Dec 8, 1991, at Belovezhskaya Pushcha (Belovezh Accords) by Russia, Belarus and Ukraine, ending the USSR; open to all Soviet republics. Membership counts vary: 12 former republics (Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Russia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan); 11 credited elsewhere; the Baltic states (Estonia, Latvia, Lithuania) never joined. Kazakhstan became an independent republic within the CIS in 1991. The Economic Court agreement came into force: 1992—Belarus, Russia, Uzbekistan; 1993—Armenia; 1994—Kazakhstan, Kyrgyzstan, Tajikistan; 1995—Moldova. Armenia quit the agreement in 2006. The CIS Assembly was established in March 199",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 196,
+  "post_rewrite_output_tokens": 202,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 202,
+      "kept_tokens": 191,
+      "removed_token_start": 191,
+      "removed_token_end": 202,
+      "removed_char_start": 700,
+      "removed_char_end": 751,
+      "removed_text": "5 by Supreme Soviet leaders as a consultative body."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-227ddc67-84a1-9f09-b6d5-cc960e8e6acf",
+      "prompt_sha256": "09a43da4a3dbb7555ba7b0f33dd7aeba713faa03f7eb6d3efceebe6529786be6",
+      "latency_seconds": 3.026606208000004,
+      "api_usage": {
+        "prompt_tokens": 4087,
+        "completion_tokens": 188,
+        "total_tokens": 4275
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 196,
+      "output_text": "CIS formed Dec 8, 1991, at Belovezhskaya Pushcha (Belovezh Accords), by Russia, Belarus and Ukraine, ending the USSR; open to all Soviet republics. Membership counts vary: 12 former republics (Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Russia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan); 11 credited elsewhere; Baltic states (Estonia, Latvia, Lithuania) never joined. Kazakhstan became an independent republic within CIS in 1991. Economic Court agreement entered into force: 1992—Belarus, Russia, Uzbekistan; 1993—Armenia; 1994—Kazakhstan, Kyrgyzstan, Tajikistan; 1995—Moldova. Armenia quit the agreement in 2006. CIS Assembly established March 1995 by Supreme Soviet leaders as a consultative body."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3601c5c2-1786-9397-a268-25c1792bea52",
+      "prompt_sha256": "19133ab2b53c6b29cc2126ac83dd350460e4fb3b0c62c9bafb5106c77b04092c",
+      "latency_seconds": 1.8044247499999955,
+      "api_usage": {
+        "prompt_tokens": 4314,
+        "completion_tokens": 194,
+        "total_tokens": 4508
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 202,
+      "output_text": "CIS formed Dec 8, 1991, at Belovezhskaya Pushcha (Belovezh Accords) by Russia, Belarus and Ukraine, ending the USSR; open to all Soviet republics. Membership counts vary: 12 former republics (Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Russia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan); 11 credited elsewhere; the Baltic states (Estonia, Latvia, Lithuania) never joined. Kazakhstan became an independent republic within the CIS in 1991. The Economic Court agreement came into force: 1992—Belarus, Russia, Uzbekistan; 1993—Armenia; 1994—Kazakhstan, Kyrgyzstan, Tajikistan; 1995—Moldova. Armenia quit the agreement in 2006. The CIS Assembly was established in March 1995 by Supreme Soviet leaders as a consultative body."
+    }
+  ],
+  "llm_total_latency_seconds": 4.8310309579999995,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.294602957999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11672880116459810458,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 191,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "ed003ecb342cf1bb613508ffaeeb5657c5d7f543699170c4d5297d8f892de957",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 196,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:05:12Z"
+}

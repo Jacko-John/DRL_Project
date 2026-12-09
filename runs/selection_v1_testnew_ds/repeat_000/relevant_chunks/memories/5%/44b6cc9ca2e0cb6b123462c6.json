@@ -1,0 +1,184 @@
+{
+  "status": "ok",
+  "memory": "Airmen's Meteorological Information, is a concise description of weather phenomena that are occurring or may occur (forecast) along an air route that may affect aircraft safety.\n\n[Document 50]\nThis is the British English definition of for the foreseeable future. View American English definition of for the foreseeable future.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "advisories",
+      "and",
+      "are",
+      "aviation",
+      "convective",
+      "how",
+      "issued",
+      "lightning",
+      "map",
+      "of",
+      "outlooks",
+      "refreshed",
+      "related",
+      "s",
+      "source",
+      "temporally",
+      "the",
+      "understand",
+      "updates",
+      "watches",
+      "weather"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      9,
+      4,
+      8,
+      3,
+      1,
+      11,
+      5,
+      10,
+      12,
+      7,
+      6,
+      13,
+      0,
+      2
+    ],
+    "scores": [
+      {
+        "chunk_id": 9,
+        "score": 1.1125431901390326,
+        "char_start": 11041,
+        "char_end": 12079
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.0082181774974261,
+        "char_start": 4719,
+        "char_end": 5835
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.7088629846828455,
+        "char_start": 9726,
+        "char_end": 11041
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.6715891825087966,
+        "char_start": 3438,
+        "char_end": 4719
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.5916226513957168,
+        "char_start": 1101,
+        "char_end": 2272
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.507510949071491,
+        "char_start": 13337,
+        "char_end": 14472
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.4798312912360227,
+        "char_start": 5835,
+        "char_end": 7139
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.35377458799839384,
+        "char_start": 12079,
+        "char_end": 13337
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.3532935776300262,
+        "char_start": 14472,
+        "char_end": 15708
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.34317017202270245,
+        "char_start": 8481,
+        "char_end": 9726
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.3227351591246817,
+        "char_start": 7139,
+        "char_end": 8481
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.27559614102094204,
+        "char_start": 15708,
+        "char_end": 16034
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.14012185450671893,
+        "char_start": 0,
+        "char_end": 1101
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.08737282488638763,
+        "char_start": 2272,
+        "char_end": 3438
+      }
+    ],
+    "selected_order": [
+      13
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 15708,
+      "char_end": 16034,
+      "token_count": 61
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06038212500000384,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g05",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 18235163577817610445,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 61,
+  "budget_utilization": 0.3630952380952381,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "aa84c1bd81a24b2e30f7309ae2debeb860e15329ac33f27ce083ba750c686161",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 61,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:39Z"
+}

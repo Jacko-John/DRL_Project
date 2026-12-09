@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Marking selected meridians: provide holder with meridial indicia and rotatable blade assembly; place blade edges in selected meridian alignment; cut for visible incisions.\n\nApplicability conditions:\n[R1] Marking: astigmatic eye may have greater curvature in vertical, horizontal or other meridian.\n\nExceptions:\n[R1] Free-hand marking unreliable; spider-wheel marker unreliable -> blade ends, especially inner end, not visible for centration/spacing.\n\nFacts and relationships:\n[F1] Blade curvature=about 47 diopters; opening=circular or elliptical; holder/blade assembly=snap fit,",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 171,
+  "post_rewrite_output_tokens": 171,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 171,
+      "kept_tokens": 131,
+      "removed_token_start": 131,
+      "removed_token_end": 171,
+      "removed_char_start": 591,
+      "removed_char_end": 742,
+      "removed_text": " removable/replaceable.\n[F2] Blade inner ends spaced from clear zone; outer ends spaced from limbus; indicia set to 90° vertical or 0°/180° horizontal."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8979daa4-6850-9aed-94dd-a4b83e65c5da",
+      "prompt_sha256": "d8a130e35fecd6e0ae1dfb57b6a51ed838176f767b6e22f9f4f71a0c143bf27e",
+      "latency_seconds": 4.107664583000002,
+      "api_usage": {
+        "prompt_tokens": 3091,
+        "completion_tokens": 170,
+        "total_tokens": 3261
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 171,
+      "output_text": "Rules:\n[R1] Marking selected meridians: provide holder with meridial indicia and rotatable blade assembly; place blade edges in selected meridian alignment; cut for visible incisions.\n\nApplicability conditions:\n[R1] Marking: astigmatic eye may have greater curvature in vertical, horizontal or other meridian.\n\nExceptions:\n[R1] Free-hand marking unreliable; spider-wheel marker unreliable -> blade ends, especially inner end, not visible for centration/spacing.\n\nFacts and relationships:\n[F1] Blade curvature=about 47 diopters; opening=circular or elliptical; holder/blade assembly=snap fit, removable/replaceable.\n[F2] Blade inner ends spaced from clear zone; outer ends spaced from limbus; indicia set to 90° vertical or 0°/180° horizontal."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-09b84786-5109-9648-bb37-7c483e2caeb8",
+      "prompt_sha256": "ba6e4f0263f729e3ed102297b160a3409e2bbfad098ac8443b804f6525016550",
+      "latency_seconds": 1.8910034169999932,
+      "api_usage": {
+        "prompt_tokens": 3291,
+        "completion_tokens": 170,
+        "total_tokens": 3461
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 171,
+      "output_text": "Rules:\n[R1] Marking selected meridians: provide holder with meridial indicia and rotatable blade assembly; place blade edges in selected meridian alignment; cut for visible incisions.\n\nApplicability conditions:\n[R1] Marking: astigmatic eye may have greater curvature in vertical, horizontal or other meridian.\n\nExceptions:\n[R1] Free-hand marking unreliable; spider-wheel marker unreliable -> blade ends, especially inner end, not visible for centration/spacing.\n\nFacts and relationships:\n[F1] Blade curvature=about 47 diopters; opening=circular or elliptical; holder/blade assembly=snap fit, removable/replaceable.\n[F2] Blade inner ends spaced from clear zone; outer ends spaced from limbus; indicia set to 90° vertical or 0°/180° horizontal."
+    }
+  ],
+  "llm_total_latency_seconds": 5.998667999999995,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.459790333000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6816365e27562f27",
+  "goal_id": "LEval_6816365e27562f27_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 363818579671486277,
+  "ratio": 0.05,
+  "source_tokens": 2626,
+  "limit_tokens": 131,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 131,
+  "retained_tokens": 131,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6816365e27562f2718b39157a63838e7cbb88a0c06d4a63e35882b1c980270e9",
+  "memory_sha256": "00f4065217ba9de500d99fcaedc0fbbb20a9c6bf2a11793c6679c2eb21a4c0d6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 171,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:28Z"
+}

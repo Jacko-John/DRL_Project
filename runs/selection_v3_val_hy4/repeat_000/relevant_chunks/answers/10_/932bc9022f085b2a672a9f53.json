@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After “Running migrations:”, the status text is:\n\n```text\n  Applying <migration>...\n```\n\nwritten with `ending=\"\"`, before the later ` OK` suffix.\n\nThe exact line that makes the flush effective is:\n\n```python\n147\t        self._out.flush()\n```\n\ninside the added `OutputWrapper.flush()` method.\n\nBefore the patch, `OutputWrapper` inherited `TextIOBase.flush()`, which is a no-op. Because that method was found directly via the MRO, Python never reached `__getattr__` to delegate `flush()` to the wrapped output, so `self.stdout.flush()` did not flush the underlying stream and the “Applying...” text stayed buffered until the final write forced it out.",
+  "finished_at": "2026-12-07T15:05:06Z"
+}

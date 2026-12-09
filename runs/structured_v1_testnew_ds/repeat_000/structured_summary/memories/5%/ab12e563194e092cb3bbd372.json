@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- CIS formed Dec 8, 1991, by Russia, Belarus, Ukraine at Belovezhskaya Pushcha; Belovezh Accords ended USSR; open to all Soviet republics.\n- CIS described as alliance of 12 former Soviet republics; Baltic states never joined.\n- Kazakhstan became independent republic within CIS in 1991.\n- Economic Court agreement entered force: 1992 Belarus, Russia, Uzbekistan; 1993 Armenia; 1994 Kazakhstan, Kyrgyzstan, Tajikistan; 1995 Moldova.\n- CIS Assembly established March 1995 by leaders of Supreme Soviets as consultative institution.\n\nRules:\n- CIS integration executed through coordinating institutions: charter bodies, executive bodies, branch cooperation bodies.\n\nApplicability conditions:\n- Economic Court agreement applied per country upon entry into force.\n\nExceptions:\n- Armenia quit the Economic Court agreement in 2006.\n- Estonia, Latvia,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 196,
+  "post_rewrite_output_tokens": 196,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 196,
+      "kept_tokens": 191,
+      "removed_token_start": 191,
+      "removed_token_end": 196,
+      "removed_char_start": 866,
+      "removed_char_end": 894,
+      "removed_text": " Lithuania never joined CIS."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3da77755-c03e-9bf3-9e11-429dc89e89de",
+      "prompt_sha256": "724292f9a7feaff24e9e07943a549e5f2a846ae752f76f6f821c25e034431da8",
+      "latency_seconds": 1.8970132080000042,
+      "api_usage": {
+        "prompt_tokens": 4031,
+        "completion_tokens": 192,
+        "total_tokens": 4223
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 196,
+      "output_text": "Facts and relationships:\n- CIS formed Dec 8, 1991, by Russia, Belarus, Ukraine at Belovezhskaya Pushcha; Belovezh Accords ended USSR; open to all Soviet republics.\n- CIS described as alliance of 12 former Soviet republics; Baltic states never joined.\n- Kazakhstan became independent republic within CIS in 1991.\n- Economic Court agreement entered force: 1992 Belarus, Russia, Uzbekistan; 1993 Armenia; 1994 Kazakhstan, Kyrgyzstan, Tajikistan; 1995 Moldova.\n- CIS Assembly established March 1995 by leaders of Supreme Soviets as consultative institution.\n\nRules:\n- CIS integration executed through coordinating institutions: charter bodies, executive bodies, branch cooperation bodies.\n\nApplicability conditions:\n- Economic Court agreement applied per country upon entry into force.\n\nExceptions:\n- Armenia quit the Economic Court agreement in 2006.\n- Estonia, Latvia, Lithuania never joined CIS."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-84d8cdd8-74ac-98e5-8583-0c7b2562bef8",
+      "prompt_sha256": "27662ec720558ad1b3460d998e7007a8625681593df3a323b6a17dc97a793556",
+      "latency_seconds": 2.4706896670000162,
+      "api_usage": {
+        "prompt_tokens": 4253,
+        "completion_tokens": 192,
+        "total_tokens": 4445
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 196,
+      "output_text": "Facts and relationships:\n- CIS formed Dec 8, 1991, by Russia, Belarus, Ukraine at Belovezhskaya Pushcha; Belovezh Accords ended USSR; open to all Soviet republics.\n- CIS described as alliance of 12 former Soviet republics; Baltic states never joined.\n- Kazakhstan became independent republic within CIS in 1991.\n- Economic Court agreement entered force: 1992 Belarus, Russia, Uzbekistan; 1993 Armenia; 1994 Kazakhstan, Kyrgyzstan, Tajikistan; 1995 Moldova.\n- CIS Assembly established March 1995 by leaders of Supreme Soviets as consultative institution.\n\nRules:\n- CIS integration executed through coordinating institutions: charter bodies, executive bodies, branch cooperation bodies.\n\nApplicability conditions:\n- Economic Court agreement applied per country upon entry into force.\n\nExceptions:\n- Armenia quit the Economic Court agreement in 2006.\n- Estonia, Latvia, Lithuania never joined CIS."
+    }
+  ],
+  "llm_total_latency_seconds": 4.36770287500002,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.371217291999983,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 13755690784395959795,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 191,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "71f0ad33dcf8ca20130a1595affa4cf0b3570a28451bda18b7492feff8d83720",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 196,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:37:17Z"
+}

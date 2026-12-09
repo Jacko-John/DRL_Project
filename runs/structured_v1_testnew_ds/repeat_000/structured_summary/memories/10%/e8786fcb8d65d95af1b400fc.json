@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Money judgment: winner is judgment creditor; loser is judgment debtor. Creditor first gets judgment order, then execution order (usually fi fa); if no payment, may get judgment mortgage on property.\n- Collection: wage garnishment, bank-account levy, real-estate lien, Abstract of Judgment. Court does not collect; key is locating debtor assets (bank accounts, employment, rental income, business receipts).\n- Judgment-proof: no income/property creditor can legally reach; creditor can still obtain judgment but cannot collect.\n- Lien removal: pay judgment; creditor completes notarized Acknowledgment of Satisfaction of Judgment (EJ-100); either party may eFile; creditor or debtor records certified copy in county where property is.\n- If creditor refuses or cannot be located, attached document (e.g., check/money order) evidences creditor's receipt of payment.\n- After collecting small-claims judgment, file Satisfaction of Judgment with Clerk; costs added via Memorandum of Costs form.\n- Transcript judgment records judgment for real-property lien while unsatisfied; once satisfied, no longer active; no separate satisfaction filed.\n- Judgment liens include Secretary of State UCC liens and real-estate liens.\n- FCRA: judgment may appear on credit report at least seven years, longer depending on state law.\n- State durations: North Carolina—enforceable 10 years from entry, then expired; extendable once for another 10 years before expiration. Arizona—good five years; may remain on credit report two more years if not renewed. Connecticut—good 20 years, renewable another 20. Restitution converted to civil judgment—enforceable 10 years",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 604,
+  "post_rewrite_output_tokens": 570,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 570,
+      "kept_tokens": 344,
+      "removed_token_start": 344,
+      "removed_token_end": 570,
+      "removed_char_start": 1668,
+      "removed_char_end": 2833,
+      "removed_text": ", renewable.\n- Execution timing: default judgment—immediately after entry; non-default—after 30-day appeal deadline if no appeal. If appeal filed, cannot execute on small-claims judgment; if judgment won on appeal, can execute after appeal deadline if contested.\n- Declaratory judgment declares parties' rights/duties/obligations or court's opinion on law without ordering action or awarding damages; conclusive and binding on present and future rights; no enforcement; parties may not later seek another resolution of same issue unless appealed.\n\nRules:\n- Declaratory judgment only in justiciable, actual (not hypothetical) controversies within court jurisdiction.\n- Summary judgment only when nothing to try; court may award it to non-moving party if entitled.\n\nApplicability conditions:\n- Declaratory Judgment Act: statutory, not equitable remedy; existence of another adequate remedy does not preclude declaratory judgment; court may order speedy hearing.\n\nExceptions:\n- Withheld judgment in non-capital criminal cases: no conviction entered unless conditions violated.\n- Default judgment may be vacated/set aside by motion after entry on showing proper excuse."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e24c2ded-66bd-94c1-ab7c-71e970f24519",
+      "prompt_sha256": "ff3b97bbe51782a3f652fcd6e821fd3f96ebf851eafe6198ebc6e76859a77278",
+      "latency_seconds": 8.105934250000018,
+      "api_usage": {
+        "prompt_tokens": 3712,
+        "completion_tokens": 599,
+        "total_tokens": 4311
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 604,
+      "output_text": "Facts and relationships:\n- Money judgment: winner is judgment creditor; loser is judgment debtor. Creditor must first obtain a judgment order, then an execution order (usually fi fa); if execution yields no payment, creditor may get a judgment mortgage on property.\n- Collection methods: wage garnishment, bank-account levy, lien on real estate, recording an Abstract of Judgment. Court does not collect for the creditor; key is locating debtor assets (bank accounts, employment, rental income, business receipts).\n- Judgment-proof: debtor with no income/property the creditor can legally reach; creditor can still sue and obtain judgment but cannot collect.\n- Lien removal: pay judgment and get creditor to complete notarized Acknowledgment of Satisfaction of Judgment (EJ-100); either party may eFile it; creditor or debtor must record certified copy in county where property is.\n- If creditor refuses or cannot be located, attached document (e.g., check or money order) is evidence of creditor's receipt of payment.\n- After collecting a small-claims judgment, file Satisfaction of Judgment with Clerk; costs may be added via Memorandum of Costs form.\n- Transcript judgment records judgment to place a real-property lien while unsatisfied; once satisfied, it is no longer active; no separate satisfaction filed.\n- Judgment liens include Secretary of State UCC liens and real-estate liens.\n- FCRA: judgment may appear on credit report at least seven years, possibly longer depending on state law.\n- State durations: North Carolina—enforceable 10 years from entry, then expired; may be extended once for another 10 years before expiration. Arizona—good five years; may remain on credit report two more years if not renewed. Connecticut—good 20 years, renewable for another 20. Restitution converted to civil judgment—enforceable 10 years, renewable.\n- Execution timing: default judgment—immediately after entry; non-default—after 30-day appeal deadline if no appeal filed. If appeal filed, cannot execute on small-claims judgment; if judgment won on appeal, can execute after appeal deadline if contested.\n- Declaratory judgment declares parties' rights/duties/obligations or court's opinion on law without ordering action or awarding damages; conclusive and binding on present and future rights; no enforcement; parties may not later seek another resolution of same issue unless appealed.\n\nRules:\n- Declaratory judgment only in justiciable, actual (not hypothetical) controversies within court jurisdiction.\n- Summary judgment only when nothing to try; court may award it to non-moving party if entitled.\n\nApplicability conditions:\n- Declaratory Judgment Act: statutory, not equitable remedy; existence of another adequate remedy does not preclude declaratory judgment; court may order speedy hearing.\n\nExceptions:\n- Withheld judgment in non-capital criminal cases: no conviction entered unless conditions violated.\n- Default judgment may be vacated/set aside by motion after entry on showing proper excuse."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e1b34452-835e-902c-8f01-beb66c44142a",
+      "prompt_sha256": "aa152e1d236be2f3be0ad80137a7079e185c61e5dd71c794bdbc0a5afe05a11a",
+      "latency_seconds": 6.093702041,
+      "api_usage": {
+        "prompt_tokens": 4341,
+        "completion_tokens": 564,
+        "total_tokens": 4905
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 570,
+      "output_text": "Facts and relationships:\n- Money judgment: winner is judgment creditor; loser is judgment debtor. Creditor first gets judgment order, then execution order (usually fi fa); if no payment, may get judgment mortgage on property.\n- Collection: wage garnishment, bank-account levy, real-estate lien, Abstract of Judgment. Court does not collect; key is locating debtor assets (bank accounts, employment, rental income, business receipts).\n- Judgment-proof: no income/property creditor can legally reach; creditor can still obtain judgment but cannot collect.\n- Lien removal: pay judgment; creditor completes notarized Acknowledgment of Satisfaction of Judgment (EJ-100); either party may eFile; creditor or debtor records certified copy in county where property is.\n- If creditor refuses or cannot be located, attached document (e.g., check/money order) evidences creditor's receipt of payment.\n- After collecting small-claims judgment, file Satisfaction of Judgment with Clerk; costs added via Memorandum of Costs form.\n- Transcript judgment records judgment for real-property lien while unsatisfied; once satisfied, no longer active; no separate satisfaction filed.\n- Judgment liens include Secretary of State UCC liens and real-estate liens.\n- FCRA: judgment may appear on credit report at least seven years, longer depending on state law.\n- State durations: North Carolina—enforceable 10 years from entry, then expired; extendable once for another 10 years before expiration. Arizona—good five years; may remain on credit report two more years if not renewed. Connecticut—good 20 years, renewable another 20. Restitution converted to civil judgment—enforceable 10 years, renewable.\n- Execution timing: default judgment—immediately after entry; non-default—after 30-day appeal deadline if no appeal. If appeal filed, cannot execute on small-claims judgment; if judgment won on appeal, can execute after appeal deadline if contested.\n- Declaratory judgment declares parties' rights/duties/obligations or court's opinion on law without ordering action or awarding damages; conclusive and binding on present and future rights; no enforcement; parties may not later seek another resolution of same issue unless appealed.\n\nRules:\n- Declaratory judgment only in justiciable, actual (not hypothetical) controversies within court jurisdiction.\n- Summary judgment only when nothing to try; court may award it to non-moving party if entitled.\n\nApplicability conditions:\n- Declaratory Judgment Act: statutory, not equitable remedy; existence of another adequate remedy does not preclude declaratory judgment; court may order speedy hearing.\n\nExceptions:\n- Withheld judgment in non-capital criminal cases: no conviction entered unless conditions violated.\n- Default judgment may be vacated/set aside by motion after entry on showing proper excuse."
+    }
+  ],
+  "llm_total_latency_seconds": 14.199636291000019,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.395655167000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_16b65f49e4ac32b9",
+  "goal_id": "HELMET_16b65f49e4ac32b9_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15798907626043354522,
+  "ratio": 0.1,
+  "source_tokens": 3441,
+  "limit_tokens": 344,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 344,
+  "retained_tokens": 344,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "16b65f49e4ac32b951147f88385385c8db4ecf7f8f50b31632664e1069720e28",
+  "memory_sha256": "128b2398e53b8a6c148441710c3ea69b00fec161991c739e09c1fedd2800a3d5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 604,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:37:52Z"
+}

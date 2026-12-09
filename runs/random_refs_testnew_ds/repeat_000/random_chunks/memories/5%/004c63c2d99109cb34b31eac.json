@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "memory": "121 \n122 Release signatures\n123 ==================\n124 \n125 Releases are signed with following keys:\n126 \n127 * `498D6B9E <https://pgp.mit.edu/pks/lookup?op=vindex&search=0x102C2C17498D6B9E>`_\n128 * `5EBA0E07 <https://pgp.mit.edu/pks/lookup?op=vindex&search=0x1425F8CE5EBA0E07>`_\n129 \n[end of README.rst]\n[start of sphinx/ext/autodoc/mock.py]\n1 \"\"\"\n2     sphinx.ext.autodoc.mock\n3     ~~~~~~~~~~~~~~~~~~~~~~~\n4 \n5     mock for autodoc\n6 \n7     :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.\n8     :license: BSD, see LICENSE for details.\n9 \"\"\"\n10 \n11 import contextlib\n12 import os\n13 import sys\n14 from importlib.abc import Loader, MetaPathFinder\n15 from importlib.machinery import ModuleSpec\n16 from types import FunctionType, MethodType, ModuleType\n17 from typing import Any, Generator, Iterator, List, Sequence, ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 27
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4143678838045761158,
+    "candidate_order": [
+      6,
+      13,
+      15,
+      17,
+      8,
+      14,
+      21,
+      4,
+      25,
+      26,
+      5,
+      24,
+      19,
+      11,
+      16,
+      18,
+      12,
+      3,
+      7,
+      2,
+      1,
+      23,
+      20,
+      0,
+      10,
+      9,
+      22
+    ],
+    "selected_order": [
+      6
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 6,
+      "char_start": 5834,
+      "char_end": 6667,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.25522116700000197,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4143678838045761158,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 256,
+  "budget_utilization": 0.7596439169139466,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "c327e7a1cdd35be1401bc47dcad829a42a9630324bd9d6c9522a9b34ac80f072",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:39Z"
+}

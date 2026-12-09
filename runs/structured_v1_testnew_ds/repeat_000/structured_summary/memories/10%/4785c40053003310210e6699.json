@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: Sphinx 5.0.2 `source-read` event does not modify source of files included via `.. include::`.\n- Repro: `index.rst` has `.. include:: something-to-include.rst` and `&REPLACE_ME;`; included file has a `Testing` section and `&REPLACE_ME;`. Extension replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- Handler is called for the included file and `source[0]` is replaced, but replacement does not reach final HTML: included paragraph shows `&amp;REPLACE_ME;`, while `index.rst` paragraph shows `REPLACED`. Expected: both show `REPLACED`.\n- `Include` subclasses docutils `BaseInclude` and `SphinxDirective`.\n- `Include.run()`: if argument starts with `<` and ends with `>`, treat as docutils standard include and call `super().run()` without path processing.\n- Otherwise: resolve via `self.env.relfn2path(self.arguments[0])`, replace `self.arguments[0]` with resolved filename, call `self.env.note_included(filename)`, then `super().run()`.\n- `setup()` registers `include` to `Include`, plus `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `cssclass`, `rst-class`; returns version `'builtin'`, `parallel_read_safe` and `parallel_write_safe` True.\n\nRules:\n- `Only.run()` saves `memo.title_styles` and `memo.section_level`, sets them to `[]` and `0`, calls `nested_parse(..., match_titles=True)`, restores in `finally`.\n- `Only.run()` returns `[node]` when no nested sections or no `self.state.parent`.\n- Nested-section promotion in `Only.run()`: `current_depth` = walk `self.state.parent` upward, minus 2; `nested_depth` = `len(surrounding_title_styles)`, or index of `title_styles[0]` if present; `n_sects_to_raise = current_depth - nested_depth + 1`; walk parent upward that many times (only while `parent.parent` exists), append `node`, return `[]`.\n- `Acks.run()` and `HList.run()` use `nested_parse`; warn and return `[]` unless result is exactly one `bullet_list`.\n- `HList.run()` distributes items across `columns` (default 2): `npercol, nmore = divmod(len(fulllist), ncolumns)`; first `nmore` columns get `npercol + 1` items.\n- `TocTree.parse_content()` removes current document from candidates, skips generated virtual docnames in globs, removes suffixes for backward compatibility, absolutizes via `docname_join`, warns and `note_reread",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 901,
+  "post_rewrite_output_tokens": 785,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 785,
+      "kept_tokens": 632,
+      "removed_token_start": 632,
+      "removed_token_end": 785,
+      "removed_char_start": 2356,
+      "removed_char_end": 2994,
+      "removed_text": "()` for excluded/nonexistent documents.\n- `TocTree` `reversed` reverses both `entries` and `includefiles`.\n\nApplicability conditions:\n- `Include` path processing applies only when argument is not enclosed in `<...>`.\n- `Only` special nested-section handling applies only when surrounding title styles, nested title styles, and `self.state.parent` exist and `title_styles[0]` is in `surrounding_title_styles`.\n- `Author.run()` returns `[]` unless `self.config.show_authors` is true.\n\nExceptions:\n- Docutils standard includes (`<...>`) bypass Sphinx path resolution and `note_included`.\n- `int_or_nothing` returns 999 for an empty argument."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-84545bce-88e0-933b-bbb4-6e199e92465e",
+      "prompt_sha256": "6c0c49a77fb102fd072d7c3cd7b3e94ee6b1da6a33303fd4d5d228e742cca7e2",
+      "latency_seconds": 7.588618999999994,
+      "api_usage": {
+        "prompt_tokens": 7173,
+        "completion_tokens": 943,
+        "total_tokens": 8116
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 901,
+      "output_text": "Facts and relationships:\n- The issue concerns Sphinx 5.0.2: the `source-read` event does not modify the source of files brought in via `.. include::`.\n- Reproduction: `index.rst` contains `.. include:: something-to-include.rst` and a literal `&REPLACE_ME;`; the included file `something-to-include.rst` contains a `Testing` section and `&REPLACE_ME;`.\n- A custom extension connects `subst_vars_replace` to `source-read`; it replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- Observed: the handler is called for `something-to-include.rst` and `source[0]` is correctly replaced, but the replacement does not reach the final HTML.\n- Observed HTML: the included section's paragraph still shows `&amp;REPLACE_ME;`, while the paragraph from `index.rst` shows `REPLACED`.\n- Expected HTML: both paragraphs show `REPLACED`.\n- In `sphinx/directives/other.py`, `Include` subclasses docutils `BaseInclude` and `SphinxDirective`.\n- `Include.run()`: if the argument starts with `<` and ends with `>`, it is treated as a docutils \"standard\" include and passed to `super().run()` without path processing.\n- Otherwise, `Include.run()` resolves the path via `self.env.relfn2path(self.arguments[0])`, replaces `self.arguments[0]` with the resolved filename, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- `setup()` registers `include` to `Include`, plus `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `cssclass`, and `rst-class`.\n- `setup()` returns version `'builtin'` with `parallel_read_safe` and `parallel_write_safe` both True.\n\nRules:\n- `Only.run()` saves `memo.title_styles` and `memo.section_level`, sets them to `[]` and `0`, and calls `nested_parse(..., match_titles=True)`; it restores them in `finally`.\n- `Only.run()` returns `[node]` when there are no nested sections or no `self.state.parent`.\n- Nested-section promotion in `Only.run()`: compute `current_depth` by walking `self.state.parent` upward and subtracting 2; `nested_depth` is `len(surrounding_title_styles)`, or the index of `title_styles[0]` if present; `n_sects_to_raise = current_depth - nested_depth + 1`; walk `parent` upward that many times (only while `parent.parent` exists), append `node` to it, and return `[]`.\n- `Acks.run()` and `HList.run()` use `nested_parse` and warn and return `[]` unless the result is exactly one `bullet_list`.\n- `HList.run()` distributes list items across `columns` (default 2): `npercol, nmore = divmod(len(fulllist), ncolumns)`; the first `nmore` columns get `npercol + 1` items.\n- `TocTree.parse_content()` removes the current document from candidate docnames, skips generated virtual docnames in globs, removes suffixes for backward compatibility, absolutizes via `docname_join`, and warns/`note_reread()` for excluded or nonexistent documents.\n- `TocTree` `reversed` option reverses both `entries` and `includefiles`.\n\nApplicability conditions:\n- `Include` path processing applies only when the argument is not enclosed in `<...>`.\n- `Only` special nested-section handling applies only when surrounding title styles, nested title styles, and `self.state.parent` exist and `title_styles[0]` is in `surrounding_title_styles`.\n- `Author.run()` returns `[]` unless `self.config.show_authors` is true.\n\nExceptions:\n- Docutils \"standard\" includes (`<...>`) bypass Sphinx path resolution and `note_included`.\n- `int_or_nothing` returns 999 for an empty argument."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-740260ed-08a0-9ea1-8aa0-9ea76c5c4981",
+      "prompt_sha256": "503ee04a4d2f7e2dfd5a9489c3d6a6c1b6251e706150c1a8712bdbfd42a6a8f6",
+      "latency_seconds": 5.197898791,
+      "api_usage": {
+        "prompt_tokens": 8146,
+        "completion_tokens": 828,
+        "total_tokens": 8974
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 785,
+      "output_text": "Facts and relationships:\n- Issue: Sphinx 5.0.2 `source-read` event does not modify source of files included via `.. include::`.\n- Repro: `index.rst` has `.. include:: something-to-include.rst` and `&REPLACE_ME;`; included file has a `Testing` section and `&REPLACE_ME;`. Extension replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- Handler is called for the included file and `source[0]` is replaced, but replacement does not reach final HTML: included paragraph shows `&amp;REPLACE_ME;`, while `index.rst` paragraph shows `REPLACED`. Expected: both show `REPLACED`.\n- `Include` subclasses docutils `BaseInclude` and `SphinxDirective`.\n- `Include.run()`: if argument starts with `<` and ends with `>`, treat as docutils standard include and call `super().run()` without path processing.\n- Otherwise: resolve via `self.env.relfn2path(self.arguments[0])`, replace `self.arguments[0]` with resolved filename, call `self.env.note_included(filename)`, then `super().run()`.\n- `setup()` registers `include` to `Include`, plus `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `cssclass`, `rst-class`; returns version `'builtin'`, `parallel_read_safe` and `parallel_write_safe` True.\n\nRules:\n- `Only.run()` saves `memo.title_styles` and `memo.section_level`, sets them to `[]` and `0`, calls `nested_parse(..., match_titles=True)`, restores in `finally`.\n- `Only.run()` returns `[node]` when no nested sections or no `self.state.parent`.\n- Nested-section promotion in `Only.run()`: `current_depth` = walk `self.state.parent` upward, minus 2; `nested_depth` = `len(surrounding_title_styles)`, or index of `title_styles[0]` if present; `n_sects_to_raise = current_depth - nested_depth + 1`; walk parent upward that many times (only while `parent.parent` exists), append `node`, return `[]`.\n- `Acks.run()` and `HList.run()` use `nested_parse`; warn and return `[]` unless result is exactly one `bullet_list`.\n- `HList.run()` distributes items across `columns` (default 2): `npercol, nmore = divmod(len(fulllist), ncolumns)`; first `nmore` columns get `npercol + 1` items.\n- `TocTree.parse_content()` removes current document from candidates, skips generated virtual docnames in globs, removes suffixes for backward compatibility, absolutizes via `docname_join`, warns and `note_reread()` for excluded/nonexistent documents.\n- `TocTree` `reversed` reverses both `entries` and `includefiles`.\n\nApplicability conditions:\n- `Include` path processing applies only when argument is not enclosed in `<...>`.\n- `Only` special nested-section handling applies only when surrounding title styles, nested title styles, and `self.state.parent` exist and `title_styles[0]` is in `surrounding_title_styles`.\n- `Author.run()` returns `[]` unless `self.config.show_authors` is true.\n\nExceptions:\n- Docutils standard includes (`<...>`) bypass Sphinx path resolution and `note_included`.\n- `int_or_nothing` returns 999 for an empty argument."
+    }
+  ],
+  "llm_total_latency_seconds": 12.786517790999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.790102750000017,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9497458421487097150,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 632,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "5e91392c59db9c7269883dc24fb6c381329b736a1602d620009470f32d7f6515",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 901,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:07Z"
+}

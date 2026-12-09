@@ -1,0 +1,170 @@
+{
+  "status": "ok",
+  "memory": "yes today. But I wanted to note the importance of the conversation around single family zoning. And think again, Councilmember Strauss, for including the name change for family zoning in this year, advocating a resolution given the single family name is inaccurate, rooted in exclusion and as we discussed during the committee meeting, does not reflect the diverse and multi-generational housing that exists throughout our city. We had a robust conversation about how it is past time for us to update this terminology to create a more inclusive and accurate name, such as neighborhood residential.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 9
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 256,
+      "removed_char_start": 597,
+      "removed_char_end": 1295,
+      "removed_text": " In fact, Seattle's single family zones have expanded year after year, and as they are expanded, they encompass multi-family structures. They've encompassed old apartment buildings, duplexes, triplexes that are throughout the city, including in the neighborhood I used to live in in Queens, and that a zoned for single family use but was an apartment building surrounded by other duplexes and triplexes. And it's really important that we have a name that is inclusive of the actual fabric of our city. We requested Pcdi to study the name change in 2018 in the companion resolution. We again requested this during the comprehensive plan annual docking process in 2019. So that's why there's a sense ",
+      "chunk_id": 4
+    }
+  ],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "amendment",
+      "and",
+      "comprehensive",
+      "cycle",
+      "effort",
+      "family",
+      "history",
+      "including",
+      "its",
+      "multi",
+      "of",
+      "plan",
+      "procedural",
+      "rationale",
+      "relationship",
+      "rename",
+      "s",
+      "seattle",
+      "single",
+      "source",
+      "stated",
+      "the",
+      "to",
+      "understand",
+      "year",
+      "zoning"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      4,
+      1,
+      5,
+      0,
+      6,
+      7,
+      2,
+      3,
+      8
+    ],
+    "scores": [
+      {
+        "chunk_id": 4,
+        "score": 1.6990777195095077,
+        "char_start": 5370,
+        "char_end": 6665
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.7160899197563723,
+        "char_start": 1416,
+        "char_end": 2891
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.69034836307591,
+        "char_start": 6665,
+        "char_end": 7949
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.6661777436641054,
+        "char_start": 0,
+        "char_end": 1416
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.6125647822842453,
+        "char_start": 7949,
+        "char_end": 9197
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.3965924305125013,
+        "char_start": 9197,
+        "char_end": 10549
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.2744652428066377,
+        "char_start": 2891,
+        "char_end": 4154
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.10907876650034547,
+        "char_start": 4154,
+        "char_end": 5370
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.1001142594691622,
+        "char_start": 10549,
+        "char_end": 11158
+      }
+    ],
+    "selected_order": [
+      4
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 4,
+      "char_start": 5370,
+      "char_end": 6665,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 5967
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.028722916999996073,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 11801343134945443729,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "bbbc145488da735c0dba37ffa8f9463d7b764b4b473c37696dd44533e54eeeb7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 109,
+  "truncated": true,
+  "finished_at": "2026-12-09T06:10:46Z"
+}

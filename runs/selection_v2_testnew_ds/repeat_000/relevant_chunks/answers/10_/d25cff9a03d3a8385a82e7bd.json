@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_56e8aa266f9a3a76_q190",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "status": "ok",
+  "answer": "According to the source, the test saves the current SIGINT handler, patches `subprocess.run`, and calls `connection.client.runshell([])`. Inside the patched command, the assertion checks that the handler equals `signal.SIG_IGN` (line 166), and after the call the test asserts the handler is not `SIG_IGN` (lines 168–170), i.e., that the original handler was restored. If the restore step were removed, the in-command assertion (`handler == signal.SIG_IGN`) would still pass, but the post-call assertion (`assertNotEqual(sigint_handler, signal.SIG_IGN)`) would fail because the handler would remain `SIG_IGN`.",
+  "finished_at": "2026-12-09T06:49:35Z"
+}

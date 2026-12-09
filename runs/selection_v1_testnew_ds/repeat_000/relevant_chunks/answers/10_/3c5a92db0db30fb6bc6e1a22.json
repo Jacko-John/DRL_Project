@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q064",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "Based only on the provided context, the relevant `typing` imports shown are:\n\n- `Any`\n- `Callable`\n- `Generator`\n- `Iterable`\n- `List`\n- `Optional`\n- `Tuple`\n- `Type`\n- `TYPE_CHECKING`\n- `Union`\n\nThe visible annotation fragment for `_SysExcInfoType` is:\n\n```python\n_SysExcInfoType = Union[\n```\n\nSo it uses `Union`.\n\nThe context does not show the full annotations for `_explicit_tearDown` in `TestCaseFunction.setup` or for the `cleanup_name` parameter of `_make_xunit_fixture`, so those cannot be determined from the provided source context.\n\nTherefore, the only distinct imported `typing` name that can be confirmed to appear in at least one of the three annotations is:\n\n**1** — `Union`.",
+  "finished_at": "2026-12-09T06:20:36Z"
+}

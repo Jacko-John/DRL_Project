@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net, a BiLSTM classifier, labels each question word essential (1/0), thresholding y>0.5; selected terms E concatenated with each answer choice Cn form the query, and the top K=10 retrieved sentences become passage Pn. The reader scores triples (Q,Cn,Pn) through input, attention, sequence-modeling, fusion, choice-interaction, and output layers, selecting the highest-scoring choice. Inputs use 300-d GloVe, 16-d POS/NER, 10-d ConceptNet relation, and word-match, log-frequency, and essential-term features. Three attentions: question-aware passage, question-aware choice, passage-aware choice. Choice interaction max-pools Hcn minus the mean of other choices' hidden states. Training: 96-d hidden, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n\nET-Net on 2,223 annotated questions (8",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 437,
+  "post_rewrite_output_tokens": 436,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 436,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 436,
+      "removed_char_start": 903,
+      "removed_char_end": 1472,
+      "removed_text": ":1:1 split): precision 0.74, recall 0.90, F1 0.81, versus ET Classifier 0.91/0.71/0.80 (comparable F1); MaxPMI and SumPMI both 0.88/0.65/0.75.\n\nARC test accuracy 36.61%, first on leaderboard, 8.1% relative over BiLSTM Max-out. RACE-Open and MCScript-Open improve 24.6% and 10.5% relative over IR solver. Ablation (ARC test): full 36.61; –inter-choice 36.36 (0.24 boost); –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05 (largest drop). ET-Net beats Concat and TF-IDF variants across K; all models peak at K=10; at K=10 TF-IDF is worse than Concat."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9b165c0a-5c01-9100-9b43-f50686a8959e",
+      "prompt_sha256": "3b34096ad826a18bccccb24ccac46cf7bed93b285ca211464756aa22635b94ff",
+      "latency_seconds": 4.15752950000001,
+      "api_usage": {
+        "prompt_tokens": 4945,
+        "completion_tokens": 447,
+        "total_tokens": 5392
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 437,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net, a BiLSTM classifier, labels each question word essential (1/0), thresholding y>0.5; selected terms E concatenated with each answer choice Cn form the query, and the top K=10 retrieved sentences become passage Pn. The reader scores triples (Q,Cn,Pn) via input, attention, sequence-modeling, fusion, choice-interaction, and output layers; the highest-scoring choice is selected. Inputs use 300-d GloVe, 16-d POS/NER, 10-d ConceptNet relation, and word-match, log-frequency, and essential-term features. Three attentions: question-aware passage, question-aware choice, passage-aware choice. Choice interaction max-pools Hcn minus the mean of other choices' hidden states. Training: 96-d hidden, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n\nET-Net on 2,223 annotated questions (8:1:1 split): precision 0.74, recall 0.90, F1 0.81, versus ET Classifier 0.91/0.71/0.80 (comparable F1); MaxPMI and SumPMI both 0.88/0.65/0.75.\n\nARC test accuracy 36.61%, first on leaderboard, 8.1% relative over BiLSTM Max-out. RACE-Open and MCScript-Open improve 24.6% and 10.5% relative over IR solver. Ablation (ARC test): full 36.61; –inter-choice 36.36 (0.24 boost); –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05 (largest drop). ET-Net beats Concat and TF-IDF variants across K; all models peak at K=10; at K=10 TF-IDF is worse than Concat."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-018d0efa-215d-9918-a382-4ae4ab0557d8",
+      "prompt_sha256": "6da1f68c7e087c365520c30fe0d0a5992dcaef1885aedad65d7d646c3e3e0732",
+      "latency_seconds": 4.007796541999994,
+      "api_usage": {
+        "prompt_tokens": 5431,
+        "completion_tokens": 446,
+        "total_tokens": 5877
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 436,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net, a BiLSTM classifier, labels each question word essential (1/0), thresholding y>0.5; selected terms E concatenated with each answer choice Cn form the query, and the top K=10 retrieved sentences become passage Pn. The reader scores triples (Q,Cn,Pn) through input, attention, sequence-modeling, fusion, choice-interaction, and output layers, selecting the highest-scoring choice. Inputs use 300-d GloVe, 16-d POS/NER, 10-d ConceptNet relation, and word-match, log-frequency, and essential-term features. Three attentions: question-aware passage, question-aware choice, passage-aware choice. Choice interaction max-pools Hcn minus the mean of other choices' hidden states. Training: 96-d hidden, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n\nET-Net on 2,223 annotated questions (8:1:1 split): precision 0.74, recall 0.90, F1 0.81, versus ET Classifier 0.91/0.71/0.80 (comparable F1); MaxPMI and SumPMI both 0.88/0.65/0.75.\n\nARC test accuracy 36.61%, first on leaderboard, 8.1% relative over BiLSTM Max-out. RACE-Open and MCScript-Open improve 24.6% and 10.5% relative over IR solver. Ablation (ARC test): full 36.61; –inter-choice 36.36 (0.24 boost); –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05 (largest drop). ET-Net beats Concat and TF-IDF variants across K; all models peak at K=10; at K=10 TF-IDF is worse than Concat."
+    }
+  ],
+  "llm_total_latency_seconds": 8.165326042000004,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.559378584000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11707810333125533200,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "0f25c8a82d9eba65e27e80d3b047ef56adf0c6a36aa773a551dcb66f7f545058",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 437,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:37Z"
+}

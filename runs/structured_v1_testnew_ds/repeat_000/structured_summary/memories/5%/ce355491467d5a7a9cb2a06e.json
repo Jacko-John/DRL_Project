@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- UTCNN (user-topic-comment neural network) classifies post stance using authorship, likes, topics, and comments.\n- Word embeddings undergo dot operations with user and topic embeddings; resulting user- and topic-dependent vectors are concatenated as CNN input.\n- Three convolutional layers use window sizes 1, 2, 3 (unigram, bigram, trigram); max pooling, then average pooling.\n- Multiple engaged users are max-pooled into moderator matrix/vector embeddings; topics similarly form joint topic matrix/vector embeddings.\n- Comments are short documents with authors (commenters) only, no likers or comments; comment representation, commenter vector, and topic vector are concatenated and max-pooled.\n- Final pooled comment representation plus user vector, topic vector, and document representation feed a fully connected network with softmax.\n- Full UTCNN trains separate user matrix embeddings for author/liker versus commenter roles.\n- FBFans: Chinese, single-topic, unbalanced; CreateDebate: English, four topics (abortion, gay rights, Obama, marijuana), balanced.\n- CreateDebate lacks like and comment features; UTCNN uses content, author, topic.\n- FBFans uses LDA (100 latent topics, top three per post); CreateDebate uses given topic labels.\n- Evaluation: macro-average f-score on FBFans; accuracy on CreateDebate.\n\nRules:\n- User information is most",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 388,
+  "post_rewrite_output_tokens": 379,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 379,
+      "kept_tokens": 289,
+      "removed_token_start": 289,
+      "removed_token_end": 379,
+      "removed_char_start": 1378,
+      "removed_char_end": 1859,
+      "removed_text": " important, followed by topic, then comment information.\n- Max pooling is preferred for comments because comment stance need not agree with post stance.\n\nApplicability conditions:\n- UTCNN does not require balanced training data; no oversampling applied to UTCNN experiments.\n- User embeddings can be generated for users who never posted.\n\nExceptions:\n- Simply adding comments to post contents in baseline models adds noise, since commenters do not always share the author's stance."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1b76a994-e3ee-9384-b0d4-59c8ad67e883",
+      "prompt_sha256": "602aff51f887fa0da275e9d5002865e9dab2d66a589a5f8f11791308bcd79d05",
+      "latency_seconds": 3.299096542000001,
+      "api_usage": {
+        "prompt_tokens": 6160,
+        "completion_tokens": 396,
+        "total_tokens": 6556
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 388,
+      "output_text": "Facts and relationships:\n- UTCNN (user-topic-comment neural network) classifies post stance using post authorship, likes, topics, and comments.\n- Document composition: word embeddings undergo dot operations with user and topic embeddings, producing user-dependent and topic-dependent vectors that are concatenated as CNN input.\n- Three convolutional layers use window sizes 1, 2, 3 (unigram, bigram, trigram); max pooling follows, then average pooling.\n- Multiple engaged users are combined via max pooling into moderator matrix/vector embeddings; topics similarly form joint topic matrix/vector embeddings.\n- Comments are treated as short documents with authors (commenters) only, no likers or comments; comment representation, commenter vector, and topic vector are concatenated and max-pooled.\n- Final pooled comment representation plus user vector, topic vector, and document representation feed a fully connected network with softmax.\n- Full UTCNN trains separate user matrix embeddings for author/liker versus commenter roles.\n- FBFans: Chinese, single-topic, unbalanced; CreateDebate: English, four topics (abortion, gay rights, Obama, marijuana), balanced.\n- CreateDebate lacks like and comment features; UTCNN uses content, author, topic.\n- FBFans uses LDA (100 latent topics, top three per post); CreateDebate uses given topic labels.\n- Evaluation: macro-average f-score on FBFans; accuracy on CreateDebate.\n\nRules:\n- User information is most important, followed by topic, then comment information.\n- Max pooling is preferred for comments because comment stance need not agree with post stance.\n\nApplicability conditions:\n- UTCNN does not require balanced training data; no oversampling applied to UTCNN experiments.\n- User embeddings can be generated for users who never posted.\n\nExceptions:\n- Simply adding comments to post contents in baseline models adds noise, since commenters do not always share the author's stance."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e1ddfbd3-1fe9-915e-87d0-47ebe770e01e",
+      "prompt_sha256": "78928cc6e4425634c043f439fb4ac8ed3c3056a4b23ae76cd4d6356f9aac30ee",
+      "latency_seconds": 3.3496991670000114,
+      "api_usage": {
+        "prompt_tokens": 6586,
+        "completion_tokens": 388,
+        "total_tokens": 6974
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 379,
+      "output_text": "Facts and relationships:\n- UTCNN (user-topic-comment neural network) classifies post stance using authorship, likes, topics, and comments.\n- Word embeddings undergo dot operations with user and topic embeddings; resulting user- and topic-dependent vectors are concatenated as CNN input.\n- Three convolutional layers use window sizes 1, 2, 3 (unigram, bigram, trigram); max pooling, then average pooling.\n- Multiple engaged users are max-pooled into moderator matrix/vector embeddings; topics similarly form joint topic matrix/vector embeddings.\n- Comments are short documents with authors (commenters) only, no likers or comments; comment representation, commenter vector, and topic vector are concatenated and max-pooled.\n- Final pooled comment representation plus user vector, topic vector, and document representation feed a fully connected network with softmax.\n- Full UTCNN trains separate user matrix embeddings for author/liker versus commenter roles.\n- FBFans: Chinese, single-topic, unbalanced; CreateDebate: English, four topics (abortion, gay rights, Obama, marijuana), balanced.\n- CreateDebate lacks like and comment features; UTCNN uses content, author, topic.\n- FBFans uses LDA (100 latent topics, top three per post); CreateDebate uses given topic labels.\n- Evaluation: macro-average f-score on FBFans; accuracy on CreateDebate.\n\nRules:\n- User information is most important, followed by topic, then comment information.\n- Max pooling is preferred for comments because comment stance need not agree with post stance.\n\nApplicability conditions:\n- UTCNN does not require balanced training data; no oversampling applied to UTCNN experiments.\n- User embeddings can be generated for users who never posted.\n\nExceptions:\n- Simply adding comments to post contents in baseline models adds noise, since commenters do not always share the author's stance."
+    }
+  ],
+  "llm_total_latency_seconds": 6.648795709000012,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.652598584000003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7318002292932834184,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 289,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "6c8cef0e08b98ed51daa5f5d2f27c6a842948b09e0c2c353eee6eae8169e75dd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 388,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:21Z"
+}

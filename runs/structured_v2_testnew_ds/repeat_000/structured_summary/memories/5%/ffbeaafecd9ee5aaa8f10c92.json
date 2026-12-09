@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Iterative Weak-to-Strong Alignment: initial aligned model generates dialogue and preference data -> data aligns a better base model via SFT and preference tuning -> newly aligned model surpasses initial generator; repeat rounds; iteration 1 generator=Mixtral-8x7B-Instruct-v0.1, data trains 340B-Interm-1-Base -> 340B-Interm-1-Instruct; iteration 2 generator=340B-Interm-1-Instruct, data trains 340B-Interm-2-Base -> 340B-Interm-2-Chat.\n\nApplicability conditions:\n[R1] Iterative Weak-to-Strong Alignment: model quality (weak/strong) defined by combination of multiple evaluation metrics, regardless of model sizes; alignment runs in parallel with base model pretraining.\n\nExceptions:\n[R1] Human evaluation vs GPT-4-1106-preview: except extraction and rewrite, win rates comparable or better -> overall win:tie:loss=28.19%:46.57%:25.24%.\n\nFacts and relationships:\n[F1] Models=Nemotron-4-340B-Base, Nemotron-4-340B-Instruct, Nemotron-4-340B-Reward; license=NVIDIA Open Model License Agreement (permissive, commercial); deploy=FP8 on single DGX H100 with 8 GPUs.\n[F2] Alignment data: >98% synthetically generated; human-annotated ~20K (10K SFT, 10K HelpSteer2 for reward model and preference fine-tuning).\n[F3] Reward model: built on Nemotron-4-340B-Base, final softmax replaced by linear reward head mapping last-layer hidden states to 5-dim HelpSteer attributes (Helpfulness, Correctness, Coherence, Complexity, Verbosity); weighted sum gives overall reward; multi-attribute regression chosen over pairwise ranking.\n[F4] metric(RewardBench accuracy; Overall|Chat|Chat-Hard|Safety|Reasoning|Prior Sets): Nemotron-4-340B-Reward=92.0|95.8|87.1|91.5|93.7|67.4; Cohere May 2024=89.5|96.4|71.3|92.7|97.7|78.2; Gemini 1.5 Pro-0514=88.1|92.3|80.6|87.5|92.0|-; GPT-4o-0513=84.7|96.6|70.4|86.7|84.9|72.6.\n[F5] Reward-Model-as-Judge vs LLM-as-Judge Chat-Hard average accuracy=0.87 vs 0.54; switched to Reward-Model-as-Judge in later dataset iterations.\n[F6] metric(alignment stage; MT-Bench|MMLU 0-shot|GSM8K 0-shot|HumanEval 0-shot|IFEval Prompt-Strict|Instruction-Strict): CodeSFT=6.79|72.2|77.6|70.7|46.4|53.8; +General SFT=7.99|78.3|87.9|66.5|61.4|71.9; +DPO=7.90|78.4|88.5|67.1|61.7|72.7; +RPO=8.21|78.5|91.1|70.7|78.2|84.5; +RPO=8.31|78.6|91.8|68.3|79.9|86.1; +RPO(final)=8.22|78.7|92.3|73.2|79.9|86.1.\n[F7] metric(human eval length perception; Nemotron-4-340B-Instruct|GPT-4-1106-preview): Too short/terse=0.49%|0.25%; Just right=79.41%|74.02%; Too long/verbose=20.10%|25.74%.\n[F8] Human eval: 136 prompts, 10 task categories, 6-point Likert scale; axes helpfulness and truthfulness; secondary endpoint for length perception.\n[F9] SFT: two-stage; Code SFT ~800K samples, 1 epoch, lr 3e-7, batch 128; General SFT 200K samples incl 2% code samples, 3 epochs, batch 128, LR search [1e-7,5e-7]; user turns masked, loss on assistant turns.\n[F10] Preference fine-tuning: DPO 160K examples, 1 epoch, batch 256, lr [3e-8,3e-7], KL [3e-4,3e-3], SFT-loss weight [1e-5,1e-3]; RPO 300K examples, eta=1, lr=3e-7, KL beta [1e-3,1.], SFT-loss weight 1e-5, 3 iterations, final checkpoint=Nemotron-4-340B-Instruct.\n[F11] Synthetic prompt generation:",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1376,
+  "post_rewrite_output_tokens": 1376,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1376,
+      "kept_tokens": 1121,
+      "removed_token_start": 1121,
+      "removed_token_end": 1376,
+      "removed_char_start": 3139,
+      "removed_char_end": 4045,
+      "removed_text": " generator=Mixtral-8x7B-Instruct-v0.1; 3K topics total; 12K python-related and 17K math-related keywords; tasks=open Q&A, writing, closed Q&A, math&coding, instruction-following, two-turn.\n[F12] Synthetic dialogue: three turns, iterative role-playing, explicit user personalities, greedy sampling, Nemotron-4-340B-Reward filters below threshold.\n[F13] Synthetic preference triplets (prompt, chosen, rejected); judges=Ground-Truth-as-a-Judge, LLM-as-Judge (swapped order, consistent verdict required), Reward-Model-as-Judge.\n[F14] Base model: 9T tokens (8T pretraining + 1T continued); 9.4B embedding + 331.6B non-embedding parameters; 96 layers, hidden 18432, 96 attention heads, 8 KV heads, seq 4096, vocab 256,000.\n[F15] Safety: AEGIS, 12 critical risks plus Needs Caution; Nemotron-4-340B-Instruct comparable to Llama-3-70B-Instruct; minor unsafe responses in Criminal Planning and Regulated Substances."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cc2066dc-18e1-9b1e-b504-1e2c75ee9e0d",
+      "prompt_sha256": "af332f3a5037d331f7723e984278e52c4bde5a85ebe4c1d7083c626718a4299d",
+      "latency_seconds": 7.760363667000007,
+      "api_usage": {
+        "prompt_tokens": 22819,
+        "completion_tokens": 1392,
+        "total_tokens": 24211
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1376,
+      "output_text": "Rules:\n[R1] Iterative Weak-to-Strong Alignment: initial aligned model generates dialogue and preference data -> data aligns a better base model via SFT and preference tuning -> newly aligned model surpasses initial generator; repeat rounds; iteration 1 generator=Mixtral-8x7B-Instruct-v0.1, data trains 340B-Interm-1-Base -> 340B-Interm-1-Instruct; iteration 2 generator=340B-Interm-1-Instruct, data trains 340B-Interm-2-Base -> 340B-Interm-2-Chat.\n\nApplicability conditions:\n[R1] Iterative Weak-to-Strong Alignment: model quality (weak/strong) defined by combination of multiple evaluation metrics, regardless of model sizes; alignment runs in parallel with base model pretraining.\n\nExceptions:\n[R1] Human evaluation vs GPT-4-1106-preview: except extraction and rewrite, win rates comparable or better -> overall win:tie:loss=28.19%:46.57%:25.24%.\n\nFacts and relationships:\n[F1] Models=Nemotron-4-340B-Base, Nemotron-4-340B-Instruct, Nemotron-4-340B-Reward; license=NVIDIA Open Model License Agreement (permissive, commercial); deploy=FP8 on single DGX H100 with 8 GPUs.\n[F2] Alignment data: >98% synthetically generated; human-annotated ~20K (10K SFT, 10K HelpSteer2 for reward model and preference fine-tuning).\n[F3] Reward model: built on Nemotron-4-340B-Base, final softmax replaced by linear reward head mapping last-layer hidden states to 5-dim HelpSteer attributes (Helpfulness, Correctness, Coherence, Complexity, Verbosity); weighted sum gives overall reward; multi-attribute regression chosen over pairwise ranking.\n[F4] metric(RewardBench accuracy; Overall|Chat|Chat-Hard|Safety|Reasoning|Prior Sets): Nemotron-4-340B-Reward=92.0|95.8|87.1|91.5|93.7|67.4; Cohere May 2024=89.5|96.4|71.3|92.7|97.7|78.2; Gemini 1.5 Pro-0514=88.1|92.3|80.6|87.5|92.0|-; GPT-4o-0513=84.7|96.6|70.4|86.7|84.9|72.6.\n[F5] Reward-Model-as-Judge vs LLM-as-Judge Chat-Hard average accuracy=0.87 vs 0.54; switched to Reward-Model-as-Judge in later dataset iterations.\n[F6] metric(alignment stage; MT-Bench|MMLU 0-shot|GSM8K 0-shot|HumanEval 0-shot|IFEval Prompt-Strict|Instruction-Strict): CodeSFT=6.79|72.2|77.6|70.7|46.4|53.8; +General SFT=7.99|78.3|87.9|66.5|61.4|71.9; +DPO=7.90|78.4|88.5|67.1|61.7|72.7; +RPO=8.21|78.5|91.1|70.7|78.2|84.5; +RPO=8.31|78.6|91.8|68.3|79.9|86.1; +RPO(final)=8.22|78.7|92.3|73.2|79.9|86.1.\n[F7] metric(human eval length perception; Nemotron-4-340B-Instruct|GPT-4-1106-preview): Too short/terse=0.49%|0.25%; Just right=79.41%|74.02%; Too long/verbose=20.10%|25.74%.\n[F8] Human eval: 136 prompts, 10 task categories, 6-point Likert scale; axes helpfulness and truthfulness; secondary endpoint for length perception.\n[F9] SFT: two-stage; Code SFT ~800K samples, 1 epoch, lr 3e-7, batch 128; General SFT 200K samples incl 2% code samples, 3 epochs, batch 128, LR search [1e-7,5e-7]; user turns masked, loss on assistant turns.\n[F10] Preference fine-tuning: DPO 160K examples, 1 epoch, batch 256, lr [3e-8,3e-7], KL [3e-4,3e-3], SFT-loss weight [1e-5,1e-3]; RPO 300K examples, eta=1, lr=3e-7, KL beta [1e-3,1.], SFT-loss weight 1e-5, 3 iterations, final checkpoint=Nemotron-4-340B-Instruct.\n[F11] Synthetic prompt generation: generator=Mixtral-8x7B-Instruct-v0.1; 3K topics total; 12K python-related and 17K math-related keywords; tasks=open Q&A, writing, closed Q&A, math&coding, instruction-following, two-turn.\n[F12] Synthetic dialogue: three turns, iterative role-playing, explicit user personalities, greedy sampling, Nemotron-4-340B-Reward filters below threshold.\n[F13] Synthetic preference triplets (prompt, chosen, rejected); judges=Ground-Truth-as-a-Judge, LLM-as-Judge (swapped order, consistent verdict required), Reward-Model-as-Judge.\n[F14] Base model: 9T tokens (8T pretraining + 1T continued); 9.4B embedding + 331.6B non-embedding parameters; 96 layers, hidden 18432, 96 attention heads, 8 KV heads, seq 4096, vocab 256,000.\n[F15] Safety: AEGIS, 12 critical risks plus Needs Caution; Nemotron-4-340B-Instruct comparable to Llama-3-70B-Instruct; minor unsafe responses in Criminal Planning and Regulated Substances."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-692dd6dc-cfce-9777-bef1-724942e12326",
+      "prompt_sha256": "e73b49777d9428179138d729009e9928753a8a2399ae91fd50d50fa4264f044f",
+      "latency_seconds": 5.859466832999999,
+      "api_usage": {
+        "prompt_tokens": 24241,
+        "completion_tokens": 1392,
+        "total_tokens": 25633
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1376,
+      "output_text": "Rules:\n[R1] Iterative Weak-to-Strong Alignment: initial aligned model generates dialogue and preference data -> data aligns a better base model via SFT and preference tuning -> newly aligned model surpasses initial generator; repeat rounds; iteration 1 generator=Mixtral-8x7B-Instruct-v0.1, data trains 340B-Interm-1-Base -> 340B-Interm-1-Instruct; iteration 2 generator=340B-Interm-1-Instruct, data trains 340B-Interm-2-Base -> 340B-Interm-2-Chat.\n\nApplicability conditions:\n[R1] Iterative Weak-to-Strong Alignment: model quality (weak/strong) defined by combination of multiple evaluation metrics, regardless of model sizes; alignment runs in parallel with base model pretraining.\n\nExceptions:\n[R1] Human evaluation vs GPT-4-1106-preview: except extraction and rewrite, win rates comparable or better -> overall win:tie:loss=28.19%:46.57%:25.24%.\n\nFacts and relationships:\n[F1] Models=Nemotron-4-340B-Base, Nemotron-4-340B-Instruct, Nemotron-4-340B-Reward; license=NVIDIA Open Model License Agreement (permissive, commercial); deploy=FP8 on single DGX H100 with 8 GPUs.\n[F2] Alignment data: >98% synthetically generated; human-annotated ~20K (10K SFT, 10K HelpSteer2 for reward model and preference fine-tuning).\n[F3] Reward model: built on Nemotron-4-340B-Base, final softmax replaced by linear reward head mapping last-layer hidden states to 5-dim HelpSteer attributes (Helpfulness, Correctness, Coherence, Complexity, Verbosity); weighted sum gives overall reward; multi-attribute regression chosen over pairwise ranking.\n[F4] metric(RewardBench accuracy; Overall|Chat|Chat-Hard|Safety|Reasoning|Prior Sets): Nemotron-4-340B-Reward=92.0|95.8|87.1|91.5|93.7|67.4; Cohere May 2024=89.5|96.4|71.3|92.7|97.7|78.2; Gemini 1.5 Pro-0514=88.1|92.3|80.6|87.5|92.0|-; GPT-4o-0513=84.7|96.6|70.4|86.7|84.9|72.6.\n[F5] Reward-Model-as-Judge vs LLM-as-Judge Chat-Hard average accuracy=0.87 vs 0.54; switched to Reward-Model-as-Judge in later dataset iterations.\n[F6] metric(alignment stage; MT-Bench|MMLU 0-shot|GSM8K 0-shot|HumanEval 0-shot|IFEval Prompt-Strict|Instruction-Strict): CodeSFT=6.79|72.2|77.6|70.7|46.4|53.8; +General SFT=7.99|78.3|87.9|66.5|61.4|71.9; +DPO=7.90|78.4|88.5|67.1|61.7|72.7; +RPO=8.21|78.5|91.1|70.7|78.2|84.5; +RPO=8.31|78.6|91.8|68.3|79.9|86.1; +RPO(final)=8.22|78.7|92.3|73.2|79.9|86.1.\n[F7] metric(human eval length perception; Nemotron-4-340B-Instruct|GPT-4-1106-preview): Too short/terse=0.49%|0.25%; Just right=79.41%|74.02%; Too long/verbose=20.10%|25.74%.\n[F8] Human eval: 136 prompts, 10 task categories, 6-point Likert scale; axes helpfulness and truthfulness; secondary endpoint for length perception.\n[F9] SFT: two-stage; Code SFT ~800K samples, 1 epoch, lr 3e-7, batch 128; General SFT 200K samples incl 2% code samples, 3 epochs, batch 128, LR search [1e-7,5e-7]; user turns masked, loss on assistant turns.\n[F10] Preference fine-tuning: DPO 160K examples, 1 epoch, batch 256, lr [3e-8,3e-7], KL [3e-4,3e-3], SFT-loss weight [1e-5,1e-3]; RPO 300K examples, eta=1, lr=3e-7, KL beta [1e-3,1.], SFT-loss weight 1e-5, 3 iterations, final checkpoint=Nemotron-4-340B-Instruct.\n[F11] Synthetic prompt generation: generator=Mixtral-8x7B-Instruct-v0.1; 3K topics total; 12K python-related and 17K math-related keywords; tasks=open Q&A, writing, closed Q&A, math&coding, instruction-following, two-turn.\n[F12] Synthetic dialogue: three turns, iterative role-playing, explicit user personalities, greedy sampling, Nemotron-4-340B-Reward filters below threshold.\n[F13] Synthetic preference triplets (prompt, chosen, rejected); judges=Ground-Truth-as-a-Judge, LLM-as-Judge (swapped order, consistent verdict required), Reward-Model-as-Judge.\n[F14] Base model: 9T tokens (8T pretraining + 1T continued); 9.4B embedding + 331.6B non-embedding parameters; 96 layers, hidden 18432, 96 attention heads, 8 KV heads, seq 4096, vocab 256,000.\n[F15] Safety: AEGIS, 12 critical risks plus Needs Caution; Nemotron-4-340B-Instruct comparable to Llama-3-70B-Instruct; minor unsafe responses in Criminal Planning and Regulated Substances."
+    }
+  ],
+  "llm_total_latency_seconds": 13.619830500000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.892298167000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongBench-v2_94a2d3c2e6a28c9a",
+  "goal_id": "LongBench-v2_94a2d3c2e6a28c9a_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 160855768522192032,
+  "ratio": 0.05,
+  "source_tokens": 22439,
+  "limit_tokens": 1121,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1121,
+  "retained_tokens": 1121,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "94a2d3c2e6a28c9a6a49d978a2362f2c20a8d93e78a5a9a04ff4b272a7fce814",
+  "memory_sha256": "7ce8175ad875cd68401d8b1b378c18c8f51e4a6416cd163f3b036e2e13f5dff8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 1376,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:02Z"
+}

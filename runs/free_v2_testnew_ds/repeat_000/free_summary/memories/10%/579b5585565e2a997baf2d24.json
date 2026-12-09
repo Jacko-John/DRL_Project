@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Issue:** Exception serialization should include chained exceptions. With xdist (`-n auto`), only the last exception is shown (`ValueError: 13` / `ValueError: 23`); without xdist the full chain appears, separated by \"The above exception was the direct cause of the following exception:\" (explicit `raise ... from`) and \"During handling of the above exception, another exception occurred:\" (implicit chaining). Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\n**Serialization (`src/_pytest/reports.py`):** `BaseReport._to_json` (originally xdist's `serialize_report()`, ca03269) copies `self.__dict__`. If `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report(rep)`: copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested `__dict__` values also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. Otherwise `longrepr` becomes `str(...)` or stays as-is. `py.path.local`/`Path` values become strings; `result` becomes `None`.\n\n`BaseReport._from_json` reverses this: if `longrepr` has `reprcrash` and `reprtraceback`, it rebuilds entries by type—`ReprEntry` (with `ReprFuncArgs`, `ReprFileLocation`, `ReprLocals` from `data`), `ReprEntryNative`—else calls `_report_unserialization_failure`, raising `RuntimeError` with \"INTERNALERROR: Unknown entry type returned\" and the pytest GitHub issues URL. It then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, re-adds sections, and returns `cls(**reportdict)`.\n\nHooks: `pytest_report_to_serializable` handles `TestReport`/`CollectReport`, adding `_report_type`; `pytest_report_from_serializable` dispatches on it (asserting on unknown types).\n\n**Reports:** `TestReport` fields: `nodeid`, `location` (fspath, lineno, domain), `keywords`, `outcome` (\"passed\"/\"failed\"/\"skipped\"), `longrepr`, `when` (\"setup\"/\"call\"/\"teardown\"), `user_properties`, `sections` (list of `(str, str)` pairs, e.g. captured stdout/stderr), `duration`. `from_item_and_call` sets `longrepr=None` on pass, a `(path, lineno, message)` tuple on skip, `item.repr",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 819,
+  "post_rewrite_output_tokens": 802,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 802,
+      "kept_tokens": 611,
+      "removed_token_start": 611,
+      "removed_token_end": 802,
+      "removed_char_start": 2219,
+      "removed_char_end": 2950,
+      "removed_text": "_failure(excinfo)` for call-phase failures, and `item._repr_failure_py(excinfo, style=...)` for setup/teardown. `CollectReport` has `when=\"collect\"`, `result`, and `location` from `fspath`. `BaseReport` provides `longreprtext`, `caplog`, `capstdout`, `capstderr`, `fspath`, `head_line`, and `getslaveinfoline` (cached `[id] platform -- Python x.y.z executable` line).\n\n**README:** pytest is a framework for small tests scaling to complex functional testing, with detailed assertion introspection (plain `assert`), auto-discovery, modular fixtures, unittest/nose support, Python 3.5+/PyPy3, and 315+ external plugins. Docs at docs.pytest.org; bugs via GitHub issue tracker; MIT license, Copyright Holger Krekel and others 2004-2019."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6ee3ad87-2e67-9f32-9158-945ce93b1112",
+      "prompt_sha256": "07a5b8d138e4dca46b22acc75f687ea35622c85e376f446440699401e4de95a8",
+      "latency_seconds": 5.876520583000001,
+      "api_usage": {
+        "prompt_tokens": 6955,
+        "completion_tokens": 862,
+        "total_tokens": 7817
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 819,
+      "output_text": "**Issue:** Exception serialization should include chained exceptions. Under xdist (`-n auto`), only the final exception (e.g. `ValueError: 13` / `ValueError: 23`) is shown; without xdist, the full chain is displayed with the separators \"The above exception was the direct cause of the following exception:\" (for `raise ... from`) and \"During handling of the above exception, another exception occurred:\" (implicit chaining). Reported setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\n**Serialization code (`src/_pytest/reports.py`):** `BaseReport._to_json` (originally xdist's `serialize_report()`, ca03269) copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report(rep)`, which copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested `__dict__` values also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. Otherwise `longrepr` becomes `str(...)` or is kept as-is. `py.path.local`/`Path` values become strings; `result` becomes `None`.\n\n`BaseReport._from_json` reverses this: if `longrepr` contains `reprcrash` and `reprtraceback`, it rebuilds entries by type—`ReprEntry` (with `ReprFuncArgs`, `ReprFileLocation`, `ReprLocals` from `data`), `ReprEntryNative`—else calls `_report_unserialization_failure`, which raises `RuntimeError` with an \"INTERNALERROR: Unknown entry type returned\" message pointing to the pytest GitHub issues URL. It then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, re-adds sections, and returns `cls(**reportdict)`.\n\nModule hooks: `pytest_report_to_serializable` handles `TestReport`/`CollectReport`, adding `_report_type`; `pytest_report_from_serializable` dispatches on it (asserting on unknown types).\n\n**Report structure:** `TestReport` fields: `nodeid`, `location` (fspath, lineno, domain), `keywords`, `outcome` (\"passed\"/\"failed\"/\"skipped\"), `longrepr`, `when` (\"setup\"/\"call\"/\"teardown\"), `user_properties`, `sections` (list of `(str, str)` pairs, e.g. captured stdout/stderr), `duration`. `from_item_and_call` sets `longrepr=None` on pass, a `(path, lineno, message)` tuple on skip, `item.repr_failure(excinfo)` for call-phase failures, and `item._repr_failure_py(excinfo, style=...)` for setup/teardown. `CollectReport` has `when=\"collect\"`, `result`, and `location` derived from `fspath`. `BaseReport` provides `longreprtext`, `caplog`, `capstdout`, `capstderr`, `fspath`, `head_line`, and `getslaveinfoline` (cached `[id] platform -- Python x.y.z executable` line).\n\n**README:** pytest is a framework for small tests scaling to complex functional testing, with detailed assertion introspection (plain `assert`), auto-discovery, modular fixtures, unittest/nose support, Python 3.5+/PyPy3, and 315+ external plugins. Docs at docs.pytest.org; bugs via GitHub issue tracker; MIT license, Copyright Holger Krekel and others 2004-2019."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b66dad47-7085-9c8c-99dd-1fddfdccd948",
+      "prompt_sha256": "64bbebed8b720918c6114702bf7ae72d55b491bdf8288a81eb8d8285424fad5e",
+      "latency_seconds": 6.27207312500002,
+      "api_usage": {
+        "prompt_tokens": 7856,
+        "completion_tokens": 845,
+        "total_tokens": 8701
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 802,
+      "output_text": "**Issue:** Exception serialization should include chained exceptions. With xdist (`-n auto`), only the last exception is shown (`ValueError: 13` / `ValueError: 23`); without xdist the full chain appears, separated by \"The above exception was the direct cause of the following exception:\" (explicit `raise ... from`) and \"During handling of the above exception, another exception occurred:\" (implicit chaining). Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\n**Serialization (`src/_pytest/reports.py`):** `BaseReport._to_json` (originally xdist's `serialize_report()`, ca03269) copies `self.__dict__`. If `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report(rep)`: copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested `__dict__` values also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. Otherwise `longrepr` becomes `str(...)` or stays as-is. `py.path.local`/`Path` values become strings; `result` becomes `None`.\n\n`BaseReport._from_json` reverses this: if `longrepr` has `reprcrash` and `reprtraceback`, it rebuilds entries by type—`ReprEntry` (with `ReprFuncArgs`, `ReprFileLocation`, `ReprLocals` from `data`), `ReprEntryNative`—else calls `_report_unserialization_failure`, raising `RuntimeError` with \"INTERNALERROR: Unknown entry type returned\" and the pytest GitHub issues URL. It then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, re-adds sections, and returns `cls(**reportdict)`.\n\nHooks: `pytest_report_to_serializable` handles `TestReport`/`CollectReport`, adding `_report_type`; `pytest_report_from_serializable` dispatches on it (asserting on unknown types).\n\n**Reports:** `TestReport` fields: `nodeid`, `location` (fspath, lineno, domain), `keywords`, `outcome` (\"passed\"/\"failed\"/\"skipped\"), `longrepr`, `when` (\"setup\"/\"call\"/\"teardown\"), `user_properties`, `sections` (list of `(str, str)` pairs, e.g. captured stdout/stderr), `duration`. `from_item_and_call` sets `longrepr=None` on pass, a `(path, lineno, message)` tuple on skip, `item.repr_failure(excinfo)` for call-phase failures, and `item._repr_failure_py(excinfo, style=...)` for setup/teardown. `CollectReport` has `when=\"collect\"`, `result`, and `location` from `fspath`. `BaseReport` provides `longreprtext`, `caplog`, `capstdout`, `capstderr`, `fspath`, `head_line`, and `getslaveinfoline` (cached `[id] platform -- Python x.y.z executable` line).\n\n**README:** pytest is a framework for small tests scaling to complex functional testing, with detailed assertion introspection (plain `assert`), auto-discovery, modular fixtures, unittest/nose support, Python 3.5+/PyPy3, and 315+ external plugins. Docs at docs.pytest.org; bugs via GitHub issue tracker; MIT license, Copyright Holger Krekel and others 2004-2019."
+    }
+  ],
+  "llm_total_latency_seconds": 12.148593708000021,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.25062116700002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8571276409846800643,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 611,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "0d618f4c94eed9dc4a80fb257170efb290a7c6ceab7951f6a2cd119e2bd4c3a4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 819,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:25Z"
+}

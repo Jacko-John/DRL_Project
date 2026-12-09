@@ -1,0 +1,196 @@
+{
+  "status": "ok",
+  "memory": "lecturer  well ,  shrub expansion has occurred in other environments ,  like semiarid grassland ,  and tall grass prairies and shrub expansion in these environments does seem to persist ,  almost to the point of causing a shift once is established ,  shrub land thrives ,  particularly in the arctic ,  because arctic shrubs are good at taking advantage of increased nutrients in the soil ,  better than other arctic plants\n\n\ncontinuing our discussion of desert lakes ,  now i want to focus on what's known as the  empty quarter  the  empty quarter  is a huge area of sand that covers about a quarter of the arabian peninsula today it's pretty desolate ,  barren and extremely hot but there've been times in the past when monsoon rains soaked the empty quarter and turned it from a desert into grassland that was dotted with lakes and home to various animals there were actually two periods of rain and lake formation  the first one began about 37 ,     years ago  and the second one dates from about 1  ,     years ago female student  excuse me ,  professor but i'm confused it's just sand ,  after all we know from modern day desert lakes ,  like lake ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 15
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "ancient",
+      "and",
+      "conditions",
+      "distinguish",
+      "ecological",
+      "empty",
+      "evidence",
+      "formation",
+      "fossil",
+      "from",
+      "infer",
+      "lake",
+      "lakes",
+      "landscape",
+      "more",
+      "of",
+      "older",
+      "quarter",
+      "recent",
+      "reconstruction",
+      "s",
+      "source",
+      "the",
+      "their",
+      "to",
+      "understand",
+      "used"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      3,
+      5,
+      4,
+      6,
+      12,
+      2,
+      13,
+      7,
+      0,
+      9,
+      11,
+      14,
+      1,
+      8,
+      10
+    ],
+    "scores": [
+      {
+        "chunk_id": 3,
+        "score": 1.6476109821650637,
+        "char_start": 3498,
+        "char_end": 4652
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.4669631973112647,
+        "char_start": 5849,
+        "char_end": 6949
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.42076190313642,
+        "char_start": 4652,
+        "char_end": 5849
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.3129555351743691,
+        "char_start": 6949,
+        "char_end": 8131
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.6447375885928222,
+        "char_start": 14182,
+        "char_end": 15447
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.4680811909442897,
+        "char_start": 2370,
+        "char_end": 3498
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.368123313174539,
+        "char_start": 15447,
+        "char_end": 16680
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.2869262390493156,
+        "char_start": 8131,
+        "char_end": 9337
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.259271190675984,
+        "char_start": 0,
+        "char_end": 1144
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.2242030260251766,
+        "char_start": 10479,
+        "char_end": 11694
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.2091316659169034,
+        "char_start": 12922,
+        "char_end": 14182
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.19474876109806882,
+        "char_start": 16680,
+        "char_end": 17374
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.16648023235929693,
+        "char_start": 1144,
+        "char_end": 2370
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.14603428315032413,
+        "char_start": 9337,
+        "char_end": 10479
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.0963978615782692,
+        "char_start": 11694,
+        "char_end": 12922
+      }
+    ],
+    "selected_order": [
+      3
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 3498,
+      "char_end": 4652,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06216366700000009,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g05",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 5347510042093095131,
+  "ratio": 0.1,
+  "source_tokens": 3706,
+  "limit_tokens": 370,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 370,
+  "retained_tokens": 256,
+  "budget_utilization": 0.6918918918918919,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "27d4cbb83dcf3ab6dcd5fa48a481907dd5717545226c4ac0f58de574ef458b16",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:40Z"
+}

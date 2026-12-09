@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q122",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The three-part condition is: `self.store_cv_values and (self.cv is None or is_auto_cv)` — specifically, in `_BaseRidgeCV.fit`, GCV mode is selected when `self.store_cv_values` is true **and** (`self.cv is None` **or** `self.cv` is the auto-cv sentinel). With a one-dimensional array-valued `sample_weight`, the active part is `self.cv is None` (the auto branch), and the decomposition mode selected is `'auto'` (via `_decompose_method`/`_solve_gcv` choosing `'svd'` for the auto case). The exact boolean guard later in `fit` to enter the block that shapes/stores `cv_values_` is: `if self.store_cv_values:` (i.e., `self.store_cv_values` must be true).",
+  "finished_at": "2026-12-09T07:11:34Z"
+}

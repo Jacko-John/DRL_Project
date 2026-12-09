@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Facts and relationships:**\n- FUTA gross rate 6.0% on first $7,000; approved states with no outstanding federal loans may credit up to 5.4 points, net 0.6% ($42/worker/year).\n- Governor/designee requests Labor Secretary advance FUA funds; placed in state account monthly.\n- Repayment due November 10 after second consecutive January 1 with outstanding loan (~22–34 months).\n- Credit reduction begins with preceding January 1 until full repayment.\n- Basic reduction: 0.3 point initially, +0.3 yearly (year 1 net 0.9%, +$21/employee; year 2 1.2%, cumulative +$42).\n- 2.7 add-on begins third year; BCR add-on begins fifth year, replacing ",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 536,
+  "post_rewrite_output_tokens": 495,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 495,
+      "kept_tokens": 173,
+      "removed_token_start": 173,
+      "removed_token_end": 495,
+      "removed_char_start": 636,
+      "removed_char_end": 2156,
+      "removed_text": "2.7.\n- Any January 1 without outstanding balance restarts year count with next loan.\n- Additional FUTA taxes from reductions apply against the state's UTF loan; employers pay by January 31 next year.\n- In 2011, 20 states and Virgin Islands faced increased FUTA rates.\n\n**Rules:**\n- P.L. 97-248 §272 permits avoiding reduction by repaying, on or before November 9, a portion via transfer from state UTF account to FUA.\n- Avoidance requires: repay all loans for most recent one-year period ending November 9 plus potential additional taxes from a state tax credit reduction; sufficient state UTF funds to pay all last-quarter compensation without a loan; altered state law to increase net solvency.\n- Cap criteria: no action in 12 months ending September 30 decreasing state unemployment tax effort; no action decreasing net solvency; average state unemployment tax rate on total wages exceeds five-year average benefit-cost rate; September 30 loan balance not greater than three years before.\n- BCR add-on may be waived if Labor Secretary determines no action decreased net solvency; 2.7 add-on then replaces it.\n\n**Applicability conditions:**\n- South Carolina met avoidance requirements 2011–2014; employers not subject to state tax credit reduction (generally would have paid more state unemployment taxes).\n- Cap applies once a state begins having a credit reduction and meets the four criteria.\n\n**Exceptions:**\n- States borrowing outside the UTF are not subject to these loan restrictions; outside loan terms govern."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-07473df1-01f1-92e8-9919-f28b9bb10343",
+      "prompt_sha256": "5cbe24869f3c12ecef7f226ef4d1de75ca9b2660662d95f8a672bb5bf551dfb6",
+      "latency_seconds": 5.42036095900005,
+      "api_usage": {
+        "prompt_tokens": 3703,
+        "completion_tokens": 530,
+        "total_tokens": 4233
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 536,
+      "output_text": "**Facts and relationships:**\n- FUTA gross rate 6.0% on first $7,000; approved states with no outstanding federal loans may credit up to 5.4 points, making net rate 0.6% ($42/worker/year).\n- Loans from FUA within UTF; governor/designee requests Labor Secretary advance funds, placed in state account monthly.\n- Repayment due November 10 after second consecutive January 1 with outstanding loan; roughly 22–34 months depending on borrowing date.\n- Credit reduction begins with preceding January 1 and lasts until full repayment.\n- Basic reduction: 0.3 point initially, +0.3 each year outstanding (year 1 net 0.9%, +$21/employee; year 2 1.2%, cumulative +$42).\n- 2.7 add-on begins third year; BCR add-on begins fifth year, replacing 2.7 add-on.\n- If any January 1 passes without outstanding balance, year count restarts with next loan.\n- Additional FUTA taxes from credit reductions are applied against the state's outstanding UTF loan; employers pay by January 31 next calendar year.\n- In 2011, 20 states and Virgin Islands faced increased FUTA rates.\n\n**Rules:**\n- Section 272 of P.L. 97-248 permits avoiding credit reduction by repaying, on or before November 9, a portion of outstanding loans via transfer from state UTF account to FUA.\n- Avoidance requires: repay all loans for most recent one-year period ending November 9 plus potential additional taxes from a state tax credit reduction; sufficient state UTF account funds to pay all last-quarter compensation without a loan; and altered state law to increase net solvency.\n- Cap criteria (four): no action in 12 months ending September 30 decreasing state unemployment tax effort; no action decreasing net solvency; average state unemployment tax rate on total wages exceeds five-year average benefit-cost rate; September 30 loan balance not greater than three years before.\n- BCR add-on may be waived if Labor Secretary determines no legislative or other action decreased net solvency; 2.7 add-on then replaces it.\n\n**Applicability conditions:**\n- South Carolina met avoidance requirements 2011–2014; its employers were not subject to state tax credit reduction (generally would have paid more state unemployment taxes).\n- Cap applies once a state begins having a credit reduction and meets the four criteria.\n\n**Exceptions:**\n- States borrowing outside the UTF are not subject to these loan restrictions; outside loan terms govern."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-698face3-86f5-9783-8e1c-c3134544986a",
+      "prompt_sha256": "851d92de49dfd0881bf36bdc19d52bf43fb194212f41ae0a32eb33fac43b125e",
+      "latency_seconds": 4.080710375000024,
+      "api_usage": {
+        "prompt_tokens": 4263,
+        "completion_tokens": 489,
+        "total_tokens": 4752
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 495,
+      "output_text": "**Facts and relationships:**\n- FUTA gross rate 6.0% on first $7,000; approved states with no outstanding federal loans may credit up to 5.4 points, net 0.6% ($42/worker/year).\n- Governor/designee requests Labor Secretary advance FUA funds; placed in state account monthly.\n- Repayment due November 10 after second consecutive January 1 with outstanding loan (~22–34 months).\n- Credit reduction begins with preceding January 1 until full repayment.\n- Basic reduction: 0.3 point initially, +0.3 yearly (year 1 net 0.9%, +$21/employee; year 2 1.2%, cumulative +$42).\n- 2.7 add-on begins third year; BCR add-on begins fifth year, replacing 2.7.\n- Any January 1 without outstanding balance restarts year count with next loan.\n- Additional FUTA taxes from reductions apply against the state's UTF loan; employers pay by January 31 next year.\n- In 2011, 20 states and Virgin Islands faced increased FUTA rates.\n\n**Rules:**\n- P.L. 97-248 §272 permits avoiding reduction by repaying, on or before November 9, a portion via transfer from state UTF account to FUA.\n- Avoidance requires: repay all loans for most recent one-year period ending November 9 plus potential additional taxes from a state tax credit reduction; sufficient state UTF funds to pay all last-quarter compensation without a loan; altered state law to increase net solvency.\n- Cap criteria: no action in 12 months ending September 30 decreasing state unemployment tax effort; no action decreasing net solvency; average state unemployment tax rate on total wages exceeds five-year average benefit-cost rate; September 30 loan balance not greater than three years before.\n- BCR add-on may be waived if Labor Secretary determines no action decreased net solvency; 2.7 add-on then replaces it.\n\n**Applicability conditions:**\n- South Carolina met avoidance requirements 2011–2014; employers not subject to state tax credit reduction (generally would have paid more state unemployment taxes).\n- Cap applies once a state begins having a credit reduction and meets the four criteria.\n\n**Exceptions:**\n- States borrowing outside the UTF are not subject to these loan restrictions; outside loan terms govern."
+    }
+  ],
+  "llm_total_latency_seconds": 9.501071334000073,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.503718708999997,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6849003302127309234,
+  "ratio": 0.05,
+  "source_tokens": 3470,
+  "limit_tokens": 173,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 173,
+  "retained_tokens": 173,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "c03fe1eb76ec3ce8709da07d1b185606cb00ce71ead6b36b801e4ae1a31e0cd3",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 536,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:29Z"
+}

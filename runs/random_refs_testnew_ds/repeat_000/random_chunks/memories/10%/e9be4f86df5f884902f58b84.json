@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "memory": "Hampton, Virginia. Hampton is an independent city in the Commonwealth of Virginia. As of the 2010 census, the population was 137,436. As one of the seven major cities that compose the Hampton Roads metropolitan area, it is on the southeastern end of the Virginia Peninsula.\n\n[Document 45]\nTuvaluan dollar and Kiribati dollar at par. The Australian dollar (sign: $; code: AUD) is the currency of the Commonwealth of Australia, including Christmas Island, Cocos (Keeling) Islands, and Norfolk Island, as well as the independent Pacific Island states of Kiribati, Nauru and Tuvalu.\n\n[Document 46]\nWhen the Constitution of Australia came into force, on 1 January 1901, the colonies collectively became states of the Commonwealth of Australia. The efforts to bring about federation in the mid-19th century were dogged by the lack of popular support for the movement.\n\n[Document 47]\nMiddlesex County, Massachusetts. Middlesex County is a county in the Commonwealth of Massachusetts, in the United States. As of 2014, the estimated population was 1,570,315, making it the twenty-third most populous county in the United States, and the most populous county in commonwealth, territory, county, city, municipality, town, township or village.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 16
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 17882073847294399938,
+    "candidate_order": [
+      13,
+      4,
+      9,
+      6,
+      7,
+      12,
+      11,
+      8,
+      5,
+      2,
+      0,
+      14,
+      3,
+      10,
+      15,
+      1
+    ],
+    "selected_order": [
+      13,
+      15
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 15489,
+      "char_end": 16642,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 17889,
+      "char_end": 17968,
+      "token_count": 17
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06465133299999337,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 17882073847294399938,
+  "ratio": 0.1,
+  "source_tokens": 3830,
+  "limit_tokens": 383,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 383,
+  "retained_tokens": 272,
+  "budget_utilization": 0.7101827676240209,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "25814a3ec9b7a924610d9c042377ba539e00c97aa5c240914e29975c830db447",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 272,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:24Z"
+}

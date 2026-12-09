@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: pytest `--pastebin` submits output to `bpaste.net`; `create_new_paste(contents)` in `src/_pytest/pastebin.py` sets params `code`=contents, `lexer`=`\"python3\"` if `sys.version_info[0] >= 3` else `\"python\"`, `expiry`=`\"1week\"`.\n- It posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\"))`, searches response for `href=\"/raw/(\\w+)\"`, returns `\"%s/show/%s\" % (url, m.group(1))`, else `\"bad response: \" + response`.\n- With `lexer=python3`, some contents raise `HTTP Error 400: Bad Request`; changing `lexer` to `text` succeeds.\n- Uploaded pytest console output is arbitrary text, not Python code.\n- This underlies problems in issue #5764.\n- `--pastebin` choices: `failed`, `all`.\n- `pytest_configure` for `all`: if terminalreporter exists, creates `tempfile.TemporaryFile(\"w+b\")` as `config._pastebinfile` and tees terminal writes into it (text encoded utf-8).\n- `pytest_unconfigure` reads/closes the file, restores terminal writer, calls `create_new_paste(sessionlog)`.\n- `pytest_terminal_summary` for `failed`: renders each failed report and calls `create_new_paste(s)`.\n- `failure_demo.py` helpers: `otherfunc`, `somefunc`, `otherfunc_multi`, `globf`; classes: `TestFailing`, `TestSpecialisedExplanations`, `TestRaises`, `TestMoreErrors`, `TestCustomAssertMsg`; module-level tests include `test_attribute*`, `test_dynamic_compile_shows_nicely`.\n\nRules:\n- Pastebin lexer should be `text`, not `python3`/`python`, because content is arbitrary text.\n\nApplicability conditions:\n- HTTP 400 occurs only for some `contents` values with `lexer=python3`.\n\nExceptions:\n- If no terminal reporter plugin is present (e.g",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 523,
+  "post_rewrite_output_tokens": 467,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 467,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 467,
+      "removed_char_start": 1672,
+      "removed_char_end": 1735,
+      "removed_text": "., pytest-xdist slave node), `all` pastebin setup does nothing."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7b04a36f-d161-907b-be59-ead0f5b0971e",
+      "prompt_sha256": "a39f33083adc03ac951f768acba0e63b2498dd4a030eb24c0becd4ee8186b998",
+      "latency_seconds": 4.933108000000004,
+      "api_usage": {
+        "prompt_tokens": 9717,
+        "completion_tokens": 552,
+        "total_tokens": 10269
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 523,
+      "output_text": "Facts and relationships:\n- The issue concerns pytest's `--pastebin` feature, which submits pytest output to `bpaste.net`.\n- `create_new_paste(contents)` in `src/_pytest/pastebin.py` builds params: `code` = contents, `lexer` = `\"python3\"` if `sys.version_info[0] >= 3` else `\"python\"`, and `expiry` = `\"1week\"`.\n- It posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\"))`, then searches the response for `href=\"/raw/(\\w+)\"` and returns `\"%s/show/%s\" % (url, m.group(1))`, else `\"bad response: \" + response`.\n- For some contents, `lexer=python3` raises `HTTP Error 400: Bad Request`; changing `lexer` from `python3` to `text` makes the call succeed.\n- The uploaded console output of a pytest run is arbitrary text, not Python code.\n- This is the underlying cause of problems mentioned in issue #5764.\n- `--pastebin` accepts choices `failed` and `all`.\n- `pytest_configure` handles `all`: if a terminalreporter plugin exists, it creates a `tempfile.TemporaryFile(\"w+b\")` as `config._pastebinfile` and tees terminal writes into it (encoding text as utf-8).\n- `pytest_unconfigure` reads/closes the pastebin file, restores the terminal writer, and calls `create_new_paste(sessionlog)`.\n- `pytest_terminal_summary` handles `failed`: for each failed report it renders output and calls `create_new_paste(s)`.\n- `failure_demo.py` contains helper functions `otherfunc`, `somefunc`, `otherfunc_multi`, `globf`, and test classes `TestFailing`, `TestSpecialisedExplanations`, `TestRaises`, `TestMoreErrors`, `TestCustomAssertMsg`, plus module-level tests such as `test_attribute*` and `test_dynamic_compile_shows_nicely`.\n\nRules:\n- The pastebin lexer should be `text` rather than `python3`/`python`, since uploaded content is arbitrary text.\n\nApplicability conditions:\n- The HTTP 400 occurs only for some `contents` values when using `lexer=python3`.\n\nExceptions:\n- If no terminal reporter plugin is present (e.g., in a pytest-xdist slave node), the `all` pastebin setup does nothing."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0f7bf0b9-e025-9ff6-b36a-73dec35d04c5",
+      "prompt_sha256": "9a8ebbd5d4df2e0b336401a7bf78cfe454ab405a42588f40d6ba3fb91db8c19d",
+      "latency_seconds": 4.368246875000011,
+      "api_usage": {
+        "prompt_tokens": 10299,
+        "completion_tokens": 499,
+        "total_tokens": 10798
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 467,
+      "output_text": "Facts and relationships:\n- Issue: pytest `--pastebin` submits output to `bpaste.net`; `create_new_paste(contents)` in `src/_pytest/pastebin.py` sets params `code`=contents, `lexer`=`\"python3\"` if `sys.version_info[0] >= 3` else `\"python\"`, `expiry`=`\"1week\"`.\n- It posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\"))`, searches response for `href=\"/raw/(\\w+)\"`, returns `\"%s/show/%s\" % (url, m.group(1))`, else `\"bad response: \" + response`.\n- With `lexer=python3`, some contents raise `HTTP Error 400: Bad Request`; changing `lexer` to `text` succeeds.\n- Uploaded pytest console output is arbitrary text, not Python code.\n- This underlies problems in issue #5764.\n- `--pastebin` choices: `failed`, `all`.\n- `pytest_configure` for `all`: if terminalreporter exists, creates `tempfile.TemporaryFile(\"w+b\")` as `config._pastebinfile` and tees terminal writes into it (text encoded utf-8).\n- `pytest_unconfigure` reads/closes the file, restores terminal writer, calls `create_new_paste(sessionlog)`.\n- `pytest_terminal_summary` for `failed`: renders each failed report and calls `create_new_paste(s)`.\n- `failure_demo.py` helpers: `otherfunc`, `somefunc`, `otherfunc_multi`, `globf`; classes: `TestFailing`, `TestSpecialisedExplanations`, `TestRaises`, `TestMoreErrors`, `TestCustomAssertMsg`; module-level tests include `test_attribute*`, `test_dynamic_compile_shows_nicely`.\n\nRules:\n- Pastebin lexer should be `text`, not `python3`/`python`, because content is arbitrary text.\n\nApplicability conditions:\n- HTTP 400 occurs only for some `contents` values with `lexer=python3`.\n\nExceptions:\n- If no terminal reporter plugin is present (e.g., pytest-xdist slave node), `all` pastebin setup does nothing."
+    }
+  ],
+  "llm_total_latency_seconds": 9.301354875000015,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.40399504200002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3468494466115362786,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "1146f528cf1bc25948e1b39c58695c6814f9a616ba4a2151985cbc02ffb12708",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 523,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:28Z"
+}

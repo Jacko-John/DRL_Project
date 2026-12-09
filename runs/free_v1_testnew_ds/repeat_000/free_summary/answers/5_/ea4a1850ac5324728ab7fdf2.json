@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q078",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "The source reports 10⁸ samples for the LiveJournal 4-clique hit-rate check (7×10⁻⁵ on Twitter40 vs 5×10⁻⁸ on Friendster for 4-clique over 10⁸ samples). Using the source's example window size of 10% of the fast profiler's N_s estimate, the window is 10% × 10⁸ = 10⁷ samples. The source-reported number of underlying draws used to form one predicted count is 10⁸, so the reported number of simulated predicted counts (10⁸ draws / 10⁸ draws per predicted count = 1 predicted count) consumes 10⁷ samples — not exactly one window (10⁷), but rather 10 windows' worth. So it does not consume exactly one convergence-detection window; one window is 10⁷ samples.",
+  "finished_at": "2026-12-09T07:38:54Z"
+}

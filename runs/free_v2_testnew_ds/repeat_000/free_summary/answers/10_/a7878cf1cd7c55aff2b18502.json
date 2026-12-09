@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q031",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "Before the fix, in the fcntl implementation both `lock()` and `unlock()` returned `ret == 0`, which is always False because `fcntl.flock()` returns `None` on success. So on success, both return False (2 outcomes).\n\nIn the fallback implementation, `lock()` returns False (file not locked) and `unlock()` returns True (file unlocked). So 1 of those 2 returns True.\n\nThe bug report says True should indicate success. Across the four outcomes, only the fallback `unlock()` returns True: 1 out of 4, i.e. 1/4 (0.25), representing 1 outcome.",
+  "finished_at": "2026-12-09T08:17:53Z"
+}

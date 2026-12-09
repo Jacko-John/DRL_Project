@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The patch hardcodes `create_new_paste`'s bpaste.net `lexer` parameter to `\"text\"` in `src/_pytest/pastebin.py`, replacing `\"python3\"` on Python 3 and `\"python\"` on earlier versions. The user reported that `lexer=python3` raises \"HTTP Error 400: Bad Request\" for some contents, citing a `urlopen(\"https://bpaste.net\", data=data)` example with an attached data.txt; changing to `text` succeeds, and the user argued uploaded pytest console output is arbitrary text, not Python code. The agent's summary says this avoids the 400 errors and matches that reality.\n\nBefore the patch, `create_new_paste(contents)` built `params = {\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posted to `url = \"https://bpaste.net\"` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, then searched the UTF-8-decoded response with `re.search(r'href=\"/raw/(\\w+)\"', ...)`. On a match it returned `\"%s/show/%s\" % (url, m.group(1))`; otherwise it returned `\"bad response: \" + response` (the source shows this concatenation, though response is bytes). Imports are version-gated: `urllib.urlopen, urlencode` below Python 3, else `urllib.request.urlopen` and `urllib.parse.urlencode`.\n\nCallers: `pytest_unconfigure` reads the temporary `_pastebinfile` (created for `--pastebin=all`, with terminal writes teed and UTF-8 encoded), calls `create_new_paste(sessionlog)`, and prints \"pastebin session-log: %s\". `pytest_terminal_summary` handles `--pastebin=failed`, calling `create_new_paste(s)` per failed report and printing \"%s --> %s\" with the failure headline and URL.\n\nTests in `testing/test_pastebin.py`: `TestPaste.mocked_urlopen` monkeypatches `urllib.urlopen` (or `urllib.request.urlopen`) to record `(url, data)` calls and return a dummy whose `read()` gives `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`. `test_create_new_paste` calls `create_new_paste(b\"full-paste-contents\")` and asserts the result equals `\"https://bpaste.net/show/3c0c6750bd\"`, exactly one call, `type(data) is bytes`, `url == \"https://bpaste.net\"`, and that the decoded data contains `lexer=text` (patched from the version-dependent `lexer=%s` assertion), `code=full-paste-contents`, and `expiry",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 679,
+  "post_rewrite_output_tokens": 675,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 675,
+      "kept_tokens": 590,
+      "removed_token_start": 590,
+      "removed_token_end": 675,
+      "removed_char_start": 2210,
+      "removed_char_end": 2534,
+      "removed_text": "=1week`. `TestPasteCapture` tests `--pastebin=failed`/`all` by monkeypatching `create_new_paste` to append to a list, plus a non-ASCII paste test. After the edits, `python -m pytest testing/test_pastebin.py -q` reported \"4 passed in 4.86 seconds\"; the agent's claims are not independently verified beyond these observations."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cee841f9-8559-901e-86ad-dd7ff2f1272d",
+      "prompt_sha256": "887128121f0a77749d9aba12d83ee0974fbfd459c4dd0458d53f92ba30df05c6",
+      "latency_seconds": 4.866950791000022,
+      "api_usage": {
+        "prompt_tokens": 6317,
+        "completion_tokens": 724,
+        "total_tokens": 7041
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 679,
+      "output_text": "The patch changes `create_new_paste` in `src/_pytest/pastebin.py` so the bpaste.net request's `lexer` parameter is hardcoded to `\"text\"` instead of `\"python3\"` on Python 3 and `\"python\"` on earlier versions. The user reported that `lexer=python3` causes \"HTTP Error 400: Bad Request\" for some contents, citing a `urlopen(\"https://bpaste.net\", data=data)` example with an attached data.txt; changing to `text` succeeds, and the user argued uploaded pytest console output is arbitrary text, not Python code. The agent's summary says this avoids the 400 errors and matches that reality.\n\nBefore the patch, `create_new_paste(contents)` built `params = {\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posted to `url = \"https://bpaste.net\"` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, then searched the UTF-8-decoded response with `re.search(r'href=\"/raw/(\\w+)\"', ...)`. On a match it returned `\"%s/show/%s\" % (url, m.group(1))`; otherwise it returned `\"bad response: \" + response` (the source shows this concatenation, though response is bytes). Imports are version-gated: `urllib.urlopen, urlencode` below Python 3, else `urllib.request.urlopen` and `urllib.parse.urlencode`.\n\nCallers: `pytest_unconfigure` reads the temporary `_pastebinfile` (created for `--pastebin=all`, with terminal writes teed and UTF-8 encoded), calls `create_new_paste(sessionlog)`, and prints \"pastebin session-log: %s\". `pytest_terminal_summary` handles `--pastebin=failed`, calling `create_new_paste(s)` per failed report and printing \"%s --> %s\" with the failure headline and URL.\n\nTests in `testing/test_pastebin.py`: `TestPaste.mocked_urlopen` monkeypatches `urllib.urlopen` (or `urllib.request.urlopen`) to record `(url, data)` calls and return a dummy whose `read()` gives `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`. `test_create_new_paste` calls `create_new_paste(b\"full-paste-contents\")` and asserts the result equals `\"https://bpaste.net/show/3c0c6750bd\"`, exactly one call, `type(data) is bytes`, `url == \"https://bpaste.net\"`, and that the decoded data contains `lexer=text` (patched from the version-dependent `lexer=%s` assertion), `code=full-paste-contents`, and `expiry=1week`. `TestPasteCapture` tests `--pastebin=failed`/`all` by monkeypatching `create_new_paste` to append to a list, plus a non-ASCII paste test. After the edits, `python -m pytest testing/test_pastebin.py -q` reported \"4 passed in 4.86 seconds\"; the agent's claims are not independently verified beyond these observations."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-dcf10752-dc80-9bea-ab69-1acd4c798ab4",
+      "prompt_sha256": "97ab368c23243939d4fed1a992df9132b65776f5b41212475d0a60917ef9c432",
+      "latency_seconds": 6.1814502089999905,
+      "api_usage": {
+        "prompt_tokens": 7080,
+        "completion_tokens": 718,
+        "total_tokens": 7798
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 675,
+      "output_text": "The patch hardcodes `create_new_paste`'s bpaste.net `lexer` parameter to `\"text\"` in `src/_pytest/pastebin.py`, replacing `\"python3\"` on Python 3 and `\"python\"` on earlier versions. The user reported that `lexer=python3` raises \"HTTP Error 400: Bad Request\" for some contents, citing a `urlopen(\"https://bpaste.net\", data=data)` example with an attached data.txt; changing to `text` succeeds, and the user argued uploaded pytest console output is arbitrary text, not Python code. The agent's summary says this avoids the 400 errors and matches that reality.\n\nBefore the patch, `create_new_paste(contents)` built `params = {\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posted to `url = \"https://bpaste.net\"` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, then searched the UTF-8-decoded response with `re.search(r'href=\"/raw/(\\w+)\"', ...)`. On a match it returned `\"%s/show/%s\" % (url, m.group(1))`; otherwise it returned `\"bad response: \" + response` (the source shows this concatenation, though response is bytes). Imports are version-gated: `urllib.urlopen, urlencode` below Python 3, else `urllib.request.urlopen` and `urllib.parse.urlencode`.\n\nCallers: `pytest_unconfigure` reads the temporary `_pastebinfile` (created for `--pastebin=all`, with terminal writes teed and UTF-8 encoded), calls `create_new_paste(sessionlog)`, and prints \"pastebin session-log: %s\". `pytest_terminal_summary` handles `--pastebin=failed`, calling `create_new_paste(s)` per failed report and printing \"%s --> %s\" with the failure headline and URL.\n\nTests in `testing/test_pastebin.py`: `TestPaste.mocked_urlopen` monkeypatches `urllib.urlopen` (or `urllib.request.urlopen`) to record `(url, data)` calls and return a dummy whose `read()` gives `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`. `test_create_new_paste` calls `create_new_paste(b\"full-paste-contents\")` and asserts the result equals `\"https://bpaste.net/show/3c0c6750bd\"`, exactly one call, `type(data) is bytes`, `url == \"https://bpaste.net\"`, and that the decoded data contains `lexer=text` (patched from the version-dependent `lexer=%s` assertion), `code=full-paste-contents`, and `expiry=1week`. `TestPasteCapture` tests `--pastebin=failed`/`all` by monkeypatching `create_new_paste` to append to a list, plus a non-ASCII paste test. After the edits, `python -m pytest testing/test_pastebin.py -q` reported \"4 passed in 4.86 seconds\"; the agent's claims are not independently verified beyond these observations."
+    }
+  ],
+  "llm_total_latency_seconds": 11.048401000000013,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.076710542,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16260226074636812780,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 590,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "aed1930dd383e76d6afdee0a18b87eb1fc8aaf49ebb651309ba0681976f13498",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 679,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:08:34Z"
+}

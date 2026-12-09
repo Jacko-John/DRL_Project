@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q117",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "status": "ok",
+  "answer": "The alpha list in the fixture is [1e-1, 1e0, 1e1] (i.e., 0.1, 1, 10). Continuing the same progression (powers of ten) gives the next value 1e2 = 100, so the extended list has 4 alphas.\n\nThe corrected classification test uses y = rng.randint(0, 3, 8) with n_samples = 8 and 3 classes (n_responses = 3). With store_cv_values=True and cv=None, cv_values_ has shape (n_samples, n_responses, n_alphas) = (8, 3, 4).\n\nThe balanced class_weight rule does not change this shape: class_weight only affects sample weighting during fitting, not the dimensions of cv_values_, which depend on n_samples, the number of response columns, and the number of alphas.",
+  "finished_at": "2026-12-09T09:13:55Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "UTCNN (user-topic-comment neural network) classifies post stance from content plus user, topic, and comment information, learning user and topic representations that encode interactions and topic influences. It is claimed to achieve the highest performance in all reported instances, with every information type contributing. In document composition, each word embedding undergoes two dot operations—with a user embedding (reading/writing preference) and a topic embedding (topic semantics)—producing user- and topic-dependent vectors that are concatenated as CNN input. Three convolutional layers use window sizes 1, 2, 3 (unigram, bigram, trigram), followed by max pooling per n-gram and average pooling across the three outputs.\n\nBecause multiple users may engage a post, max pooling over user matrix and vector embeddings forms a “moderator” matrix/vector embedding; the vector is used in semantic transformation, the matrix models moderator stance preference. Topic matrix/vector embeddings are similarly pooled into joint topic embeddings, the vector modeling topic stance tendency. Comments are short documents with authors (commenters) only, no likers or nested comments; word embeddings are shared between posts and comments but may differ after user-dependent transformation. Comment representation, commenter vector embedding, and topic vector embedding are concatenated and max-pooled to select the most important comment feature—chosen because comments may agree or disagree with the post. Pooled comment representation, user vector embedding, topic vector embedding, and document representation feed a fully connected network with softmax for the post stance label.\n\nTraining: cross-entropy loss, AdaGrad, learning rate 0.03; fixed 50-dimensional GloVe embeddings (learned on FBFans, public pretrained for CreateDebate); user/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250, vector embeddings length 10. LDA (100 latent topics, top three per post) applies only to FBFans; CreateDebate’s four topic labels are used directly.\n\nFBFans: private, single-topic, Chinese, unbalanced Facebook anti-nuclear-power data (Sept 2013–Aug 2014); 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; labels Sup/Neu/Uns; raw annotator agreement 0.91, Cohen’s Kappa 0.58 (Neu vs. not Neu) and 0.84 (Sup vs. Uns); ~20% of posts labeled; Sup far outnumbers Uns; average 161.1 users per post (max 23,297, min 1); average 3 comments per post (max 1,092, min 0). Evaluation uses class-based and macro-average F-scores. User information is most important (17.5% gain), then topic (4.9%",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 869,
+  "post_rewrite_output_tokens": 814,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 814,
+      "kept_tokens": 578,
+      "removed_token_start": 578,
+      "removed_token_end": 814,
+      "removed_char_start": 2627,
+      "removed_char_end": 3632,
+      "removed_text": " from LDA), then comments (4.8%). Without user information, UTCNN resembles SVMs—good on Sup/Neu, detects no Uns. Adding comments directly to CNN/RCNN adds noise. Full UTCNN has the highest Sup/Neu/Uns F-scores among models predicting Uns and the highest macro-average, without oversampling. Shared user embeddings for author/liker and commenter roles gave only a non-significant 2.5% gain versus 4.8% when separated; final UTCNN trains two user matrix embeddings per user (author/liker vs. commenter).\n\nCreateDebate: public, multi-topic, English, balanced forum data on abortion, gay rights, Obama, marijuana; labels for/against; 977 unique users; five-fold cross-validation; no like or comment features, so content, author, and topic only; accuracy is the metric. User information gives 21% accuracy improvement; adding topic gives 3.4%. UTCNN outperforms ILP, CRF, and PSL (best AD setting); its latent embeddings are more effective than overt constraints, though it does not use post link information."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ba9bba59-ac2b-97b2-9c2b-66c3c764b429",
+      "prompt_sha256": "6dd852cf71b101148075f8f3c198500b91221561b1297d6ffb2836ed15a320db",
+      "latency_seconds": 6.870935000000003,
+      "api_usage": {
+        "prompt_tokens": 6216,
+        "completion_tokens": 882,
+        "total_tokens": 7098
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 869,
+      "output_text": "UTCNN (user-topic-comment neural network) classifies post stance using content plus user, topic, and comment information. It learns user and topic representations encoding interactions and topic influences, and adds comments as extra text. It targets forum-style social media and is claimed to achieve the highest performance in all reported instances, with every extracted information type contributing.\n\nDocument composition: each word embedding undergoes two dot operations—with a user embedding (user reading/writing preference) and a topic embedding (topic semantics)—yielding user-dependent and topic-dependent vectors that are concatenated as CNN input. Three convolutional layers use window sizes 1, 2, 3 (unigram, bigram, trigram), followed by max pooling per n-gram and average pooling across the three outputs.\n\nUTCNN components: because multiple users may engage a post, max pooling over user matrix and vector embeddings forms a “moderator” matrix/vector embedding; the vector is used in semantic transformation, the matrix models moderator stance preference. Topic matrix/vector embeddings are similarly pooled into joint topic embeddings, with the vector modeling topic stance tendency. Comments are treated as short documents with authors (commenters) only, no likers or nested comments; the same word embeddings are shared between posts and comments but may differ after user-dependent transformation. Comment representation, commenter vector embedding, and topic vector embedding are concatenated and max-pooled to select the most important comment feature—chosen because comments may agree or disagree with the post. Finally, pooled comment representation, user vector embedding, topic vector embedding, and document representation feed a fully connected network with softmax for the post stance label.\n\nTraining: cross-entropy loss, AdaGrad optimizer, learning rate 0.03; 50-dimensional GloVe word embeddings (learned on FBFans, public pretrained for CreateDebate), fixed during training; user/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250, vector embeddings length 10. LDA (100 latent topics, top three per post) is applied only to FBFans; CreateDebate’s four topic labels are used directly.\n\nDatasets: FBFans—private, single-topic, Chinese, unbalanced Facebook anti-nuclear-power data (Sept 2013–Aug 2014); 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; labels Sup/Neu/Uns; raw annotator agreement 0.91, Cohen’s Kappa 0.58 (Neu vs. not Neu) and 0.84 (Sup vs. Uns); ~20% of posts labeled; Sup far outnumbers Uns; average 161.1 users per post (max 23,297, min 1); average 3 comments per post (max 1,092, min 0). CreateDebate—public, multi-topic, English, balanced forum data on abortion, gay rights, Obama, marijuana; labels for/against; 977 unique users; five-fold cross-validation; no like or comment features, so content, author, and topic only.\n\nEvaluation: FBFans uses class-based and macro-average F-scores (imbalance and minor-class importance); CreateDebate uses accuracy for comparability.\n\nFBFans results: user information is most important (17.5% gain), then topic (4.9% from LDA), then comments (4.8%). UTCNN without user information resembles SVMs—good on Sup/Neu, detects no Uns. Adding comments directly to CNN/RCNN adds noise. Full UTCNN has highest Sup/Neu/Uns F-scores among models predicting Uns and highest macro-average, without oversampling. Shared user embeddings for author/liker and commenter roles gave only a non-significant 2.5% gain versus 4.8% when separated; final UTCNN trains two user matrix embeddings per user (author/liker vs. commenter).\n\nCreateDebate results: user information gives 21% accuracy improvement; adding topic gives 3.4%. UTCNN outperforms ILP, CRF, and PSL (best AD setting); its latent embeddings are more effective than overt constraints, though it does not use post link information."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ceae0661-2f2c-912f-a0b0-e0461aaf1165",
+      "prompt_sha256": "c226595f0d5d5b24849a8cb831eabfef8ed936597ce3bd0ab247e17199212d3b",
+      "latency_seconds": 4.581687291999998,
+      "api_usage": {
+        "prompt_tokens": 7137,
+        "completion_tokens": 827,
+        "total_tokens": 7964
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 814,
+      "output_text": "UTCNN (user-topic-comment neural network) classifies post stance from content plus user, topic, and comment information, learning user and topic representations that encode interactions and topic influences. It is claimed to achieve the highest performance in all reported instances, with every information type contributing. In document composition, each word embedding undergoes two dot operations—with a user embedding (reading/writing preference) and a topic embedding (topic semantics)—producing user- and topic-dependent vectors that are concatenated as CNN input. Three convolutional layers use window sizes 1, 2, 3 (unigram, bigram, trigram), followed by max pooling per n-gram and average pooling across the three outputs.\n\nBecause multiple users may engage a post, max pooling over user matrix and vector embeddings forms a “moderator” matrix/vector embedding; the vector is used in semantic transformation, the matrix models moderator stance preference. Topic matrix/vector embeddings are similarly pooled into joint topic embeddings, the vector modeling topic stance tendency. Comments are short documents with authors (commenters) only, no likers or nested comments; word embeddings are shared between posts and comments but may differ after user-dependent transformation. Comment representation, commenter vector embedding, and topic vector embedding are concatenated and max-pooled to select the most important comment feature—chosen because comments may agree or disagree with the post. Pooled comment representation, user vector embedding, topic vector embedding, and document representation feed a fully connected network with softmax for the post stance label.\n\nTraining: cross-entropy loss, AdaGrad, learning rate 0.03; fixed 50-dimensional GloVe embeddings (learned on FBFans, public pretrained for CreateDebate); user/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250, vector embeddings length 10. LDA (100 latent topics, top three per post) applies only to FBFans; CreateDebate’s four topic labels are used directly.\n\nFBFans: private, single-topic, Chinese, unbalanced Facebook anti-nuclear-power data (Sept 2013–Aug 2014); 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; labels Sup/Neu/Uns; raw annotator agreement 0.91, Cohen’s Kappa 0.58 (Neu vs. not Neu) and 0.84 (Sup vs. Uns); ~20% of posts labeled; Sup far outnumbers Uns; average 161.1 users per post (max 23,297, min 1); average 3 comments per post (max 1,092, min 0). Evaluation uses class-based and macro-average F-scores. User information is most important (17.5% gain), then topic (4.9% from LDA), then comments (4.8%). Without user information, UTCNN resembles SVMs—good on Sup/Neu, detects no Uns. Adding comments directly to CNN/RCNN adds noise. Full UTCNN has the highest Sup/Neu/Uns F-scores among models predicting Uns and the highest macro-average, without oversampling. Shared user embeddings for author/liker and commenter roles gave only a non-significant 2.5% gain versus 4.8% when separated; final UTCNN trains two user matrix embeddings per user (author/liker vs. commenter).\n\nCreateDebate: public, multi-topic, English, balanced forum data on abortion, gay rights, Obama, marijuana; labels for/against; 977 unique users; five-fold cross-validation; no like or comment features, so content, author, and topic only; accuracy is the metric. User information gives 21% accuracy improvement; adding topic gives 3.4%. UTCNN outperforms ILP, CRF, and PSL (best AD setting); its latent embeddings are more effective than overt constraints, though it does not use post link information."
+    }
+  ],
+  "llm_total_latency_seconds": 11.452622292000001,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.459815709000026,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8574314442505065560,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 578,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "516f3231195df45ad2e89cc2cdb67ac43cfc64f2f0483025cd543db92a53524a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 869,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:04Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "UTCNN classifies post stance by combining content with user, topic, and comment information. Word embeddings undergo dot products with user and topic embeddings, producing user- and topic-dependent vectors that are concatenated; three CNN layers use window sizes 1, 2, 3 (unigram, bigram, trigram), then max pooling, then average pooling. Multiple engaged users are max-pooled into a “moderator” matrix/vector embedding; topics are similarly pooled into joint topic embeddings. Comments are short documents with authors only (commenters), sharing word embeddings but possibly differing after transformation; comment representation, commenter vector, and topic vector are concatenated and max-pooled, then fed with user vector, topic vector, and document representation to a fully connected network with softmax. Two user matrix embeddings are trained per user: author/liker versus commenter.\n\nFBFans: Chinese, single-topic, unbalanced; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; 50-dim GloVe; LDA with 100 latent topics, top three per post; macro-average F-score. CreateDebate: English, four topics, balanced; accuracy; topic labels used directly. Settings: cross-entropy, AdaGrad, learning rate 0.03, embeddings initialized [-0.1, 0.1], matrix size 250, vector length 10.\n\nFB",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 429,
+  "post_rewrite_output_tokens": 368,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 368,
+      "kept_tokens": 289,
+      "removed_token_start": 289,
+      "removed_token_end": 368,
+      "removed_char_start": 1305,
+      "removed_char_end": 1573,
+      "removed_text": "Fans gains: user 17.5%, topic 4.9%, comments 4.8%; shared user embeddings only 2.5% (not significant). CreateDebate: user 21%, topic 3.4%. Full UTCNN had the highest macro-average F-score and best Sup/Neu/Uns F-scores among models predicting Uns, without oversampling."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4f409f09-c38e-91a2-b3c7-16a5a0c69432",
+      "prompt_sha256": "474fdca7a5767e3411d29d88aab6f2bd187f72f0481bb516b3d0f1c59c059bce",
+      "latency_seconds": 4.360504708999997,
+      "api_usage": {
+        "prompt_tokens": 6216,
+        "completion_tokens": 437,
+        "total_tokens": 6653
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 429,
+      "output_text": "UTCNN is a deep-learning model for post stance classification that combines content with user, topic, and comment information. It uses a general CNN with two semantic transformations: dot products of word embeddings with user and topic embeddings produce user-dependent and topic-dependent word vectors, which are concatenated. Three convolutional layers use window sizes 1, 2, and 3 (unigram, bigram, trigram), followed by max pooling and then average pooling. Multiple engaged users are combined via max pooling into a “moderator” matrix/vector embedding; topics are similarly pooled into joint topic embeddings. Comments are treated as short documents with authors only (commenters), using the same word embeddings but possibly different transformed vectors; comment representation, commenter vector, and topic vector are concatenated and max-pooled, then fed with user vector, topic vector, and document representation to a fully connected network with softmax. Two separate user matrix embeddings are trained per user: author/liker versus commenter.\n\nExperiments used FBFans (Chinese, single-topic, unbalanced; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; 50-dim GloVe; LDA with 100 latent topics, top three per post; macro-average F-score) and CreateDebate (English, four topics, balanced; accuracy; topic labels used directly). Settings: cross-entropy loss, AdaGrad, learning rate 0.03, user/topic embeddings initialized [-0.1, 0.1], matrix size 250, vector length 10.\n\nOn FBFans, user information was most important (17.5% improvement), then topic (4.9% via LDA), then comments (4.8%); shared user embeddings gave only a non-significant 2.5% gain over the no-comment model. On CreateDebate, user information gave 21% accuracy improvement and topic 3.4%. Full UTCNN achieved the highest macro-average F-score and best Sup/Neu/Uns F-scores among models predicting Uns, without oversampling."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-939641d7-d711-9ca6-8553-96a99ccdfd27",
+      "prompt_sha256": "3fac8f8616b36e3ea41d6fcb35e0695f7094bee5aa94dfcd397979926d773d9d",
+      "latency_seconds": 4.663309874999982,
+      "api_usage": {
+        "prompt_tokens": 6692,
+        "completion_tokens": 379,
+        "total_tokens": 7071
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 368,
+      "output_text": "UTCNN classifies post stance by combining content with user, topic, and comment information. Word embeddings undergo dot products with user and topic embeddings, producing user- and topic-dependent vectors that are concatenated; three CNN layers use window sizes 1, 2, 3 (unigram, bigram, trigram), then max pooling, then average pooling. Multiple engaged users are max-pooled into a “moderator” matrix/vector embedding; topics are similarly pooled into joint topic embeddings. Comments are short documents with authors only (commenters), sharing word embeddings but possibly differing after transformation; comment representation, commenter vector, and topic vector are concatenated and max-pooled, then fed with user vector, topic vector, and document representation to a fully connected network with softmax. Two user matrix embeddings are trained per user: author/liker versus commenter.\n\nFBFans: Chinese, single-topic, unbalanced; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; 50-dim GloVe; LDA with 100 latent topics, top three per post; macro-average F-score. CreateDebate: English, four topics, balanced; accuracy; topic labels used directly. Settings: cross-entropy, AdaGrad, learning rate 0.03, embeddings initialized [-0.1, 0.1], matrix size 250, vector length 10.\n\nFBFans gains: user 17.5%, topic 4.9%, comments 4.8%; shared user embeddings only 2.5% (not significant). CreateDebate: user 21%, topic 3.4%. Full UTCNN had the highest macro-average F-score and best Sup/Neu/Uns F-scores among models predicting Uns, without oversampling."
+    }
+  ],
+  "llm_total_latency_seconds": 9.023814583999979,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.509487291,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16016315303251091763,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 289,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "841c4207b2091c3c4fe7058f85ce83e134373566e38422efe2dfaf9cf766a543",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 429,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:01Z"
+}

@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "memory": "https://sourceforge.net/p/roundup/code/ci/default/tree/COPYING.txt\\n    11\\t\\n    12\\tExample Usage::\\n    13\\t\\n    14\\t    >>> from django.core.files import locks\\n    15\\t    >>> with open('./file', 'wb') as f:\\n    16\\t    ...     locks.lock(f, locks.LOCK_EX)\\n    17\\t    ...     f.write('Django')\\n    18\\t\\\"\\\"\\\"\\n    19\\timport os\\n    20\\t\\n    21\\t__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')\\n    22\\t\\n    23\\t\\n    24\\tdef _fd(f):\\n    25\\t    \\\"\\\"\\\"Get a filedescriptor from something which could be a file or an fd.\\\"\\\"\\\"\\n    26\\t    return f.fileno() if hasattr(f, 'fileno') else f\\n    27\\t\\n    28\\t\\n    29\\tif os.name == 'nt':\\n    30\\t    import msvcrt\\n    31\\t    from fcntl.flock(_fd(f), fcntl.LOCK_UN)\\n    except OSError:\\n        return False\\n    else:\\n        return True\\n```\\n\\nI verified the behavior with a manual test that exercises the actual `fcntl` code path:\\n- `lock(...)` with a normal lock returns `True`\\n- A non-blocking lock on an already-locked file correctly returns `False`\\n- `unlock(...)` returns `True`\\n\\n(`pytest` isn't installed in this environment, so I couldn't run the test suite, but the code path was verified directly.)\"}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 17
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 9253392925184727717,
+    "candidate_order": [
+      3,
+      10,
+      7,
+      1,
+      14,
+      15,
+      6,
+      9,
+      13,
+      4,
+      11,
+      2,
+      5,
+      8,
+      16,
+      0,
+      12
+    ],
+    "selected_order": [
+      3,
+      16
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 2643,
+      "char_end": 3352,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 13299,
+      "char_end": 13788,
+      "token_count": 124
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.0983637500000043,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 9253392925184727717,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 380,
+  "budget_utilization": 0.9112709832134293,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "4a057da3d32f82244b5aafba0f03ceed01ef77cfcc4ba8098f2c14582870564e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 380,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:31Z"
+}

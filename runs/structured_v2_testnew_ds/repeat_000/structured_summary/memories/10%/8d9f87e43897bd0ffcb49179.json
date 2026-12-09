@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] PostgreSQL dbshell argument construction: in DatabaseClient.settings_to_cmd_args_env, build args starting with executable_name \"psql\", append -U user, -h host, -p str(port) when set, then args.extend(parameters), then append dbname last if set; this places user parameters before the database name.\n\nApplicability conditions:\n[R1] PostgreSQL dbshell argument construction: applies to django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env; psql requires all options to precede the database name.\n\nExceptions:\n[R1] dbname absent and service absent -> dbname defaults to \"postgres\"; if service is set, no dbname is appended.\n\nFacts and relationships:\n[F1] BaseDatabaseClient.runshell: calls settings_to_cmd_args_env(connection.settings_dict, parameters), merges env with os.environ if env else None, runs subprocess.run(args, env=env, check=True); base settings_to_cmd_args_env raises NotImplementedError.\n[F2] PostgreSQL runshell: saves signal.getsignal(SIGINT), sets SIGINT to SIG_IGN so psql receives it, calls super().runshell(parameters), restores original handler in finally.\n[F3] Env vars set from settings: PGPASSWORD=passwd, PGSERVICE=service, PGSSLMODE=sslmode, PGSSLROOTCERT=sslrootcert, PGSSLCERT=sslcert, PGSSLKEY=sslkey, PGPASSFILE=passfile; returns (env or None).\n[F4] Patch (Step 9): moved args.extend(parameters) before the dbname append in postgresql/client.py.\n[F5] Test change (Step 14): test_parameters expected value changed from [\"psql\",\"dbname\",\"--help\"] to [\"psql\",\"--help\",\"dbname\"].\n[F6] Test run (Step 18): python tests/runtests.py dbshell.test_postgresql --verbosity 2 -> Ran 10 tests, OK (skipped=1); test_sigint_handler skipped 'Requires a PostgreSQL connection'.\n[F7] test_sigint_handler asserts SIGINT handler is SIG_IGN inside mocked subprocess.run and original handler restored after runshell.\n[F8] test_crash_password_does_not_leak: password must not appear in CalledProcessError from client crash.\n[F9] User report (Step 2): psql 10.21 warned extra command-line argument \"-c\" and \"select * from some_table;\" ignored when dbshell args followed dbname.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 502,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b3ecb68d-a0b6-92fb-99de-d1ad39f901df",
+      "prompt_sha256": "77763d5e30d794f5418bd1b1bc1b48139d3c6a0ae2ea6ab912eb8605609a0499",
+      "latency_seconds": 4.022614791999985,
+      "api_usage": {
+        "prompt_tokens": 10200,
+        "completion_tokens": 561,
+        "total_tokens": 10761
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 502,
+      "output_text": "Rules:\n[R1] PostgreSQL dbshell argument construction: in DatabaseClient.settings_to_cmd_args_env, build args starting with executable_name \"psql\", append -U user, -h host, -p str(port) when set, then args.extend(parameters), then append dbname last if set; this places user parameters before the database name.\n\nApplicability conditions:\n[R1] PostgreSQL dbshell argument construction: applies to django/db/backends/postgresql/client.py DatabaseClient.settings_to_cmd_args_env; psql requires all options to precede the database name.\n\nExceptions:\n[R1] dbname absent and service absent -> dbname defaults to \"postgres\"; if service is set, no dbname is appended.\n\nFacts and relationships:\n[F1] BaseDatabaseClient.runshell: calls settings_to_cmd_args_env(connection.settings_dict, parameters), merges env with os.environ if env else None, runs subprocess.run(args, env=env, check=True); base settings_to_cmd_args_env raises NotImplementedError.\n[F2] PostgreSQL runshell: saves signal.getsignal(SIGINT), sets SIGINT to SIG_IGN so psql receives it, calls super().runshell(parameters), restores original handler in finally.\n[F3] Env vars set from settings: PGPASSWORD=passwd, PGSERVICE=service, PGSSLMODE=sslmode, PGSSLROOTCERT=sslrootcert, PGSSLCERT=sslcert, PGSSLKEY=sslkey, PGPASSFILE=passfile; returns (env or None).\n[F4] Patch (Step 9): moved args.extend(parameters) before the dbname append in postgresql/client.py.\n[F5] Test change (Step 14): test_parameters expected value changed from [\"psql\",\"dbname\",\"--help\"] to [\"psql\",\"--help\",\"dbname\"].\n[F6] Test run (Step 18): python tests/runtests.py dbshell.test_postgresql --verbosity 2 -> Ran 10 tests, OK (skipped=1); test_sigint_handler skipped 'Requires a PostgreSQL connection'.\n[F7] test_sigint_handler asserts SIGINT handler is SIG_IGN inside mocked subprocess.run and original handler restored after runshell.\n[F8] test_crash_password_does_not_leak: password must not appear in CalledProcessError from client crash.\n[F9] User report (Step 2): psql 10.21 warned extra command-line argument \"-c\" and \"select * from some_table;\" ignored when dbshell args followed dbname."
+    }
+  ],
+  "llm_total_latency_seconds": 4.022614791999985,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.024224292000014,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15663852411237059623,
+  "ratio": 0.1,
+  "source_tokens": 9061,
+  "limit_tokens": 906,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 906,
+  "retained_tokens": 502,
+  "budget_utilization": 0.5540838852097131,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "769f800622739a2b02d1c0199c1ff35fc55349795fbd67ed90d62e2b0f705424",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 502,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:50Z"
+}

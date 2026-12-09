@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Four adults, 32 teeth each; removed 1/4 (8), 3/8 (12), 1/2 (16), and 4; total 40.\n- Emily: 3 cookies per 5 brownies; cookies $2, brownies $3; $210 total; brownies $150.\n- Solo: 4+20+7+8=39 pages; read 15; 24 remain over 4 days = 6/day.\n- John: 4 glasses weekdays, 3 weekend days (soda replaces dinner water); weekly total 26.\n- Boxes: outer 5×6×4 in, walls 1 in; inner 3×4×2=24 in³ each; 3 boxes = 72 in³.\n- Bees: 30 leave; 15 return; 60 leave; 90 left, 15 returned, 75 unreturned.\n- Fries: from 5; before ants 6; before raccoon 18; plus 9 pigeon fries = 27; seagull",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 671,
+  "post_rewrite_output_tokens": 658,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 658,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 658,
+      "removed_char_start": 593,
+      "removed_char_end": 1970,
+      "removed_text": " ate 7; plus Dave's 14 = 48.\n- Blake 3000 yd; Kelly 200+2720=2920 yd; winner ahead 80 yd.\n- Study: 6 chapter + 6 worksheet hours = 12; breaks/lunch add 3 = 15; at ≤4 hours/day, 4 days.\n- Basketball: team 50+24+10=84; opponents 100+12+5=117; total 201.\n- Bella: 60 marbles, 30 frisbees, 10 cards; after 2/5 more: 84+42+14=140.\n- Baskets: first three 38 each =114; fourth 32; total 146.\n- Fruit: 12 each; oranges $6; remaining $60; 1 watermelon=4 apples; 60A=$60; apple $1.\n- Followers: Susy 170; Sarah 180; Sarah most.\n- Sam: 12 boxes ×30=360 pens, cost $120; 5 boxes sold as 30 pens for $15; remaining 330 pens in 110 groups at $2=$220; profit $115.\n- School: 3:2 ratio of 1000 = 600 male, 400 female; 400 male and 80 female play; 520 don't = 52%.\n\nRules:\n- Use proportional fractions of a whole, ratios, unit prices, and reverse working from a final remainder.\n- Convert mixed time/break additions before dividing by daily limits; round up days.\n- Subtract twice wall thickness from each outer dimension for inner volume.\n\nApplicability conditions:\n- Fractions apply to the stated base (e.g., 32 teeth, 60 marbles).\n- Weekend substitution applies only to dinner water.\n- Opponents' quantities are relative to Mark's team's quantities.\n\nExceptions:\n- John drinks 3 weekend glasses, not 4.\n- Study time requires 4 days despite 3.75 result.\n- Sarah, not Susy, has most followers."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8fcab214-fd42-9028-a41b-577000dacc2b",
+      "prompt_sha256": "b2e91d7d71841e2bc6f38091551384eaf3d3b972e7c98ab0d6c2e88ad47ea59c",
+      "latency_seconds": 7.553216375000034,
+      "api_usage": {
+        "prompt_tokens": 4806,
+        "completion_tokens": 667,
+        "total_tokens": 5473
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 671,
+      "output_text": "Facts and relationships:\n- Four adults each have 32 teeth; removed: 1/4 (8), 3/8 (12), 1/2 (16), and 4; total 40.\n- Emily: 3 cookies per 5 brownies; cookies $2, brownies $3; $210 total; brownies raised $150.\n- Solo: 4+20+7+8=39 pages; read 15; 24 remain over 4 days = 6/day.\n- John: 4 glasses on weekdays, 3 on weekend days (soda replaces dinner water); weekly total 26.\n- Boxes: outer 5×6×4 in, walls 1 in thick; inner 3×4×2=24 in³ each; 3 boxes = 72 in³.\n- Bees: 30 leave; 15 return; 60 leave; 90 left total, 15 returned, so 75 unreturned.\n- Fries: work backward from 5; before ants 6; before raccoon 18; plus 9 pigeon fries = 27; seagull ate 7; plus Dave's 14 = 48.\n- Blake ran 3000 yd; Kelly 200+2720=2920 yd; winner ahead by 80 yd.\n- Study: 6 chapter hours + 6 worksheet hours = 12; breaks/lunch add 3 hours = 15; at ≤4 hours/day, 4 days.\n- Basketball: team 50+24+10=84; opponents 100+12+5=117; total 201.\n- Bella: 60 marbles, 30 frisbees, 10 cards; after 2/5 more: 84+42+14=140.\n- Baskets: first three 38 each =114; fourth 32; total 146.\n- Fruit: 12 each; oranges $6; remaining $60; 1 watermelon=4 apples; 60A=$60; apple $1.\n- Followers: Susy 170; Sarah 180; Sarah most.\n- Sam: 12 boxes ×30=360 pens, cost $120; 5 boxes sold as 30 pens for $15; remaining 330 pens in 110 groups at $2=$220; profit $115.\n- School: 3:2 ratio of 1000 = 600 male, 400 female; 400 male and 80 female play; 520 don't = 52%.\n\nRules:\n- Use proportional fractions of a whole, ratios, unit prices, and reverse working from a final remainder.\n- Convert mixed time/break additions before dividing by daily limits; round up days.\n- Subtract twice wall thickness from each outer dimension for inner volume.\n\nApplicability conditions:\n- Fractions apply to the stated base (e.g., 32 teeth, 60 marbles).\n- Weekend substitution applies only to dinner water.\n- Opponents' quantities are relative to Mark's team's quantities.\n\nExceptions:\n- John drinks 3 weekend glasses, not 4.\n- Study time requires 4 days despite 3.75 result.\n- Sarah, not Susy, has most followers."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c2645c17-aa13-93b1-b6ff-63ec591a5d17",
+      "prompt_sha256": "58e6d687e57449db43904e6fdbd06f568657f6d9c49597489d7c72e3b9419fa8",
+      "latency_seconds": 5.215076124999996,
+      "api_usage": {
+        "prompt_tokens": 5503,
+        "completion_tokens": 654,
+        "total_tokens": 6157
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 658,
+      "output_text": "Facts and relationships:\n- Four adults, 32 teeth each; removed 1/4 (8), 3/8 (12), 1/2 (16), and 4; total 40.\n- Emily: 3 cookies per 5 brownies; cookies $2, brownies $3; $210 total; brownies $150.\n- Solo: 4+20+7+8=39 pages; read 15; 24 remain over 4 days = 6/day.\n- John: 4 glasses weekdays, 3 weekend days (soda replaces dinner water); weekly total 26.\n- Boxes: outer 5×6×4 in, walls 1 in; inner 3×4×2=24 in³ each; 3 boxes = 72 in³.\n- Bees: 30 leave; 15 return; 60 leave; 90 left, 15 returned, 75 unreturned.\n- Fries: from 5; before ants 6; before raccoon 18; plus 9 pigeon fries = 27; seagull ate 7; plus Dave's 14 = 48.\n- Blake 3000 yd; Kelly 200+2720=2920 yd; winner ahead 80 yd.\n- Study: 6 chapter + 6 worksheet hours = 12; breaks/lunch add 3 = 15; at ≤4 hours/day, 4 days.\n- Basketball: team 50+24+10=84; opponents 100+12+5=117; total 201.\n- Bella: 60 marbles, 30 frisbees, 10 cards; after 2/5 more: 84+42+14=140.\n- Baskets: first three 38 each =114; fourth 32; total 146.\n- Fruit: 12 each; oranges $6; remaining $60; 1 watermelon=4 apples; 60A=$60; apple $1.\n- Followers: Susy 170; Sarah 180; Sarah most.\n- Sam: 12 boxes ×30=360 pens, cost $120; 5 boxes sold as 30 pens for $15; remaining 330 pens in 110 groups at $2=$220; profit $115.\n- School: 3:2 ratio of 1000 = 600 male, 400 female; 400 male and 80 female play; 520 don't = 52%.\n\nRules:\n- Use proportional fractions of a whole, ratios, unit prices, and reverse working from a final remainder.\n- Convert mixed time/break additions before dividing by daily limits; round up days.\n- Subtract twice wall thickness from each outer dimension for inner volume.\n\nApplicability conditions:\n- Fractions apply to the stated base (e.g., 32 teeth, 60 marbles).\n- Weekend substitution applies only to dinner water.\n- Opponents' quantities are relative to Mark's team's quantities.\n\nExceptions:\n- John drinks 3 weekend glasses, not 4.\n- Study time requires 4 days despite 3.75 result.\n- Sarah, not Susy, has most followers."
+    }
+  ],
+  "llm_total_latency_seconds": 12.76829250000003,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.768801499999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9281697586643186140,
+  "ratio": 0.05,
+  "source_tokens": 4573,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "38543177eb207d6490fdf3cdb443298252111f9c1c02b0db74c03d69eb9f8262",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 671,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:41Z"
+}

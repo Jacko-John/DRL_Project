@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "AIRMETs/SIGMETs are issued by authorities for significant weather potentially hazardous to flights in the area, refreshed every 30 min; clicking one shows full text. SIGMETs are advisories for all aircraft, convective or non-convective. Non-convective criteria: severe or greater turbulence, severe or greater icing, or IMC due to dust, sand, or volcanic ash, each over a 3,000-square-mile (7,800 km²) area. Convective SIGMETs cover tornadoes, thunderstorm lines, embedded thunderstorms of any intensity, thunderstorm areas ≥VIP level 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch. SPC issues daily convective outlooks; watches typically last four to six hours and may be issued hours before",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 198,
+  "post_rewrite_output_tokens": 195,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 195,
+      "kept_tokens": 168,
+      "removed_token_start": 168,
+      "removed_token_end": 195,
+      "removed_char_start": 693,
+      "removed_char_end": 831,
+      "removed_text": " a storm. High-level significant weather forecasts cover up to 24 hours in six-hour increments; lightning strikes update every 15 minutes."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d2f3b139-b33d-94be-abbb-2303a1d37d0f",
+      "prompt_sha256": "111b08b5abacad267b61d91a92e2991835beaf9a6dbeeb1e46db6ac366e335ac",
+      "latency_seconds": 3.431108624999993,
+      "api_usage": {
+        "prompt_tokens": 3665,
+        "completion_tokens": 196,
+        "total_tokens": 3861
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 198,
+      "output_text": "AIRMETs/SIGMETs are issued by authorities forecasting significant weather potentially hazardous to flights in the area, refreshed every 30 min; clicking one shows full text. SIGMETs are weather advisories for all aircraft, in convective and non-convective types. Non-convective criteria: severe or greater turbulence, severe or greater icing, or IMC due to dust, sand, or volcanic ash, each over a 3,000-square-mile (7,800 km²) area. Convective SIGMETs cover tornadoes, thunderstorm lines, embedded thunderstorms of any intensity, thunderstorm areas ≥ VIP level 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch. SPC issues daily convective outlooks; watches typically last four to six hours and may be issued hours before a storm. High-level significant weather forecasts cover up to 24 hours in six-hour increments; lightning strikes update every 15 minutes."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-989dd0d2-baf5-933e-bd43-23f1ca735dd7",
+      "prompt_sha256": "521d83cde8bbdaf428969cee0238798e848de497533604471c68639b73c961d6",
+      "latency_seconds": 2.2745417499999974,
+      "api_usage": {
+        "prompt_tokens": 3900,
+        "completion_tokens": 193,
+        "total_tokens": 4093
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 195,
+      "output_text": "AIRMETs/SIGMETs are issued by authorities for significant weather potentially hazardous to flights in the area, refreshed every 30 min; clicking one shows full text. SIGMETs are advisories for all aircraft, convective or non-convective. Non-convective criteria: severe or greater turbulence, severe or greater icing, or IMC due to dust, sand, or volcanic ash, each over a 3,000-square-mile (7,800 km²) area. Convective SIGMETs cover tornadoes, thunderstorm lines, embedded thunderstorms of any intensity, thunderstorm areas ≥VIP level 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch. SPC issues daily convective outlooks; watches typically last four to six hours and may be issued hours before a storm. High-level significant weather forecasts cover up to 24 hours in six-hour increments; lightning strikes update every 15 minutes."
+    }
+  ],
+  "llm_total_latency_seconds": 5.7056503749999905,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.040080291999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16737251712948464674,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 168,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "7a97b75ff62baba8c48027a056656879bf88fb7a22d52be951d5afc33561d290",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 198,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:05:37Z"
+}

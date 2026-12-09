@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- `intersection_sets` in `sympy/sets/handlers/intersection.py` is multipledispatch-dispatched by set-type pair.\n- Handlers: ConditionSet-ConditionSet→None; ConditionSet-Set→ConditionSet(a.sym, a.condition, Intersection(a.base_set, b)); Naturals-Integers→a; Naturals-Naturals→a if a is S.Naturals else b; Interval-Naturals→intersection_sets(b,a); ComplexRegion-Set; Integers-Reals→a; Range-Interval; Range-Naturals; Range-Range; Range-Integers→a; ImageSet-Set; ProductSet-ProductSet; Interval-Interval; EmptySet-Set→S.EmptySet; UniversalSet-Set→b; FiniteSet-FiniteSet; FiniteSet-Set; Set-Set→None; Integers-Rationals→a; Naturals-Rationals→a; Rationals-Reals→a; Integers-Interval and Naturals-Interval via `_intlike_interval`.\n- `_intlike_interval(a,b)`: returns a if b is (-oo,oo); else Range(max(a.inf, ceiling(b.left)), floor(b.right)+1) intersected with b; None on ValueError.\n- Range-Range: EmptySet quick exits for empty/non-overlap; reverses infinite-start ranges; if both starts infinite returns b (or a); `diop_linear` on `r.start+i*r.step`; no solution→EmptySet; finds coincident point c; `_first_finite_point` uses sign/step and Range indexing, adjusts one step on sign mismatch, None if not in range; step=abs(ilcm(r1.step,r2.step)); `_updated_range` replaces finite start/stop; makes ranges increasing; returns Range(max start, min stop, step).\n- ImageSet-Set: only univariate lambda with signature equal to variables. With Integers base, solves diophantine f(n)=g(m) (other ImageSet over Integers or Integers itself): EmptySet, imageset over Integers for one parametric solution, FiniteSet for finite solutions, None for multiple parametric solutions; catches TypeError",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 860,
+  "post_rewrite_output_tokens": 798,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 798,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 798,
+      "removed_char_start": 1706,
+      "removed_char_end": 3044,
+      "removed_text": "/NotImplementedError.\n- ImageSet vs Reals: real Dummy substitution, real/imag parts; im.is_zero→pass (re-evaluation); im.is_zero is False→S.EmptySet; imaginary free symbols != {n}→None; else removes imaginary zeros from base_set (FiniteSet or ConditionSet), excludes denominator zeros, returns imageset(Lambda(n,re), base_set).\n- ImageSet vs Interval: invert_real if f.is_real else invert_complex; single FiniteSet inverses; None if boundaries undetermined; swaps if decreasing; intersects base_set with new Interval; non-real bounds and other subset Reals→solveset; finite Range→FiniteSet; returns imageset.\n- Issue: S1=imageset(Lambda(n, n+(n-1)*(n+1)*I), S.Integers); `2 in S1` is False but `2 in S1.intersect(Reals)` incorrectly True; correct `S1.intersect(Reals)` is {-1,1}.\n\nRules:\n- Dispatch on exact type pairs; unmatched pairs fall back to Set-Set→None.\n- Range-Range returns a Range with positive step clipped to overlap.\n\nApplicability conditions:\n- Range-Interval requires numeric endpoints (`all(i.is_number for i in b.args[:2])`), else None; null Range→EmptySet.\n- ComplexRegion-Set special handling when other is ComplexRegion or other.is_subset(S.Reals).\n\nExceptions:\n- FiniteSet-Set catches TypeError from `el in b` (symbolic ranges)→None.\n- ImageSet-Set returns None for multi-variable lambdas or non-matching signature."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a6fb11e8-5e57-909b-8d18-3d449502862a",
+      "prompt_sha256": "f2aadd76e6f60fe2e24d36379fbfbf45d3eb407b2ce6fd61be8c68648e71f90b",
+      "latency_seconds": 11.043725332999998,
+      "api_usage": {
+        "prompt_tokens": 9697,
+        "completion_tokens": 875,
+        "total_tokens": 10572
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 860,
+      "output_text": "Facts and relationships:\n- `intersection_sets` is a multipledispatch-dispatched function in `sympy/sets/handlers/intersection.py`; handlers are selected by the pair of set types.\n- Handlers include: ConditionSet-ConditionSet (returns None), ConditionSet-Set (returns ConditionSet over Intersection of base_set and b), Naturals-Integers (returns a), Naturals-Naturals (returns a if a is S.Naturals else b), Interval-Naturals (delegates to intersection_sets(b, a)), ComplexRegion-Set, Integers-Reals (returns a), Range-Interval, Range-Naturals, Range-Range, Range-Integers (returns a), ImageSet-Set, ProductSet-ProductSet, Interval-Interval, EmptySet-Set (returns S.EmptySet), UniversalSet-Set (returns b), FiniteSet-FiniteSet, FiniteSet-Set, Set-Set (returns None), Integers-Rationals (returns a), Naturals-Rationals (returns a), Rationals-Reals (returns a), Integers-Interval and Naturals-Interval (both via `_intlike_interval`).\n- `_intlike_interval(a, b)` returns a if b is (-oo, oo); otherwise builds Range(max(a.inf, ceiling(b.left)), floor(b.right)+1) and intersects with b; returns None on ValueError.\n- Range-Range helper logic: quick EmptySet exits for empty ranges or non-overlap; reverses ranges with infinite start; if both starts infinite returns b (or a); uses `diop_linear` on `r.start + i*r.step` equations; no solution -> EmptySet; finds coincident point c; `_first_finite_point` uses sign/step and Range indexing, adjusting by one step if sign mismatch, returning None if point not in range; new step = abs(ilcm(r1.step, r2.step)); `_updated_range` replaces finite start or stop; both ranges made increasing; returns Range(max start, min stop, step).\n- ImageSet-Set handles only univariate lambda with signature equal to variables; with Integers base solves diophantine f(n)=g(m) (other ImageSet over Integers or Integers itself), returning EmptySet, imageset over Integers for one parametric solution, FiniteSet for finite solutions, or None for multiple parametric solutions; catches TypeError/NotImplementedError.\n- ImageSet vs Reals: substitutes real Dummy, computes real/imag parts; if im.is_zero passes (re-evaluation), if im.is_zero is False returns S.EmptySet, if imaginary free symbols != {n} returns None; otherwise removes zeros of imaginary part from base_set (FiniteSet or ConditionSet), also excludes denominator zeros, then returns imageset(Lambda(n, re), base_set).\n- ImageSet vs Interval: uses invert_real if f.is_real else invert_complex; handles single FiniteSet inverses; returns None if boundaries undetermined; swaps bounds if decreasing; intersects base_set with new Interval; if non-real bounds and other subset Reals uses solveset; converts finite Range to FiniteSet; returns imageset.\n- Issue: S1 = imageset(Lambda(n, n + (n-1)*(n+1)*I), S.Integers); `2 in S1` is False, but `2 in S1.intersect(Reals)` incorrectly True; correct `S1.intersect(Reals)` is {-1, 1}.\n\nRules:\n- Dispatch on exact type pairs; unmatched pairs fall back to Set-Set returning None.\n- Range-Range intersection returns a Range with positive step, clipped to overlap.\n\nApplicability conditions:\n- Range-Interval requires interval endpoints numeric (`all(i.is_number for i in b.args[:2])`), else returns None; null Range returns EmptySet.\n- ComplexRegion-Set special handling applies when other is ComplexRegion or other.is_subset(S.Reals).\n\nExceptions:\n- FiniteSet-Set catches TypeError from `el in b` (symbolic ranges) and returns None.\n- ImageSet-Set returns None for multi-variable lambdas or non-matching signature."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3ffd3a0a-1cc1-9197-ba70-5d08733ee238",
+      "prompt_sha256": "5dcbf48c9afd73db66ab9db717d4ac1d25e7b2ec1419ceef1dbd8dcef68e3d4a",
+      "latency_seconds": 6.283300915999973,
+      "api_usage": {
+        "prompt_tokens": 10602,
+        "completion_tokens": 816,
+        "total_tokens": 11418
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 798,
+      "output_text": "Facts and relationships:\n- `intersection_sets` in `sympy/sets/handlers/intersection.py` is multipledispatch-dispatched by set-type pair.\n- Handlers: ConditionSet-ConditionSet→None; ConditionSet-Set→ConditionSet(a.sym, a.condition, Intersection(a.base_set, b)); Naturals-Integers→a; Naturals-Naturals→a if a is S.Naturals else b; Interval-Naturals→intersection_sets(b,a); ComplexRegion-Set; Integers-Reals→a; Range-Interval; Range-Naturals; Range-Range; Range-Integers→a; ImageSet-Set; ProductSet-ProductSet; Interval-Interval; EmptySet-Set→S.EmptySet; UniversalSet-Set→b; FiniteSet-FiniteSet; FiniteSet-Set; Set-Set→None; Integers-Rationals→a; Naturals-Rationals→a; Rationals-Reals→a; Integers-Interval and Naturals-Interval via `_intlike_interval`.\n- `_intlike_interval(a,b)`: returns a if b is (-oo,oo); else Range(max(a.inf, ceiling(b.left)), floor(b.right)+1) intersected with b; None on ValueError.\n- Range-Range: EmptySet quick exits for empty/non-overlap; reverses infinite-start ranges; if both starts infinite returns b (or a); `diop_linear` on `r.start+i*r.step`; no solution→EmptySet; finds coincident point c; `_first_finite_point` uses sign/step and Range indexing, adjusts one step on sign mismatch, None if not in range; step=abs(ilcm(r1.step,r2.step)); `_updated_range` replaces finite start/stop; makes ranges increasing; returns Range(max start, min stop, step).\n- ImageSet-Set: only univariate lambda with signature equal to variables. With Integers base, solves diophantine f(n)=g(m) (other ImageSet over Integers or Integers itself): EmptySet, imageset over Integers for one parametric solution, FiniteSet for finite solutions, None for multiple parametric solutions; catches TypeError/NotImplementedError.\n- ImageSet vs Reals: real Dummy substitution, real/imag parts; im.is_zero→pass (re-evaluation); im.is_zero is False→S.EmptySet; imaginary free symbols != {n}→None; else removes imaginary zeros from base_set (FiniteSet or ConditionSet), excludes denominator zeros, returns imageset(Lambda(n,re), base_set).\n- ImageSet vs Interval: invert_real if f.is_real else invert_complex; single FiniteSet inverses; None if boundaries undetermined; swaps if decreasing; intersects base_set with new Interval; non-real bounds and other subset Reals→solveset; finite Range→FiniteSet; returns imageset.\n- Issue: S1=imageset(Lambda(n, n+(n-1)*(n+1)*I), S.Integers); `2 in S1` is False but `2 in S1.intersect(Reals)` incorrectly True; correct `S1.intersect(Reals)` is {-1,1}.\n\nRules:\n- Dispatch on exact type pairs; unmatched pairs fall back to Set-Set→None.\n- Range-Range returns a Range with positive step clipped to overlap.\n\nApplicability conditions:\n- Range-Interval requires numeric endpoints (`all(i.is_number for i in b.args[:2])`), else None; null Range→EmptySet.\n- ComplexRegion-Set special handling when other is ComplexRegion or other.is_subset(S.Reals).\n\nExceptions:\n- FiniteSet-Set catches TypeError from `el in b` (symbolic ranges)→None.\n- ImageSet-Set returns None for multi-variable lambdas or non-matching signature."
+    }
+  ],
+  "llm_total_latency_seconds": 17.32702624899997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 17.46545412499995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6064866923737497300,
+  "ratio": 0.05,
+  "source_tokens": 9150,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "57c158cd2f5c8185715eb7783f39f0b7f9216464a2792a3e2c61be1545ec8dcb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 860,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:39Z"
+}

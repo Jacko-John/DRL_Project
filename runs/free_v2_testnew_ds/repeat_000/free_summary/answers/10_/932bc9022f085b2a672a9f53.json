@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After the patch, the status text that appears before the success suffix is the partial line written by `migration_progress_callback`, e.g. `\"  Applying %s...\"` (also `\"  Unapplying %s...\"` or `\"  Rendering model states...\"`). The flushing step is made effective by the added method in `OutputWrapper`:\n\n```python\ndef flush(self):\n    self._out.flush()\n```\n\nPre-fix, `flush()` failed to show that text because `OutputWrapper` subclasses `io.TextIOBase`, which supplies a default no-op `flush()`; since `flush()` was resolved directly on the class via MRO, Python never fell through to `OutputWrapper.__getattr__` to delegate to `self._out`, so the wrapped stream was never flushed and the partial line stayed buffered until a later write forced output.",
+  "finished_at": "2026-12-09T08:17:59Z"
+}

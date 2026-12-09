@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "memory": "Mayor, of nothing further. Thank you. See no other council comment. There is a motion on the floor. Members, please go out and cast your votes on the motion as submitted by Councilwoman Price. Motion carries seven zero. Thank you. Hearing number two.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 11
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 17086995969218286023,
+    "candidate_order": [
+      8,
+      9,
+      6,
+      5,
+      10,
+      0,
+      7,
+      4,
+      1,
+      3,
+      2
+    ],
+    "selected_order": [
+      10
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 10,
+      "char_start": 11798,
+      "char_end": 12048,
+      "token_count": 54
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.0405454160000005,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 17086995969218286023,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 54,
+  "budget_utilization": 0.4153846153846154,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "201a6df487fa2310ef26a0e3a94c1ef60c8a6286db0e10f03321c51f0295d12a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 54,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:30Z"
+}

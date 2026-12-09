@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "memory": "POSIX fcntl defect in django/core/files/locks.py: original `lock()`/`unlock()` did `ret = fcntl.flock(_fd(f), flags)` (or `fcntl.LOCK_UN`) then `return ret == 0`. Since `fcntl.flock()` returns `None` on success and raises `OSError` on failure, `ret == 0` was always False, so success/failure could not be distinguished—breaking non-blocking use (`locks.LOCK_NB`). User's proposed correction: call `fcntl.flock(...)` in `try`, return True on success, False on `OSError`, for both lock and unlock.\n\nAgent applied the fix (try/except OSError/else return True, equivalent to proposal). Observed after edit: `lock EX: True`; `lock NB on new file: True`; `unlock: True`; with two fds on same file, `f1 lock EX: True`, `f2 lock NB (should be False): False`, `f1 unlock: True`. Agent reported fix complete and verified; pytest not installed (`No module named pytest`), so test suite not run.\n\nPlatform structure: `_fd(f)` returns `f.fileno()` if available, else `f`. On `os.name == 'nt'`, msvcrt/ctypes used: `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`; `lock`/`unlock` call `LockFileEx`/`UnlockFileEx` and return `bool(ret)`. Otherwise `fcntl` imported and constants come from it. If import raises `ImportError`/`AttributeError`, all three constants are 0 and dummy functions return False for `lock` (file not locked) and True for `unlock` (file unlocked). `__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')`.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 433,
+  "post_rewrite_output_tokens": 399,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-86294a50-bf05-9a5d-a106-235ea9c43f4b",
+      "prompt_sha256": "434011844e66119053c2142620e9c78d0900a55d9f773b275300570a2d15ff23",
+      "latency_seconds": 3.205943750000017,
+      "api_usage": {
+        "prompt_tokens": 4660,
+        "completion_tokens": 467,
+        "total_tokens": 5127
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 433,
+      "output_text": "POSIX fcntl defect in django/core/files/locks.py: the original `lock()` and `unlock()` did `ret = fcntl.flock(_fd(f), flags)` (or `fcntl.LOCK_UN`) then `return ret == 0`. Because `fcntl.flock()` returns `None` on success and raises `OSError` on failure, `ret == 0` was always False, so success/failure could not be distinguished—breaking non-blocking use (`locks.LOCK_NB`). The user's proposed correction: call `fcntl.flock(...)` in a `try`, return True on success, and return False on `OSError`, for both lock and unlock.\n\nThe agent applied this fix (using try/except OSError/else return True, equivalent to the proposal). Observed results after the edit: `lock EX: True`; `lock NB on new file: True`; `unlock: True`; and with two fds on the same file, `f1 lock EX: True`, `f2 lock NB (should be False): False`, `f1 unlock: True`. The agent reported the fix complete and verified; pytest was not installed (`No module named pytest`), so the test suite was not run.\n\nPlatform structure in the file: `_fd(f)` returns `f.fileno()` if available, else `f`. On `os.name == 'nt'`, msvcrt/ctypes are used: `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`; `lock`/`unlock` call `LockFileEx`/`UnlockFileEx` and return `bool(ret)`. Otherwise, `fcntl` is imported and `LOCK_SH`, `LOCK_NB`, `LOCK_EX` come from it. If import raises `ImportError`/`AttributeError`, all three constants are 0 and dummy functions return False for `lock` (file not locked) and True for `unlock` (file unlocked). `__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4f4ec5e2-78fb-9d70-9e55-95e753240afd",
+      "prompt_sha256": "2d56718d7b5c130b93f699bb6171b95c387ee9c66aec7551a39f70c884752bf0",
+      "latency_seconds": 3.5804748329999825,
+      "api_usage": {
+        "prompt_tokens": 5166,
+        "completion_tokens": 432,
+        "total_tokens": 5598
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 399,
+      "output_text": "POSIX fcntl defect in django/core/files/locks.py: original `lock()`/`unlock()` did `ret = fcntl.flock(_fd(f), flags)` (or `fcntl.LOCK_UN`) then `return ret == 0`. Since `fcntl.flock()` returns `None` on success and raises `OSError` on failure, `ret == 0` was always False, so success/failure could not be distinguished—breaking non-blocking use (`locks.LOCK_NB`). User's proposed correction: call `fcntl.flock(...)` in `try`, return True on success, False on `OSError`, for both lock and unlock.\n\nAgent applied the fix (try/except OSError/else return True, equivalent to proposal). Observed after edit: `lock EX: True`; `lock NB on new file: True`; `unlock: True`; with two fds on same file, `f1 lock EX: True`, `f2 lock NB (should be False): False`, `f1 unlock: True`. Agent reported fix complete and verified; pytest not installed (`No module named pytest`), so test suite not run.\n\nPlatform structure: `_fd(f)` returns `f.fileno()` if available, else `f`. On `os.name == 'nt'`, msvcrt/ctypes used: `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`; `lock`/`unlock` call `LockFileEx`/`UnlockFileEx` and return `bool(ret)`. Otherwise `fcntl` imported and constants come from it. If import raises `ImportError`/`AttributeError`, all three constants are 0 and dummy functions return False for `lock` (file not locked) and True for `unlock` (file unlocked). `__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')`."
+    }
+  ],
+  "llm_total_latency_seconds": 6.786418583,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.79134587499999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7747803147080989942,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 399,
+  "budget_utilization": 0.9568345323741008,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "58317f9d9607b0172b98f55a7893595142e81ee4f2fc88d14836123168ad6177",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 433,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:13Z"
+}

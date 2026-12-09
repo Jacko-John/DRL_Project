@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_56e8aa266f9a3a76_q092",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "status": "ok",
+  "answer": "The exact pair is:\n\n- **args:** `[\"psql\", \"--help\", \"dbname\"]`\n- **env:** `None`\n\nThis follows from [F4]: the patch moved `args.extend(parameters)` before the dbname append, and the updated `test_parameters` expects `[\"psql\", \"--help\", \"dbname\"]`. Since no password/service/SSL/passfile settings are indicated for that case, the env mapping in [F3] returns `None`.",
+  "finished_at": "2026-12-09T09:14:05Z"
+}

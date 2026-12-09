@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_576a5423dbf160ee_q078",
+  "context_id": "LongCodeBench_576a5423dbf160ee",
+  "goal_id": "LongCodeBench_576a5423dbf160ee_g04",
+  "status": "ok",
+  "answer": "The first coefficient returned by `_gcdex` is `-1` (since the pivot is zero, `a < 0` is false, so `x = 1`? — wait, need to check: in `_gcdex`, when `b == 0`, `x = -1 if a < 0 else 1`. With a zero pivot replaced by the modulus, `a` is positive, so `x = 1`). The modulus variable after division is `R //= d`, where `d` is the gcd returned as the third value. Since the pivot was replaced by `r` and the other entry is `r` as well (or a multiple), `d = r`, so `R` becomes `1`.",
+  "finished_at": "2026-12-08T12:50:36Z"
+}

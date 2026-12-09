@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The user reported that PostgreSQL dbshell additional parameters should be passed before the database name: psql expects all options to precede the database name, so `./manage.py dbshell -- -c \"select * from some_table;\"` produced warnings that `-c` and the SQL were ignored. The user suggested the args list needed reordering, leaving the database name at the end.\n\nThe agent inspected `/testbed/django/db/backends/postgresql/client.py`. In `DatabaseClient.settings_to_cmd_args_env`, the original order built `args = [cls.executable_name]` (\"psql\"), then appended `-U user`, `-h host`, `-p str(port)`, then `dbname`, then `args.extend(parameters)`. If neither dbname nor service was set, dbname defaulted to \"postgres\". Environment variables were set from settings/OPTIONS: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; returns `(args, env or None)`. `runshell` temporarily sets SIGINT to SIG_IGN so psql receives it, restoring the original handler in `finally`. The base class `BaseDatabaseClient` has `settings_to_cmd_args_env` raising NotImplementedError and `runshell` calling it, merging env with os.environ and running `subprocess.run(args, env=env, check=True)`.\n\nThe agent edited the PostgreSQL client to move `args.extend(parameters)` before the `if dbname: args += [dbname]` block, so parameters precede the database name.\n\nThe agent then viewed `tests/dbshell/test_postgresql.py` (class `PostgreSqlDbshellCommandTestCase`, SimpleTestCase, helper `settings_to_cmd_args_env` defaulting parameters to []). Existing tests: test_basic, test_nopass, test_ssl_certificate, test_service, test_passfile, test_column, test_accent, test_parameters, test_sigint_handler, test_crash_password_does_not_leak. `test_sigint_handler` is decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`. The agent edited `test_parameters` to expect `([\"psql\", \"--help\", \"dbname\"], None)` instead of `([\"psql\", \"dbname\", \"--help\"], None)`.\n\nValidation attempts: `python -m pytest tests/dbshell/test_postgresql.py -q` failed because pytest was not installed (\"No module named pytest\"). `python -m django test dbshell.test_postgresql --verbosity 2` failed with ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured (needs DJANGO_SETTINGS_MODULE or settings.configure()). The agent then ran `python tests/runtests.py dbshell.test_postgresql --verbosity 2`, which succeeded: testing against Django installed in '/testbed/django' with up to 2 processes, imported application dbshell, found 10 tests, skipped setup of unused databases (default, other), no system-check issues. All tests passed except `test_sigint_handler`, which was skipped with 'Requires a PostgreSQL connection'. Result: Ran 10 tests in 0.030s, OK (skipped=1).\n\nThe agent's summary claimed the fix is complete and tests pass, that the reordering makes `./manage.py dbshell -- -c \"select * from some_table;\"` generate `psql -c \"select ...\" dbname`, and that the test_parameters assertion was updated accordingly. These are agent claims; the tool observation confirms the test run outcome above. Git status earlier showed branch main with an untracked Dockerfile; git log showed HEAD \"SWE-bench\" (ec9331c1d7).",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 755,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-bfb4458f-72de-9bce-bd95-4a1edfece013",
+      "prompt_sha256": "2c739a87e5d6f1adcf9c284f21651711e115f6beb919d87377eca8a1aaa1f2c5",
+      "latency_seconds": 6.741094333000035,
+      "api_usage": {
+        "prompt_tokens": 9844,
+        "completion_tokens": 826,
+        "total_tokens": 10670
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 755,
+      "output_text": "The user reported that PostgreSQL dbshell additional parameters should be passed before the database name: psql expects all options to precede the database name, so `./manage.py dbshell -- -c \"select * from some_table;\"` produced warnings that `-c` and the SQL were ignored. The user suggested the args list needed reordering, leaving the database name at the end.\n\nThe agent inspected `/testbed/django/db/backends/postgresql/client.py`. In `DatabaseClient.settings_to_cmd_args_env`, the original order built `args = [cls.executable_name]` (\"psql\"), then appended `-U user`, `-h host`, `-p str(port)`, then `dbname`, then `args.extend(parameters)`. If neither dbname nor service was set, dbname defaulted to \"postgres\". Environment variables were set from settings/OPTIONS: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; returns `(args, env or None)`. `runshell` temporarily sets SIGINT to SIG_IGN so psql receives it, restoring the original handler in `finally`. The base class `BaseDatabaseClient` has `settings_to_cmd_args_env` raising NotImplementedError and `runshell` calling it, merging env with os.environ and running `subprocess.run(args, env=env, check=True)`.\n\nThe agent edited the PostgreSQL client to move `args.extend(parameters)` before the `if dbname: args += [dbname]` block, so parameters precede the database name.\n\nThe agent then viewed `tests/dbshell/test_postgresql.py` (class `PostgreSqlDbshellCommandTestCase`, SimpleTestCase, helper `settings_to_cmd_args_env` defaulting parameters to []). Existing tests: test_basic, test_nopass, test_ssl_certificate, test_service, test_passfile, test_column, test_accent, test_parameters, test_sigint_handler, test_crash_password_does_not_leak. `test_sigint_handler` is decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`. The agent edited `test_parameters` to expect `([\"psql\", \"--help\", \"dbname\"], None)` instead of `([\"psql\", \"dbname\", \"--help\"], None)`.\n\nValidation attempts: `python -m pytest tests/dbshell/test_postgresql.py -q` failed because pytest was not installed (\"No module named pytest\"). `python -m django test dbshell.test_postgresql --verbosity 2` failed with ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured (needs DJANGO_SETTINGS_MODULE or settings.configure()). The agent then ran `python tests/runtests.py dbshell.test_postgresql --verbosity 2`, which succeeded: testing against Django installed in '/testbed/django' with up to 2 processes, imported application dbshell, found 10 tests, skipped setup of unused databases (default, other), no system-check issues. All tests passed except `test_sigint_handler`, which was skipped with 'Requires a PostgreSQL connection'. Result: Ran 10 tests in 0.030s, OK (skipped=1).\n\nThe agent's summary claimed the fix is complete and tests pass, that the reordering makes `./manage.py dbshell -- -c \"select * from some_table;\"` generate `psql -c \"select ...\" dbname`, and that the test_parameters assertion was updated accordingly. These are agent claims; the tool observation confirms the test run outcome above. Git status earlier showed branch main with an untracked Dockerfile; git log showed HEAD \"SWE-bench\" (ec9331c1d7)."
+    }
+  ],
+  "llm_total_latency_seconds": 6.741094333000035,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.799006541999972,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14537825141802447857,
+  "ratio": 0.1,
+  "source_tokens": 9061,
+  "limit_tokens": 906,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 906,
+  "retained_tokens": 755,
+  "budget_utilization": 0.8333333333333334,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "3eb0a6d2bd0ade5999e5848bf47aed8e4fd45cca3c8147e81cbab0b21e67e1dc",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 755,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:37:02Z"
+}

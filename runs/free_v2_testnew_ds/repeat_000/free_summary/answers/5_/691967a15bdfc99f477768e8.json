@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The source states that Almasri et al. compare a GPU (NVIDIA Volta V100) against a CPU baseline of a 30-core/60-thread Intel Xeon Cascade Lake. Treating that CPU baseline as having one active thread per physical core gives 30 active CPU threads.\n\nThe source also states that the best GPU beats the best CPU by a geomean of 12.39× (k=4), 6.21× (k=7), and 18.99× (k=10). Using the smallest of these GPU-over-CPU speedup factors (6.21×) as the source's GPU comparison:\n\n30 × 6.21 = 186.3 → smallest integer = 187 active threads.\n\nSo under these source facts, the GPU must have at least **187 active threads**.",
+  "finished_at": "2026-12-09T08:10:43Z"
+}

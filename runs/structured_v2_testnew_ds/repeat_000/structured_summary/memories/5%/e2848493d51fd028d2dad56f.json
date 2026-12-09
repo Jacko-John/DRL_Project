@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Permit hearing: oath, staff report, public comment, close hearing, council vote; Price moved approval with modified conditions; carried 7-0.\n\nApplicability conditions:\n[R1] Modified permit: indoor Sun-Wed to 9 p.m., Thu-Sat and Sundays before holiday Monday to 1 a.m.; outdoor max 3 live performers, ends 9 p.m. Sun-Thu, 10 p.m. Fri-Sat.\n\nExceptions:\n[R1] Outdoor 9 p.m. limit -> 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day,",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 243,
+  "post_rewrite_output_tokens": 237,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 237,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 237,
+      "removed_char_start": 452,
+      "removed_char_end": 888,
+      "removed_text": " Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday when holiday falls Monday.\n\nFacts and relationships:\n[F1] Applicant=Naples Restaurant Group LLC DBA The Boathouse on the Bay, 190 Marina Drive, District 3; request=entertainment with dancing by patrons.\n[F2] Opponents Mike Leshner and Paul Franks, 203 North Marina Drive, seek no amplification; Eric Johnson is Boathouse partner; one complaint noted."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e89e4265-dcb3-964e-b683-41c2d5e30681",
+      "prompt_sha256": "8b40d3709d06809de18b342fb658a6cfd7f98e235ba26cbb476efaced3117a5f",
+      "latency_seconds": 2.1954550829999846,
+      "api_usage": {
+        "prompt_tokens": 3183,
+        "completion_tokens": 245,
+        "total_tokens": 3428
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 243,
+      "output_text": "Rules:\n[R1] Permit hearing: swear witnesses, receive staff report, open public comment, close hearing, council deliberates/votes; Price moved approval with modified conditions; carried 7-0.\n\nApplicability conditions:\n[R1] Modified permit: indoor Sun-Wed to 9 p.m., Thu-Sat and Sundays before holiday Monday to 1 a.m.; outdoor max 3 live performers, ends 9 p.m. Sun-Thu, 10 p.m. Fri-Sat.\n\nExceptions:\n[R1] Outdoor 9 p.m. limit -> 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday when holiday falls Monday.\n\nFacts and relationships:\n[F1] Applicant=Naples Restaurant Group LLC DBA The Boathouse on the Bay, 190 Marina Drive, District 3; request=entertainment with dancing by patrons.\n[F2] Opponents Mike Leshner and Paul Franks, 203 North Marina Drive, seek no amplification; Eric Johnson is Boathouse partner; one complaint noted."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-169f737f-4988-9113-aa27-253ef3055ea4",
+      "prompt_sha256": "87e27bd942f325b96030d0cad46099f077382d5ad63604131e4c6cc607694bff",
+      "latency_seconds": 2.802450874999977,
+      "api_usage": {
+        "prompt_tokens": 3458,
+        "completion_tokens": 239,
+        "total_tokens": 3697
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 237,
+      "output_text": "Rules:\n[R1] Permit hearing: oath, staff report, public comment, close hearing, council vote; Price moved approval with modified conditions; carried 7-0.\n\nApplicability conditions:\n[R1] Modified permit: indoor Sun-Wed to 9 p.m., Thu-Sat and Sundays before holiday Monday to 1 a.m.; outdoor max 3 live performers, ends 9 p.m. Sun-Thu, 10 p.m. Fri-Sat.\n\nExceptions:\n[R1] Outdoor 9 p.m. limit -> 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday when holiday falls Monday.\n\nFacts and relationships:\n[F1] Applicant=Naples Restaurant Group LLC DBA The Boathouse on the Bay, 190 Marina Drive, District 3; request=entertainment with dancing by patrons.\n[F2] Opponents Mike Leshner and Paul Franks, 203 North Marina Drive, seek no amplification; Eric Johnson is Boathouse partner; one complaint noted."
+    }
+  ],
+  "llm_total_latency_seconds": 4.997905957999961,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.128967459000023,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 13241101808388233266,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "dd3f7e976ca709fb44aab3e298e158335492df36f1680da8694c6caca0f1c5e5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 243,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:28Z"
+}

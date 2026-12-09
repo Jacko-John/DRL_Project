@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_d0b2f3b2ab202c17_q171",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "status": "ok",
+  "answer": "Based on the source context, the `needs_extensions` check processes entries in order and stops at the first failure. The first entry names an extension that is not loaded, which triggers a warning and ends the pass immediately. Therefore:\n\n- **Warning messages logged:** 1\n- **Entries never reached for checking:** 2 (the second and third entries)\n- **Entry that ends the pass:** the first entry (the extension that is not loaded)",
+  "finished_at": "2026-12-09T06:19:55Z"
+}

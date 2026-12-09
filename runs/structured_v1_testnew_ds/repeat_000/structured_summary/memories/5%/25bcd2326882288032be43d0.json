@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Boathouse on the Bay (Naples Restaurant Group, LLC), 190 Marina Drive, District 3, sought an entertainment-with-dancing permit.\n- Residents Mike Leshner and Paul Franks (203 N. Marina Drive, liveaboards) complained of amplified outdoor music until 10 p.m.; Leshner cited prior noise-department letters/petition.\n- Partner Eric Johnson said entertainment is important to the business and was open to suggestions.\n\nRules:\n- Indoor entertainment: Sun–Wed until 9 p.m.; Thu–Sat until 1 a.m.; Sundays before a holiday Monday until",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 229,
+  "post_rewrite_output_tokens": 235,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 235,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 235,
+      "removed_char_start": 552,
+      "removed_char_end": 952,
+      "removed_text": " 1 a.m.\n- Outdoor: max three live performers; cease 9 p.m. Sun–Thu; until 10 p.m. Fri–Sat.\n\nApplicability conditions:\n- Outdoor 10 p.m. exception on New Year's Eve, New Year's Day, St. Patrick's Day, Cinco de Mayo, Memorial Day, July 4, Labor Day, Halloween, or the associated Sunday night if the holiday falls Monday.\n\nExceptions:\n- Council may revisit/further restrict if conditions cause problems."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-73df42dd-131b-953e-87b5-eecb9b84f935",
+      "prompt_sha256": "836b1f2f6dc0fd184536e48a5c1d90438445405563c19c7f97ac9192d4ebd0a2",
+      "latency_seconds": 2.1379682090000074,
+      "api_usage": {
+        "prompt_tokens": 2842,
+        "completion_tokens": 226,
+        "total_tokens": 3068
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 229,
+      "output_text": "Facts and relationships:\n- Boathouse on the Bay (Naples Restaurant Group, LLC), 190 Marina Drive, District 3, sought entertainment-with-dancing permit.\n- Residents Mike Leshner and Paul Franks (203 N. Marina Drive, liveaboards) complained of amplified outdoor music until 10 p.m.; Leshner cited prior noise-department letters/petition.\n- Partner Eric Johnson said entertainment is important to business; open to suggestions.\n\nRules:\n- Indoor entertainment: Sun–Wed until 9 p.m.; Thu–Sat until 1 a.m.; Sundays before holiday Monday until 1 a.m.\n- Outdoor: max three live performers; cease 9 p.m. Sun–Thu; until 10 p.m. Fri–Sat.\n\nApplicability conditions:\n- Outdoor 10 p.m. exception on New Year's Eve, New Year's Day, St. Patrick's Day, Cinco de Mayo, Memorial Day, July 4, Labor Day, Halloween, or associated Sunday night if holiday falls Monday.\n\nExceptions:\n- Council may revisit/further restrict if conditions cause problems."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-05a50829-8717-9749-a9fe-9ef2c2f80b04",
+      "prompt_sha256": "036227c998445acfc32a93a2827ee7eead3359a62511cd90adeecdaf5e959181",
+      "latency_seconds": 3.105456959000037,
+      "api_usage": {
+        "prompt_tokens": 3098,
+        "completion_tokens": 232,
+        "total_tokens": 3330
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 235,
+      "output_text": "Facts and relationships:\n- Boathouse on the Bay (Naples Restaurant Group, LLC), 190 Marina Drive, District 3, sought an entertainment-with-dancing permit.\n- Residents Mike Leshner and Paul Franks (203 N. Marina Drive, liveaboards) complained of amplified outdoor music until 10 p.m.; Leshner cited prior noise-department letters/petition.\n- Partner Eric Johnson said entertainment is important to the business and was open to suggestions.\n\nRules:\n- Indoor entertainment: Sun–Wed until 9 p.m.; Thu–Sat until 1 a.m.; Sundays before a holiday Monday until 1 a.m.\n- Outdoor: max three live performers; cease 9 p.m. Sun–Thu; until 10 p.m. Fri–Sat.\n\nApplicability conditions:\n- Outdoor 10 p.m. exception on New Year's Eve, New Year's Day, St. Patrick's Day, Cinco de Mayo, Memorial Day, July 4, Labor Day, Halloween, or the associated Sunday night if the holiday falls Monday.\n\nExceptions:\n- Council may revisit/further restrict if conditions cause problems."
+    }
+  ],
+  "llm_total_latency_seconds": 5.243425168000044,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.17498120800002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2388030791562633941,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "ca4d61ff004bea80c1c02368acfe1d91bcc1b388492d566676ce4112bf46772f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 229,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:25Z"
+}

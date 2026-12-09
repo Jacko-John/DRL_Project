@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The issue: Sphinx's `source-read` event fires for included files—the handler receives the included file's docname and its `source[0]` is modified—but those modifications do not reach the final HTML. Expected: replacements in included files' sources appear in rendered output. Reproduced on Sphinx 5.0.2; the custom extension connects `source-read` to a handler replacing `&REPLACE_ME;` with `REPLACED` in `source[0]`, and `setup` returns version plus `parallel_read_safe`/`parallel_write_safe` metadata.\n\nIn `sphinx/directives/other.py`, `Include` subclasses both docutils' `BaseInclude` (imported as `Include as BaseInclude` from `docutils.parsers.rst.directives.misc`) and `SphinxDirective`. Its `run()`: if the argument starts with `<` and ends with `>`, it is a docutils \"standard\" include and delegates to `super().run()` without path processing; otherwise it resolves via `self.env.relfn2path(self.arguments[0])`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then `super().run()`.\n\n`setup(app)` registers directives with `directives.register_directive`: `toctree`→`TocTree`; `sectionauthor`, `moduleauthor`, `codeauthor`→`Author`; `seealso`→`SeeAlso`; `tabularcolumns`→`TabularColumns`; `centered`→`Centered`; `acks`→`Acks`; `hlist`→`HList`; `only`→`Only`; `include`→`Include`; plus `cssclass` and `rst-class`→docutils `Class` (backwards compatibility / default-domain \"class\"). It returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`.\n\nDirective classes declare `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and `option_spec` (`OptionSpec`). `TocTree`'s `option_spec`: `maxdepth: int`, `name`/`caption` (`unchanged`/`unchanged_required`), flags `glob`, `hidden`, `includehidden`, `numbered: int_or_nothing`, `titlesonly`, `reversed`. `HList` has `columns: int`; `Author`, `TabularColumns`, `Centered`, `Only` have empty `option_spec`; `SeeAlso` subclasses `BaseAdmonition` with `node_class = addnodes.seealso`. Helper `int_or_nothing` returns 999 for empty argument, else `int(argument)`.\n\n`TocTree.run()` builds an `addnodes.toctree` with parent docname, entries, includefiles, maxdepth (default -1), caption, glob/hidden/includehidden flags, numbered (default 0), titlesonly, wrapped in `nodes.compound(classes=['",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 790,
+  "post_rewrite_output_tokens": 759,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 759,
+      "kept_tokens": 632,
+      "removed_token_start": 632,
+      "removed_token_end": 759,
+      "removed_char_start": 2349,
+      "removed_char_end": 2934,
+      "removed_text": "toctree-wrapper'])`. `parse_content` handles glob patterns (`glob_re`), explicit titles (`explicit_title_re`), URLs (`url_re`), suffix stripping, docname joining, excluded/nonexisting warnings, duplicate warnings, and `reversed`.\n\nREADME: Sphinx is a documentation generator using reStructuredText/Docutils; features include multiple output formats, cross-references, hierarchical structure, indices, Pygments highlighting, Jinja2 templating, extensions, language support; install via `pip install -U sphinx`. The patch example (Euclidean GCD, Bresenham) is only a format illustration."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5f0737a5-1840-9833-a01d-b558ef44670c",
+      "prompt_sha256": "cccb951616b63c4323274c25bac534c52ec66396e4bf7e9ec282e54e3dba9627",
+      "latency_seconds": 7.3570996660000105,
+      "api_usage": {
+        "prompt_tokens": 7153,
+        "completion_tokens": 829,
+        "total_tokens": 7982
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 790,
+      "output_text": "The source context describes a Sphinx bug: the `source-read` event fires for included files (the handler is called with the included file's docname and its `source[0]` is modified), but those modifications do not reach the final HTML output. The expected behavior is that replacements made in included files' sources appear in the rendered output.\n\nRelevant structural facts from `sphinx/directives/other.py`:\n\n- `Include` subclasses both docutils' `BaseInclude` (imported as `from docutils.parsers.rst.directives.misc import Include as BaseInclude`) and `SphinxDirective`. Its `run()` handles docutils \"standard\" includes (arguments wrapped in `<...>`) by delegating directly to `super().run()` without path processing. Otherwise it resolves the path via `self.env.relfn2path(self.arguments[0])`, replaces `self.arguments[0]` with the resolved filename, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- `setup(app)` registers directives via `directives.register_directive`: `toctree`→`TocTree`, `sectionauthor`/`moduleauthor`/`codeauthor`→`Author`, `seealso`→`SeeAlso`, `tabularcolumns`→`TabularColumns`, `centered`→`Centered`, `acks`→`Acks`, `hlist`→`HList`, `only`→`Only`, `include`→`Include`; plus `cssclass` and `rst-class`→docutils `Class` (the latter for backwards compatibility / default-domain \"class\").\n- `setup` returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`.\n- Directive classes declare `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and `option_spec` (an `OptionSpec`). Examples: `TocTree` has `option_spec` with `maxdepth: int`, `name`/`caption` (`unchanged`/`unchanged_required`), flags `glob`, `hidden`, `includehidden`, `numbered: int_or_nothing`, `titlesonly`, `reversed`; `HList` has `columns: int`; `Author`, `TabularColumns`, `Centered`, `Only` have empty `option_spec`; `SeeAlso` subclasses `BaseAdmonition` with `node_class = addnodes.seealso`.\n- Helper `int_or_nothing` returns 999 for an empty argument, else `int(argument)`.\n- `TocTree.run()` builds an `addnodes.toctree` node with parent docname, entries, includefiles, maxdepth (default -1), caption, glob/hidden/includehidden flags, numbered (default 0), titlesonly; wraps it in a `nodes.compound(classes=['toctree-wrapper'])`; `parse_content` handles glob patterns (`glob_re`), explicit titles (`explicit_title_re`), URLs (`url_re`), suffix stripping, docname joining, excluded/nonexisting warnings, duplicate warnings, and `reversed` option.\n\nThe custom extension in the issue connects `source-read` to a handler that replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`, and returns version/parallel-safe metadata from `setup`.\n\nThe README identifies Sphinx as a documentation generator using reStructuredText/Docutils, with features including multiple output formats, cross-references, hierarchical structure, indices, Pygments highlighting, Jinja2 templating, extensions, and language support; installation is `pip install -U sphinx`.\n\nThe patch example shown is unrelated (Euclidean GCD and Bresenham algorithm changes) and serves only as a format illustration."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d5a817a2-6ab3-9814-bcbd-e6c963041f29",
+      "prompt_sha256": "1d215eab2454f7733dbe9ed8827ab69454554a9199c36752302acf417b7430b9",
+      "latency_seconds": 5.454652375000023,
+      "api_usage": {
+        "prompt_tokens": 8012,
+        "completion_tokens": 808,
+        "total_tokens": 8820
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 759,
+      "output_text": "The issue: Sphinx's `source-read` event fires for included files—the handler receives the included file's docname and its `source[0]` is modified—but those modifications do not reach the final HTML. Expected: replacements in included files' sources appear in rendered output. Reproduced on Sphinx 5.0.2; the custom extension connects `source-read` to a handler replacing `&REPLACE_ME;` with `REPLACED` in `source[0]`, and `setup` returns version plus `parallel_read_safe`/`parallel_write_safe` metadata.\n\nIn `sphinx/directives/other.py`, `Include` subclasses both docutils' `BaseInclude` (imported as `Include as BaseInclude` from `docutils.parsers.rst.directives.misc`) and `SphinxDirective`. Its `run()`: if the argument starts with `<` and ends with `>`, it is a docutils \"standard\" include and delegates to `super().run()` without path processing; otherwise it resolves via `self.env.relfn2path(self.arguments[0])`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then `super().run()`.\n\n`setup(app)` registers directives with `directives.register_directive`: `toctree`→`TocTree`; `sectionauthor`, `moduleauthor`, `codeauthor`→`Author`; `seealso`→`SeeAlso`; `tabularcolumns`→`TabularColumns`; `centered`→`Centered`; `acks`→`Acks`; `hlist`→`HList`; `only`→`Only`; `include`→`Include`; plus `cssclass` and `rst-class`→docutils `Class` (backwards compatibility / default-domain \"class\"). It returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`.\n\nDirective classes declare `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and `option_spec` (`OptionSpec`). `TocTree`'s `option_spec`: `maxdepth: int`, `name`/`caption` (`unchanged`/`unchanged_required`), flags `glob`, `hidden`, `includehidden`, `numbered: int_or_nothing`, `titlesonly`, `reversed`. `HList` has `columns: int`; `Author`, `TabularColumns`, `Centered`, `Only` have empty `option_spec`; `SeeAlso` subclasses `BaseAdmonition` with `node_class = addnodes.seealso`. Helper `int_or_nothing` returns 999 for empty argument, else `int(argument)`.\n\n`TocTree.run()` builds an `addnodes.toctree` with parent docname, entries, includefiles, maxdepth (default -1), caption, glob/hidden/includehidden flags, numbered (default 0), titlesonly, wrapped in `nodes.compound(classes=['toctree-wrapper'])`. `parse_content` handles glob patterns (`glob_re`), explicit titles (`explicit_title_re`), URLs (`url_re`), suffix stripping, docname joining, excluded/nonexisting warnings, duplicate warnings, and `reversed`.\n\nREADME: Sphinx is a documentation generator using reStructuredText/Docutils; features include multiple output formats, cross-references, hierarchical structure, indices, Pygments highlighting, Jinja2 templating, extensions, language support; install via `pip install -U sphinx`. The patch example (Euclidean GCD, Bresenham) is only a format illustration."
+    }
+  ],
+  "llm_total_latency_seconds": 12.811752041000034,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.819516958000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4164157695114710188,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 632,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "922d55b2d36ea0c0e1d71a50f32bbf8e98b5315569f60e86108db4e1ca799295",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 790,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:55Z"
+}

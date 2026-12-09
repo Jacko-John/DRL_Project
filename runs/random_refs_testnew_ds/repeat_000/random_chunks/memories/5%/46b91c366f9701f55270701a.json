@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "memory": "\\\"444\\\",\\n    28\\t                }\\n    29\\t            ),\\n    30\\t            (\\n    31\\t                [\\\"psql\\\", \\\"-U\\\", \\\"someuser\\\", \\\"-h\\\", \\\"somehost\\\", \\\"-p\\\", \\\"444\\\", \\\"dbname\\\"],\\n    32\\t                {\\\"PGPASSWORD\\\": \\\"somepassword\\\"},\\n    33\\t            ),\\n    34\\t        )\\n    35\\t\\n    36\\t    def test_nopass(self):\\n    37\\t        self.assertEqual(\\n    38\\t            self.settings_to_cmd_args_env(\\n    39\\t                {\\n    40\\t                    \\\"NAME\\\": \\\"dbname\\\",\\n    41\\t                    \\\"USER\\\": \\\"someuser\\\",\\n    42\\t                    \\\"HOST\\\": \\\"somehost\\\",\\n    43\\t                    \\\"PORT\\\": \\\"444\\\",\\n    44\\t                }\\n    45\\t            ),\\n    46\\t            (\\n    47\\t                [\\\"psql\\\", \\\"-U\\\", \\\"someuser\\\", \\\"-h\\\", \\\"somehost\\\", \\\"-p\\\", \\\"444\\\", \\\"dbname\\\"]` instead of `[\\\"psql\\\", \\\"dbname\\\", \\\"--help\\\"]`).\\n\\nAll 10 tests in `dbshell.test_postgresql` pass (1 skipped as it requires a live PostgreSQL connection).\"}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 37
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4581751813374803385,
+    "candidate_order": [
+      15,
+      30,
+      18,
+      35,
+      32,
+      25,
+      14,
+      36,
+      13,
+      24,
+      17,
+      10,
+      0,
+      19,
+      27,
+      22,
+      33,
+      16,
+      11,
+      1,
+      23,
+      34,
+      29,
+      5,
+      9,
+      26,
+      3,
+      4,
+      6,
+      31,
+      28,
+      2,
+      20,
+      7,
+      21,
+      8,
+      12
+    ],
+    "selected_order": [
+      15,
+      36
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 15,
+      "char_start": 13132,
+      "char_end": 13965,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 36,
+      "char_start": 34798,
+      "char_end": 34969,
+      "token_count": 47
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.3817098340000058,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4581751813374803385,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 297,
+  "budget_utilization": 0.6556291390728477,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "b4d6efd0c2f3ed3e5cb53cc2aeb471e59e6a019dff49038c44b646b24d8b3227",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 297,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:34Z"
+}

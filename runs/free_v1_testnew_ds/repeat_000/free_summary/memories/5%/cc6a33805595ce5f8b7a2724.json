@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "House rules generally require 72-hour availability for reported bills/resolutions (Rule XIII, cl. 4(a)), unreported bills/joint resolutions (Rule XXI, cl. 11), and conference reports (Rule XXII, cl. 8(a)); conference reports also need copies available two hours before consideration. Special rules can waive these but must lie over one legislative day—not necessarily a calendar day. Exceptions: a rule proposing only to waive the 72-hour rules may be considered same day; same-day consideration is allowed in the last three days of a session; layover can be waived by two-thirds of Members voting (quorum",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 326,
+  "post_rewrite_output_tokens": 309,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 309,
+      "kept_tokens": 129,
+      "removed_token_start": 129,
+      "removed_token_end": 309,
+      "removed_char_start": 605,
+      "removed_char_end": 1462,
+      "removed_text": " present). The Rules Committee may report a rule waiving layover for subsequent special rules; that waiver rule itself lies over one day. Thus, by majority vote, the House can act in one calendar day: adopt a rule waiving layover for a consideration rule (first rule lies over), adopt the consideration rule waiving availability, then call up, debate, and vote. Alternatively, it can convene two legislative days in one calendar day by adjourning briefly and reconvening; a special rule presented before adjournment can then be considered in the new legislative day. Recessing without adjourning does not create a new legislative day. The conference-report 72-hour requirement does not apply during the last six days of a session, but adjournment dates are usually set too late to trigger this; it ceases only in the last six calendar days before January 3."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3588d076-bf41-9288-8404-f6e98eeda1d9",
+      "prompt_sha256": "43b20ad49518f35524b93a5412a8a9c12771620e109a1ba5803182413280a6ff",
+      "latency_seconds": 3.3908971250000093,
+      "api_usage": {
+        "prompt_tokens": 2828,
+        "completion_tokens": 326,
+        "total_tokens": 3154
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 326,
+      "output_text": "House rules generally require 72-hour availability for reported bills/resolutions (Rule XIII, cl. 4(a)), unreported bills/joint resolutions (Rule XXI, cl. 11), and conference reports (Rule XXII, cl. 8(a)); conference reports also need copies available two hours before consideration. Special rules (Rules Committee resolutions) can waive these requirements but must lie over one legislative day—not necessarily a calendar day. Exceptions: a special rule proposing only to waive the 72-hour availability rules may be considered same day; same-day consideration is allowed in the last three days of a session; the layover can be waived by two-thirds of Members voting (quorum present). The Rules Committee may report a special rule waiving the layover for subsequent special rules; that waiver rule itself lies over one day. Thus, by majority vote, the House can act on a measure in one calendar day: adopt a special rule waiving layover for a subsequent consideration rule (first rule lies over), then adopt the consideration rule waiving availability, then call up, debate, and vote. Alternatively, the House can convene two legislative days in one calendar day by adjourning briefly and reconvening; a special rule presented before adjournment can then be considered in the new legislative day. Recessing without adjourning does not create a new legislative day. Conference-report 72-hour requirement does not apply during the last six days of a session, but adjournment dates are usually set too late to trigger this; it ceases only in the last six calendar days before January 3."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-21cca1fd-4d2f-94be-aff9-c76973be0212",
+      "prompt_sha256": "48692d0a408c1185f149c1a9ab99917e34f58535add0a630c334a34b3fbc8e31",
+      "latency_seconds": 3.4186144580000075,
+      "api_usage": {
+        "prompt_tokens": 3184,
+        "completion_tokens": 309,
+        "total_tokens": 3493
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 309,
+      "output_text": "House rules generally require 72-hour availability for reported bills/resolutions (Rule XIII, cl. 4(a)), unreported bills/joint resolutions (Rule XXI, cl. 11), and conference reports (Rule XXII, cl. 8(a)); conference reports also need copies available two hours before consideration. Special rules can waive these but must lie over one legislative day—not necessarily a calendar day. Exceptions: a rule proposing only to waive the 72-hour rules may be considered same day; same-day consideration is allowed in the last three days of a session; layover can be waived by two-thirds of Members voting (quorum present). The Rules Committee may report a rule waiving layover for subsequent special rules; that waiver rule itself lies over one day. Thus, by majority vote, the House can act in one calendar day: adopt a rule waiving layover for a consideration rule (first rule lies over), adopt the consideration rule waiving availability, then call up, debate, and vote. Alternatively, it can convene two legislative days in one calendar day by adjourning briefly and reconvening; a special rule presented before adjournment can then be considered in the new legislative day. Recessing without adjourning does not create a new legislative day. The conference-report 72-hour requirement does not apply during the last six days of a session, but adjournment dates are usually set too late to trigger this; it ceases only in the last six calendar days before January 3."
+    }
+  ],
+  "llm_total_latency_seconds": 6.809511583000017,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.810879666999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8874569102768231654,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 129,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "c2b61903aa9af044763484b7d36bcffbd183be55df90313382e3a033188f7f66",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 326,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:05Z"
+}

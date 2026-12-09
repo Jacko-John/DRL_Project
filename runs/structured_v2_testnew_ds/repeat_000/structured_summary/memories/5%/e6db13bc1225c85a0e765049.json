@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] POSIX lock/unlock fix: in django/core/files/locks.py fcntl branch, replace ret=fcntl.flock(...); return ret==0 in lock and unlock with try fcntl.flock(_fd(f), flags or fcntl.LOCK_UN) except OSError return False else return True.\n\nApplicability conditions:\n[R1] POSIX lock/unlock fix: applies to the else branch importing fcntl (non-nt); fcntl.flock returns None on success and raises OSError on failure.\n\nExceptions:\n[R1] pytest unavailable (No module named pytest) -> test suite not run; manual checks used instead.\n\nFacts and relationships:\n[F1] bug report: ret==0 always False; LOCKS_NB needs valid return.\n[F2] manual check: lock EX=True; lock NB new file=True; unlock=True.\n[F3] manual check: f1 lock EX=True; f2 lock NB on locked file=False; f1 unlock=True.\n[F4] nt branch uses LockFileEx/",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 226,
+  "post_rewrite_output_tokens": 226,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 226,
+      "kept_tokens": 208,
+      "removed_token_start": 208,
+      "removed_token_end": 226,
+      "removed_char_start": 807,
+      "removed_char_end": 888,
+      "removed_text": "UnlockFileEx returning bool(ret); no-fcntl dummy lock returns False, unlock True."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3e649e49-cb0d-9946-ac45-8fd52e382537",
+      "prompt_sha256": "2c0e9733f2a0806f5e61239d6fe2a1c45de09fdbdc7161d6d7666a8f227f050d",
+      "latency_seconds": 2.180122415999989,
+      "api_usage": {
+        "prompt_tokens": 4942,
+        "completion_tokens": 246,
+        "total_tokens": 5188
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 226,
+      "output_text": "Rules:\n[R1] POSIX lock/unlock fix: in django/core/files/locks.py fcntl branch, replace ret=fcntl.flock(...); return ret==0 in lock and unlock with try fcntl.flock(_fd(f), flags or fcntl.LOCK_UN) except OSError return False else return True.\n\nApplicability conditions:\n[R1] POSIX lock/unlock fix: applies to the else branch importing fcntl (non-nt); fcntl.flock returns None on success and raises OSError on failure.\n\nExceptions:\n[R1] pytest unavailable (No module named pytest) -> test suite not run; manual checks used instead.\n\nFacts and relationships:\n[F1] bug report: ret==0 always False; LOCKS_NB needs valid return.\n[F2] manual check: lock EX=True; lock NB new file=True; unlock=True.\n[F3] manual check: f1 lock EX=True; f2 lock NB on locked file=False; f1 unlock=True.\n[F4] nt branch uses LockFileEx/UnlockFileEx returning bool(ret); no-fcntl dummy lock returns False, unlock True."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d322ee0f-fa36-9d47-99af-02c3a6caed28",
+      "prompt_sha256": "b2c25a312f07dd063c292b33f138c671da798d74549d754ffcbc81b7c2683ea3",
+      "latency_seconds": 2.229837959000008,
+      "api_usage": {
+        "prompt_tokens": 5218,
+        "completion_tokens": 246,
+        "total_tokens": 5464
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 226,
+      "output_text": "Rules:\n[R1] POSIX lock/unlock fix: in django/core/files/locks.py fcntl branch, replace ret=fcntl.flock(...); return ret==0 in lock and unlock with try fcntl.flock(_fd(f), flags or fcntl.LOCK_UN) except OSError return False else return True.\n\nApplicability conditions:\n[R1] POSIX lock/unlock fix: applies to the else branch importing fcntl (non-nt); fcntl.flock returns None on success and raises OSError on failure.\n\nExceptions:\n[R1] pytest unavailable (No module named pytest) -> test suite not run; manual checks used instead.\n\nFacts and relationships:\n[F1] bug report: ret==0 always False; LOCKS_NB needs valid return.\n[F2] manual check: lock EX=True; lock NB new file=True; unlock=True.\n[F3] manual check: f1 lock EX=True; f2 lock NB on locked file=False; f1 unlock=True.\n[F4] nt branch uses LockFileEx/UnlockFileEx returning bool(ret); no-fcntl dummy lock returns False, unlock True."
+    }
+  ],
+  "llm_total_latency_seconds": 4.409960374999997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.835925624999987,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 21873453696452613,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 208,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "7ae4ae4c4a71e1f8dfb5cc96ed30e8c0a751d222714e8173ae5a0dc1eebbc811",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 226,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:39Z"
+}

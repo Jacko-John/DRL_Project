@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Councilmembers Mongo, Price, and Supernanny recommended requesting the city manager develop a neighborhood engagement and community communications plan.\n- Public outreach is inconsistent; a new public information officer is being recruited.\n- Council priorities were set in 2005 and 2007.\n- A commenter raised library survey report and outreach concerns.\n\nRules:\n- Plan should coordinate PIO, council offices, and department heads.\n\nApplicability conditions:\n- Surveys cost about $40,000 each; consultants hired via RFQ/RFP.\n\nExceptions:\n- Nextdoor reportedly",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 128,
+  "post_rewrite_output_tokens": 124,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 124,
+      "kept_tokens": 114,
+      "removed_token_start": 114,
+      "removed_token_end": 124,
+      "removed_char_start": 586,
+      "removed_char_end": 636,
+      "removed_text": " allows city and PD accounts, not council offices."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7ebc528c-1122-97ae-81bf-bc00c2c17d51",
+      "prompt_sha256": "028f6e5678b44b1de0e1ae921a19b12ed5529c626f746d9cea29e414b5551f04",
+      "latency_seconds": 2.2162198750000357,
+      "api_usage": {
+        "prompt_tokens": 2530,
+        "completion_tokens": 130,
+        "total_tokens": 2660
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 128,
+      "output_text": "Facts and relationships:\n- Councilmembers Mongo, Price, and Supernanny recommended requesting the city manager develop a neighborhood engagement and community communications plan.\n- Public outreach efforts are inconsistent; a new public information officer is being recruited.\n- Council priorities were set in 2005 and 2007.\n- A public commenter raised library survey report and outreach concerns.\n\nRules:\n- The plan should coordinate PIO, council offices, and department heads.\n\nApplicability conditions:\n- Surveys cost about $40,000 each; consultants are hired via RFQ/RFP.\n\nExceptions:\n- Nextdoor reportedly allows city and PD accounts but not council offices."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cd57ebcb-0a55-9758-baf2-c6d37afb4f4e",
+      "prompt_sha256": "f123a66bb05c79b64378cbbb359b302a89646de11b88c8f2bdb80e7d52a43e61",
+      "latency_seconds": 1.7831560830000512,
+      "api_usage": {
+        "prompt_tokens": 2690,
+        "completion_tokens": 126,
+        "total_tokens": 2816
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 124,
+      "output_text": "Facts and relationships:\n- Councilmembers Mongo, Price, and Supernanny recommended requesting the city manager develop a neighborhood engagement and community communications plan.\n- Public outreach is inconsistent; a new public information officer is being recruited.\n- Council priorities were set in 2005 and 2007.\n- A commenter raised library survey report and outreach concerns.\n\nRules:\n- Plan should coordinate PIO, council offices, and department heads.\n\nApplicability conditions:\n- Surveys cost about $40,000 each; consultants hired via RFQ/RFP.\n\nExceptions:\n- Nextdoor reportedly allows city and PD accounts, not council offices."
+    }
+  ],
+  "llm_total_latency_seconds": 3.999375958000087,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.7896469169999705,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9449690719963253455,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "7f8a44db4e07324cbc6127e994ef6cb53b5f38791adec67cf099179949e5d83f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 128,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:16Z"
+}

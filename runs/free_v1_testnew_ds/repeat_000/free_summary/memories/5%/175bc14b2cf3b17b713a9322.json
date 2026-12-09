@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Definitions recur across domains and are contrasted or qualified. AIRMET (plural AIRMETs/airmets) is a pre-takeoff notice of hazardous conditions (turbulence, icing, low visibility) along a planned route; compare SIGMET, a notice of significant hazardous weather in a large area. SIGMETs are convective or non-convective; non-convective criteria include severe turbulence, icing, or IMC from dust, sand, or volcanic ash over 3,000 square miles. Convective SIGMETs cover tornadoes, thunderstorm lines/embedded cells, VIP 4+ storms at 40%+ coverage, and hail ≥3/4 inch. Definitions may be intensional (genus and differentia) or extensional (listing members). Competing definitions exist:",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 222,
+  "post_rewrite_output_tokens": 218,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 218,
+      "kept_tokens": 168,
+      "removed_token_start": 168,
+      "removed_token_end": 218,
+      "removed_char_start": 685,
+      "removed_char_end": 891,
+      "removed_text": " culture (group beliefs vs. high culture), narcotics (legal vs. other), PUD (Appraisal Institute vs. FNMA), clean eating. A definition can be circular (mineral) or absent from a jury charge (disfigurement)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b92abe95-c70b-9758-aea9-7ce899c5d3b7",
+      "prompt_sha256": "994a13b02fa163a6bdbf19549bccf42a76e082d6fde253b92ed6d6b76576790c",
+      "latency_seconds": 2.8058159169999897,
+      "api_usage": {
+        "prompt_tokens": 3575,
+        "completion_tokens": 221,
+        "total_tokens": 3796
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 222,
+      "output_text": "Definitions recur across domains, often contrasted or qualified. AIRMET (plural AIRMETs/airmets) is a pre-takeoff notice of potentially hazardous conditions (turbulence, icing, low visibility) along a planned route; compare SIGMET, a notice of significant hazardous weather in a large area. SIGMETs are convective or non-convective; non-convective criteria include severe turbulence, icing, or IMC due to dust, sand, or volcanic ash over a 3,000-square-mile area. Convective SIGMETs cover tornadoes, thunderstorm lines/embedded cells, VIP 4+ storms at 40%+ coverage, and hail ≥3/4 inch. Definitions may be intensional (genus and differentia) or extensional (listing members). Competing definitions exist: culture (group beliefs vs. high culture), narcotics (legal vs. other), PUD (Appraisal Institute vs. FNMA), clean eating. A definition can be circular (mineral) or absent from a jury charge (disfigurement)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2e7db8aa-1a77-98df-b8d5-07b9cce778c6",
+      "prompt_sha256": "47efe364d13f0fdad625a57ca27309b7f62542c8390a6e08cb10661805e7b35e",
+      "latency_seconds": 2.1446002500000247,
+      "api_usage": {
+        "prompt_tokens": 3826,
+        "completion_tokens": 217,
+        "total_tokens": 4043
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 218,
+      "output_text": "Definitions recur across domains and are contrasted or qualified. AIRMET (plural AIRMETs/airmets) is a pre-takeoff notice of hazardous conditions (turbulence, icing, low visibility) along a planned route; compare SIGMET, a notice of significant hazardous weather in a large area. SIGMETs are convective or non-convective; non-convective criteria include severe turbulence, icing, or IMC from dust, sand, or volcanic ash over 3,000 square miles. Convective SIGMETs cover tornadoes, thunderstorm lines/embedded cells, VIP 4+ storms at 40%+ coverage, and hail ≥3/4 inch. Definitions may be intensional (genus and differentia) or extensional (listing members). Competing definitions exist: culture (group beliefs vs. high culture), narcotics (legal vs. other), PUD (Appraisal Institute vs. FNMA), clean eating. A definition can be circular (mineral) or absent from a jury charge (disfigurement)."
+    }
+  ],
+  "llm_total_latency_seconds": 4.950416167000014,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.826518832999994,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8114792257240026309,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 168,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "059aee82201210dd1992e89c2dca8f481b8767cb0a6ad7817ce1855f7f906f19",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 222,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:38Z"
+}

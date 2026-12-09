@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "For a 4-clique pattern, each NS sample has size equal to the pattern size, so each sample contains 4 sampled edges. Over \\(N_s\\) samples, the total number of sampled edges is:\n\n\\[\n4N_s\n\\]\n\nThe source states that each NS sample contains at most one match, so the maximum total number of matches is:\n\n\\[\nN_s\n\\]\n\nSubtracting the match total from the edge total gives:\n\n\\[\n4N_s - N_s = 3N_s\n\\]\n\nThe NS cost model assumes execution time is linear in the number of samples \\(N_s\\), so the execution-time expression is:\n\n\\[\nT \\propto N_s\n\\]\n\n(or \\(T = cN_s\\) for a constant per-sample cost \\(c\\)).",
+  "finished_at": "2026-12-09T07:08:24Z"
+}

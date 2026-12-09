@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "memory": "Agenda Item 19 Resolution 31 917 Identifying proposed comprehensive plan amendments to be considered for possible adoption in 2021, and requesting that the Office of Planning and Community Development and Societal Planning Commission review and to make recommendations about proposed amendments. The Committee recommends that resolution be adopted. Thank you so much, Madam Park. Councilmember Strauss, you are the chair of the committee and are recognized in order to provide the committee report. Thank you. Council president has just discussed the annual Council Comprehensive Plan Docket Setting Resolution, which",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 9
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 256,
+      "removed_char_start": 617,
+      "removed_char_end": 1416,
+      "removed_text": " identifies amendments that should be considered in the 2020 cycle to develop the docket. Potential amendments are submitted by the public to the departments or council members, and they are evaluated against a set of criteria included in Resolution 37, adopting a potential council's , agreeing that it meets the criteria for further discussion and consideration, and is asking of PCV in the Planning Commission to review and make recommendations for the action in 2021. There are six potential amendments included on the docket. The Council requesting the review, including expanding the boundary of University District Urban Center to include west of 15th Avenue, northeast between 56th Avenue and East, with an overt over reviewing policies and a comprehensive plan to determine whether changes ",
+      "chunk_id": 0
+    }
+  ],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4317419272917275158,
+    "candidate_order": [
+      0,
+      5,
+      8,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_order": [
+      0
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1416,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 617
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.038443666999995685,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4317419272917275158,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "abfa143d5798cfff90f78ec614c4a16fbe85f1eae964cd9dccea4cee604d8c5e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 109,
+  "truncated": true,
+  "finished_at": "2026-12-08T16:52:29Z"
+}

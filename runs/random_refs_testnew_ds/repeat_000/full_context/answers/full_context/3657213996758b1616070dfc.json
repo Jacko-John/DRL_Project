@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_9184fa35386f0460_q005",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The first fit uses n_samples = 8 and n_features = 5 (from `test_ridgecv_store_cv_values`). With `gcv_mode` auto, the code chooses `'eigen'` when `sparse.issparse(X) or n_features > n_samples or with_sw`; otherwise it chooses `'svd'`. With no sample weights and dense data, the switch happens when n_features > n_samples, i.e., n_features > 8.\n\nFeature counts: 5, 6, 7, 8 → SVD; 9 → eigen.\n\n**Answer: 9 features.**",
+  "finished_at": "2026-12-09T05:48:20Z"
+}

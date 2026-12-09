@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q073",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The missing row is the **Baseline\\*** (edge-parallel KCliSt) row for Wiki-Talk. The source states that \"Both Node Parallel and Edge Parallel version of KCliSt segfaulted for\" the relevant case, so the edge-parallel baseline has no numeric runtime (it crashed).\n\nThe three numeric Wiki-Talk runtimes (first four algorithm rows) are:\n- Baseline\\*: missing\n- ArbCount: 0.217\n- Pivoter: 1.453\n- (third numeric) 0.150\n\nWait — using the Wiki-Talk row values given: 1.409 | 0.217 | 1.626 | 260 | 0.150 | 9.393 | 0.027 | 52.185 | 0.120 | 0.147 | 340. The first four algorithm rows correspond to Baseline\\*, ArbCount, Pivoter, and one more; the numeric triangle-counting runtimes among them are 0.217, 0.150, and 0.120 (the 1.409/1.626/260 columns are other metrics). The fastest is **0.120**.\n\nWhole = 0.217 + 0.150 + 0.120 = 0.487.\n\nFastest share = 0.120 / 0.487 ≈ **24.6%**.",
+  "finished_at": "2026-12-09T00:39:40Z"
+}

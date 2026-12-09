@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "memory": "session. Opponents of these end-of-session resolutions sometimes argue that all Representatives should be guaranteed some time to examine legislative proposals regardless of when they are presented during the course of a session.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 11
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 14140035222822374198,
+    "candidate_order": [
+      1,
+      10,
+      6,
+      4,
+      9,
+      2,
+      8,
+      7,
+      5,
+      3,
+      0
+    ],
+    "selected_order": [
+      10
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 10,
+      "char_start": 13238,
+      "char_end": 13467,
+      "token_count": 37
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.0461299170000018,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 14140035222822374198,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 37,
+  "budget_utilization": 0.2868217054263566,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "4b95311839597b678d18041a51aa013f302e9e6f05e328fcbd237f8396cc16e8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 37,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:27Z"
+}

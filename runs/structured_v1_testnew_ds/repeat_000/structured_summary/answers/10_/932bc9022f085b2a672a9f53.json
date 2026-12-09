@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After the patch, the status text that appears before the success suffix is `\"  Applying <migration>...\"` (written with `ending=\"\"`). The flushing step is made effective by the added line in `OutputWrapper`: `def flush(self): self._out.flush()`. Pre-fix, `OutputWrapper` inherited `io.TextIOBase`'s default no-op `flush()` via the MRO, so `__getattr__` never delegated to the underlying output; the progress text stayed buffered until the final `\" OK\"` write.",
+  "finished_at": "2026-12-09T08:50:23Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "All three start calls use `ending=\"\"` and immediately call `self.stdout.flush()`. All completion calls use `self.style.SUCCESS(...)`. Here `elapsed` is `\" (%.3fs)\"` when timing is enabled, otherwise `\"\"`.\n\n| Phase | Start write | Completion status suffix |\n|---|---|---|\n| Applying | `\"  Applying %s...\"`, `ending=\"\"`, then `self.stdout.flush()` | `\" FAKED\" + elapsed` if fake; otherwise `\" OK\" + elapsed` |\n| Unapplying | `\"  Unapplying %s...\"`, `ending=\"\"`, then `self.stdout.flush()` | `\" FAKED\" + elapsed` if fake; otherwise `\" UNDONE\" + elapsed` |\n| Rendering model states | `\"  Rendering model states...\"`, `ending=\"\"`, then `self.stdout.flush()` | `\"DONE\" + elapsed` |",
+  "finished_at": "2026-12-07T14:29:34Z"
+}

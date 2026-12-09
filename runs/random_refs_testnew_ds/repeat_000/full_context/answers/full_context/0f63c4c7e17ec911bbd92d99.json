@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q090",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "The two assigned expressions for the depth variable are `current_depth = 0` (initialized) and `current_depth -= 2` (after the parent-walk loop). The second assignment is controlling because it follows the `while parent:` loop that increments `current_depth` for each ancestor, and the source then computes `n_sects_to_raise = current_depth - nested_depth + 1`. The promotion-count expression is `n_sects_to_raise = current_depth - nested_depth + 1`, where `current_depth` is defined as the ancestor-chain depth minus 2. Superseded: `current_depth = 0`; controlling: `current_depth -= 2`.",
+  "finished_at": "2026-12-09T05:48:52Z"
+}

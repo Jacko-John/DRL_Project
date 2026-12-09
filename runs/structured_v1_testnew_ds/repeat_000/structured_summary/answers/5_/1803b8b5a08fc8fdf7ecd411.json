@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_4c21e0b7c08a1775_q017",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "status": "ok",
+  "answer": "The block from the `EmptySet` dispatcher through the `Naturals, Interval` dispatcher contains these handlers:\n\n1. EmptySet-Set → `return S.EmptySet`\n2. UniversalSet-Set → `return b`\n3. FiniteSet-FiniteSet\n4. FiniteSet-Set\n5. Set-Set → `return None`\n6. Integers-Rationals → `return a`\n7. Naturals-Rationals → `return a`\n8. Rationals-Reals → `return a`\n9. Integers-Interval\n10. Naturals-Interval\n\nThat is 10 handlers total. Of these, 3 have a body exactly `return a` (Integers-Rationals, Naturals-Rationals, Rationals-Reals).\n\nPercentage = (3/10) × 100 = 30%.\n\n**30%**",
+  "finished_at": "2026-12-09T08:47:09Z"
+}

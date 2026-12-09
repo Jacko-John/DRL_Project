@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "For each phase group, the start call writes with `ending=\"\"` and then calls `self.stdout.flush()`; the completion call wraps its status in `self.style.SUCCESS(...)`.\n\n- Applying: start `\"  Applying %s...\"` (ending=\"\", flush); completion suffix `\" OK\"` (or `\" FAKED\"` if fake), plus elapsed time when computed.\n- Unapplying: start `\"  Unapplying %s...\"` (ending=\"\", flush); completion suffix `\" OK\"` (or `\" FAKED\"` if fake), plus elapsed time when computed.\n- Rendering model states: start `\"  Rendering model states...\"` (ending=\"\", flush); completion suffix `\" DONE\"`, plus elapsed time when computed.",
+  "finished_at": "2026-12-09T07:15:43Z"
+}

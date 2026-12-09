@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Patch bpaste uploader: in create_new_paste params set lexer=\"text\" (replacing version-dependent python3/python); update test_create_new_paste to assert \"lexer=text\" in data.decode(); run testing/test_pastebin.py.\n\nApplicability conditions:\n[R1] create_new_paste: contents are utf-8 encoded bytes; params also include code=contents and expiry=1week; url=https://bpaste.net.\n\nExceptions:\n[R1] If regex href=\"/raw/(\\w+)\" matches -> return \"%s/show/%s\" % (url, group(1)); else return \"bad response: \" + response.\n\nFacts and relationships:\n[F1] Claim: lexer=python3 causes HTTP Error 400 Bad Request for some contents; lexer=text works; uploaded pytest console output is arbitrary text, not Python code.\n[F2] Test mock urlopen returns b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; expected result https://bpaste.net/show/3c0c6750bd; data type bytes; one call.\n[F3] Observation: after edits, 4 passed in 4.86 seconds (testing/test_pastebin.py).",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 255,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fda6b415-18be-9c5a-b952-dec83aa306bc",
+      "prompt_sha256": "dd32e3ae5d3d23b8d2ef55235f9d163bc4647de6a65d85377aecb3cf848dfd2f",
+      "latency_seconds": 2.662631583999996,
+      "api_usage": {
+        "prompt_tokens": 6595,
+        "completion_tokens": 267,
+        "total_tokens": 6862
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 255,
+      "output_text": "Rules:\n[R1] Patch bpaste uploader: in create_new_paste params set lexer=\"text\" (replacing version-dependent python3/python); update test_create_new_paste to assert \"lexer=text\" in data.decode(); run testing/test_pastebin.py.\n\nApplicability conditions:\n[R1] create_new_paste: contents are utf-8 encoded bytes; params also include code=contents and expiry=1week; url=https://bpaste.net.\n\nExceptions:\n[R1] If regex href=\"/raw/(\\w+)\" matches -> return \"%s/show/%s\" % (url, group(1)); else return \"bad response: \" + response.\n\nFacts and relationships:\n[F1] Claim: lexer=python3 causes HTTP Error 400 Bad Request for some contents; lexer=text works; uploaded pytest console output is arbitrary text, not Python code.\n[F2] Test mock urlopen returns b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; expected result https://bpaste.net/show/3c0c6750bd; data type bytes; one call.\n[F3] Observation: after edits, 4 passed in 4.86 seconds (testing/test_pastebin.py)."
+    }
+  ],
+  "llm_total_latency_seconds": 2.662631583999996,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.6641177909999953,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2503287002571659939,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 255,
+  "budget_utilization": 0.864406779661017,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "ad5f71dc76f49f3b4900fee12d55ee7661634d78ae1e200dd39b32bbb410fba6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 255,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:46Z"
+}

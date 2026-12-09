@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The issue: Sphinx's `source-read` event fires for included files (the handler is called and `source[0]` is modified), but the replacement does not reach the final HTML for `.. include::`-ed content. In `sphinx/directives/other.py`, `Include` subclasses docutils' `BaseInclude` and `SphinxDirective`; its `run()` resolves the path via `self.env.relfn2path`, sets `self.arguments[0]` to the absolute filename, calls `self.env.note_included(filename)`, then delegates to `super().run()`. The base docutils Include reads the file content directly from disk during parsing, bypassing the already-read/modified source that `source-read` produced, so the substitution is lost for included files. The fix must make the Include directive use the source content that was processed by the `source-read` event (e.g., via the environment's included-file source cache) rather than re-reading the raw file.\n\nStructural organization to explain: directive classes in `other.py` each declare `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and an `option_spec` dict mapping option names to converters (e.g., `TocTree.option_spec` has `maxdepth: int`, `name: directives.unchanged`, `caption: directives.unchanged_required`, `glob/hidden/includehidden/titlesonly/reversed: directives.flag`, `numbered: int_or_nothing`; `HList` has `columns: int`; `Author`, `TabularColumns`, `Centered`, `Only` have empty `option_spec`). `int_or_nothing` returns 999 for empty argument else `int(argument)`. `setup(app)` registers each directive name to its class via `directives.register_directive` (toctree→TocTree, sectionauthor/moduleauthor/codeauthor→Author, seealso→SeeAlso, tabularcolumns, centered, acks, hlist, only, include→Include; cssclass and rst-class→docutils `Class` for backwards compatibility) and returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`. The custom extension in the issue similarly defines `setup(app)` connecting `source-read` to `subst_vars_replace` and returns version `'1.0'` with both parallel flags True. README describes Sphinx generally (reStructuredText, output formats, extensions) and does not establish include/source-read behavior.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 521,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2897a089-a976-939f-a3b6-92ac9735b5f6",
+      "prompt_sha256": "8e3e273589643e382007f2a0b6c0342618e0a5d270d7c60cf1c2511b7841ee89",
+      "latency_seconds": 4.632011750000004,
+      "api_usage": {
+        "prompt_tokens": 7236,
+        "completion_tokens": 551,
+        "total_tokens": 7787
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 521,
+      "output_text": "The issue: Sphinx's `source-read` event fires for included files (the handler is called and `source[0]` is modified), but the replacement does not reach the final HTML for `.. include::`-ed content. In `sphinx/directives/other.py`, `Include` subclasses docutils' `BaseInclude` and `SphinxDirective`; its `run()` resolves the path via `self.env.relfn2path`, sets `self.arguments[0]` to the absolute filename, calls `self.env.note_included(filename)`, then delegates to `super().run()`. The base docutils Include reads the file content directly from disk during parsing, bypassing the already-read/modified source that `source-read` produced, so the substitution is lost for included files. The fix must make the Include directive use the source content that was processed by the `source-read` event (e.g., via the environment's included-file source cache) rather than re-reading the raw file.\n\nStructural organization to explain: directive classes in `other.py` each declare `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and an `option_spec` dict mapping option names to converters (e.g., `TocTree.option_spec` has `maxdepth: int`, `name: directives.unchanged`, `caption: directives.unchanged_required`, `glob/hidden/includehidden/titlesonly/reversed: directives.flag`, `numbered: int_or_nothing`; `HList` has `columns: int`; `Author`, `TabularColumns`, `Centered`, `Only` have empty `option_spec`). `int_or_nothing` returns 999 for empty argument else `int(argument)`. `setup(app)` registers each directive name to its class via `directives.register_directive` (toctree→TocTree, sectionauthor/moduleauthor/codeauthor→Author, seealso→SeeAlso, tabularcolumns, centered, acks, hlist, only, include→Include; cssclass and rst-class→docutils `Class` for backwards compatibility) and returns `{'version': 'builtin', 'parallel_read_safe': True, 'parallel_write_safe': True}`. The custom extension in the issue similarly defines `setup(app)` connecting `source-read` to `subst_vars_replace` and returns version `'1.0'` with both parallel flags True. README describes Sphinx generally (reStructuredText, output formats, extensions) and does not establish include/source-read behavior."
+    }
+  ],
+  "llm_total_latency_seconds": 4.632011750000004,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.634751249999965,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4164157695114710188,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 521,
+  "budget_utilization": 0.8243670886075949,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "33c93f1f2c3e0a32738e11126cc4f260b2be24d951bad6d975d9b12e59661050",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 521,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:09:30Z"
+}

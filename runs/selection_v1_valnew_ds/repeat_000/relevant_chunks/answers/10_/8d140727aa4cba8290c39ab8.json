@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q167",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The two claims to reconcile are: (1) the tutorial's statement that \"The default connection to a signal invokes the receiver function when any sender emits it\" (i.e., no `sender=` restriction means it fires for any sender), and (2) the documented `connect` lifetime/`weak` parameter behavior—by default receivers are weakly referenced, so a receiver defined inside another function with no strong reference may be garbage collected. The controlling factor is the `weak` parameter (default weak referencing): if the inner-function receiver is only weakly held and goes out of scope, it will not later be invoked, despite the default \"any sender\" subscription.",
+  "finished_at": "2026-12-08T12:46:11Z"
+}

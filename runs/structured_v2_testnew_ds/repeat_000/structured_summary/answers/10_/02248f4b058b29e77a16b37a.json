@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q197",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "The capture path: with `--pastebin=all`, `pytest_configure` (trylast) gets the terminalreporter and, if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")`, saves `tr._tw.write` as `oldwrite`, and replaces it with `tee_write`, which calls `oldwrite(s, **kwargs)`, encodes `s` (a `six.text_type`) as UTF-8, and writes it to `_pastebinfile`. In `pytest_unconfigure`, if `_pastebinfile` exists, it seeks to 0, reads the session log, closes/deletes the file, deletes `tr._tw.__dict__[\"write\"]`, writes \"Sending information to Paste Service\", calls `create_new_paste(sessionlog)`, and writes \"pastebin session-log: %s\\n\".\n\nByte-level guarantee: terminal text is encoded as UTF-8 before being written to the temporary file, so non-ASCII characters are preserved as UTF-8 bytes in the captured session log.\n\nData type given to paste creation: `create_new_paste` receives the session log read back from the file — bytes (the UTF-8-encoded contents).",
+  "finished_at": "2026-12-09T09:18:23Z"
+}

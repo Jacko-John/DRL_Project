@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Four adults, 32 teeth each. Removed: 1/4=8, 3/8=12, 1/2=16, and 4; total 40.\n- Emily: cookies:brownies 3:5; cookies $2, brownies $3; $210 total → brownies $150.\n- Solo: 4+20+7+8=39 pages; read 15; 24 left over 4 days → 6/day.\n- John: 4 glasses weekdays (5 days), 3 weekend days (2 days) → 26/week.\n- Boxes: outer 5×6×4 in, walls 1 in; inner 3×4×2=24 in³ each; 3 boxes → 72 in³.\n- Bees: 30 leave; 15 return; 60 leave; 90 left total, 15 returned → 75 return last.\n- Fries: backward from 5 left; +1 ant, ×3 after raccoon, +9 pigeons, +7 seagull (half Dave's 14), +14 Dave → 48.\n- Blake: 15×2×100=3000 yd. Kelly: 200+34×80=2920 yd; difference 80 yd.\n- Study: 2 chapters×3h + 4 worksheets×1.5h = 12h; breaks/lunch add 3h → 15h; at ≤4h/day → 3.75, plan 4 days.\n- Basketball: Mark's team 25×2+8×3+10=84; opponents double 2-pointers (100), half 3-pointers (12), half free throws (5)=117; total 201.\n- Bella: 60 marbles=2× frisbees → 30 frisbees; 20 more frisbees than deck cards → 10 cards; each increases by 2/5 → 84+42+14=140.\n- Fruit baskets: first three each 9+15+14=38 → 114; fourth has 2 fewer of",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 961,
+  "post_rewrite_output_tokens": 925,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 925,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 925,
+      "removed_char_start": 1121,
+      "removed_char_end": 2895,
+      "removed_text": " each: 7+13+12=32; total 146.\n- Fruit prices: 36 evenly split → 12 each; oranges $6; remaining $60; 1 watermelon=4 apples; 12W+12A=60 → A=$1.\n- Followers: Susy 100+40+20+10=170; Sarah 50+90+30+10=180; most=180.\n- Highlighters: 12 boxes×30=360, cost $120; 5 boxes×6=30 highlighters sold for $15; remaining 330 at 3/$2=$220; revenue $235; profit $115.\n- School: male:female 3:2 of 1000 → 600 male, 400 female; basketball 400 male+80 female=480; non-players 520=52%.\n\nRules:\n- Proportional/fractional relationships link quantities: fractions of a whole, ratios, scaling by half/double, and “2/5 times more.”\n- Work backward through sequential removals by reversing operations.\n- For box inner dimensions, subtract twice wall thickness from each outer dimension.\n- Convert total study time plus breaks to days by dividing by daily maximum and rounding up.\n- Compute team points by multiplying counts by point values; apply comparative multipliers as stated.\n- For evenly split fruit counts, divide total by number of types; use price relationships to solve for unknown price.\n\nApplicability conditions:\n- Fraction/ratio calculations apply to stated base quantities (e.g., 32 teeth, 1000 students, 60 marbles).\n- Weekend water count excludes dinner water because soda replaces it.\n- Break/lunch time is added to study time before determining days.\n- Opponent scoring comparisons apply separately to 2-pointers, 3-pointers, and free throws.\n\nExceptions:\n- John drinks 3 glasses on weekend days, not 4, due to soda at dinner.\n- The fourth fruit basket has 2 fewer of each fruit than the first three baskets.\n- Study plan rounds 3.75 days up to 4 days.\n- In the highlighter problem, the source’s package calculation uses 5 boxes × 6 highlighters/box = 30 highlighters, sold for $15."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-750b4784-6400-961e-a24b-97ef6bb09a15",
+      "prompt_sha256": "40e2dec612bc5139f5e5ec30ef9596bf22773e0d8743e3c9eb1ffe628e554cfd",
+      "latency_seconds": 6.844973208999988,
+      "api_usage": {
+        "prompt_tokens": 4806,
+        "completion_tokens": 951,
+        "total_tokens": 5757
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 961,
+      "output_text": "Facts and relationships:\n- Four adults each have 32 teeth. Removed: 1/4 (8), 3/8 (12), 1/2 (16), and 4; total 40.\n- Emily: cookie:brownie ratio 3:5; cookies $2, brownies $3; $210 total → brownies raised $150.\n- Solo: pages 4+20+7+8=39; read 15; 24 left over 4 days → 6/day.\n- John: 4 glasses on weekdays (5 days), 3 on weekend days (2 days) → 26/week.\n- Boxes: outer 5×6×4 in, walls 1 in thick; inner 3×4×2=24 in³ each; 3 boxes → 72 in³.\n- Bees: 30 leave; 15 return; 60 leave; 90 total left, 15 returned → 75 return last.\n- Fries: work backward from 5 left; +1 ant, ×3 after raccoon, +9 pigeons, +7 seagull (half of Dave's 14), +14 Dave → 48.\n- Blake: 15×2×100=3000 yd. Kelly: 200 + 34×80=2920 yd; difference 80 yd.\n- Study: 2 chapters×3h + 4 worksheets×1.5h = 12h; breaks/lunch add 3h → 15h; at ≤4h/day → 3.75, plan 4 days.\n- Basketball: Mark's team 25×2 + 8×3 + 10 = 84; opponents double 2-pointers (100), half 3-pointers (12), half free throws (5) = 117; total 201.\n- Bella: 60 marbles = 2× frisbees → 30 frisbees; 20 more frisbees than deck cards → 10 cards; each increases by 2/5 → 84+42+14=140.\n- Fruit baskets: first three each 9+15+14=38 → 114; fourth has 2 fewer of each: 7+13+12=32; total 146.\n- Fruit prices: 36 evenly split → 12 each; oranges $6; remaining $60; 1 watermelon=4 apples; 12W+12A=60 → A=$1.\n- Followers: Susy 100+40+20+10=170; Sarah 50+90+30+10=180; most = 180.\n- Highlighters: 12 boxes×30=360, cost $120; 5 boxes rearranged into 30 packages? Source says 5 boxes×6=30 highlighters sold for $15; remaining 330 at 3/$2 = $220; revenue $235; profit $115.\n- School: male:female 3:2 of 1000 → 600 male, 400 female; basketball 400 male + 80 female = 480; non-players 520 = 52%.\n\nRules:\n- Proportional/fractional relationships link quantities: fractions of a whole, ratios, scaling by half/double, and “2/5 times more.”\n- Work backward through sequential removals by reversing operations.\n- For box inner dimensions, subtract twice wall thickness from each outer dimension.\n- Convert total study time plus breaks to days by dividing by daily maximum and rounding up.\n- Compute team points by multiplying counts by point values; apply comparative multipliers to counts/points as stated.\n- For evenly split fruit counts, divide total by number of types; use price relationships to solve for unknown price.\n\nApplicability conditions:\n- Fraction/ratio calculations apply to the stated base quantities (e.g., 32 teeth, 1000 students, 60 marbles).\n- Weekend water count excludes dinner water because soda replaces it.\n- Break/lunch time is added to study time before determining days.\n- Opponent scoring comparisons apply separately to 2-pointers, 3-pointers, and free throws.\n\nExceptions:\n- John drinks 3 glasses on weekend days, not 4, due to soda at dinner.\n- The fourth fruit basket has 2 fewer of each fruit than the first three baskets.\n- Study plan rounds 3.75 days up to 4 days.\n- In the highlighter problem, the source’s package calculation uses 5 boxes × 6 highlighters/box = 30 highlighters, sold for $15."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-861fa7a9-7bdd-9eba-819e-18fb6362bd4a",
+      "prompt_sha256": "d5db0319a36c8e5baad95e1335af4282ac781cc4e16b8da547647f40bb8b4b0d",
+      "latency_seconds": 6.423957416999997,
+      "api_usage": {
+        "prompt_tokens": 5787,
+        "completion_tokens": 915,
+        "total_tokens": 6702
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 925,
+      "output_text": "Facts and relationships:\n- Four adults, 32 teeth each. Removed: 1/4=8, 3/8=12, 1/2=16, and 4; total 40.\n- Emily: cookies:brownies 3:5; cookies $2, brownies $3; $210 total → brownies $150.\n- Solo: 4+20+7+8=39 pages; read 15; 24 left over 4 days → 6/day.\n- John: 4 glasses weekdays (5 days), 3 weekend days (2 days) → 26/week.\n- Boxes: outer 5×6×4 in, walls 1 in; inner 3×4×2=24 in³ each; 3 boxes → 72 in³.\n- Bees: 30 leave; 15 return; 60 leave; 90 left total, 15 returned → 75 return last.\n- Fries: backward from 5 left; +1 ant, ×3 after raccoon, +9 pigeons, +7 seagull (half Dave's 14), +14 Dave → 48.\n- Blake: 15×2×100=3000 yd. Kelly: 200+34×80=2920 yd; difference 80 yd.\n- Study: 2 chapters×3h + 4 worksheets×1.5h = 12h; breaks/lunch add 3h → 15h; at ≤4h/day → 3.75, plan 4 days.\n- Basketball: Mark's team 25×2+8×3+10=84; opponents double 2-pointers (100), half 3-pointers (12), half free throws (5)=117; total 201.\n- Bella: 60 marbles=2× frisbees → 30 frisbees; 20 more frisbees than deck cards → 10 cards; each increases by 2/5 → 84+42+14=140.\n- Fruit baskets: first three each 9+15+14=38 → 114; fourth has 2 fewer of each: 7+13+12=32; total 146.\n- Fruit prices: 36 evenly split → 12 each; oranges $6; remaining $60; 1 watermelon=4 apples; 12W+12A=60 → A=$1.\n- Followers: Susy 100+40+20+10=170; Sarah 50+90+30+10=180; most=180.\n- Highlighters: 12 boxes×30=360, cost $120; 5 boxes×6=30 highlighters sold for $15; remaining 330 at 3/$2=$220; revenue $235; profit $115.\n- School: male:female 3:2 of 1000 → 600 male, 400 female; basketball 400 male+80 female=480; non-players 520=52%.\n\nRules:\n- Proportional/fractional relationships link quantities: fractions of a whole, ratios, scaling by half/double, and “2/5 times more.”\n- Work backward through sequential removals by reversing operations.\n- For box inner dimensions, subtract twice wall thickness from each outer dimension.\n- Convert total study time plus breaks to days by dividing by daily maximum and rounding up.\n- Compute team points by multiplying counts by point values; apply comparative multipliers as stated.\n- For evenly split fruit counts, divide total by number of types; use price relationships to solve for unknown price.\n\nApplicability conditions:\n- Fraction/ratio calculations apply to stated base quantities (e.g., 32 teeth, 1000 students, 60 marbles).\n- Weekend water count excludes dinner water because soda replaces it.\n- Break/lunch time is added to study time before determining days.\n- Opponent scoring comparisons apply separately to 2-pointers, 3-pointers, and free throws.\n\nExceptions:\n- John drinks 3 glasses on weekend days, not 4, due to soda at dinner.\n- The fourth fruit basket has 2 fewer of each fruit than the first three baskets.\n- Study plan rounds 3.75 days up to 4 days.\n- In the highlighter problem, the source’s package calculation uses 5 boxes × 6 highlighters/box = 30 highlighters, sold for $15."
+    }
+  ],
+  "llm_total_latency_seconds": 13.268930625999985,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.100389374999963,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14995019237675447288,
+  "ratio": 0.1,
+  "source_tokens": 4573,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "1c2c77d3dcce78d979ce3ec90a05ff2803ff5f0c3d47bb465f2c1a0584956476",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 961,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:42Z"
+}

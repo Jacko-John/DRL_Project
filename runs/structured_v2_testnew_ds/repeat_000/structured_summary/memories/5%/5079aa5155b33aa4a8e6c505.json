@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Senior housing report: City Manager with Development Services reports to Council within 60 days on senior housing status; include all departments, senior commission, people with disabilities, navigation, surplus lands, mobile home parks.\n\nApplicability conditions:\n[R1] Senior housing report: citywide, based on housing element plan; density bonuses apply to affordable housing, not restricted to seniors.\n\nExceptions:\n[R1] Senior commission input -> two-step: present report first, then forward commission recommendations.\n\nFacts and relationships:\n[F1] Motion carried 9-0; Suber voted no.\n[F2] Homeless count: more than 50% over age 54.\n[F3] Ramona Senior Housing: 61 affordable units.\n[F4] Terry Quinlan:",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 179,
+  "post_rewrite_output_tokens": 166,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 166,
+      "kept_tokens": 158,
+      "removed_token_start": 158,
+      "removed_token_end": 166,
+      "removed_char_start": 719,
+      "removed_char_end": 745,
+      "removed_text": " 2000 parks in Long Beach."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-05ee7a65-6828-986c-9529-fd22c3e86084",
+      "prompt_sha256": "f80a027972ce3fa562c67a9a423cd12ff8adcced5eb9bf21198bc5d5fe89429d",
+      "latency_seconds": 2.080925666000013,
+      "api_usage": {
+        "prompt_tokens": 3748,
+        "completion_tokens": 181,
+        "total_tokens": 3929
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 179,
+      "output_text": "Rules:\n[R1] Senior housing report: request City Manager to work with Development Services to report back to City Council within 60 days on status of senior housing in Long Beach; include all departments (economic development, housing authority), senior commission input, people with disabilities, senior housing navigation, surplus lands, mobile home parks.\n\nApplicability conditions:\n[R1] Senior housing report: citywide; based on housing element plan; density bonuses for affordable housing.\n\nExceptions:\n[R1] Senior commission input -> two-step: present report first, then forward commission recommendations.\n\nFacts and relationships:\n[F1] Motion carried 9-0; Suber voted no.\n[F2] Homeless count: more than 50% over age 54.\n[F3] Ramona Senior Housing: 61 affordable units.\n[F4] Terry Quinlan: 2000 parks in Long Beach."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-533e5c3c-f748-95cb-807e-0a8b4122c588",
+      "prompt_sha256": "5800df5937b07170f7f0ce10e359b6736f2f7c90633062b173cb76f457b5e82e",
+      "latency_seconds": 1.724184292000018,
+      "api_usage": {
+        "prompt_tokens": 3959,
+        "completion_tokens": 168,
+        "total_tokens": 4127
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 166,
+      "output_text": "Rules:\n[R1] Senior housing report: City Manager with Development Services reports to Council within 60 days on senior housing status; include all departments, senior commission, people with disabilities, navigation, surplus lands, mobile home parks.\n\nApplicability conditions:\n[R1] Senior housing report: citywide, based on housing element plan; density bonuses apply to affordable housing, not restricted to seniors.\n\nExceptions:\n[R1] Senior commission input -> two-step: present report first, then forward commission recommendations.\n\nFacts and relationships:\n[F1] Motion carried 9-0; Suber voted no.\n[F2] Homeless count: more than 50% over age 54.\n[F3] Ramona Senior Housing: 61 affordable units.\n[F4] Terry Quinlan: 2000 parks in Long Beach."
+    }
+  ],
+  "llm_total_latency_seconds": 3.805109958000031,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.412967207999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_b6041326c27d3027",
+  "goal_id": "MeetingBank_b6041326c27d3027_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 58866646317531747,
+  "ratio": 0.05,
+  "source_tokens": 3164,
+  "limit_tokens": 158,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 158,
+  "retained_tokens": 158,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b6041326c27d30277c9d4448b2e680bcf6e7c5d65132f140630f2e6783622f07",
+  "memory_sha256": "7b66ad236dd2ea140315a6797c406f50dbcd94c27705246d4314948f9f927b31",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 179,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:31Z"
+}

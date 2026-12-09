@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q157",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "**Windows branch:** `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`.\n\n**fcntl-import-failure branch:** all three constants are `0` — `LOCK_SH = 0`, `LOCK_NB = 0`, `LOCK_EX = 0`.\n\n**Assignments that differ:** `LOCK_NB` (Windows `0x1` vs. failure branch `0`) and `LOCK_EX` (Windows `0x2` vs. failure branch `0`). `LOCK_SH` is `0` in both branches.\n\n**Pre-fix POSIX `lock()` on a successful lock:** `fcntl.flock()` returns `None` on success, and the code returned `ret == 0`; since `None == 0` is false, `lock()` returned `False`.",
+  "finished_at": "2026-12-09T08:17:55Z"
+}

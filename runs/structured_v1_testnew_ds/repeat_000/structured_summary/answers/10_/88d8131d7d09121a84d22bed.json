@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q005",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The first fit uses the same sample and feature counts as the existing `test_ridgecv_store_cv_values` test. In that test, `n_samples = 8` and `n_features = 3` (from the test setup). With `gcv_mode='auto'`, `_RidgeGCV.fit` selects `eigen` when `n_features > n_samples`; otherwise it uses `svd`.\n\nStarting at 3 features and increasing by 1 each fit while keeping 8 samples fixed:\n- 3 features → svd\n- 4 features → svd\n- 5 features → svd\n- 6 features → svd\n- 7 features → svd\n- 8 features → svd (not strictly greater)\n- 9 features → eigen (first time `n_features > n_samples`)\n\nSo the implementation first assigns the eigendecomposition-based computation functions at **9 features**.",
+  "finished_at": "2026-12-09T08:50:30Z"
+}

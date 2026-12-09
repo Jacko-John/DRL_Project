@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "In django/core/files/locks.py, the POSIX branch (when fcntl imports successfully) had a defect: lock() and unlock() did `ret = fcntl.flock(...); return ret == 0`. Since fcntl.flock returns None on success and raises OSError on failure, this always returned False, breaking non-blocking (LOCKS_NB) success detection. The user proposed try/except OSError returning True/False. The agent edited both functions to try fcntl.flock, except OSError return False, else return True. Manual tests observed: exclusive lock True; non-blocking lock on a separate new file True; non-blocking lock on an already exclusively locked file False; unlock True. pytest was unavailable (\"No module named pytest\"), so the suite wasn't run. The Windows branch uses LockFileEx/UnlockFileEx returning bool(ret); the no-fcntl fallback lock returns False and unlock True.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 181,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0fad6df7-a6d9-9cfa-89c3-05c83647ddb5",
+      "prompt_sha256": "f489dc44ab9bd9e6ce40de949abfb3c793f2dfa8779f57c301e1e29bbefe831e",
+      "latency_seconds": 2.876151250000021,
+      "api_usage": {
+        "prompt_tokens": 4577,
+        "completion_tokens": 201,
+        "total_tokens": 4778
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 181,
+      "output_text": "In django/core/files/locks.py, the POSIX branch (when fcntl imports successfully) had a defect: lock() and unlock() did `ret = fcntl.flock(...); return ret == 0`. Since fcntl.flock returns None on success and raises OSError on failure, this always returned False, breaking non-blocking (LOCKS_NB) success detection. The user proposed try/except OSError returning True/False. The agent edited both functions to try fcntl.flock, except OSError return False, else return True. Manual tests observed: exclusive lock True; non-blocking lock on a separate new file True; non-blocking lock on an already exclusively locked file False; unlock True. pytest was unavailable (\"No module named pytest\"), so the suite wasn't run. The Windows branch uses LockFileEx/UnlockFileEx returning bool(ret); the no-fcntl fallback lock returns False and unlock True."
+    }
+  ],
+  "llm_total_latency_seconds": 2.876151250000021,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.876988166999979,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4125790200974059913,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 181,
+  "budget_utilization": 0.8701923076923077,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "d40e39fea7250cb94fa679f3f1d5525045ffd8349f4297bfd445ce8a0505809c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 181,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:36:26Z"
+}

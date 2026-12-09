@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Item 18: Austin, Super, and Mongo recommended the city manager identify and implement health/safety protocols to resume in-person council meetings.\n- Meetings were teleconference for almost a year due to COVID-19.\n- Technical barriers: dropped internet/phone connections, muted speakers, outside distractions, public unable to see council and council unable to see each other.\n- Austin sought transparency, good government, and collegiality; not to put employees, legislative staff, or public at risk.\n- Limited city staff already in chambers under safety protocols.\n- L.A. County/Long Beach still in purple tier; possible red tier later in March if downward trends continue.\n- More than half of city employees lack vaccine access; many department directors and support staff unvaccinated.\n- No meet-and-confer held; unions must be consulted for working-condition changes. AIME letter from Richard Chavez opposed returning without science.\n- Substitute motion: move to video until safe for in-person; carried with additions to meet and confer and get a report on considerations.\n- Clerk: WebEx video feasible; equipment distribution/testing in one to two weeks; translation software not ready for a couple weeks but does",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 312,
+  "post_rewrite_output_tokens": 301,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 301,
+      "kept_tokens": 243,
+      "removed_token_start": 243,
+      "removed_token_end": 301,
+      "removed_char_start": 1247,
+      "removed_char_end": 1562,
+      "removed_text": " not block video.\n\nRules:\n- Changes to employee working conditions require meet-and-confer with unions.\n\nApplicability conditions:\n- In-person return should be guided by health and logistical guidance, vaccination, and public-comment handling.\n\nExceptions:\n- Translation software delay does not prevent WebEx video."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b4ee4a98-2486-927e-8d33-a91429f80adc",
+      "prompt_sha256": "cbf75e189dbb328b2405a9bafdc3b3a110825804b5173b4b8656f53cc81602b6",
+      "latency_seconds": 2.954692167000019,
+      "api_usage": {
+        "prompt_tokens": 5121,
+        "completion_tokens": 313,
+        "total_tokens": 5434
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 312,
+      "output_text": "Facts and relationships:\n- Item 18: communication from Councilmen Austin, Super, and Mongo recommending the city manager identify and implement health and safety protocols to resume in-person council meetings.\n- Meetings had been teleconference for almost a year due to COVID-19.\n- Technical barriers cited: dropped internet/phone connections, muted speakers, outside distractions, public unable to see council and council unable to see each other.\n- Councilman Austin sought improved transparency, good government, and collegiality; not to put employees, legislative staff, or public at risk.\n- Limited city staff already in chambers under safety protocols.\n- L.A. County/Long Beach still in purple tier; possible red tier later in March if downward trends continue.\n- More than half of city employees lack vaccine access; many department directors and support staff unvaccinated.\n- No meet-and-confer held on this; unions must be consulted for working-condition changes. AIME letter from Richard Chavez opposed returning without science.\n- Substitute motion: move to video until safe for in-person; carried with additions to meet and confer and get a report on considerations.\n- Clerk: WebEx video feasible; equipment distribution/testing in one to two weeks; translation software not ready for a couple weeks but does not block video.\n\nRules:\n- Changes to employee working conditions require meet-and-confer with unions.\n\nApplicability conditions:\n- In-person return should be guided by health and logistical guidance, vaccination, and public-comment handling.\n\nExceptions:\n- Translation software delay does not prevent WebEx video."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-846da302-53d1-9008-994e-79d4ddd38272",
+      "prompt_sha256": "bad85a4fda539ce0183cf870c9e02708708234f6f079c39e710531d3685cf748",
+      "latency_seconds": 2.201364916999978,
+      "api_usage": {
+        "prompt_tokens": 5464,
+        "completion_tokens": 302,
+        "total_tokens": 5766
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 301,
+      "output_text": "Facts and relationships:\n- Item 18: Austin, Super, and Mongo recommended the city manager identify and implement health/safety protocols to resume in-person council meetings.\n- Meetings were teleconference for almost a year due to COVID-19.\n- Technical barriers: dropped internet/phone connections, muted speakers, outside distractions, public unable to see council and council unable to see each other.\n- Austin sought transparency, good government, and collegiality; not to put employees, legislative staff, or public at risk.\n- Limited city staff already in chambers under safety protocols.\n- L.A. County/Long Beach still in purple tier; possible red tier later in March if downward trends continue.\n- More than half of city employees lack vaccine access; many department directors and support staff unvaccinated.\n- No meet-and-confer held; unions must be consulted for working-condition changes. AIME letter from Richard Chavez opposed returning without science.\n- Substitute motion: move to video until safe for in-person; carried with additions to meet and confer and get a report on considerations.\n- Clerk: WebEx video feasible; equipment distribution/testing in one to two weeks; translation software not ready for a couple weeks but does not block video.\n\nRules:\n- Changes to employee working conditions require meet-and-confer with unions.\n\nApplicability conditions:\n- In-person return should be guided by health and logistical guidance, vaccination, and public-comment handling.\n\nExceptions:\n- Translation software delay does not prevent WebEx video."
+    }
+  ],
+  "llm_total_latency_seconds": 5.156057083999997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.159068167000044,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_50f2032cd37bb238",
+  "goal_id": "MeetingBank_50f2032cd37bb238_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14181883528194638369,
+  "ratio": 0.05,
+  "source_tokens": 4860,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 243,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "50f2032cd37bb238c1407470aa0bcf62ec3ea22ef96e03e6bf7189e4bd6a0d67",
+  "memory_sha256": "58bf4821050e5fdb38361f3353eda1bf7e93057d980dbaaf8ab779611c472fe4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 312,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:08Z"
+}

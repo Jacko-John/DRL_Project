@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] intersection_sets dispatch: multipledispatch handlers keyed by set-type pair; ImageSet-Set Reals branch: f_=f.subs(n,n_) with real Dummy n_; re,im=f_.as_real_imag(); im=expand_complex(im); if im.is_zero pass (allow re-evaluation), elif im.is_zero is False return S.EmptySet, elif ifree!={n} return None, else subtract zeros of im from base_set; then exclude denominator zeros; return imageset(Lambda(n,re),base_set).\n\nApplicability conditions:\n[R1] ImageSet-Set Reals branch: univariate lambda (len(variables)<=1 and signature==variables); base_set=self.base_sets[0].\n\nExceptions:\n[R1] im.is_zero is False -> S.EmptySet; ifree!={n} -> None; diophantine TypeError/NotImplementedError -> return; multiple parametric solns -> return.\n\nFacts and relationships:\n[F1] bug: S1=imageset(Lambda(n,n+(n-1)*(n+1)*I),S.Integers); 2 in S1=False; 2 in S1.intersect(Reals) reported True, correct False; S1.intersect(Reals) correct {-1,1}.\n[F2] Range-Range: diop_linear, ilcm, sign; step=abs(ilcm(r1.step,r2.step)); _first_finite_point, _updated_range; non-overlap -> EmptySet.\n[F3] Range-Interval: ceiling(max(b.inf,a.inf)), floor(min(b.sup,a.sup)); a.size==0 -> EmptySet.\n[F4] _intlike_interval: Range(max(a.inf,ceiling(b.left)),floor(b.right)+1); ValueError -> None; used by Integers/Naturals-Interval.\n[F5] ComplexRegion-Set other.is_subset(S.Reals): rectangular keeps psets with S.Zero in args[1]; polar also adds ImageSet(Lambda(x,-x),...) for S.Pi and FiniteSet(0) for S.Zero in args[0].\n[F6] Set-Set and ConditionSet-ConditionSet return None; UniversalSet-Set returns b; Empty",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 477,
+  "post_rewrite_output_tokens": 465,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 465,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 465,
+      "removed_char_start": 1580,
+      "removed_char_end": 1607,
+      "removed_text": "Set-Set returns S.EmptySet."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cc953d9f-00a9-9eb0-b469-2ebf2312c5c3",
+      "prompt_sha256": "d77e1a2528c2994404f4cb5a001e20a7cc4b96cc1001f416cf9fc9e8a856dd7a",
+      "latency_seconds": 4.302802208000003,
+      "api_usage": {
+        "prompt_tokens": 10031,
+        "completion_tokens": 502,
+        "total_tokens": 10533
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 477,
+      "output_text": "Rules:\n[R1] intersection_sets dispatch: multipledispatch handlers keyed by set-type pair; ImageSet-Set handler for other==S.Reals computes f_=f.subs(n,n_) with real Dummy n_, re,im=f_.as_real_imag(), im=expand_complex(im); if im.is_zero pass (allow re-evaluation), elif im.is_zero is False return S.EmptySet, elif ifree!={n} return None, else subtract zeros of im from base_set; then exclude denominator zeros; return imageset(Lambda(n,re),base_set).\n\nApplicability conditions:\n[R1] ImageSet-Set Reals branch: requires univariate lambda (len(variables)<=1 and signature==variables); base_set=self.base_sets[0].\n\nExceptions:\n[R1] im.is_zero is False -> S.EmptySet; ifree!={n} -> None; diophantine TypeError/NotImplementedError -> return; multiple parametric solns -> return.\n\nFacts and relationships:\n[F1] bug: S1=imageset(Lambda(n,n+(n-1)*(n+1)*I),S.Integers); 2 in S1=False; 2 in S1.intersect(Reals) reported True, correct False; S1.intersect(Reals) correct {-1,1}.\n[F2] Range-Range helpers: diop_linear, ilcm, sign; step=abs(ilcm(r1.step,r2.step)); _first_finite_point, _updated_range; non-overlap returns EmptySet.\n[F3] Range-Interval: ceiling(max(b.inf,a.inf)), floor(min(b.sup,a.sup)); null Range (a.size==0) -> EmptySet.\n[F4] _intlike_interval: Range(max(a.inf,ceiling(b.left)),floor(b.right)+1); ValueError -> None; used by Integers/Naturals-Interval.\n[F5] ComplexRegion-Set with other.is_subset(S.Reals): rectangular keeps psets with S.Zero in args[1]; polar also adds ImageSet(Lambda(x,-x),...) for S.Pi and FiniteSet(0) for S.Zero in args[0].\n[F6] Generic Set-Set and ConditionSet-ConditionSet return None; UniversalSet-Set returns b; EmptySet-Set returns S.EmptySet."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ea8632a0-980c-901c-9a79-f01ad331dcb6",
+      "prompt_sha256": "37e4ac8d58b1ff3e77add91ac6fa635b095aa50cfae9e0e8e5bcc404092c1dae",
+      "latency_seconds": 2.9759961249999947,
+      "api_usage": {
+        "prompt_tokens": 10563,
+        "completion_tokens": 490,
+        "total_tokens": 11053
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 465,
+      "output_text": "Rules:\n[R1] intersection_sets dispatch: multipledispatch handlers keyed by set-type pair; ImageSet-Set Reals branch: f_=f.subs(n,n_) with real Dummy n_; re,im=f_.as_real_imag(); im=expand_complex(im); if im.is_zero pass (allow re-evaluation), elif im.is_zero is False return S.EmptySet, elif ifree!={n} return None, else subtract zeros of im from base_set; then exclude denominator zeros; return imageset(Lambda(n,re),base_set).\n\nApplicability conditions:\n[R1] ImageSet-Set Reals branch: univariate lambda (len(variables)<=1 and signature==variables); base_set=self.base_sets[0].\n\nExceptions:\n[R1] im.is_zero is False -> S.EmptySet; ifree!={n} -> None; diophantine TypeError/NotImplementedError -> return; multiple parametric solns -> return.\n\nFacts and relationships:\n[F1] bug: S1=imageset(Lambda(n,n+(n-1)*(n+1)*I),S.Integers); 2 in S1=False; 2 in S1.intersect(Reals) reported True, correct False; S1.intersect(Reals) correct {-1,1}.\n[F2] Range-Range: diop_linear, ilcm, sign; step=abs(ilcm(r1.step,r2.step)); _first_finite_point, _updated_range; non-overlap -> EmptySet.\n[F3] Range-Interval: ceiling(max(b.inf,a.inf)), floor(min(b.sup,a.sup)); a.size==0 -> EmptySet.\n[F4] _intlike_interval: Range(max(a.inf,ceiling(b.left)),floor(b.right)+1); ValueError -> None; used by Integers/Naturals-Interval.\n[F5] ComplexRegion-Set other.is_subset(S.Reals): rectangular keeps psets with S.Zero in args[1]; polar also adds ImageSet(Lambda(x,-x),...) for S.Pi and FiniteSet(0) for S.Zero in args[0].\n[F6] Set-Set and ConditionSet-ConditionSet return None; UniversalSet-Set returns b; EmptySet-Set returns S.EmptySet."
+    }
+  ],
+  "llm_total_latency_seconds": 7.2787983329999975,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.27745570799999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6064866923737497300,
+  "ratio": 0.05,
+  "source_tokens": 9150,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "a89306aebe4d93dc520d5956e89dbe4c8c1bbc6ebab58b5780b219c0d183e835",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 477,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:33Z"
+}

@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "memory": "Mongo, Price, and Supernanny recommended the city manager develop a neighborhood engagement and community communications plan. Public Information Office resources are spread across departments; outreach is inconsistent. A PIO left for the port; a replacement will be hired—an opportunity for coordination. Mongo wants a global plan, not piecemeal consultant surveys (e.g., $40,000 items). Public comment raised library-survey transparency/credibility concerns. Pearce cited Nextdoor account restrictions and language access; Gonzalez cited Speak Up Long Beach and podcasts. Durango criticized recurring consultant surveys. Motion carried.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 123,
+  "post_rewrite_output_tokens": 114,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9ba57b96-3bbc-9a27-bb81-fee081d32623",
+      "prompt_sha256": "03ce31cae6e0d08e0c2f2f2e8906238a592ba4a9f914117784596f40f22f31ec",
+      "latency_seconds": 2.119693708999989,
+      "api_usage": {
+        "prompt_tokens": 2503,
+        "completion_tokens": 125,
+        "total_tokens": 2628
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 123,
+      "output_text": "Councilwomen Mongo and Price and Councilmember Supernanny recommended asking the city manager to develop a neighborhood engagement and community communications plan. Public Information Office resources are spread across departments; outreach is inconsistent. A PIO recently left for the port, and a replacement will be hired—an opportunity for a coordinated strategy. Mongo wants a global plan rather than piecemeal consultant surveys (e.g., $40,000 items). Public comment raised library-survey transparency and credibility concerns. Pearce cited Nextdoor account restrictions and language access; Gonzalez cited Speak Up Long Beach and podcasts. Durango criticized recurring consultant surveys. The motion carried."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f36ef087-ec6d-981c-b87a-ec2becc4b2dd",
+      "prompt_sha256": "2848cdda8b221b14a3dc2c2f4b256e1d5a21b8a10f06643f1072bbf43b0ef356",
+      "latency_seconds": 1.6451270420000128,
+      "api_usage": {
+        "prompt_tokens": 2658,
+        "completion_tokens": 117,
+        "total_tokens": 2775
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 114,
+      "output_text": "Mongo, Price, and Supernanny recommended the city manager develop a neighborhood engagement and community communications plan. Public Information Office resources are spread across departments; outreach is inconsistent. A PIO left for the port; a replacement will be hired—an opportunity for coordination. Mongo wants a global plan, not piecemeal consultant surveys (e.g., $40,000 items). Public comment raised library-survey transparency/credibility concerns. Pearce cited Nextdoor account restrictions and language access; Gonzalez cited Speak Up Long Beach and podcasts. Durango criticized recurring consultant surveys. Motion carried."
+    }
+  ],
+  "llm_total_latency_seconds": 3.764820751000002,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.340761125000029,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16714596043722406955,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "ce65523b2766caf76e8a511c639ff3a6d90be5d155471e8728f7a80f1f87e1ca",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 123,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:35:58Z"
+}

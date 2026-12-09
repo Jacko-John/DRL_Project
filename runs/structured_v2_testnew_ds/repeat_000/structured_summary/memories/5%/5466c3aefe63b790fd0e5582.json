@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Include.run: if argument starts with '<' and ends with '>', call super().run() without path processing; otherwise relfn2path, set arguments[0]=filename, env.note_included(filename), then super().run().\n\nApplicability conditions:\n[R1] Include.run: applies to Sphinx Include directive registered as 'include' in setup().\n\nExceptions:\n[R1] docutils \"standard\" includes (argument wrapped in <>) -> skip path processing and note_included.\n\nFacts and relationships:\n[F1] setup registers: toctree=TocTree; sectionauthor/moduleauthor/codeauthor=Author; seealso=SeeAlso; tabularcolumns=TabularColumns; centered=Centered; acks=Acks; hlist=HList; only=Only; include=Include; cssclass=Class; rst-class=Class.\n[F2] setup return: version='builtin'; parallel_read_safe=True; parallel_write_safe=True.\n[F3] TocTree option_spec: maxdepth=int; name=unchanged; caption=unchanged_required; glob/hidden/includehidden/titlesonly/reversed=flag; numbered=int_or_nothing.\n[F4] TocTree defaults: maxdepth=-1; numbered=0; glob/hidden/includehidden/titlesonly=False.\n[F5] HList option_spec: columns=int; default columns=2.\n[F6] int_or_nothing: empty argument -> 999.\n[F7] Bug: source-read handler called for included file and source[0]",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 343,
+  "post_rewrite_output_tokens": 342,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 342,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 342,
+      "removed_char_start": 1219,
+      "removed_char_end": 1304,
+      "removed_text": " replaced, but replacement absent from final HTML (Sphinx 5.0.2, Python 3.10, Linux)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0b4192c7-7a30-9aca-900b-5d629062fbf6",
+      "prompt_sha256": "d7f18ad03904a4193d2d26e1d380a07f0a134c3d6df53707e93c68bc485c7ce0",
+      "latency_seconds": 3.185183125000009,
+      "api_usage": {
+        "prompt_tokens": 7514,
+        "completion_tokens": 359,
+        "total_tokens": 7873
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 343,
+      "output_text": "Rules:\n[R1] Include.run: if argument starts with '<' and ends with '>', call super().run() without path processing; otherwise relfn2path, set arguments[0]=filename, env.note_included(filename), then super().run().\n\nApplicability conditions:\n[R1] Include.run: applies to the Sphinx Include directive registered as 'include' in setup().\n\nExceptions:\n[R1] docutils \"standard\" includes (argument wrapped in <>) -> skip path processing and note_included.\n\nFacts and relationships:\n[F1] setup registers: toctree=TocTree; sectionauthor/moduleauthor/codeauthor=Author; seealso=SeeAlso; tabularcolumns=TabularColumns; centered=Centered; acks=Acks; hlist=HList; only=Only; include=Include; cssclass=Class; rst-class=Class.\n[F2] setup return: version='builtin'; parallel_read_safe=True; parallel_write_safe=True.\n[F3] TocTree option_spec: maxdepth=int; name=unchanged; caption=unchanged_required; glob/hidden/includehidden/titlesonly/reversed=flag; numbered=int_or_nothing.\n[F4] TocTree defaults: maxdepth=-1; numbered=0; glob/hidden/includehidden/titlesonly=False.\n[F5] HList option_spec: columns=int; default columns=2.\n[F6] int_or_nothing: empty argument -> 999.\n[F7] Bug: source-read handler called for included file and source[0] replaced, but replacement absent from final HTML (Sphinx 5.0.2, Python 3.10, Linux)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e45cfaaa-4a76-98f5-878d-1eab3f1d368b",
+      "prompt_sha256": "46d37a0483a2e77077893ed0a0bf980c901253af1e070e85ee378a7e1fe0a1b9",
+      "latency_seconds": 2.4671927080000273,
+      "api_usage": {
+        "prompt_tokens": 7903,
+        "completion_tokens": 358,
+        "total_tokens": 8261
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 342,
+      "output_text": "Rules:\n[R1] Include.run: if argument starts with '<' and ends with '>', call super().run() without path processing; otherwise relfn2path, set arguments[0]=filename, env.note_included(filename), then super().run().\n\nApplicability conditions:\n[R1] Include.run: applies to Sphinx Include directive registered as 'include' in setup().\n\nExceptions:\n[R1] docutils \"standard\" includes (argument wrapped in <>) -> skip path processing and note_included.\n\nFacts and relationships:\n[F1] setup registers: toctree=TocTree; sectionauthor/moduleauthor/codeauthor=Author; seealso=SeeAlso; tabularcolumns=TabularColumns; centered=Centered; acks=Acks; hlist=HList; only=Only; include=Include; cssclass=Class; rst-class=Class.\n[F2] setup return: version='builtin'; parallel_read_safe=True; parallel_write_safe=True.\n[F3] TocTree option_spec: maxdepth=int; name=unchanged; caption=unchanged_required; glob/hidden/includehidden/titlesonly/reversed=flag; numbered=int_or_nothing.\n[F4] TocTree defaults: maxdepth=-1; numbered=0; glob/hidden/includehidden/titlesonly=False.\n[F5] HList option_spec: columns=int; default columns=2.\n[F6] int_or_nothing: empty argument -> 999.\n[F7] Bug: source-read handler called for included file and source[0] replaced, but replacement absent from final HTML (Sphinx 5.0.2, Python 3.10, Linux)."
+    }
+  ],
+  "llm_total_latency_seconds": 5.652375833000036,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.656452916999996,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16031468350080026211,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "bb18cbb88c55a95bf0b6d0504c4fb00ea80190de96b216b020ac5f1c18e492ab",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 343,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:16Z"
+}

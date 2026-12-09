@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q155",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "(1) The branch label containing the structure/union pair: not stated in SOURCE.  \n(2) That branch’s lock success-return rule: not stated in SOURCE.  \n(3) The original POSIX lock’s success-return rule: it attempts to return True on success but instead always returns False.  \n(4) The POSIX call’s behavior making that rule wrong: `fcntl.flock` returns None on success and raises an OSError on failure.",
+  "finished_at": "2026-12-09T06:19:20Z"
+}

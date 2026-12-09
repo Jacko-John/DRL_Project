@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_7e2d8dae9230aebb_q017",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "status": "ok",
+  "answer": "The complete-model test accuracy is 36.61. The largest-drop ablation is removing passage-question attention, which gives 34.05, so the drop is 36.61 − 34.05 = 2.56 percentage points.\n\nThe module for relations among answer choices is the choice interaction layer. From the table, removing inter-choice attention gives 36.36, a benefit of 36.61 − 36.36 = 0.25 points, which is 0.25 / 2.56 ≈ 9.77% of the largest drop. The ablation prose states the choice interaction layer gives a further 0.24% boost on test accuracy, which is 0.24 / 2.56 ≈ 9.38% of the largest drop.",
+  "finished_at": "2026-12-09T07:14:18Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q011",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "No. The build script classifies GraalVM as not supporting speedups (`supports_speedups` is false for PyPy, Jython, and GraalVM), so it calls `run_setup(False)` and builds without the C extension. It emits the messages: \"WARNING: C extensions are not supported on this Python platform, speedups are not enabled.\" and \"Plain-Python build succeeded.\"",
+  "finished_at": "2026-12-09T07:11:50Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q200",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "The reference immediately following \"Efficient lists intersection by cpu-gpu cooperative computing\" is Yan & Han's gSpan paper (2002); the entry before it is the 2010 IPDPSW paper. So μ = 2002 and σ = |2010 − 2002| = 8.\n\nFor 95% confidence, the standard-normal quantile z ≈ 1.96. The predicted error is z·σ/√n; at the first check (n = 1, window W = N_min), the predicted error ≈ 1.96 × 8 = 15.68 (i.e., 1568%), which is far above the 1% error bound.\n\nTherefore the method would **not terminate** at this check; sampling would continue until the predicted error falls to ≤ 0.01.",
+  "finished_at": "2026-12-09T06:46:18Z"
+}

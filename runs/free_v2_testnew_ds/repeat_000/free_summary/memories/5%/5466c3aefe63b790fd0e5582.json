@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The bug: Sphinx's `source-read` event fires for included files (handler gets the include's docname and `source[0]` is correctly modified), but the change does not reach final HTML. Repro: `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`. Output keeps the included paragraph as `&amp;REPLACE_ME;` while the top-level paragraph becomes `REPLACED`; expected both `REPLACED`. Sphinx 5.0.2, Python 3.10, Linux; extension connects `source-read` to `subst_vars_replace`, returns `version='1.0'`, `parallel_read_safe=True`, `parallel_write_safe=True`.\n\nIn `sphinx/directives/other.py`, `Include(BaseInclude, SphinxDirective)` overrides `run()`: for arguments not wrapped in `<...>`, it calls `self.env.relfn2path(self.arguments[0])`, replaces the argument with the resolved filename, calls `self.env.note_included(filename)`, then `super().run()`. Docutils \"standard\" includes (`<...>`) bypass path processing.\n\n`setup(app)` registers via `directives.register_directive`: `toctree`→`TocTree`, `sectionauthor`/`moduleauthor`/`codeauthor`→`Author`, `seealso`→`SeeAlso`, `tabularcolumns`→`TabularColumns`, `centered`→`Centered`, `acks`",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 562,
+  "post_rewrite_output_tokens": 535,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 535,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 535,
+      "removed_char_start": 1152,
+      "removed_char_end": 1913,
+      "removed_text": "→`Acks`, `hlist`→`HList`, `only`→`Only`, `include`→`Include`, plus `cssclass` and `rst-class`→`Class`; returns `version='builtin'`, parallel read/write safe True.\n\nOption specs: `TocTree` has content, 0 required/optional args, options `maxdepth:int`, `name:unchanged`, `caption:unchanged_required`, `glob/hidden/includehidden/titlesonly/reversed:flag`, `numbered:int_or_nothing` (empty→999). `Author`: 1 required arg, whitespace allowed, empty spec. `TabularColumns`, `Centered`: 1 required arg, empty spec. `Acks`: content, empty spec. `HList`: content, `columns:int` (default 2). `Only`: content, 1 required arg, empty spec. `SeeAlso` subclasses `BaseAdmonition` with `node_class=addnodes.seealso`. README is general Sphinx background, not bearing on the bug."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4a70e191-f00a-919a-b2e8-9664bc30fa13",
+      "prompt_sha256": "5b2fece6e5bb3f434e38c908d83b00a8667c813559a52be7a0e2af6bd5568e65",
+      "latency_seconds": 6.476024042000006,
+      "api_usage": {
+        "prompt_tokens": 7236,
+        "completion_tokens": 589,
+        "total_tokens": 7825
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 562,
+      "output_text": "The issue: Sphinx's `source-read` event fires for included files (the handler receives the include's docname and its `source[0]` is correctly modified), but the replacement does not reach the final HTML. In the reproduction, `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`. Output shows the included section's paragraph still as `&amp;REPLACE_ME;` while the top-level paragraph becomes `REPLACED`. Expected: both become `REPLACED`. Reproduced on Sphinx 5.0.2, Python 3.10, Linux; custom extension connects `source-read` to `subst_vars_replace`, returning `version='1.0'`, `parallel_read_safe=True`, `parallel_write_safe=True`.\n\nRelevant structure in `sphinx/directives/other.py`: `Include(BaseInclude, SphinxDirective)` overrides `run()`; for arguments not wrapped in `<...>` it calls `self.env.relfn2path(self.arguments[0])`, replaces the argument with the resolved filename, calls `self.env.note_included(filename)`, then `super().run()`. Docutils \"standard\" includes (`<...>`) bypass path processing. `setup(app)` registers directives via `directives.register_directive`: `toctree`→`TocTree`, `sectionauthor`/`moduleauthor`/`codeauthor`→`Author`, `seealso`→`SeeAlso`, `tabularcolumns`→`TabularColumns`, `centered`→`Centered`, `acks`→`Acks`, `hlist`→`HList`, `only`→`Only`, `include`→`Include`, plus `cssclass` and `rst-class`→`Class`; returns `version='builtin'`, parallel read/write safe True.\n\nDirective option specs: `TocTree` has content, 0 required/optional args, options `maxdepth:int`, `name:unchanged`, `caption:unchanged_required`, `glob/hidden/includehidden/titlesonly/reversed:flag`, `numbered:int_or_nothing` (empty→999). `Author`: 1 required arg, whitespace allowed, empty `option_spec`. `TabularColumns`, `Centered`: 1 required arg, empty spec. `Acks`: content, empty spec. `HList`: content, `columns:int` (default 2). `Only`: content, 1 required arg, empty spec. `SeeAlso` subclasses `BaseAdmonition` with `node_class=addnodes.seealso`. README describes Sphinx generally (reStructuredText, output formats, extensions) without bearing on the bug."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1508ea5b-5f2e-9381-9c30-3d45c2a189bc",
+      "prompt_sha256": "fa9eaa5eb377b831fce13f0854604a45380cf527048776d9967a781062002a81",
+      "latency_seconds": 7.216445792000002,
+      "api_usage": {
+        "prompt_tokens": 7864,
+        "completion_tokens": 559,
+        "total_tokens": 8423
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 535,
+      "output_text": "The bug: Sphinx's `source-read` event fires for included files (handler gets the include's docname and `source[0]` is correctly modified), but the change does not reach final HTML. Repro: `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`. Output keeps the included paragraph as `&amp;REPLACE_ME;` while the top-level paragraph becomes `REPLACED`; expected both `REPLACED`. Sphinx 5.0.2, Python 3.10, Linux; extension connects `source-read` to `subst_vars_replace`, returns `version='1.0'`, `parallel_read_safe=True`, `parallel_write_safe=True`.\n\nIn `sphinx/directives/other.py`, `Include(BaseInclude, SphinxDirective)` overrides `run()`: for arguments not wrapped in `<...>`, it calls `self.env.relfn2path(self.arguments[0])`, replaces the argument with the resolved filename, calls `self.env.note_included(filename)`, then `super().run()`. Docutils \"standard\" includes (`<...>`) bypass path processing.\n\n`setup(app)` registers via `directives.register_directive`: `toctree`→`TocTree`, `sectionauthor`/`moduleauthor`/`codeauthor`→`Author`, `seealso`→`SeeAlso`, `tabularcolumns`→`TabularColumns`, `centered`→`Centered`, `acks`→`Acks`, `hlist`→`HList`, `only`→`Only`, `include`→`Include`, plus `cssclass` and `rst-class`→`Class`; returns `version='builtin'`, parallel read/write safe True.\n\nOption specs: `TocTree` has content, 0 required/optional args, options `maxdepth:int`, `name:unchanged`, `caption:unchanged_required`, `glob/hidden/includehidden/titlesonly/reversed:flag`, `numbered:int_or_nothing` (empty→999). `Author`: 1 required arg, whitespace allowed, empty spec. `TabularColumns`, `Centered`: 1 required arg, empty spec. `Acks`: content, empty spec. `HList`: content, `columns:int` (default 2). `Only`: content, 1 required arg, empty spec. `SeeAlso` subclasses `BaseAdmonition` with `node_class=addnodes.seealso`. README is general Sphinx background, not bearing on the bug."
+    }
+  ],
+  "llm_total_latency_seconds": 13.692469834000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.206907125000043,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1288362392648275184,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "dc36291e841d146382e1a823ef312bc4e7b823fa7be8d8c76fa81ffbb1d187c9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 562,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:38Z"
+}

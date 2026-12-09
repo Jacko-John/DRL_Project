@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Bug report (user claim): POSIX implementation of `django/core/files/locks.py` (the branch importing `fcntl`) always returns False when acquiring a lock.\n- Reported cause: `fcntl.flock` returns None on success and raises OSError on failure, so `ret == 0` is always False.\n- Reported impact: non-blocking mode (`locks.LOCK_NB`) needs a valid return value to know whether the lock was acquired.\n- Original POSIX code: `lock`/`unlock` did `ret = fcntl.flock(...)` then `return ret == 0`.\n- Agent edit: `lock` and `unlock` now call `fcntl.flock` in `try`, return False on `OSError`, and return True in `else`.\n- File also has a Windows (`os.name == 'nt'`) branch using msvcrt/ctypes, and a fallback branch when fcntl import fails (LOCK_EX = LOCK_SH = LOCK_NB = 0; dummy `lock` returns False, dummy `unlock` returns True).\n- `_fd(f)` returns `f.fileno()` if available, else `f`.\n- `__all__` = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock').\n\nRules:\n- POSIX lock/unlock success should be signaled by returning True; failure (OSError) by returning False.\n\nApplicability conditions:\n- Fix applies only to the POSIX `fcntl` branch of locks.py.\n\nExceptions:\n- `pytest` was not installed in the environment, so the test suite could not be run.\n- Manual checks (agent-observed): lock EX returned True; non-blocking lock on a new file returned True; unlock returned True; with two fds on the same file, f1 EX lock True, f2 non-blocking EX lock returned False, f1 unlock True.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 385,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4806f881-68d4-9afd-bc21-dc6d1873e4ae",
+      "prompt_sha256": "d35bc4ecd7117519fdb357376748a3c48f27c47f0bef32fa2a639e91dd5988aa",
+      "latency_seconds": 5.13299245799999,
+      "api_usage": {
+        "prompt_tokens": 4608,
+        "completion_tokens": 420,
+        "total_tokens": 5028
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 385,
+      "output_text": "Facts and relationships:\n- Bug report (user claim): POSIX implementation of `django/core/files/locks.py` (the branch importing `fcntl`) always returns False when acquiring a lock.\n- Reported cause: `fcntl.flock` returns None on success and raises OSError on failure, so `ret == 0` is always False.\n- Reported impact: non-blocking mode (`locks.LOCK_NB`) needs a valid return value to know whether the lock was acquired.\n- Original POSIX code: `lock`/`unlock` did `ret = fcntl.flock(...)` then `return ret == 0`.\n- Agent edit: `lock` and `unlock` now call `fcntl.flock` in `try`, return False on `OSError`, and return True in `else`.\n- File also has a Windows (`os.name == 'nt'`) branch using msvcrt/ctypes, and a fallback branch when fcntl import fails (LOCK_EX = LOCK_SH = LOCK_NB = 0; dummy `lock` returns False, dummy `unlock` returns True).\n- `_fd(f)` returns `f.fileno()` if available, else `f`.\n- `__all__` = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock').\n\nRules:\n- POSIX lock/unlock success should be signaled by returning True; failure (OSError) by returning False.\n\nApplicability conditions:\n- Fix applies only to the POSIX `fcntl` branch of locks.py.\n\nExceptions:\n- `pytest` was not installed in the environment, so the test suite could not be run.\n- Manual checks (agent-observed): lock EX returned True; non-blocking lock on a new file returned True; unlock returned True; with two fds on the same file, f1 EX lock True, f2 non-blocking EX lock returned False, f1 unlock True."
+    }
+  ],
+  "llm_total_latency_seconds": 5.13299245799999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.1345108749999895,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 10378729059458733404,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 385,
+  "budget_utilization": 0.9232613908872902,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "11bde3b6356f36f7d98f176daeefc19922eb5f685e76f9dbafa5f5a978c7852d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 385,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:40:52Z"
+}

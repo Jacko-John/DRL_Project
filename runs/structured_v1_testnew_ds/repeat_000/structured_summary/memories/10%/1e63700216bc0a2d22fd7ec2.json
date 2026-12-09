@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- The README's Testing section states continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes like TeX compilation).\n- The README's status badges include: PyPI package version (target pypi.org/project/Sphinx/), Read the Docs documentation status (version=master, target sphinx-doc.org), Travis CI build status (branch=master, target travis-ci.org/sphinx-doc/sphinx), AppVeyor build status (branch=master, target ci.appveyor.com/project/sphinxdoc/sphinx), CircleCI build status (target circleci.com/gh/sphinx-doc/sphinx), Codecov code coverage status (branch=master, target codecov.io/gh/sphinx-doc/sphinx), and BSD 3-Clause license badge (target opensource.org/licenses/BSD-3-Clause).\n- The Testing section's reference links for Travis, AppVeyor, and CircleCI point to the same targets as the corresponding badges: travis-ci.org/sphinx-doc/sphinx, ci.appveyor.com/project/sphinxdoc/sphinx, and circleci.com/gh/sphinx-doc/sphinx.\n- The Testing section directs readers to the contributors guide for information on running tests locally; its reference link is sphinx-doc.org/en/master/internals/contributing.html.\n- The README's Contributing section also refers to the contributors guide at the same URL.\n- The issue concerns Autodoc's mock._make_subclass throwing TypeError when concatenating a str to a TypeVar for generically-typed classes; expected behavior is that docs can still be built when generics are involved.\n- In mock.py, _make_subclass builds attrs with '__module__' set to module and '__display_name__' set to module + '.' + name, then returns type(name, (superclass,), attrs).\n- _MockObject.__getitem__ and __getattr__ call _make_subclass(key, self.__display_name__, self.__class__)().\n- _MockObject.__new__ handles subclassing MockObject by calling _make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2]).\n- MockFinder.find_spec matches a module if modname equals fullname or fullname starts with modname + '.'.\n- The mock context manager inserts a MockFinder at sys.meta_path index 0 and, in finally, removes it and calls invalidate_caches.\n\nRules:\n- Continuous testing providers documented in the Testing section are Travis, AppVeyor, and CircleCI, each with a stated role.\n- Local test instructions are not given in the README; readers are referred to the contributors guide.\n\nApplicability conditions:\n- Travis: unit tests and style checks on Linux.\n- AppVeyor: unit tests on Windows.\n- CircleCI: large processes such as TeX compilation.\n\nExceptions:\n- None supported by the source.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 601,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d6804ecc-ae82-9bc9-987b-15e4581502f4",
+      "prompt_sha256": "2d47f15f4cdd8a33c7055689a036d21bfca60206a0368d52cf2b8036fe3865bf",
+      "latency_seconds": 5.2058142079999925,
+      "api_usage": {
+        "prompt_tokens": 7374,
+        "completion_tokens": 638,
+        "total_tokens": 8012
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 601,
+      "output_text": "Facts and relationships:\n- The README's Testing section states continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes like TeX compilation).\n- The README's status badges include: PyPI package version (target pypi.org/project/Sphinx/), Read the Docs documentation status (version=master, target sphinx-doc.org), Travis CI build status (branch=master, target travis-ci.org/sphinx-doc/sphinx), AppVeyor build status (branch=master, target ci.appveyor.com/project/sphinxdoc/sphinx), CircleCI build status (target circleci.com/gh/sphinx-doc/sphinx), Codecov code coverage status (branch=master, target codecov.io/gh/sphinx-doc/sphinx), and BSD 3-Clause license badge (target opensource.org/licenses/BSD-3-Clause).\n- The Testing section's reference links for Travis, AppVeyor, and CircleCI point to the same targets as the corresponding badges: travis-ci.org/sphinx-doc/sphinx, ci.appveyor.com/project/sphinxdoc/sphinx, and circleci.com/gh/sphinx-doc/sphinx.\n- The Testing section directs readers to the contributors guide for information on running tests locally; its reference link is sphinx-doc.org/en/master/internals/contributing.html.\n- The README's Contributing section also refers to the contributors guide at the same URL.\n- The issue concerns Autodoc's mock._make_subclass throwing TypeError when concatenating a str to a TypeVar for generically-typed classes; expected behavior is that docs can still be built when generics are involved.\n- In mock.py, _make_subclass builds attrs with '__module__' set to module and '__display_name__' set to module + '.' + name, then returns type(name, (superclass,), attrs).\n- _MockObject.__getitem__ and __getattr__ call _make_subclass(key, self.__display_name__, self.__class__)().\n- _MockObject.__new__ handles subclassing MockObject by calling _make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2]).\n- MockFinder.find_spec matches a module if modname equals fullname or fullname starts with modname + '.'.\n- The mock context manager inserts a MockFinder at sys.meta_path index 0 and, in finally, removes it and calls invalidate_caches.\n\nRules:\n- Continuous testing providers documented in the Testing section are Travis, AppVeyor, and CircleCI, each with a stated role.\n- Local test instructions are not given in the README; readers are referred to the contributors guide.\n\nApplicability conditions:\n- Travis: unit tests and style checks on Linux.\n- AppVeyor: unit tests on Windows.\n- CircleCI: large processes such as TeX compilation.\n\nExceptions:\n- None supported by the source."
+    }
+  ],
+  "llm_total_latency_seconds": 5.2058142079999925,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.207389958000022,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 13400644587741454426,
+  "ratio": 0.1,
+  "source_tokens": 6751,
+  "limit_tokens": 675,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 675,
+  "retained_tokens": 601,
+  "budget_utilization": 0.8903703703703704,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "3358254f5d6f11c0c15955aa592157eaedb30d1757edcd558afd97d6782a74d2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 601,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:42:09Z"
+}

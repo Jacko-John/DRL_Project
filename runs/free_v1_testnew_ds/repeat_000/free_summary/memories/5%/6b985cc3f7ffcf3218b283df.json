@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "MarkupSafe’s release history is documented in `CHANGES.rst`, included in the docs via `docs/changes.rst`. `pyproject.toml` gives the version as `3.1.0.dev`; `CHANGES.rst` lists “Version 3.1.0” as “Unreleased.” The latest documented release is 3.0.2 (2024-10-18), fixing compatibility when `__str__` returns a `str` subclass (issue 472) and requiring setuptools >= 70.1 to build (issue 475).\n\nThe 3.0 series starts with 3.0.0 (2024-10-07): supports Python 3.13 and its experimental free-threaded build; drops Python 3.7 and 3.8; uses modern packaging metadata in `pyproject.toml` instead of `setup.cfg`; changes `distutils` imports to `setuptools`; uses deferred evaluation of annotations; updates `Markup` method signatures to match `str`, with positional-only arguments. Several `str` methods on `Markup` no longer escape their argument: `strip`, `lstrip`, `rstrip`, `removeprefix`, `removesuffix`, `partition`, and `rpartition`; `replace` only escapes its `new` argument. These are conceptually linked to search methods such as `in`, `find`, and `index`, which already do not escape their argument. `__version__` is deprecated in favor of feature detection or `importlib.metadata.version(\"markupsafe\")`. Escaping plain strings is sped up by 40%, and the speedups implementation is simplified. 3.0.1 (2024-10-08) addresses compiler warnings that became errors in GCC 14 and fixes compatibility with proxy objects.\n\nThe 2.1 series runs 2.1.0–2.1.5. 2.1.0 (2022-02-17) drops Python 3.6, removes the previously deprecated `soft_unicode` in favor of `soft_str`, raises an error on a missing single placeholder during string interpolation, and disables the speedups module for GraalPython. 2.1.1 (2022-03-14) avoids ambiguous regex matches in `striptags`. 2.1.2 (2023-01-17) fixes `striptags` not stripping tags containing newlines. 2.1.3 (2023-06-02) implements `format_map`, `casefold`, `removeprefix`, and `removesuffix`, fixes static typing for basic `str` methods on `Markup`, and uses `Self` for return-type annotations. 2.1.4 (2024-01-19) stops using regular expressions for `striptags`, avoiding a performance issue. 2.1.5 (2024-02-02) fixes `striptags` not collapsing spaces.\n\nThe 2.0 series: 2.0.0 (2021-05-11) drops Python 2.7, 3.4, and 3.5; `Markup.unescape` uses `html.unescape` to support HTML5 character references; type annotations are added for static typing tools. 2.0.1 (2021-05-18) marks top-level names as exported so type checking understands imports in user projects, and fixes some types unavailable in Python 3.6.0.\n\nEarlier releases: 1.1.1 (2019-02-23) fixes a segfault when `__html__` raises an exception with the C speedups, propagating the exception correctly",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1239,
+  "post_rewrite_output_tokens": 1199,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1199,
+      "kept_tokens": 760,
+      "removed_token_start": 760,
+      "removed_token_end": 1199,
+      "removed_char_start": 2684,
+      "removed_char_end": 4229,
+      "removed_text": ". 1.1.0 (2018-11-05) drops Python 2.6 and 3.3, builds wheels for Linux, Mac, and Windows so systems without a compiler can use the C extension speedups, uses a newer CPython API on Python 3 for a 1.5x speedup, and makes `escape` wrap the `__html__` result in `Markup`, consistent with documented behavior. 1.0 (2017-03-07) fixes custom types not invoking `__unicode__` with `format()`, adds the `__version__` module attribute, and improves unescape to leave lone ampersands alone. 0.18 (2013-05-22) fixes `__mul__` and string splitting on Python 3. 0.17 (2013-05-21) fixes broken interpolation on tuples. 0.16 (2013-05-20) improves Python 3 support, removes 2to3, and removes support for Python 3.2 and 2.5. 0.15, 0.14, and 0.13 were all released 2011-07-20: 0.15 fixes a typo that prevented installation on PyPy and Jython; 0.14 is a release fix for 0.13; 0.13 avoids compiling the extension for PyPy or Jython and works around some 64-bit Windows issues. 0.12 (2011-02-17) improves PyPy compatibility.\n\nBranching conventions: bug or documentation fixes branch off the latest “.x” branch (example: `origin/2.0.x`); feature additions or changes branch off `main`. Contributors should open an issue for discussion first if none exists, may work on any issue without an open linked PR or assigned maintainer, use Black formatting, include tests that fail without the patch, update docs and docstrings wrapped at 72 characters, and add a `CHANGES.rst` entry in the existing style plus `.. versionchanged::` inline changelogs in relevant docstrings."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0599ae41-741e-9509-b162-c437aad36dd6",
+      "prompt_sha256": "75555a2c99911cb82da3f6281a2ef8b6091daf64f3dffe20317764382989a169",
+      "latency_seconds": 8.819073500000002,
+      "api_usage": {
+        "prompt_tokens": 16446,
+        "completion_tokens": 1265,
+        "total_tokens": 17711
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1239,
+      "output_text": "MarkupSafe’s documented release history is in `CHANGES.rst`, which is included in the documentation through `docs/changes.rst`. The current project metadata in `pyproject.toml` gives the version as `3.1.0.dev`, while `CHANGES.rst` lists “Version 3.1.0” as “Unreleased.” The latest released version documented there is 3.0.2, released 2024-10-18; it fixes compatibility when `__str__` returns a `str` subclass (issue 472) and requires setuptools >= 70.1 for building (issue 475).\n\nThe 3.0 series begins with 3.0.0, released 2024-10-07. It adds support for Python 3.13 and its experimental free-threaded build, drops Python 3.7 and 3.8, moves to modern packaging metadata in `pyproject.toml` instead of `setup.cfg`, changes `distutils` imports to `setuptools`, and uses deferred evaluation of annotations. It updates `Markup` method signatures to match `str`, using positional-only arguments. Several `str` methods on `Markup` no longer escape their argument: `strip`, `lstrip`, `rstrip`, `removeprefix`, `removesuffix`, `partition`, and `rpartition`; `replace` only escapes its `new` argument. These are conceptually linked to search methods such as `in`, `find`, and `index`, which already do not escape their argument. The `__version__` attribute is deprecated in favor of feature detection or `importlib.metadata.version(\"markupsafe\")`. Escaping plain strings is sped up by 40%, and the speedups implementation is simplified. Version 3.0.1, released 2024-10-08, addresses compiler warnings that became errors in GCC 14 and fixes compatibility with proxy objects.\n\nThe 2.1 series runs from 2.1.0 through 2.1.5. 2.1.0 was released 2022-02-17: it drops Python 3.6, removes the previously deprecated `soft_unicode` in favor of `soft_str`, raises an error on a missing single placeholder during string interpolation, and disables the speedups module for GraalPython. 2.1.1 (2022-03-14) avoids ambiguous regex matches in `striptags`. 2.1.2 (2023-01-17) fixes `striptags` not stripping tags containing newlines. 2.1.3 (2023-06-02) implements `format_map`, `casefold`, `removeprefix`, and `removesuffix`, fixes static typing for basic `str` methods on `Markup`, and uses `Self` for return-type annotations. 2.1.4 (2024-01-19) stops using regular expressions for `striptags`, avoiding a performance issue. 2.1.5 (2024-02-02) fixes `striptags` not collapsing spaces.\n\nThe 2.0 series: 2.0.0 was released 2021-05-11, dropping Python 2.7, 3.4, and 3.5; `Markup.unescape` uses `html.unescape` to support HTML5 character references; and type annotations are added for static typing tools. 2.0.1 (2021-05-18) marks top-level names as exported so type checking understands imports in user projects, and fixes some types unavailable in Python 3.6.0.\n\nEarlier releases: 1.1.1 (2019-02-23) fixes a segfault when `__html__` raises an exception with the C speedups, propagating the exception correctly. 1.1.0 (2018-11-05) drops Python 2.6 and 3.3, builds wheels for Linux, Mac, and Windows so systems without a compiler can use the C extension speedups, uses a newer CPython API on Python 3 for a 1.5x speedup, and makes `escape` wrap the `__html__` result in `Markup`, consistent with documented behavior. 1.0 (2017-03-07) fixes custom types not invoking `__unicode__` with `format()`, adds the `__version__` module attribute, and improves unescape to leave lone ampersands alone. 0.18 (2013-05-22) fixes `__mul__` and string splitting on Python 3. 0.17 (2013-05-21) fixes broken interpolation on tuples. 0.16 (2013-05-20) improves Python 3 support, removes 2to3, and removes support for Python 3.2 and 2.5. 0.15, 0.14, and 0.13 were all released 2011-07-20: 0.15 fixes a typo that prevented installation on PyPy and Jython; 0.14 is a release fix for 0.13; 0.13 avoids compiling the extension for PyPy or Jython and works around some 64-bit Windows issues. 0.12 (2011-02-17) improves PyPy compatibility.\n\nBranching conventions for contributions: bug or documentation fixes should branch off the latest “.x” branch (the example uses `origin/2.0.x`), while feature additions or changes should branch off `main`. Contributors should open an issue for discussion first if none exists, may work on any issue without an open linked PR or assigned maintainer, use Black formatting, include tests that fail without the patch, update docs and docstrings wrapped at 72 characters, and add a `CHANGES.rst` entry in the existing style plus `.. versionchanged::` inline changelogs in relevant docstrings."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-105ec6eb-3dbd-951c-8a65-9d8daa7749d6",
+      "prompt_sha256": "0311f16cc04a73fce3b168378810f5ec4a9871394c2eba9e3eb3496f4d00d303",
+      "latency_seconds": 5.059470333000036,
+      "api_usage": {
+        "prompt_tokens": 17741,
+        "completion_tokens": 1228,
+        "total_tokens": 18969
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1199,
+      "output_text": "MarkupSafe’s release history is documented in `CHANGES.rst`, included in the docs via `docs/changes.rst`. `pyproject.toml` gives the version as `3.1.0.dev`; `CHANGES.rst` lists “Version 3.1.0” as “Unreleased.” The latest documented release is 3.0.2 (2024-10-18), fixing compatibility when `__str__` returns a `str` subclass (issue 472) and requiring setuptools >= 70.1 to build (issue 475).\n\nThe 3.0 series starts with 3.0.0 (2024-10-07): supports Python 3.13 and its experimental free-threaded build; drops Python 3.7 and 3.8; uses modern packaging metadata in `pyproject.toml` instead of `setup.cfg`; changes `distutils` imports to `setuptools`; uses deferred evaluation of annotations; updates `Markup` method signatures to match `str`, with positional-only arguments. Several `str` methods on `Markup` no longer escape their argument: `strip`, `lstrip`, `rstrip`, `removeprefix`, `removesuffix`, `partition`, and `rpartition`; `replace` only escapes its `new` argument. These are conceptually linked to search methods such as `in`, `find`, and `index`, which already do not escape their argument. `__version__` is deprecated in favor of feature detection or `importlib.metadata.version(\"markupsafe\")`. Escaping plain strings is sped up by 40%, and the speedups implementation is simplified. 3.0.1 (2024-10-08) addresses compiler warnings that became errors in GCC 14 and fixes compatibility with proxy objects.\n\nThe 2.1 series runs 2.1.0–2.1.5. 2.1.0 (2022-02-17) drops Python 3.6, removes the previously deprecated `soft_unicode` in favor of `soft_str`, raises an error on a missing single placeholder during string interpolation, and disables the speedups module for GraalPython. 2.1.1 (2022-03-14) avoids ambiguous regex matches in `striptags`. 2.1.2 (2023-01-17) fixes `striptags` not stripping tags containing newlines. 2.1.3 (2023-06-02) implements `format_map`, `casefold`, `removeprefix`, and `removesuffix`, fixes static typing for basic `str` methods on `Markup`, and uses `Self` for return-type annotations. 2.1.4 (2024-01-19) stops using regular expressions for `striptags`, avoiding a performance issue. 2.1.5 (2024-02-02) fixes `striptags` not collapsing spaces.\n\nThe 2.0 series: 2.0.0 (2021-05-11) drops Python 2.7, 3.4, and 3.5; `Markup.unescape` uses `html.unescape` to support HTML5 character references; type annotations are added for static typing tools. 2.0.1 (2021-05-18) marks top-level names as exported so type checking understands imports in user projects, and fixes some types unavailable in Python 3.6.0.\n\nEarlier releases: 1.1.1 (2019-02-23) fixes a segfault when `__html__` raises an exception with the C speedups, propagating the exception correctly. 1.1.0 (2018-11-05) drops Python 2.6 and 3.3, builds wheels for Linux, Mac, and Windows so systems without a compiler can use the C extension speedups, uses a newer CPython API on Python 3 for a 1.5x speedup, and makes `escape` wrap the `__html__` result in `Markup`, consistent with documented behavior. 1.0 (2017-03-07) fixes custom types not invoking `__unicode__` with `format()`, adds the `__version__` module attribute, and improves unescape to leave lone ampersands alone. 0.18 (2013-05-22) fixes `__mul__` and string splitting on Python 3. 0.17 (2013-05-21) fixes broken interpolation on tuples. 0.16 (2013-05-20) improves Python 3 support, removes 2to3, and removes support for Python 3.2 and 2.5. 0.15, 0.14, and 0.13 were all released 2011-07-20: 0.15 fixes a typo that prevented installation on PyPy and Jython; 0.14 is a release fix for 0.13; 0.13 avoids compiling the extension for PyPy or Jython and works around some 64-bit Windows issues. 0.12 (2011-02-17) improves PyPy compatibility.\n\nBranching conventions: bug or documentation fixes branch off the latest “.x” branch (example: `origin/2.0.x`); feature additions or changes branch off `main`. Contributors should open an issue for discussion first if none exists, may work on any issue without an open linked PR or assigned maintainer, use Black formatting, include tests that fail without the patch, update docs and docstrings wrapped at 72 characters, and add a `CHANGES.rst` entry in the existing style plus `.. versionchanged::` inline changelogs in relevant docstrings."
+    }
+  ],
+  "llm_total_latency_seconds": 13.878543833000037,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 15.027066166999987,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5444762292108384609,
+  "ratio": 0.05,
+  "source_tokens": 15219,
+  "limit_tokens": 760,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 760,
+  "retained_tokens": 760,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "b1c5f79053dc5d872fd80b01a1553ac0b183b2a4d8d18e884d3845992ec7d5ed",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 1239,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:17Z"
+}

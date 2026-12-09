@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: pytest `--pastebin` submits output to `bpaste.net`; `src/_pytest/pastebin.py` `create_new_paste(contents)` builds params `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, `\"expiry\": \"1week\"`, posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`.\n- Some `contents` with `lexer=python3` raise `HTTP Error 400: Bad Request`; changing `lexer` to `text` succeeds. Uploaded pytest console output is arbitrary text, not Python code. This underlies issue #5764.\n- `--pastebin` choices: `failed`, `all`; default `None`.\n- Mode `all`: `pytest_configure` tees terminal reporter writes into temporary binary file `config._pastebinfile`, encoding text as UTF-8. `pytest_unconfigure` reads/closes/deletes it, undoes the write patch, writes separator, calls `create_new_paste(sessionlog)`, prints URL.\n- Mode `failed`: `pytest_terminal_summary` returns unless `option.pastebin == \"failed\"`; if `\"failed\"` in stats, formats each failed report and calls `create_new_paste(s)`.\n- `create_new_paste` parses response with regex `href=\"/raw/(\\w+)\"`, returns `\"%s/show/%s\" % (url, m.group(1))`, else `\"bad response: \" + response`.\n- `failure_demo.py` imports `_pytest._code`, `pytest`, `raises`.\n- Helpers: `otherfunc(a,b)` asserts `a == b`; `somefunc(x,y)` calls `otherfunc(x,y)`; `otherfunc_multi(a,b)` asserts `a == b`; `globf(x)` returns `x + 1`.\n- `test_generative` parametrized `\"param1, param2\"` with `[(3, 6)]`, asserts `param1 * 2 < param2`.\n- `TestFailing`: `test_simple` asserts `f() == g()` (42 vs 43); `test_simple_multiline` calls `otherfunc_multi(42, 6 * 9)`; `test_not` asserts `not f()` (42).\n- `TestSpecialisedExplanations`: equality/containment tests for text, multiline/long text, lists, dicts, sets, longer lists, `in`, `not in`, dataclasses, attrs.\n- Module-level: `test_attribute`, `test_attribute_instance`, `test_attribute_failure` (property raises `Exception(\"Failed to get attrib\")`), `test_attribute_multiple`.\n- `TestRaises`: `test_raises` (`raises(TypeError, int, s)`, `s = \"qwe\"`); `test_raises_doesnt` (`raises(IOError, int, \"3\")`); `test_raise` (`ValueError(\"demo error\")`); `test_tupleerror` (`a, b = [1]`); `test_reinterpret_fails_with_print_for_the_fun_of_it` (prints items, then `a, b = items.pop()`); `test_some_error` (undefined `namenotexi`); `func1` asserts `41 == 42`.\n- `test_dynamic_compile_shows_nicely` compiles `\"def foo():\\n assert 1 == 0\\n\"` as module `\"abc-123\"` via `_pytest._code.compile`, registers in `sys.modules`, calls `module.foo()`.\n- `TestMoreErrors`: `test_complex_error` calls `somefunc(f(), g())` (44, 43); unpack/type errors; startswith tests; `test_global_func` asserts `isinstance(globf(42), float)`; `test_instance` asserts `self.x != 42` with `self.x = 6 * 7`; `test_compare` asserts `globf(10) < 5`; `test_try_finally` asserts `x == 0` with `x = 1` in try/finally.\n- `TestCustomAssertMsg`: single-line, multiline, custom-repr assertion messages.\n\nRules:\n- Proposed fix: change pastebin lexer from `python3` to `text",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1253,
+  "post_rewrite_output_tokens": 1080,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1080,
+      "kept_tokens": 902,
+      "removed_token_start": 902,
+      "removed_token_end": 1080,
+      "removed_char_start": 3073,
+      "removed_char_end": 3824,
+      "removed_text": "`.\n- `create_new_paste` expects `contents` as UTF-8 encoded bytes.\n- Pastebin setup in `pytest_configure` only when `option.pastebin == \"all\"` and terminal reporter plugin exists.\n- Pastebin submission in `pytest_terminal_summary` only when `option.pastebin == \"failed\"` and `\"failed\"` in `tr.stats`.\n\nApplicability conditions:\n- HTTP 400 occurs for some `contents` with `lexer=python3`.\n- `--pastebin` supports `failed` and `all`.\n\nExceptions:\n- No terminal reporter plugin (e.g., slave node with pytest-xdist): `pytest_configure` does nothing.\n- Regex non-match: `create_new_paste` returns `\"bad response: \" + response`.\n- `test_attribute_failure` intentionally raises from property getter; `test_some_error` intentionally references undefined name."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b3952a00-47e2-96a7-954d-41194d48df43",
+      "prompt_sha256": "56d472262e6f1e9c7fde03684d19d87cbbdb52c11fdc2b2a5d9093ef143c0e26",
+      "latency_seconds": 9.82155750000004,
+      "api_usage": {
+        "prompt_tokens": 9717,
+        "completion_tokens": 1349,
+        "total_tokens": 11066
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1253,
+      "output_text": "Facts and relationships:\n- The issue concerns pytest's `--pastebin` feature, which submits pytest output to `bpaste.net`.\n- In `src/_pytest/pastebin.py`, `create_new_paste(contents)` builds `params` with `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, and `\"expiry\": \"1week\"`.\n- It posts to `url = \"https://bpaste.net\"` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`.\n- For some `contents`, using `lexer=python3` raises `HTTP Error 400: Bad Request`.\n- The call succeeds if `lexer` is changed from `python3` to `text`.\n- The uploaded pytest console output is arbitrary text, not Python code.\n- This is the underlying cause of problems mentioned in issue #5764.\n- `--pastebin` accepts choices `failed` and `all`; default is `None`.\n- With `all`, `pytest_configure` tees terminal reporter writes into a temporary binary file (`config._pastebinfile`), encoding text as UTF-8.\n- `pytest_unconfigure` reads that file, closes/deletes it, undoes the terminal reporter write patch, writes a separator, calls `create_new_paste(sessionlog)`, and prints the resulting URL.\n- With `failed`, `pytest_terminal_summary` returns unless `option.pastebin == \"failed\"`; if `\"failed\"` is in terminal stats, it formats each failed report and calls `create_new_paste(s)`.\n- `create_new_paste` parses the response with regex `href=\"/raw/(\\w+)\"` and returns `\"%s/show/%s\" % (url, m.group(1))`, otherwise `\"bad response: \" + response`.\n- `failure_demo.py` imports `_pytest._code`, `pytest`, and `raises` from pytest.\n- Helper functions: `otherfunc(a, b)` asserts `a == b`; `somefunc(x, y)` calls `otherfunc(x, y)`; `otherfunc_multi(a, b)` asserts `a == b`; `globf(x)` returns `x + 1`.\n- `test_generative` is parametrized with `\"param1, param2\"` values `[(3, 6)]` and asserts `param1 * 2 < param2`.\n- `TestFailing` contains `test_simple` (asserts `f() == g()` where `f()` returns 42 and `g()` returns 43), `test_simple_multiline` (calls `otherfunc_multi(42, 6 * 9)`), and `test_not` (asserts `not f()` where `f()` returns 42).\n- `TestSpecialisedExplanations` contains equality/containment tests for text, multiline text, long text, lists, dicts, sets, longer lists, `in`, `not in`, dataclasses, and attrs.\n- Module-level tests include `test_attribute`, `test_attribute_instance`, `test_attribute_failure` (property raises `Exception(\"Failed to get attrib\")`), and `test_attribute_multiple`.\n- `TestRaises` includes `test_raises` (`raises(TypeError, int, s)` with `s = \"qwe\"`), `test_raises_doesnt` (`raises(IOError, int, \"3\")`), `test_raise` (raises `ValueError(\"demo error\")`), `test_tupleerror` (`a, b = [1]`), `test_reinterpret_fails_with_print_for_the_fun_of_it` (prints items then `a, b = items.pop()`), `test_some_error` (references undefined `namenotexi`), and `func1` (asserts `41 == 42`).\n- `test_dynamic_compile_shows_nicely` compiles source `\"def foo():\\n assert 1 == 0\\n\"` as module `\"abc-123\"` using `_pytest._code.compile`, registers it in `sys.modules`, and calls `module.foo()`.\n- `TestMoreErrors` includes `test_complex_error` (calls `somefunc(f(), g())` with 44 and 43), unpack/type errors, startswith tests, `test_global_func` (asserts `isinstance(globf(42), float)`), `test_instance` (asserts `self.x != 42` where `self.x = 6 * 7`), `test_compare` (asserts `globf(10) < 5`), and `test_try_finally` (asserts `x == 0` with `x = 1` inside try/finally).\n- `TestCustomAssertMsg` includes single-line, multiline, and custom-repr assertion messages.\n\nRules:\n- The proposed fix is to change the pastebin lexer from `python3` to `text`, since pytest console output is arbitrary text.\n- `create_new_paste` expects `contents` as UTF-8 encoded bytes.\n- In `pytest_configure`, pastebin setup only occurs when `config.option.pastebin == \"all\"` and a terminal reporter plugin exists.\n- In `pytest_terminal_summary`, pastebin submission only occurs when `option.pastebin == \"failed\"` and `\"failed\"` is in `tr.stats`.\n\nApplicability conditions:\n- The HTTP 400 error occurs for some `contents` when `lexer=python3` is used.\n- The `--pastebin` feature supports modes `failed` and `all`.\n- The terminal reporter may be absent (e.g., in a slave node with pytest-xdist), in which case `pytest_configure` does nothing.\n\nExceptions:\n- If no terminal reporter plugin is present, pastebin setup is skipped.\n- If the response regex does not match, `create_new_paste` returns `\"bad response: \" + response`.\n- `test_attribute_failure` intentionally raises an exception from a property getter.\n- `test_some_error` intentionally references an undefined name."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-82c3df59-7807-9e80-a055-dfdcaab895c4",
+      "prompt_sha256": "8fa85af7582eea99e87f6e8b57f1618d85ce8b14b111ae08af29ef2c147cf279",
+      "latency_seconds": 5.442483207999999,
+      "api_usage": {
+        "prompt_tokens": 11096,
+        "completion_tokens": 1177,
+        "total_tokens": 12273
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1080,
+      "output_text": "Facts and relationships:\n- Issue: pytest `--pastebin` submits output to `bpaste.net`; `src/_pytest/pastebin.py` `create_new_paste(contents)` builds params `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, `\"expiry\": \"1week\"`, posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`.\n- Some `contents` with `lexer=python3` raise `HTTP Error 400: Bad Request`; changing `lexer` to `text` succeeds. Uploaded pytest console output is arbitrary text, not Python code. This underlies issue #5764.\n- `--pastebin` choices: `failed`, `all`; default `None`.\n- Mode `all`: `pytest_configure` tees terminal reporter writes into temporary binary file `config._pastebinfile`, encoding text as UTF-8. `pytest_unconfigure` reads/closes/deletes it, undoes the write patch, writes separator, calls `create_new_paste(sessionlog)`, prints URL.\n- Mode `failed`: `pytest_terminal_summary` returns unless `option.pastebin == \"failed\"`; if `\"failed\"` in stats, formats each failed report and calls `create_new_paste(s)`.\n- `create_new_paste` parses response with regex `href=\"/raw/(\\w+)\"`, returns `\"%s/show/%s\" % (url, m.group(1))`, else `\"bad response: \" + response`.\n- `failure_demo.py` imports `_pytest._code`, `pytest`, `raises`.\n- Helpers: `otherfunc(a,b)` asserts `a == b`; `somefunc(x,y)` calls `otherfunc(x,y)`; `otherfunc_multi(a,b)` asserts `a == b`; `globf(x)` returns `x + 1`.\n- `test_generative` parametrized `\"param1, param2\"` with `[(3, 6)]`, asserts `param1 * 2 < param2`.\n- `TestFailing`: `test_simple` asserts `f() == g()` (42 vs 43); `test_simple_multiline` calls `otherfunc_multi(42, 6 * 9)`; `test_not` asserts `not f()` (42).\n- `TestSpecialisedExplanations`: equality/containment tests for text, multiline/long text, lists, dicts, sets, longer lists, `in`, `not in`, dataclasses, attrs.\n- Module-level: `test_attribute`, `test_attribute_instance`, `test_attribute_failure` (property raises `Exception(\"Failed to get attrib\")`), `test_attribute_multiple`.\n- `TestRaises`: `test_raises` (`raises(TypeError, int, s)`, `s = \"qwe\"`); `test_raises_doesnt` (`raises(IOError, int, \"3\")`); `test_raise` (`ValueError(\"demo error\")`); `test_tupleerror` (`a, b = [1]`); `test_reinterpret_fails_with_print_for_the_fun_of_it` (prints items, then `a, b = items.pop()`); `test_some_error` (undefined `namenotexi`); `func1` asserts `41 == 42`.\n- `test_dynamic_compile_shows_nicely` compiles `\"def foo():\\n assert 1 == 0\\n\"` as module `\"abc-123\"` via `_pytest._code.compile`, registers in `sys.modules`, calls `module.foo()`.\n- `TestMoreErrors`: `test_complex_error` calls `somefunc(f(), g())` (44, 43); unpack/type errors; startswith tests; `test_global_func` asserts `isinstance(globf(42), float)`; `test_instance` asserts `self.x != 42` with `self.x = 6 * 7`; `test_compare` asserts `globf(10) < 5`; `test_try_finally` asserts `x == 0` with `x = 1` in try/finally.\n- `TestCustomAssertMsg`: single-line, multiline, custom-repr assertion messages.\n\nRules:\n- Proposed fix: change pastebin lexer from `python3` to `text`.\n- `create_new_paste` expects `contents` as UTF-8 encoded bytes.\n- Pastebin setup in `pytest_configure` only when `option.pastebin == \"all\"` and terminal reporter plugin exists.\n- Pastebin submission in `pytest_terminal_summary` only when `option.pastebin == \"failed\"` and `\"failed\"` in `tr.stats`.\n\nApplicability conditions:\n- HTTP 400 occurs for some `contents` with `lexer=python3`.\n- `--pastebin` supports `failed` and `all`.\n\nExceptions:\n- No terminal reporter plugin (e.g., slave node with pytest-xdist): `pytest_configure` does nothing.\n- Regex non-match: `create_new_paste` returns `\"bad response: \" + response`.\n- `test_attribute_failure` intentionally raises from property getter; `test_some_error` intentionally references undefined name."
+    }
+  ],
+  "llm_total_latency_seconds": 15.264040708000039,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 15.699825541999985,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1610680063458862080,
+  "ratio": 0.1,
+  "source_tokens": 9025,
+  "limit_tokens": 902,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 902,
+  "retained_tokens": 902,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "38913e914c0babd0b2e130a4cb1ad4d9d6bf3f177e593a3c751cee4420174dc1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1253,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:35Z"
+}

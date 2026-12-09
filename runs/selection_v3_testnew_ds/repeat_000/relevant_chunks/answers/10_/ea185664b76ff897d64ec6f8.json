@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q059",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The `MANIFEST.in` directives targeting `src/markupsafe` are:\n\n- `include src/markupsafe/py.typed`\n- `include src/markupsafe/*.pyi`\n\nThe source-delimited files under `src/markupsafe` shown in the context are:\n\n- `_speedups.c`\n- `py.typed`\n- `*.pyi` (the `.pyi` stub files, matched by the glob)\n\nMatching files: `py.typed` and the `.pyi` files.\n\nFraction: **2/3** (two of the three source-delimited file groups: `py.typed` and `*.pyi`; `_speedups.c` is not included).\n\nMatching file base names: **py.typed, *.pyi**",
+  "finished_at": "2026-12-09T07:16:11Z"
+}

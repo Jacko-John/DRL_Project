@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Process data for analysis: after gathering/organizing, check data integrity (accuracy, completeness, consistency, trustworthiness) and align data with business objective before analysis; if insufficient data, identify trends with available data, wait if time allows, adjust objective with stakeholders, or find new data set; before tests/surveys determine sample size, confidence level, margin of error; if sample size given, calculate margin of error.\n\nApplicability conditions:\n[R1] Data integrity check: applies whether analyst or data warehouse/data engineering team ensures integrity; clean data required before use.\n\nExceptions:\n[R1] Margin of error overlaps 50% mark -> survey inconclusive; lower margin of error (e.g., 5%) -> increase sample size; decreasing confidence level lowers margin of error but makes accuracy less likely.\n\nFacts and relationships:\n[F1] Data integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; compromised by replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] Duplicate data: user with multiple subscription rows counted twice -> wrong analysis/reports.\n[F3] Insufficient data types: single source, still-updating, outdated, geographically limited.\n[F4] Sample size: part of population representative of population; random sampling gives every possible sample type equal chance; sampling bias=over/underrepresentation.\n[F5] Statistical power=probability of meaningful results from test; shown as value out of one (0.6=60%); usually need at least 0.8/80% for statistical significance",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 517,
+  "post_rewrite_output_tokens": 512,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 512,
+      "kept_tokens": 323,
+      "removed_token_start": 323,
+      "removed_token_end": 512,
+      "removed_char_start": 1608,
+      "removed_char_end": 2345,
+      "removed_text": ".\n[F6] Sample size calculator inputs=confidence level, population size, margin of error; population 500, confidence 95%, margin 5% -> about 218; margin 3% -> about 341.\n[F7] Confidence level: 99% ideal; most industries hope for at least 90 or 95%; pharmaceuticals want as high as possible; paint company lower okay.\n[F8] Margin of error=maximum expected difference between sample and actual population; closer to zero=closer match; 60% result with 10% margin -> 50-70%; 95% confidence -> 95% chance population falls in range.\n[F9] Drug study: sample 500, population about 80 million (1% of world), confidence 99% -> margin of error close to 6%, plus or minus.\n[F10] Confidence level and margin of error independent; need not add to 100%."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cd36ceba-8aff-9a94-b846-1b5882f5e6fe",
+      "prompt_sha256": "be07ddd20728bb38b6f845a394cc35ae39c9ad183f5f78ef8e8495a467d36cfb",
+      "latency_seconds": 4.188726250000002,
+      "api_usage": {
+        "prompt_tokens": 7045,
+        "completion_tokens": 525,
+        "total_tokens": 7570
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 517,
+      "output_text": "Rules:\n[R1] Process data for analysis: after gathering/organizing data, check data integrity (accuracy, completeness, consistency, trustworthiness) and align data with business objective before analysis; if insufficient data, identify trends with available data, wait for more data if time allows, adjust objective with stakeholders, or find a new data set; before tests/surveys determine sample size, confidence level, margin of error; if sample size given, calculate margin of error.\n\nApplicability conditions:\n[R1] Data integrity check: applies whether analyst or data warehouse/data engineering team ensures integrity; clean data required before use.\n\nExceptions:\n[R1] Margin of error overlaps 50% mark -> survey inconclusive; lower margin of error (e.g., 5%) -> increase sample size; decreasing confidence level lowers margin of error but makes accuracy less likely.\n\nFacts and relationships:\n[F1] Data integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; compromised by replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] Duplicate data: user with multiple subscription rows counted twice -> wrong analysis/reports.\n[F3] Insufficient data types: single source, still-updating, outdated, geographically limited.\n[F4] Sample size: part of population representative of population; random sampling gives every possible sample type equal chance; sampling bias=over/underrepresentation.\n[F5] Statistical power=probability of meaningful results from test; shown as value out of one (0.6=60%); usually need at least 0.8/80% for statistical significance.\n[F6] Sample size calculator inputs=confidence level, population size, margin of error; population 500, confidence 95%, margin 5% -> about 218; margin 3% -> about 341.\n[F7] Confidence level: 99% ideal; most industries hope for at least 90 or 95%; pharmaceuticals want as high as possible; paint company lower okay.\n[F8] Margin of error=maximum expected difference between sample and actual population; closer to zero=closer match; 60% result with 10% margin -> 50-70%; 95% confidence -> 95% chance population falls in range.\n[F9] Drug study: sample 500, population about 80 million (1% of world), confidence 99% -> margin of error close to 6%, plus or minus.\n[F10] Confidence level and margin of error independent; need not add to 100%."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a59fcbde-1388-9bff-ac19-74a68ce222ab",
+      "prompt_sha256": "0658b0e9dca59c45a1e5b395339908d3cabf7d9c0b00214ad801dbf16c1ce002",
+      "latency_seconds": 2.8446469999999806,
+      "api_usage": {
+        "prompt_tokens": 7600,
+        "completion_tokens": 520,
+        "total_tokens": 8120
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 512,
+      "output_text": "Rules:\n[R1] Process data for analysis: after gathering/organizing, check data integrity (accuracy, completeness, consistency, trustworthiness) and align data with business objective before analysis; if insufficient data, identify trends with available data, wait if time allows, adjust objective with stakeholders, or find new data set; before tests/surveys determine sample size, confidence level, margin of error; if sample size given, calculate margin of error.\n\nApplicability conditions:\n[R1] Data integrity check: applies whether analyst or data warehouse/data engineering team ensures integrity; clean data required before use.\n\nExceptions:\n[R1] Margin of error overlaps 50% mark -> survey inconclusive; lower margin of error (e.g., 5%) -> increase sample size; decreasing confidence level lowers margin of error but makes accuracy less likely.\n\nFacts and relationships:\n[F1] Data integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; compromised by replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] Duplicate data: user with multiple subscription rows counted twice -> wrong analysis/reports.\n[F3] Insufficient data types: single source, still-updating, outdated, geographically limited.\n[F4] Sample size: part of population representative of population; random sampling gives every possible sample type equal chance; sampling bias=over/underrepresentation.\n[F5] Statistical power=probability of meaningful results from test; shown as value out of one (0.6=60%); usually need at least 0.8/80% for statistical significance.\n[F6] Sample size calculator inputs=confidence level, population size, margin of error; population 500, confidence 95%, margin 5% -> about 218; margin 3% -> about 341.\n[F7] Confidence level: 99% ideal; most industries hope for at least 90 or 95%; pharmaceuticals want as high as possible; paint company lower okay.\n[F8] Margin of error=maximum expected difference between sample and actual population; closer to zero=closer match; 60% result with 10% margin -> 50-70%; 95% confidence -> 95% chance population falls in range.\n[F9] Drug study: sample 500, population about 80 million (1% of world), confidence 99% -> margin of error close to 6%, plus or minus.\n[F10] Confidence level and margin of error independent; need not add to 100%."
+    }
+  ],
+  "llm_total_latency_seconds": 7.033373249999983,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.935357166999992,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2120618970609874574,
+  "ratio": 0.05,
+  "source_tokens": 6461,
+  "limit_tokens": 323,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 323,
+  "retained_tokens": 323,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "ecdcecb67829266684baab904932ea379f5fd05f22787e7f8966f9b97cd826c0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 517,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:58Z"
+}

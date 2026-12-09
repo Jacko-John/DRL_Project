@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q122",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The three-part condition is: `gcv_mode == 'auto' and sample_weight is None and X.shape[0] > X.shape[1]` (i.e., auto mode, no sample weights, and more samples than features). With a one-dimensional array-valued `sample_weight`, the active part is `sample_weight is None` being false, so the auto branch selects the `'svd'` decomposition mode. The later boolean guard is `if self.store_cv_values:`.",
+  "finished_at": "2026-12-08T17:24:08Z"
+}

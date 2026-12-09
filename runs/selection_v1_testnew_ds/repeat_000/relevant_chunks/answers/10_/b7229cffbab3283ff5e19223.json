@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "Based on the source context, the CPU baseline used for GPM comparisons is a **56-core CPU machine** (used to mine the 4-cycle pattern in the Friendster graph). Treating this as one active thread per physical core gives **56 active threads**.\n\nThe source states that GPUs provide \"much higher compute throughput and memory bandwidth than CPUs\" and require \"more fine-grain data parallelism to be fully utilized,\" with \"more threads\" needed. However, the source does not state a specific numeric ratio or count of GPU active threads relative to CPU threads.\n\nTherefore, the smallest integer number of active threads a GPU must have, under these source facts, is **57** (i.e., strictly more than the 56 CPU threads, since the GPU requires more threads).",
+  "finished_at": "2026-12-09T06:16:28Z"
+}

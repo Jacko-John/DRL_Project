@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "memory": "positive stances. We also investigate the influence of topics: different topics are associated with different stance labeling tendencies and word usage. For example we discuss women's rights and unwanted babies on the topic of abortion, but we criticize medicine usage or crime when on the topic of marijuana BIBREF5 . Even for posts on a specific topic like nuclear power, a variety of arguments are raised: green energy, radiation, air pollution, and so on. As for comments, we treat them as additional text information. The arguments in the comments and the commenters (the users who leave the comments) provide hints on the post's content and further facilitate stance classification.\nIn this paper, we propose the user-topic-comment neural network (UTCNN), a deep learning model that utilizes user, topic, and comment information. We attempt to learn user and topic representations which encode user interactions and topic influences to further enhance text classification, and we also incorporate comment information. We evaluate this model on a post stance classification task on forum-style social media platforms. The contributions of this paper are as follows: 1. We propose UTCNN, a neural network for text in modern social media channels as well as legacy social media, forums, and message boards — anywhere that reveals users, their tastes, as stances are largely imbalanced, these numbers are normalized by the number of users of each stance. Table TABREF13 shows the results. Posts with stances (i.e., not neutral) attract users of the same stance. Neutral posts also attract both supportive and neutral users, like what we observe in supportive posts, but just the neutral posts can attract even more neutral likers. These results do suggest that users prefer posts of the same stance, or at least posts of no obvious stance which might cause annoyance when reading, and hence support the user modeling in our approach.\nThe CreateDebate dataset was collected from an English online debate forum discussing four topics: abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). The posts are annotated as for (F) and against (A). Replies to posts in this dataset are also labeled with stance and hence use the same data format as posts. The labeling results are shown in the right-hand side of Table TABREF12 . We observe that the dataset is more balanced than the FBFans dataset. In addition, there are 977 unique users in the dataset. To compare with Hasan and Ng's work, we conducted five-fold cross-validation and present the annotation results as the average number ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 23
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 16768605094951935555,
+    "candidate_order": [
+      1,
+      12,
+      8,
+      6,
+      18,
+      11,
+      16,
+      10,
+      21,
+      4,
+      5,
+      13,
+      3,
+      9,
+      2,
+      0,
+      17,
+      20,
+      14,
+      22,
+      15,
+      7,
+      19
+    ],
+    "selected_order": [
+      1,
+      12
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 1,
+      "char_start": 1233,
+      "char_end": 2590,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 12,
+      "char_start": 15274,
+      "char_end": 16513,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.1411002920000044,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 16768605094951935555,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 512,
+  "budget_utilization": 0.8858131487889274,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "6997470b038a66c05722a496866d4e90ff139b523daa6cbc4602c101952bf898",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 512,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:26Z"
+}

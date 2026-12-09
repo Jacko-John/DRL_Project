@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q106",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "9999 distinct regularization-strength settings are evaluated (alphas = np.arange(0.1, 1000, 0.1)). The reported cv_values_ shape is (100, 3, 9999), whose last dimension (9999) matches the number of alphas, so it is consistent. The source explains this can be cheap because with cv=None the fit uses the closed-form generalized cross-validation estimator _RidgeGCV, which computes cv_values_ for all alphas at once via a single eigendecomposition (eigh of K) or SVD, rather than refitting a model per alpha.",
+  "finished_at": "2026-12-09T08:18:07Z"
+}

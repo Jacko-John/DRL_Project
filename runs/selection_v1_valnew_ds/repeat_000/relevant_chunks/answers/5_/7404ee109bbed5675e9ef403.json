@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q071",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "(a) The callback checks whether the receiver's ID is still present in the signal's receiver bookkeeping (i.e., whether the weak receiver is still connected); if the check passes, it invokes the private cleanup operation for that receiver.\n\n(b) That private operation removes the receiver's ID from the receiver bookkeeping and removes the receiver's ID from the sender bookkeeping for each sender it was connected to (here, both specific senders), pruning the now-unused entries.\n\n(c) If the callback runs during interpreter finalization, the bookkeeping structures may already be torn down or unavailable, so the cleanup may be skipped or fail to update the bookkeeping; the connection entries may remain (or the operation may be a no-op) rather than being pruned as in normal operation.",
+  "finished_at": "2026-12-08T12:45:04Z"
+}

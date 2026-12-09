@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q197",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "The capture path is: `pytest_configure` (for `all`) replaces `tr._tw.write` with `tee_write`, which writes to the original writer and UTF-8-encodes the text before writing it to `config._pastebinfile` (a `tempfile.TemporaryFile(\"w+b\")`). In `pytest_unconfigure`, the file is seeked to 0, the session log is read back, the file is closed/deleted, the patched `write` is removed, and `create_new_paste(sessionlog)` is called.\n\nByte-level guarantee: text written to the pastebin file is UTF-8-encoded, so non-ASCII characters are preserved as UTF-8 bytes in the captured session log. The data given to `create_new_paste` is the session log contents (the captured terminal output text), which `create_new_paste` then urlencodes and ASCII-encodes for submission.",
+  "finished_at": "2026-12-09T08:46:18Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Aviation weather advisory issuance/refresh: authorities issue AIRMETs/SIGMETs forecasting significant weather events potentially hazardous to flights in the issued area; refreshed every 30 min; click an AIRMET/SIGMET to see full text.\n\nApplicability conditions:\n[R1] AIRMET/SIGMET issuance: applies to significant weather events potentially hazardous to flights in the area for which issued.\n\nExceptions:\n\nFacts and relationships:\n[F1] AIRMET=notice of potentially hazardous conditions (turbulence, icing, low visibility) along planned flight route, given to pilot before takeoff; compare sigmet.\n[F2] SIGMET=notice of significant hazardous conditions (extreme turbulence, icing, poor visibility) in large area, given to pilot before takeoff; compare airmet.\n[F3] SIGMET types=convective and non-convective.\n[F4] Convective SIGMET issued for=tornadoes; thunderstorm lines; embedded thunderstorms any intensity; thunderstorm areas >=VIP level 4 with 4/10 (40%)+ coverage; hail 3/4 inch or greater.\n[F5] Non-convective SIGMET criteria=severe or greater turbulence over 3,000-square-mile (7,800 km2) area; severe or greater icing over same area; IMC over same area due to dust, sand, or volcanic ash.\n[F6] SIGMET first line=referred observation/forecast area, identifier and daily sequence number, validity period (beginning and ending), originating station.\n[F7] SIGMET header=message type, issuing country/territory, bulletin number",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 461,
+  "post_rewrite_output_tokens": 453,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 453,
+      "kept_tokens": 337,
+      "removed_token_start": 337,
+      "removed_token_end": 453,
+      "removed_char_start": 1443,
+      "removed_char_end": 1990,
+      "removed_text": ", creator (generally FIR), date/time of dissemination.\n[F8] Convective outlooks=SPC issues daily forecasts for organized severe thunderstorms over U.S. based on observations and forecast models.\n[F9] Watch=severe thunderstorm or tornado watch issued if conditions favorable; typically lasts four to six hours; may be issued hours before any severe storm hits.\n[F10] High-level significant weather forecast areas=available up to 24-hour period in six-hour increments.\n[F11] Lightning strikes=recorded strikes shown on map, updated every 15 minutes."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4e1ce154-e3c8-93b3-80e7-56887a26e5bb",
+      "prompt_sha256": "d4793ece73f885f0011780e5088639f1c313ec5b2debda39764fe91f7026929c",
+      "latency_seconds": 4.18345329200001,
+      "api_usage": {
+        "prompt_tokens": 3943,
+        "completion_tokens": 471,
+        "total_tokens": 4414
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 461,
+      "output_text": "Rules:\n[R1] Aviation weather advisory issuance/refresh: AIRMETs/SIGMETs are issued by authorities forecasting significant weather events potentially hazardous to flights in the area for which they are issued; refreshed every 30 min; click an AIRMET/SIGMET to see full text.\n\nApplicability conditions:\n[R1] AIRMET/SIGMET issuance: applies to significant weather events potentially hazardous to flights in the issued area.\n\nExceptions:\n\nFacts and relationships:\n[F1] AIRMET=notice of potentially hazardous weather conditions (turbulence, icing, low visibility) along planned flight route, provided to pilot before takeoff; compare sigmet.\n[F2] SIGMET=notice of significant hazardous weather conditions (extreme turbulence, icing, poor visibility) in large area, provided to pilot before takeoff; compare airmet.\n[F3] SIGMET types=convective and non-convective.\n[F4] Convective SIGMET issued for=tornadoes; lines of thunderstorms; embedded thunderstorms any intensity; thunderstorm areas >=VIP level 4 with 4/10 (40%)+ coverage; hail 3/4 inch or greater.\n[F5] Non-convective SIGMET criteria=severe or greater turbulence over 3,000-square-mile (7,800 km2) area; severe or greater icing over same area; IMC over same area due to dust, sand, or volcanic ash.\n[F6] SIGMET first line=referred observation/forecast area, identifier and daily sequence number, validity period (beginning and ending), originating station.\n[F7] SIGMET header=message type, issuing country/territory, bulletin number, creator (generally FIR), date/time of dissemination.\n[F8] Convective outlooks=SPC issues daily forecasts for organized severe thunderstorms over U.S. based on observations and forecast models.\n[F9] Watch=severe thunderstorm or tornado watch issued if conditions favorable; typically lasts four to six hours; watches may be issued hours before any severe storm hits.\n[F10] High-level significant weather forecast areas=available up to 24-hour period in six-hour increments.\n[F11] Lightning strikes=recorded strikes shown on map, updated every 15 minutes."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a4b819c9-028a-9a67-8d50-553897289818",
+      "prompt_sha256": "a76f99f975dd44ff9440251a961632b807805a6eaa0e4f0d24718d99dd058280",
+      "latency_seconds": 3.0302483749999993,
+      "api_usage": {
+        "prompt_tokens": 4444,
+        "completion_tokens": 464,
+        "total_tokens": 4908
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 453,
+      "output_text": "Rules:\n[R1] Aviation weather advisory issuance/refresh: authorities issue AIRMETs/SIGMETs forecasting significant weather events potentially hazardous to flights in the issued area; refreshed every 30 min; click an AIRMET/SIGMET to see full text.\n\nApplicability conditions:\n[R1] AIRMET/SIGMET issuance: applies to significant weather events potentially hazardous to flights in the area for which issued.\n\nExceptions:\n\nFacts and relationships:\n[F1] AIRMET=notice of potentially hazardous conditions (turbulence, icing, low visibility) along planned flight route, given to pilot before takeoff; compare sigmet.\n[F2] SIGMET=notice of significant hazardous conditions (extreme turbulence, icing, poor visibility) in large area, given to pilot before takeoff; compare airmet.\n[F3] SIGMET types=convective and non-convective.\n[F4] Convective SIGMET issued for=tornadoes; thunderstorm lines; embedded thunderstorms any intensity; thunderstorm areas >=VIP level 4 with 4/10 (40%)+ coverage; hail 3/4 inch or greater.\n[F5] Non-convective SIGMET criteria=severe or greater turbulence over 3,000-square-mile (7,800 km2) area; severe or greater icing over same area; IMC over same area due to dust, sand, or volcanic ash.\n[F6] SIGMET first line=referred observation/forecast area, identifier and daily sequence number, validity period (beginning and ending), originating station.\n[F7] SIGMET header=message type, issuing country/territory, bulletin number, creator (generally FIR), date/time of dissemination.\n[F8] Convective outlooks=SPC issues daily forecasts for organized severe thunderstorms over U.S. based on observations and forecast models.\n[F9] Watch=severe thunderstorm or tornado watch issued if conditions favorable; typically lasts four to six hours; may be issued hours before any severe storm hits.\n[F10] High-level significant weather forecast areas=available up to 24-hour period in six-hour increments.\n[F11] Lightning strikes=recorded strikes shown on map, updated every 15 minutes."
+    }
+  ],
+  "llm_total_latency_seconds": 7.213701667000009,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.477133333000012,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14524549217653840238,
+  "ratio": 0.1,
+  "source_tokens": 3370,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 337,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "4cb322adedde706085b16da3567343ccc87d68301125a90715f0e875515139e2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 461,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:03Z"
+}

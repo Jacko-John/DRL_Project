@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "The status text that appears before the success suffix is `\"  Applying <migration>...\"` (written with `ending=\"\"`), followed by a flush; the success suffix is `\" OK\"` (or `\" FAKED\"`). The flushing step is made effective by the added line in `OutputWrapper`:\n\n```\ndef flush(self):\n    self._out.flush()\n```\n\nPre-fix, `OutputWrapper` inherited `io.TextIOBase`'s no-op `flush()`, which was found via the MRO so `__getattr__` was never consulted and the wrapped stream's `flush()` was never called; thus the `\"  Applying ...\"` text stayed buffered until the later `\" OK\"` write forced output.",
+  "finished_at": "2026-12-09T07:46:14Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- User bug report (historical claim) targets POSIX branch of django/core/files/locks.py (branch importing fcntl).\n- Original POSIX code: `ret = fcntl.flock(_fd(f), flags); return ret == 0`; unlock used same pattern with `fcntl.LOCK_UN`.\n- Claimed cause: fcntl.flock returns None on success and raises OSError on failure, so `ret == 0` was always False.\n- Non-blocking locking (locks.LOCK_NB) needs a valid return value to know if the lock was acquired.\n- Observed file structure: `_fd(f)` returns `f.fileno()` if available, else `f`; `__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')`.\n- Windows branch (os.name == 'nt') uses msvcrt/ctypes LockFileEx/UnlockFileEx and returns `bool(ret)`; LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2.\n- If fcntl import fails (ImportError/AttributeError), LOCK_EX=LOCK_SH=LOCK_NB=0; dummy lock returns False, dummy unlock returns True.\n- Agent edit (observed): POSIX lock/unlock call fcntl.flock in try, return False on OSError, else True.\n- Manual observations after edit: lock EX True; lock NB on new file True; unlock True; second fd non-blocking EX lock on already-locked file returned False; unlock True.\n- pytest not installed, so test suite was not run.\n\nRules:\n- POSIX lock/unlock should return True on success and False on OSError failure.\n- Windows lock/unlock return bool of LockFileEx/UnlockFileEx result.\n- Unsupported-platform dummy lock returns False; dummy unlock returns True.\n\nApplicability conditions:\n- POSIX behavior applies only in else branch when fcntl imports successfully.\n- Windows behavior applies when os.name == 'nt'.\n\nExceptions:\n- fcntl import failure falls back to no-op locking with",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 447,
+  "post_rewrite_output_tokens": 423,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 423,
+      "kept_tokens": 417,
+      "removed_token_start": 417,
+      "removed_token_end": 423,
+      "removed_char_start": 1678,
+      "removed_char_end": 1698,
+      "removed_text": " constants set to 0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e64595bd-6309-903d-b4eb-c8d70cbd687c",
+      "prompt_sha256": "cf95509af2628c2a08b59665ecb8343b096949af0b277336b7d849c3a161e38f",
+      "latency_seconds": 6.031208165999999,
+      "api_usage": {
+        "prompt_tokens": 4604,
+        "completion_tokens": 485,
+        "total_tokens": 5089
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 447,
+      "output_text": "Facts and relationships:\n- The bug report (user, historical claim) concerns the POSIX branch of django/core/files/locks.py (the branch that imports fcntl).\n- Original POSIX code: `ret = fcntl.flock(_fd(f), flags); return ret == 0` for lock, and the same pattern with `fcntl.LOCK_UN` for unlock.\n- Claimed cause: cpython fcntl.flock returns None on success and raises OSError on failure, so `ret == 0` was always False.\n- Non-blocking locking (locks.LOCK_NB) needs a valid return value to know whether the lock was acquired.\n- File structure observed: `_fd(f)` returns `f.fileno()` if the object has `fileno`, else `f`; `__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')`.\n- Windows branch (os.name == 'nt') uses msvcrt/ctypes LockFileEx/UnlockFileEx and returns `bool(ret)`; LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2.\n- If fcntl import fails (ImportError/AttributeError), LOCK_EX=LOCK_SH=LOCK_NB=0 and dummy lock returns False, dummy unlock returns True.\n- Agent edit (observed): POSIX lock/unlock now call fcntl.flock in try, return False on OSError, else True.\n- Manual observations after edit: lock EX True; lock NB on new file True; unlock True; second fd non-blocking EX lock on already-locked file returned False; unlock True.\n- pytest was not installed in the environment, so the test suite was not run.\n\nRules:\n- POSIX lock/unlock should return True on success and False on OSError failure.\n- Windows lock/unlock return bool of the LockFileEx/UnlockFileEx result.\n- Unsupported-platform dummy lock returns False; dummy unlock returns True.\n\nApplicability conditions:\n- POSIX behavior applies only in the else branch when fcntl imports successfully.\n- Windows behavior applies when os.name == 'nt'.\n\nExceptions:\n- fcntl import failure falls back to no-op locking with constants set to 0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-889b0978-f134-925c-ab4c-a01c7de7ce8c",
+      "prompt_sha256": "646a74282f945f12d423b3892518260e9773eb9fbc2818a83a4dfadc30e9f32e",
+      "latency_seconds": 3.5923436250000123,
+      "api_usage": {
+        "prompt_tokens": 5119,
+        "completion_tokens": 461,
+        "total_tokens": 5580
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 423,
+      "output_text": "Facts and relationships:\n- User bug report (historical claim) targets POSIX branch of django/core/files/locks.py (branch importing fcntl).\n- Original POSIX code: `ret = fcntl.flock(_fd(f), flags); return ret == 0`; unlock used same pattern with `fcntl.LOCK_UN`.\n- Claimed cause: fcntl.flock returns None on success and raises OSError on failure, so `ret == 0` was always False.\n- Non-blocking locking (locks.LOCK_NB) needs a valid return value to know if the lock was acquired.\n- Observed file structure: `_fd(f)` returns `f.fileno()` if available, else `f`; `__all__ = ('LOCK_EX', 'LOCK_SH', 'LOCK_NB', 'lock', 'unlock')`.\n- Windows branch (os.name == 'nt') uses msvcrt/ctypes LockFileEx/UnlockFileEx and returns `bool(ret)`; LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2.\n- If fcntl import fails (ImportError/AttributeError), LOCK_EX=LOCK_SH=LOCK_NB=0; dummy lock returns False, dummy unlock returns True.\n- Agent edit (observed): POSIX lock/unlock call fcntl.flock in try, return False on OSError, else True.\n- Manual observations after edit: lock EX True; lock NB on new file True; unlock True; second fd non-blocking EX lock on already-locked file returned False; unlock True.\n- pytest not installed, so test suite was not run.\n\nRules:\n- POSIX lock/unlock should return True on success and False on OSError failure.\n- Windows lock/unlock return bool of LockFileEx/UnlockFileEx result.\n- Unsupported-platform dummy lock returns False; dummy unlock returns True.\n\nApplicability conditions:\n- POSIX behavior applies only in else branch when fcntl imports successfully.\n- Windows behavior applies when os.name == 'nt'.\n\nExceptions:\n- fcntl import failure falls back to no-op locking with constants set to 0."
+    }
+  ],
+  "llm_total_latency_seconds": 9.623551791000011,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.62505304199999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 18311649618217601754,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 417,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "ddc95b2d1e3db311ef8336bab27b4ef4a3ebe4b4fa143d8ace246ae6eeb94c24",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 447,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:49Z"
+}

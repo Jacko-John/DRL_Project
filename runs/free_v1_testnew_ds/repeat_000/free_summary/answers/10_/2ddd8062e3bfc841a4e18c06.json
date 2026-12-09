@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_3e814f3a2a59201d_q018",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "status": "ok",
+  "answer": "The second factor is **topics** (topic information/semantics and topic stance tendency), in addition to using multiple users for a single post.\n\nFor a user appearing in both author/liker and commenter roles: the source does not state a separate count for that case; it says word embeddings are shared between posts and comments, and commenters are modeled with their own user embeddings. It does not specify how many user matrix embeddings the final UTCNN setting trains for such a dual-role user.\n\nOverall FBFans metric: the source excerpt does not report the overall FBFans metric value or the improvement from adding the topic factor to a text model on that metric.\n\nDoes the source say this addition still improves performance under hidden user IDs? **No** — the source does not discuss a hidden-user-ID condition.",
+  "finished_at": "2026-12-09T07:44:20Z"
+}

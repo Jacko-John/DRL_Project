@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; a strong analysis depends on it. Low integrity can range from a lost pixel to an incorrect medical decision. Integrity can be compromised by replication (out-of-sync copies), transfer (interruption yields incomplete data), manipulation errors, human error, viruses, malware, hacking, and system failures. Data warehouses or engineering teams often ensure integrity, but analysts should double-check completeness and validity before analysis.\n\nSample size is a part of a population representative of the population; sampling is more cost-effective and faster than surveying everyone, but small samples create uncertainty and sampling bias (over/underrepresentation). Random sampling gives every possible sample type an equal chance. Statistical power is the probability of getting meaningful results; larger samples raise the chance of statistically significant results (real, not random-chance error). Power is shown out of one (0.6 = 60%); at least 0.8/80% is usually needed.\n\nSample-size calculators require confidence level, population size, and margin of error. Confidence level is the probability the sample accurately reflects the population; 99% is ideal, most industries want at least 90–95%, and pharmaceuticals want it as high as possible, while lower levels may suffice (e.g., paint colors). Margin of error is the maximum expected difference between sample and population results; closer to zero means closer match. Example: population 500, 95% confidence, 5% margin gives sample size about 218; changing margin to 3% raises it to",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 515,
+  "post_rewrite_output_tokens": 486,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 486,
+      "kept_tokens": 323,
+      "removed_token_start": 323,
+      "removed_token_end": 486,
+      "removed_char_start": 1655,
+      "removed_char_end": 2347,
+      "removed_text": " about 341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin-of-error example: 60% prefer a four-day workweek with 10% margin means 50–70% (counted both directions); at 95% confidence there is a 95% chance the population falls in that range. Because the range overlaps 50%, the survey is inconclusive. A 5% margin (55–65%) requires a larger sample. To calculate margin of error, use population size, sample size, and confidence level; a drug study with 500 participants, population about 80 million (1% of the world), and 99% confidence yields about ±6%. Decreasing confidence level lowers margin of error but makes the survey less likely to be accurate."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8b772aaa-3fef-95de-a201-e7f6ff0053bf",
+      "prompt_sha256": "3bf0720418e437b8f5ad2e32b5a88e51f6799ed0cfaca84052b11f48a9a38b8e",
+      "latency_seconds": 6.193571750000018,
+      "api_usage": {
+        "prompt_tokens": 6771,
+        "completion_tokens": 511,
+        "total_tokens": 7282
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 515,
+      "output_text": "**Memory: Sample size, confidence level, and margin of error for reliable survey conclusions and data integrity**\n\nData integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; a strong analysis depends on it, and low integrity can range from a lost pixel to an incorrect medical decision. Integrity can be compromised whenever data is replicated (out-of-sync copies), transferred (interrupted transfer yields incomplete data), manipulated (errors reduce efficiency), or affected by human error, viruses, malware, hacking, and system failures. Data warehouses or engineering teams often ensure integrity, but analysts should double-check completeness and validity before analysis.\n\nSample size is a part of a population representative of the population; sampling is more cost-effective and faster than surveying everyone, but small samples create uncertainty and sampling bias (over/underrepresentation). Random sampling gives every possible sample type an equal chance. Statistical power is the probability of getting meaningful results; larger samples raise the chance of statistically significant results (real, not random-chance error). Power is shown out of one (0.6 = 60%); at least 0.8/80% is usually needed.\n\nSample-size calculators require confidence level, population size, and margin of error. Confidence level is the probability the sample accurately reflects the population; 99% is ideal, most industries want at least 90–95%, and pharmaceuticals want it as high as possible, while lower levels may suffice (e.g., paint colors). Margin of error is the maximum expected difference between sample and population results; closer to zero means closer match. Example: population 500, 95% confidence, 5% margin gives sample size about 218; changing margin to 3% raises it to about 341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin-of-error example: 60% prefer a four-day workweek with 10% margin means 50–70% (counted both directions); at 95% confidence there is a 95% chance the population falls in that range. Because the range overlaps 50%, the survey is inconclusive. A 5% margin (55–65%) requires a larger sample. To calculate margin of error, use population size, sample size, and confidence level; a drug study with 500 participants, population about 80 million (1% of the world), and 99% confidence yields about ±6%. Decreasing confidence level lowers margin of error but makes the survey less likely to be accurate."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-de89a274-3c8f-9dd0-8946-2cf2c61a42b2",
+      "prompt_sha256": "99623375475a4a7ce7591e53a184f79bf2d3f860b234240f79178787ba9ed45a",
+      "latency_seconds": 4.406289541999996,
+      "api_usage": {
+        "prompt_tokens": 7321,
+        "completion_tokens": 480,
+        "total_tokens": 7801
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 486,
+      "output_text": "Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; a strong analysis depends on it. Low integrity can range from a lost pixel to an incorrect medical decision. Integrity can be compromised by replication (out-of-sync copies), transfer (interruption yields incomplete data), manipulation errors, human error, viruses, malware, hacking, and system failures. Data warehouses or engineering teams often ensure integrity, but analysts should double-check completeness and validity before analysis.\n\nSample size is a part of a population representative of the population; sampling is more cost-effective and faster than surveying everyone, but small samples create uncertainty and sampling bias (over/underrepresentation). Random sampling gives every possible sample type an equal chance. Statistical power is the probability of getting meaningful results; larger samples raise the chance of statistically significant results (real, not random-chance error). Power is shown out of one (0.6 = 60%); at least 0.8/80% is usually needed.\n\nSample-size calculators require confidence level, population size, and margin of error. Confidence level is the probability the sample accurately reflects the population; 99% is ideal, most industries want at least 90–95%, and pharmaceuticals want it as high as possible, while lower levels may suffice (e.g., paint colors). Margin of error is the maximum expected difference between sample and population results; closer to zero means closer match. Example: population 500, 95% confidence, 5% margin gives sample size about 218; changing margin to 3% raises it to about 341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin-of-error example: 60% prefer a four-day workweek with 10% margin means 50–70% (counted both directions); at 95% confidence there is a 95% chance the population falls in that range. Because the range overlaps 50%, the survey is inconclusive. A 5% margin (55–65%) requires a larger sample. To calculate margin of error, use population size, sample size, and confidence level; a drug study with 500 participants, population about 80 million (1% of the world), and 99% confidence yields about ±6%. Decreasing confidence level lowers margin of error but makes the survey less likely to be accurate."
+    }
+  ],
+  "llm_total_latency_seconds": 10.599861292000014,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.785330791000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1932654943561055547,
+  "ratio": 0.05,
+  "source_tokens": 6461,
+  "limit_tokens": 323,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 323,
+  "retained_tokens": 323,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "f07641c6d4bd0125067e450872dca803c1adeaf9a2ca23eaa7d833f045352ab8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 515,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:11Z"
+}

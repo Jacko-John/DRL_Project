@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Determine sample size and evaluate reliability: before any test or survey, use a sample-size calculator with inputs population size, confidence level, and margin of error; if sample size is already given, use a margin-of-error calculator with population size, sample size, and confidence level; apply the resulting margin of error to results to judge reliability.\n\nApplicability conditions:\n[R1] Determine sample size and evaluate reliability: sample size is a part of a population representative of the population; used when analyzing an entire population is too time-consuming or expensive.\n\nExceptions:\n[R1] Margin of error range overlaps the 50% mark -> survey is inconclusive.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; compromise_risks=replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] confidence_level=probability sample accurately reflects greater population; ideal=99%; most industries hope for at least 90 or 95%; pharmaceuticals want as high as possible; paint company testing new colors: lower confidence level is okay.\n[F3] margin_of_error=maximum sample results expected to differ from actual population; closer to zero=closer match to population.\n[F4] candy_study: population=500; confidence_level=95%; margin_of_error=5% -> sample_size=about 218; margin_of_error=3% -> sample_size=about 341; 218=minimum number to survey.\n[F5] confidence_level and margin_of_error are independent; they do not have to add up to 100%.\n[F6] four-day_workweek_survey: sample_result=60% prefer; margin_of_error=10% -> range 50-70%; confidence_level=95% -> 95% chance entire population falls between 50 and 70%; margin_of_error=5% -> range 55-65%, requires increased sample size.\n[F7] drug_study: sample_size=500; condition affects 1% of world population=about 80 million=population; confidence_level=99% -> margin_of_error=close to 6%, plus or minus.\n[F8] statistical_power=probability of getting meaningful results from a test; shown as value out of one (0.6=60%); usually need at least 0.8 or 80% to consider results statistically significant; 60% power=60% chance results reliable and real, 40% chance wrong.\n[F9] statistically_significant=results are real and not an error caused by random chance.\n[F10] larger sample size -> greater chance of statistically significant results; more people in survey -> more likely sample is representative; decreasing confidence level has same effect but makes survey less likely accurate.\n[F11] random_sampling=selecting a sample so every possible type of sample has an equal chance of being chosen; helps address sampling bias.\n[F12] sampling_bias=sample isn't representative of population as a whole; some members overrepresented or underrepresented.\n[F13] duplicate_data=common cleaning problem; counting users without accounting for duplicates counts some twice, making analysis wrong.\n[F14",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 737,
+  "post_rewrite_output_tokens": 737,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 737,
+      "kept_tokens": 646,
+      "removed_token_start": 646,
+      "removed_token_end": 737,
+      "removed_char_start": 2968,
+      "removed_char_end": 3392,
+      "removed_text": "] insufficient_data_solutions=identify trends with available data or wait for more data if time allows; talk with stakeholders and adjust objective; look for a new data set.\n[F15] support_ticket_forecast: needed data spanning at least a couple of years to account for year-to-year and seasonal changes; January spike common due to post-holiday refunds.\n[F16] data_analysis_process=Ask, Prepare, Process, Analyze, Share, Act."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6c493fa5-de91-95cd-9b81-6d46589ded4d",
+      "prompt_sha256": "c7daf824c57eb5d48877bfad06b347ed5041a524edca4538d7b000e0c06d5be6",
+      "latency_seconds": 5.047389250000009,
+      "api_usage": {
+        "prompt_tokens": 7049,
+        "completion_tokens": 765,
+        "total_tokens": 7814
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 737,
+      "output_text": "Rules:\n[R1] Determine sample size and evaluate reliability: before any test or survey, use a sample-size calculator with inputs population size, confidence level, and margin of error; if sample size is already given, use a margin-of-error calculator with population size, sample size, and confidence level; apply the resulting margin of error to results to judge reliability.\n\nApplicability conditions:\n[R1] Determine sample size and evaluate reliability: sample size is a part of a population representative of the population; used when analyzing an entire population is too time-consuming or expensive.\n\nExceptions:\n[R1] Margin of error range overlaps the 50% mark -> survey is inconclusive.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; compromise_risks=replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] confidence_level=probability sample accurately reflects greater population; ideal=99%; most industries hope for at least 90 or 95%; pharmaceuticals want as high as possible; paint company testing new colors: lower confidence level is okay.\n[F3] margin_of_error=maximum sample results expected to differ from actual population; closer to zero=closer match to population.\n[F4] candy_study: population=500; confidence_level=95%; margin_of_error=5% -> sample_size=about 218; margin_of_error=3% -> sample_size=about 341; 218=minimum number to survey.\n[F5] confidence_level and margin_of_error are independent; they do not have to add up to 100%.\n[F6] four-day_workweek_survey: sample_result=60% prefer; margin_of_error=10% -> range 50-70%; confidence_level=95% -> 95% chance entire population falls between 50 and 70%; margin_of_error=5% -> range 55-65%, requires increased sample size.\n[F7] drug_study: sample_size=500; condition affects 1% of world population=about 80 million=population; confidence_level=99% -> margin_of_error=close to 6%, plus or minus.\n[F8] statistical_power=probability of getting meaningful results from a test; shown as value out of one (0.6=60%); usually need at least 0.8 or 80% to consider results statistically significant; 60% power=60% chance results reliable and real, 40% chance wrong.\n[F9] statistically_significant=results are real and not an error caused by random chance.\n[F10] larger sample size -> greater chance of statistically significant results; more people in survey -> more likely sample is representative; decreasing confidence level has same effect but makes survey less likely accurate.\n[F11] random_sampling=selecting a sample so every possible type of sample has an equal chance of being chosen; helps address sampling bias.\n[F12] sampling_bias=sample isn't representative of population as a whole; some members overrepresented or underrepresented.\n[F13] duplicate_data=common cleaning problem; counting users without accounting for duplicates counts some twice, making analysis wrong.\n[F14] insufficient_data_solutions=identify trends with available data or wait for more data if time allows; talk with stakeholders and adjust objective; look for a new data set.\n[F15] support_ticket_forecast: needed data spanning at least a couple of years to account for year-to-year and seasonal changes; January spike common due to post-holiday refunds.\n[F16] data_analysis_process=Ask, Prepare, Process, Analyze, Share, Act."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-74af8736-d683-95cf-8d71-aa53d22375e0",
+      "prompt_sha256": "2bc0d8acd8d2941e2968259231a91010b235b8c5cf5072725b0e718fca7201de",
+      "latency_seconds": 3.791870000000017,
+      "api_usage": {
+        "prompt_tokens": 7844,
+        "completion_tokens": 765,
+        "total_tokens": 8609
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 737,
+      "output_text": "Rules:\n[R1] Determine sample size and evaluate reliability: before any test or survey, use a sample-size calculator with inputs population size, confidence level, and margin of error; if sample size is already given, use a margin-of-error calculator with population size, sample size, and confidence level; apply the resulting margin of error to results to judge reliability.\n\nApplicability conditions:\n[R1] Determine sample size and evaluate reliability: sample size is a part of a population representative of the population; used when analyzing an entire population is too time-consuming or expensive.\n\nExceptions:\n[R1] Margin of error range overlaps the 50% mark -> survey is inconclusive.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; compromise_risks=replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] confidence_level=probability sample accurately reflects greater population; ideal=99%; most industries hope for at least 90 or 95%; pharmaceuticals want as high as possible; paint company testing new colors: lower confidence level is okay.\n[F3] margin_of_error=maximum sample results expected to differ from actual population; closer to zero=closer match to population.\n[F4] candy_study: population=500; confidence_level=95%; margin_of_error=5% -> sample_size=about 218; margin_of_error=3% -> sample_size=about 341; 218=minimum number to survey.\n[F5] confidence_level and margin_of_error are independent; they do not have to add up to 100%.\n[F6] four-day_workweek_survey: sample_result=60% prefer; margin_of_error=10% -> range 50-70%; confidence_level=95% -> 95% chance entire population falls between 50 and 70%; margin_of_error=5% -> range 55-65%, requires increased sample size.\n[F7] drug_study: sample_size=500; condition affects 1% of world population=about 80 million=population; confidence_level=99% -> margin_of_error=close to 6%, plus or minus.\n[F8] statistical_power=probability of getting meaningful results from a test; shown as value out of one (0.6=60%); usually need at least 0.8 or 80% to consider results statistically significant; 60% power=60% chance results reliable and real, 40% chance wrong.\n[F9] statistically_significant=results are real and not an error caused by random chance.\n[F10] larger sample size -> greater chance of statistically significant results; more people in survey -> more likely sample is representative; decreasing confidence level has same effect but makes survey less likely accurate.\n[F11] random_sampling=selecting a sample so every possible type of sample has an equal chance of being chosen; helps address sampling bias.\n[F12] sampling_bias=sample isn't representative of population as a whole; some members overrepresented or underrepresented.\n[F13] duplicate_data=common cleaning problem; counting users without accounting for duplicates counts some twice, making analysis wrong.\n[F14] insufficient_data_solutions=identify trends with available data or wait for more data if time allows; talk with stakeholders and adjust objective; look for a new data set.\n[F15] support_ticket_forecast: needed data spanning at least a couple of years to account for year-to-year and seasonal changes; January spike common due to post-holiday refunds.\n[F16] data_analysis_process=Ask, Prepare, Process, Analyze, Share, Act."
+    }
+  ],
+  "llm_total_latency_seconds": 8.839259250000026,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.711348708999992,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 8068270315119746888,
+  "ratio": 0.1,
+  "source_tokens": 6461,
+  "limit_tokens": 646,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 646,
+  "retained_tokens": 646,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "1b3dcd1b0d5105ed4a9394231e558faa7e4e7c7ad463de40b6a76d66a8e7b1e4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 737,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:06Z"
+}

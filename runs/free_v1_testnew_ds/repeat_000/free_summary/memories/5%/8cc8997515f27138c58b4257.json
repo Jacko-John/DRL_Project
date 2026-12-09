@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "`Extension.__init__` stores `name`, `module`, `metadata`; pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`; warned on parallel reading), `parallel_write_safe` (default `True`).\n\n`verify_needs_extensions(app, config)` returns if `config.needs_extensions is None`. For each `extname, reqversion`: if not in `app.extensions`, warn it's required but not loaded and continue. Otherwise, if `extension.version == 'unknown version'` or `reqversion > extension.version`, raise `VersionRequirementError` saying the project needs the extension at least in `reqversion` and cannot be built",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 247,
+  "post_rewrite_output_tokens": 233,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 233,
+      "kept_tokens": 142,
+      "removed_token_start": 142,
+      "removed_token_end": 233,
+      "removed_char_start": 612,
+      "removed_char_end": 914,
+      "removed_text": " with the loaded version. Bug: string comparison makes `'0.6' > '0.10'`, though `0.6 < 0.10`; `0.10.0` should satisfy minimum `0.6.0`.\n\n`setup` connects `verify_needs_extensions` to `config-inited` at priority 800, returning version `'builtin'`, `parallel_read_safe: True`, `parallel_write_safe: True`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8de1459f-779f-9aaa-b4ec-8e5bfaac11e5",
+      "prompt_sha256": "703bb1f932a827cedff25271d0cba3782b9535043ba37ca32ef9a888f35fbc85",
+      "latency_seconds": 2.5934618750000027,
+      "api_usage": {
+        "prompt_tokens": 3282,
+        "completion_tokens": 263,
+        "total_tokens": 3545
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 247,
+      "output_text": "`Extension.__init__` stores `name`, `module`, and `metadata` (kwargs); pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`; warned on parallel reading), and `parallel_write_safe` (default `True`).\n\n`verify_needs_extensions(app, config)` returns immediately if `config.needs_extensions is None`. For each `extname, reqversion`: if the extension isn't in `app.extensions`, warn that it's required but not loaded and continue. Otherwise, if `extension.version == 'unknown version'` or `reqversion > extension.version`, raise `VersionRequirementError` stating the project needs the extension at least in `reqversion` and cannot be built with the loaded version. The bug: comparison is string-like, so `'0.6' > '0.10'` though `0.6 < 0.10`; `0.10.0` should satisfy minimum `0.6.0`.\n\n`setup` connects `verify_needs_extensions` to `config-inited` with priority 800, returning version `'builtin'`, `parallel_read_safe: True`, `parallel_write_safe: True`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-78a0c6c2-dcf1-9fc4-89a9-6ee21323c220",
+      "prompt_sha256": "1e03bc58b3f0e1942eefdfd17ae2507e795ba095a829c9e386160244f07af156",
+      "latency_seconds": 2.4136874580000267,
+      "api_usage": {
+        "prompt_tokens": 3575,
+        "completion_tokens": 250,
+        "total_tokens": 3825
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 233,
+      "output_text": "`Extension.__init__` stores `name`, `module`, `metadata`; pops `version` (default `'unknown version'`), `parallel_read_safe` (default `None`; warned on parallel reading), `parallel_write_safe` (default `True`).\n\n`verify_needs_extensions(app, config)` returns if `config.needs_extensions is None`. For each `extname, reqversion`: if not in `app.extensions`, warn it's required but not loaded and continue. Otherwise, if `extension.version == 'unknown version'` or `reqversion > extension.version`, raise `VersionRequirementError` saying the project needs the extension at least in `reqversion` and cannot be built with the loaded version. Bug: string comparison makes `'0.6' > '0.10'`, though `0.6 < 0.10`; `0.10.0` should satisfy minimum `0.6.0`.\n\n`setup` connects `verify_needs_extensions` to `config-inited` at priority 800, returning version `'builtin'`, `parallel_read_safe: True`, `parallel_write_safe: True`."
+    }
+  ],
+  "llm_total_latency_seconds": 5.007149333000029,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.011885250000034,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 9143243103311643164,
+  "ratio": 0.05,
+  "source_tokens": 2843,
+  "limit_tokens": 142,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 142,
+  "retained_tokens": 142,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "1e839fd3451878aba6f266400ba3eda92bdc7b7b91d358dc246d8e3ebf842cb9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 247,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:22Z"
+}

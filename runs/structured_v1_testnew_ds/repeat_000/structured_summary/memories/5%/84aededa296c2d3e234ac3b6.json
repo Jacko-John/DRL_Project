@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Historical user claim: `RidgeClassifierCV` docs claimed `store_cv_values` support, but `__init__` rejected it with `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`. Reported: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10.\n- Observed code: `_BaseRidgeCV.__init__` accepts `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values`. `_BaseRidgeCV.fit` passes `store_cv_values` to `_RidgeGCV` when `cv is None`, and copies `estimator.cv_values_` to `self.cv_values_` if `store_cv_values`.\n- Observed code: `_RidgeGCV.fit` builds `cv_values = np.zeros((n_samples * n_y, len(self.alphas)))`, where `n_y = 1 if len(y.shape) == 1 else y.shape[1]`; if `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-d y, else `(n_samples, n_y, len(alphas))`.\n- Observed code: `RidgeClassifierCV.fit` uses `LabelBinarizer(pos_label=1, neg_label=-1)`, transforms y to `Y`, applies class weights to sample_weight, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`. Thus Y is 2-d for multi-class, giving `n_y` = number of binarized response columns.\n- Observed code: `RidgeClassifierCV` inherits `_BaseRidgeCV`; `classes_` property returns `self._label_binarizer.classes_`.\n- Observed code: `_RidgeGCV` gcv_mode 'auto' picks 'eigen' if sparse X, n_features > n_samples, or sample weights present; else 'svd'. 'svd' with non-uniform sample weights warns and forces 'eigen'.\n- Observed test `test_ridgecv_store_cv_values`: RidgeCV 1-d y gives `(n_samples, n_alphas)`; 2-d y gives `(n_samples, n_responses, n_alphas)`.\n- Fix applied (agent claim): added `store_cv_values=False` to `RidgeClassifierCV.__init__`, forwarded it to `_BaseRidgeCV.__init__`, and added docstring entry.\n- Test change (agent claim): extended `test_ridgecv_store_cv_values` with `RidgeClassifierCV(alphas=alphas, store_cv_values=True)`, `y = rng.randint(0, 3, n_samples)`, expecting `(n_samples, 3, n_alphas)`.\n- Observation: first test version with binary y (`randint(0, 2)`) expecting `(n_samples, n_alphas)` failed: actual `(8, 1, 3)` vs expected `(8, 3)`.\n- Observation: after changing to 3 classes, test passed; full `test_ridge.py` passed (28 passed, 1 xfailed).\n- Observation: reproduction with n=100, 30 features, 3 classes, alphas `np.arange(0.1, 1000, ",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1009,
+  "post_rewrite_output_tokens": 993,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 993,
+      "kept_tokens": 707,
+      "removed_token_start": 707,
+      "removed_token_end": 993,
+      "removed_char_start": 2326,
+      "removed_char_end": 3399,
+      "removed_text": "0.1)` (9999 alphas) gave `cv_values_` shape `(100, 3, 9999)`.\n\nRules:\n- `store_cv_values` is only compatible with `cv=None` (Generalized Cross-Validation).\n- `cv_values_` shape: `[n_samples, n_alphas]` for 1-d y; `[n_samples, n_responses, n_alphas]` for 2-d y.\n- For `RidgeClassifierCV`, multi-class uses one-vs-all via multi-variate response support in Ridge; binarized Y columns determine the middle dimension.\n- `class_weight='balanced'` uses `n_samples / (n_classes * np.bincount(y))`.\n\nApplicability conditions:\n- `store_cv_values` documentation applies when `store_cv_values=True` and `cv=None`.\n- `normalize` is ignored when `fit_intercept=False`.\n- `RidgeClassifierCV` default cv is efficient Leave-One-Out GCV; only n_features > n_samples case handled efficiently.\n\nExceptions:\n- `_BaseRidgeCV.fit` raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")` when `cv` is not None and `store_cv_values=True`.\n- SVD gcv_mode does not work for sparse matrices (TypeError).\n- Non-uniform sample weights unsupported for svd; forced to eigen with warning."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-eddbf18a-67a5-9ae6-b213-47228c79ada9",
+      "prompt_sha256": "dcd44508f4287b9a30b2d28788c5263dc41c246dab0463a4bdf89699eec9600e",
+      "latency_seconds": 5.931167332999962,
+      "api_usage": {
+        "prompt_tokens": 15014,
+        "completion_tokens": 1060,
+        "total_tokens": 16074
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1009,
+      "output_text": "Facts and relationships:\n- Issue report (historical user claim): `RidgeClassifierCV` docs claimed `store_cv_values` support, but `__init__` did not accept it, causing `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`. Reported versions: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10.\n- Observed code: `_BaseRidgeCV.__init__` accepts `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values`; `_BaseRidgeCV.fit` passes `store_cv_values` to `_RidgeGCV` when `cv is None`, and copies `estimator.cv_values_` to `self.cv_values_` if `store_cv_values`.\n- Observed code: `_RidgeGCV.fit` builds `cv_values = np.zeros((n_samples * n_y, len(self.alphas)))`, where `n_y = 1 if len(y.shape) == 1 else y.shape[1]`; if `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-d y, else `(n_samples, n_y, len(alphas))`.\n- Observed code: `RidgeClassifierCV.fit` uses `LabelBinarizer(pos_label=1, neg_label=-1)`, transforms y to `Y`, applies class weights to sample_weight, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`. Thus Y is 2-d for multi-class, giving `n_y` = number of binarized response columns.\n- Observed code: `RidgeClassifierCV` inherits `_BaseRidgeCV`; `classes_` property returns `self._label_binarizer.classes_`.\n- Observed code: `_RidgeGCV` gcv_mode 'auto' picks 'eigen' if sparse X, n_features > n_samples, or sample weights present; else 'svd'. 'svd' with non-uniform sample weights warns and forces 'eigen'. SVD raises TypeError for sparse matrices.\n- Observed test `test_ridgecv_store_cv_values`: RidgeCV 1-d y gives `(n_samples, n_alphas)`; 2-d y gives `(n_samples, n_responses, n_alphas)`.\n- Fix applied (agent claim): added `store_cv_values=False` to `RidgeClassifierCV.__init__` and forwarded it to `_BaseRidgeCV.__init__`; added docstring entry.\n- Test change (agent claim): extended `test_ridgecv_store_cv_values` with `RidgeClassifierCV(alphas=alphas, store_cv_values=True)`, `y = rng.randint(0, 3, n_samples)`, expecting `(n_samples, 3, n_alphas)`.\n- Observation: first test version with binary y (`randint(0, 2)`) expecting `(n_samples, n_alphas)` failed: actual `(8, 1, 3)` vs expected `(8, 3)`.\n- Observation: after changing to 3 classes, test passed; full `test_ridge.py` passed (28 passed, 1 xfailed).\n- Observation: reproduction with n=100, 30 features, 3 classes, alphas `np.arange(0.1, 1000, 0.1)` (9999 alphas) gave `cv_values_` shape `(100, 3, 9999)`.\n\nRules:\n- `store_cv_values` is only compatible with `cv=None` (Generalized Cross-Validation).\n- `cv_values_` shape: `[n_samples, n_alphas]` for 1-d y; `[n_samples, n_responses, n_alphas]` for 2-d y.\n- For `RidgeClassifierCV`, multi-class uses one-vs-all via multi-variate response support in Ridge; binarized Y columns determine the middle dimension.\n- `class_weight='balanced'` uses `n_samples / (n_classes * np.bincount(y))`.\n\nApplicability conditions:\n- `store_cv_values` documentation applies when `store_cv_values=True` and `cv=None`.\n- `normalize` is ignored when `fit_intercept=False`.\n- `RidgeClassifierCV` default cv is efficient Leave-One-Out GCV; only n_features > n_samples case handled efficiently.\n\nExceptions:\n- `_BaseRidgeCV.fit` raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")` when `cv` is not None and `store_cv_values=True`.\n- SVD gcv_mode does not work for sparse matrices (TypeError).\n- Non-uniform sample weights unsupported for svd; forced to eigen with warning."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-932148e8-a0e0-9a6e-94a0-723b5fc19d91",
+      "prompt_sha256": "6947f0fa69c2c13193cca217e4bf442c1e006f6ddef073b00d61b3b6ae26cd15",
+      "latency_seconds": 6.058288333000007,
+      "api_usage": {
+        "prompt_tokens": 16104,
+        "completion_tokens": 1043,
+        "total_tokens": 17147
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 993,
+      "output_text": "Facts and relationships:\n- Historical user claim: `RidgeClassifierCV` docs claimed `store_cv_values` support, but `__init__` rejected it with `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'`. Reported: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10.\n- Observed code: `_BaseRidgeCV.__init__` accepts `alphas, fit_intercept, normalize, scoring, cv, gcv_mode, store_cv_values`. `_BaseRidgeCV.fit` passes `store_cv_values` to `_RidgeGCV` when `cv is None`, and copies `estimator.cv_values_` to `self.cv_values_` if `store_cv_values`.\n- Observed code: `_RidgeGCV.fit` builds `cv_values = np.zeros((n_samples * n_y, len(self.alphas)))`, where `n_y = 1 if len(y.shape) == 1 else y.shape[1]`; if `store_cv_values`, reshapes to `(n_samples, len(alphas))` for 1-d y, else `(n_samples, n_y, len(alphas))`.\n- Observed code: `RidgeClassifierCV.fit` uses `LabelBinarizer(pos_label=1, neg_label=-1)`, transforms y to `Y`, applies class weights to sample_weight, then calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`. Thus Y is 2-d for multi-class, giving `n_y` = number of binarized response columns.\n- Observed code: `RidgeClassifierCV` inherits `_BaseRidgeCV`; `classes_` property returns `self._label_binarizer.classes_`.\n- Observed code: `_RidgeGCV` gcv_mode 'auto' picks 'eigen' if sparse X, n_features > n_samples, or sample weights present; else 'svd'. 'svd' with non-uniform sample weights warns and forces 'eigen'.\n- Observed test `test_ridgecv_store_cv_values`: RidgeCV 1-d y gives `(n_samples, n_alphas)`; 2-d y gives `(n_samples, n_responses, n_alphas)`.\n- Fix applied (agent claim): added `store_cv_values=False` to `RidgeClassifierCV.__init__`, forwarded it to `_BaseRidgeCV.__init__`, and added docstring entry.\n- Test change (agent claim): extended `test_ridgecv_store_cv_values` with `RidgeClassifierCV(alphas=alphas, store_cv_values=True)`, `y = rng.randint(0, 3, n_samples)`, expecting `(n_samples, 3, n_alphas)`.\n- Observation: first test version with binary y (`randint(0, 2)`) expecting `(n_samples, n_alphas)` failed: actual `(8, 1, 3)` vs expected `(8, 3)`.\n- Observation: after changing to 3 classes, test passed; full `test_ridge.py` passed (28 passed, 1 xfailed).\n- Observation: reproduction with n=100, 30 features, 3 classes, alphas `np.arange(0.1, 1000, 0.1)` (9999 alphas) gave `cv_values_` shape `(100, 3, 9999)`.\n\nRules:\n- `store_cv_values` is only compatible with `cv=None` (Generalized Cross-Validation).\n- `cv_values_` shape: `[n_samples, n_alphas]` for 1-d y; `[n_samples, n_responses, n_alphas]` for 2-d y.\n- For `RidgeClassifierCV`, multi-class uses one-vs-all via multi-variate response support in Ridge; binarized Y columns determine the middle dimension.\n- `class_weight='balanced'` uses `n_samples / (n_classes * np.bincount(y))`.\n\nApplicability conditions:\n- `store_cv_values` documentation applies when `store_cv_values=True` and `cv=None`.\n- `normalize` is ignored when `fit_intercept=False`.\n- `RidgeClassifierCV` default cv is efficient Leave-One-Out GCV; only n_features > n_samples case handled efficiently.\n\nExceptions:\n- `_BaseRidgeCV.fit` raises `ValueError(\"cv!=None and store_cv_values=True are incompatible\")` when `cv` is not None and `store_cv_values=True`.\n- SVD gcv_mode does not work for sparse matrices (TypeError).\n- Non-uniform sample weights unsupported for svd; forced to eigen with warning."
+    }
+  ],
+  "llm_total_latency_seconds": 11.98945566599997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.993687583999986,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 5745408649308063381,
+  "ratio": 0.05,
+  "source_tokens": 14158,
+  "limit_tokens": 707,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 707,
+  "retained_tokens": 707,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "52312add99636a0d65efd1cb18c89a5ac98e3f269392bbe673636540ae685040",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1009,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:04Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The issue: pytest's report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`, originally xdist's `serialize_report`) loses chained exceptions. Without xdist, pytest shows the full chain: `raise ... from e1` yields \"The above exception was the direct cause of the following exception:\"; implicit chaining (no `from`) yields \"During handling of the above exception, another exception occurred:\". With xdist (`-n auto`), only the final exception (ValueError: 13 / 23) appears. Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\nSerialization: `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested `__dict__` values also copied), returning `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. `_to_json` uses this only when longrepr has `toterminal` plus `reprtraceback` and `reprcrash`; otherwise it stores `str(longrepr)` or the raw value. Paths become strings; `result` becomes None. `_from_json` rebuilds `ReprEntry` (reprfuncargs, reprfileloc, reprlocals, lines, style) or",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 451,
+  "post_rewrite_output_tokens": 437,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 437,
+      "kept_tokens": 305,
+      "removed_token_start": 305,
+      "removed_token_end": 437,
+      "removed_char_start": 1123,
+      "removed_char_end": 1649,
+      "removed_text": " `ReprEntryNative`, then `ReprExceptionInfo(reprtraceback=ReprTraceback(**...), reprcrash=ReprFileLocation(**...))` and re-adds sections; unknown entry types raise RuntimeError via `_report_unserialization_failure`. The chain is lost because only one traceback/reprcrash is serialized—the fix must carry chained exception info.\n\nREADME: pytest is MIT-licensed (Holger Krekel et al., 2004–2019), Python 3.5+/PyPy3, 315+ external plugins, detailed assertion introspection; docs at docs.pytest.org; bugs via GitHub issue tracker."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-98622431-d395-9b2b-a1cf-39b5d2023db1",
+      "prompt_sha256": "020a60f56bfa12cc4df721d8524ae1b1044fd2cc2d2aa0e6b42ec71214684c9b",
+      "latency_seconds": 3.578175749999957,
+      "api_usage": {
+        "prompt_tokens": 6955,
+        "completion_tokens": 474,
+        "total_tokens": 7429
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 451,
+      "output_text": "The issue: pytest's report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`, originally xdist's `serialize_report`) loses chained exceptions. Without xdist, pytest displays the full chain: for `raise ... from e1`, each prior exception is shown with \"The above exception was the direct cause of the following exception:\"; for implicit chaining (no `from`), the separator is \"During handling of the above exception, another exception occurred:\". With xdist (`-n auto`), only the final exception (ValueError: 13 / 23) is displayed. Reported setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\nSerialization structure: `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested `__dict__` values also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. `_to_json` uses this only when longrepr has `toterminal` plus `reprtraceback` and `reprcrash`; otherwise it stores `str(longrepr)` or the raw value. Paths become strings; `result` becomes None. `_from_json` rebuilds `ReprEntry` (reprfuncargs, reprfileloc, reprlocals, lines, style) or `ReprEntryNative`, then `ReprExceptionInfo(reprtraceback=ReprTraceback(**...), reprcrash=ReprFileLocation(**...))` and re-adds sections; unknown entry types raise RuntimeError via `_report_unserialization_failure`. The chain is lost because only one traceback/reprcrash is serialized—the fix must carry chained exception info.\n\nREADME: pytest is MIT-licensed (Holger Krekel et al., 2004–2019), Python 3.5+/PyPy3, 315+ external plugins, detailed assertion introspection; docs at docs.pytest.org; bugs via GitHub issue tracker."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e8361528-b12c-923f-8b43-b3b3eb508f70",
+      "prompt_sha256": "1fb0844b24f926591908d40a73beee962d189f5c33ef81cc746bb7b3ec396551",
+      "latency_seconds": 4.133111915999962,
+      "api_usage": {
+        "prompt_tokens": 7468,
+        "completion_tokens": 460,
+        "total_tokens": 7928
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 437,
+      "output_text": "The issue: pytest's report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`, originally xdist's `serialize_report`) loses chained exceptions. Without xdist, pytest shows the full chain: `raise ... from e1` yields \"The above exception was the direct cause of the following exception:\"; implicit chaining (no `from`) yields \"During handling of the above exception, another exception occurred:\". With xdist (`-n auto`), only the final exception (ValueError: 13 / 23) appears. Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\nSerialization: `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested `__dict__` values also copied), returning `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. `_to_json` uses this only when longrepr has `toterminal` plus `reprtraceback` and `reprcrash`; otherwise it stores `str(longrepr)` or the raw value. Paths become strings; `result` becomes None. `_from_json` rebuilds `ReprEntry` (reprfuncargs, reprfileloc, reprlocals, lines, style) or `ReprEntryNative`, then `ReprExceptionInfo(reprtraceback=ReprTraceback(**...), reprcrash=ReprFileLocation(**...))` and re-adds sections; unknown entry types raise RuntimeError via `_report_unserialization_failure`. The chain is lost because only one traceback/reprcrash is serialized—the fix must carry chained exception info.\n\nREADME: pytest is MIT-licensed (Holger Krekel et al., 2004–2019), Python 3.5+/PyPy3, 315+ external plugins, detailed assertion introspection; docs at docs.pytest.org; bugs via GitHub issue tracker."
+    }
+  ],
+  "llm_total_latency_seconds": 7.711287665999919,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.488319917000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 6876188817381755200,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 305,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "d02809e66ebad1ddad2879661dd16449d90123608e1b06a1954a33219fbbc220",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 451,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:20Z"
+}

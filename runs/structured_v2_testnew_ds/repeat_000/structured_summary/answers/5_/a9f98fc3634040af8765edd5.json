@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q180",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The GPU-over-CPU speedup reported is a geomean of 12.39× (k=4) — actually the relevant \"pruning optimization\" figure is the counting-only pruning gain of 1.2–79.7× (6.2× avg), but the GPU-over-CPU speedup in the source is 12.39× (k=4), 6.21× (k=7), 18.99× (k=10). The separated-kernel (kernel fission) improvement for 4-motifs is 15%.\n\nApplying 0% to 15% improvement to the GPU system's runtime in the already-optimized comparison: the speedup can range from 12.39× (no improvement) up to 12.39× × 1.15 ≈ 14.25×.\n\n**Range: 12.39× to ≈14.25×** (geomean GPU-over-CPU speedup for k=4).",
+  "finished_at": "2026-12-09T09:10:54Z"
+}

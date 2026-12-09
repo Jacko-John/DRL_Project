@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup-assigned attributes are `_explicit_tearDown`, `_testcase`, and `_obj`.\n\nDirect assignments in runtest + teardown:\n- `_explicit_tearDown`: runtest `self._explicit_tearDown=self._testcase.tearDown` (1); teardown `self._explicit_tearDown()` is a call, not assignment; teardown `self._explicit_tearDown=None` (1) → total 2.\n- `_testcase`: teardown `self._testcase=None` (1) → total 1.\n- `_obj`: teardown `self._obj=None` (1) → total 1.\n\nLargest count = 2 (`_explicit_tearDown`). Fraction = 2/4 = 1/2.\n\n**Attribute: `_explicit_tearDown`; fraction: 1/2 (2 of 4 assignments).**",
+  "finished_at": "2026-12-09T09:19:18Z"
+}

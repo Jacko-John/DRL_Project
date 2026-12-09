@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q113",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g05",
+  "status": "ok",
+  "answer": "(1) `django` — the wrapper class (`OutputWrapper`) is defined in `django/core/management/base.py`.\n(2) `__getattr__` was never reached for `flush` because `OutputWrapper` inherits from `TextIOBase`, whose default no-op `flush()` is found via the MRO and shadows delegation to the wrapped output.",
+  "finished_at": "2026-12-09T08:46:05Z"
+}

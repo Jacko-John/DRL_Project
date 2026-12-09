@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Credit reduction avoidance: trigger=delinquent state; steps=repay by Nov 9 all loans for most recent one-year period ending Nov 9 plus potential additional taxes from state tax credit reduction; hold sufficient UTF state-account funds to pay all last-quarter compensation without a loan; alter state law to increase net solvency of UTF account; result=no credit reduction.\n\nApplicability conditions:\n[R1] Credit reduction avoidance: delinquent states under Section 272 of P.L. 97-248; South Carolina met requirements 2011-2014, so its employers had no state tax credit reduction.\n\nExceptions:\n[R1] BCR add-on waiver -> Secretary of Labor may waive if state did not take legislative or other action to decrease net solvency of its UTF account; 2.7 add-on then replaces BCR add-on.\n\nFacts and relationships:\n[F1] FUTA: gross=6.0% on first $7,000 annually per employee; approved state with no outstanding federal loans may credit up to 5.4 points; minimum net=0.6%; typical=$42/worker/year.\n[F2] Basic credit reduction: 0.3 point for year beginning with calendar year in which second consecutive January 1 passes with loan outstanding; +0.3 point each year loan outstanding; year1 net 0.6%->0.9% (+$21/employee); year2 1.2% (cumulative +$42).\n[F3] Add-ons: 2.7 add-on begins third year, uses average annual wages and average employment contribution rate; BCR add-on begins fifth year, replaces ",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 846,
+  "post_rewrite_output_tokens": 838,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 838,
+      "kept_tokens": 347,
+      "removed_token_start": 347,
+      "removed_token_end": 838,
+      "removed_char_start": 1403,
+      "removed_char_end": 3389,
+      "removed_text": "2.7, uses five-year benefit-cost rate and average wages.\n[F4] Repayment deadline: fully repay by Nov 10 following second consecutive January 1 with outstanding loan; ~22 months if borrowing began Jan 1, ~34 months if Jan 2.\n[F5] Cap criteria: no action in 12 months ending Sept 30 decreasing state unemployment tax effort; no action decreasing net solvency; average state tax rate on total wages exceeds five-year average benefit-cost rate; Sept 30 loan balance not greater than three years before.\n[F6] Credit-reduction revenue applied against state's outstanding UTF loan; employers pay additional FUTA no later than Jan 31 of next calendar year.\n[F7] If any January 1 passes without outstanding balance, year count restarts with next loan.\n[F8] As of Jan 29, 2019, ~$68.3 million federal UTF loans outstanding; 2011 peak=20 states and Virgin Islands with increased FUTA rates; Table 2: only U.S. Virgin Islands has outstanding loan.\n[F9] Interest: charged on new loans not repaid by end of fiscal year obtained since Apr 1, 1982 (P.L. 97-35); rate=UTF earnings yield quarter ending Dec 31 prior year, max 10%; 2018 Q4 yield=2.3081%, so 2019 loans at 2.3081%; interest not payable from SUTA revenue or state UTF account.\n[F10] Interest-free loans: repay by Sept 30; no loans in Oct/Nov/Dec of that calendar year (else retroactive interest); meet DOL funding goals; from 2014 phase-in, full effect 2019: AHCM >=1.0 in at least one of past five calendar years; maintenance-of-tax effort every year since most recent AHCM>=1.0: average state tax rate >=80% of prior year's and >=75% of average benefit-cost ratio over preceding five calendar years.\n[F11] Loan mechanism: governor or designee requests U.S. Labor Secretary advance funds to state UTF account; after approval, funds placed in monthly increments.\n[F12] FUA funding: statutory transfer of excess EUCA revenue; may borrow from other UTF federal accounts or U.S. Treasury general fund; FY2009-FY2015 FUA borrowed from Treasury."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2af99cb9-3743-9496-b375-e6fe808b1503",
+      "prompt_sha256": "12c39ce7a06d68eacd39fe62611812abbae30a75e1381a278b698bafb9dbf402",
+      "latency_seconds": 6.409956499999993,
+      "api_usage": {
+        "prompt_tokens": 4037,
+        "completion_tokens": 854,
+        "total_tokens": 4891
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 846,
+      "output_text": "Rules:\n[R1] Credit reduction avoidance: trigger=state delinquent on UTF loan; steps=repay by Nov 9 all loans for most recent one-year period ending Nov 9 plus potential additional taxes from state tax credit reduction; hold sufficient UTF state-account funds to pay all last-quarter compensation without a loan; alter state law to increase net solvency of UTF account; result=no credit reduction.\n\nApplicability conditions:\n[R1] Credit reduction avoidance: applies to delinquent states using Section 272 of P.L. 97-248; South Carolina met requirements 2011-2014, so its employers had no state tax credit reduction.\n\nExceptions:\n[R1] BCR add-on waiver -> Secretary of Labor may waive if state did not take legislative or other action to decrease net solvency of its UTF account; 2.7 add-on then replaces BCR add-on.\n\nFacts and relationships:\n[F1] FUTA: gross rate=6.0% on first $7,000 annually per employee; approved state with no outstanding federal loans may credit up to 5.4 points; minimum net rate=0.6%; typical tax=$42/worker/year.\n[F2] Basic credit reduction: 0.3 point for year beginning with calendar year in which second consecutive January 1 passes with loan outstanding; +0.3 point each year loan outstanding; year1 net 0.6%->0.9% (+$21/employee); year2 1.2% (cumulative +$42).\n[F3] Add-ons: 2.7 add-on begins third year, uses average annual wages and average employment contribution rate; BCR add-on begins fifth year, replaces 2.7, uses five-year benefit-cost rate and average wages.\n[F4] Repayment deadline: fully repay by Nov 10 following second consecutive January 1 with outstanding loan; ~22 months if borrowing began Jan 1, ~34 months if Jan 2.\n[F5] Cap criteria: no action in 12 months ending Sept 30 decreasing state unemployment tax effort; no action decreasing net solvency; average state tax rate on total wages exceeds five-year average benefit-cost rate; Sept 30 loan balance not greater than three years before.\n[F6] Credit-reduction revenue applied against state's outstanding UTF loan; employers pay additional FUTA no later than Jan 31 of next calendar year.\n[F7] If any January 1 passes without outstanding balance, year count restarts with next loan.\n[F8] As of Jan 29, 2019, ~$68.3 million federal UTF loans outstanding; 2011 peak=20 states and Virgin Islands with increased FUTA rates; Table 2: only U.S. Virgin Islands has outstanding loan.\n[F9] Interest: charged on new loans not repaid by end of fiscal year obtained since Apr 1, 1982 (P.L. 97-35); rate=UTF earnings yield quarter ending Dec 31 prior year, max 10%; 2018 Q4 yield=2.3081%, so 2019 loans at 2.3081%; interest not payable from SUTA revenue or state UTF account.\n[F10] Interest-free loans: repay by Sept 30; no loans in Oct/Nov/Dec of that calendar year (else retroactive interest); meet DOL funding goals; from 2014 phase-in, full effect 2019: AHCM >=1.0 in at least one of past five calendar years; maintenance-of-tax effort every year since most recent AHCM>=1.0: average state tax rate >=80% of prior year's and >=75% of average benefit-cost ratio over preceding five calendar years.\n[F11] Loan mechanism: governor or designee requests U.S. Labor Secretary advance funds to state UTF account; after approval, funds placed in monthly increments.\n[F12] FUA funding: statutory transfer of excess EUCA revenue; may borrow from other UTF federal accounts or U.S. Treasury general fund; FY2009-FY2015 FUA borrowed from Treasury."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9b074148-028a-9b60-8ed6-3d87bad38de1",
+      "prompt_sha256": "cc9df07d870ba48d70a8c8acee0d830cf3affc82f40fa27258a3d00c50f66a50",
+      "latency_seconds": 4.667821165999996,
+      "api_usage": {
+        "prompt_tokens": 4920,
+        "completion_tokens": 846,
+        "total_tokens": 5766
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 838,
+      "output_text": "Rules:\n[R1] Credit reduction avoidance: trigger=delinquent state; steps=repay by Nov 9 all loans for most recent one-year period ending Nov 9 plus potential additional taxes from state tax credit reduction; hold sufficient UTF state-account funds to pay all last-quarter compensation without a loan; alter state law to increase net solvency of UTF account; result=no credit reduction.\n\nApplicability conditions:\n[R1] Credit reduction avoidance: delinquent states under Section 272 of P.L. 97-248; South Carolina met requirements 2011-2014, so its employers had no state tax credit reduction.\n\nExceptions:\n[R1] BCR add-on waiver -> Secretary of Labor may waive if state did not take legislative or other action to decrease net solvency of its UTF account; 2.7 add-on then replaces BCR add-on.\n\nFacts and relationships:\n[F1] FUTA: gross=6.0% on first $7,000 annually per employee; approved state with no outstanding federal loans may credit up to 5.4 points; minimum net=0.6%; typical=$42/worker/year.\n[F2] Basic credit reduction: 0.3 point for year beginning with calendar year in which second consecutive January 1 passes with loan outstanding; +0.3 point each year loan outstanding; year1 net 0.6%->0.9% (+$21/employee); year2 1.2% (cumulative +$42).\n[F3] Add-ons: 2.7 add-on begins third year, uses average annual wages and average employment contribution rate; BCR add-on begins fifth year, replaces 2.7, uses five-year benefit-cost rate and average wages.\n[F4] Repayment deadline: fully repay by Nov 10 following second consecutive January 1 with outstanding loan; ~22 months if borrowing began Jan 1, ~34 months if Jan 2.\n[F5] Cap criteria: no action in 12 months ending Sept 30 decreasing state unemployment tax effort; no action decreasing net solvency; average state tax rate on total wages exceeds five-year average benefit-cost rate; Sept 30 loan balance not greater than three years before.\n[F6] Credit-reduction revenue applied against state's outstanding UTF loan; employers pay additional FUTA no later than Jan 31 of next calendar year.\n[F7] If any January 1 passes without outstanding balance, year count restarts with next loan.\n[F8] As of Jan 29, 2019, ~$68.3 million federal UTF loans outstanding; 2011 peak=20 states and Virgin Islands with increased FUTA rates; Table 2: only U.S. Virgin Islands has outstanding loan.\n[F9] Interest: charged on new loans not repaid by end of fiscal year obtained since Apr 1, 1982 (P.L. 97-35); rate=UTF earnings yield quarter ending Dec 31 prior year, max 10%; 2018 Q4 yield=2.3081%, so 2019 loans at 2.3081%; interest not payable from SUTA revenue or state UTF account.\n[F10] Interest-free loans: repay by Sept 30; no loans in Oct/Nov/Dec of that calendar year (else retroactive interest); meet DOL funding goals; from 2014 phase-in, full effect 2019: AHCM >=1.0 in at least one of past five calendar years; maintenance-of-tax effort every year since most recent AHCM>=1.0: average state tax rate >=80% of prior year's and >=75% of average benefit-cost ratio over preceding five calendar years.\n[F11] Loan mechanism: governor or designee requests U.S. Labor Secretary advance funds to state UTF account; after approval, funds placed in monthly increments.\n[F12] FUA funding: statutory transfer of excess EUCA revenue; may borrow from other UTF federal accounts or U.S. Treasury general fund; FY2009-FY2015 FUA borrowed from Treasury."
+    }
+  ],
+  "llm_total_latency_seconds": 11.077777665999989,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.733177708,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 8241537991794840918,
+  "ratio": 0.1,
+  "source_tokens": 3470,
+  "limit_tokens": 347,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 347,
+  "retained_tokens": 347,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "7c106708f8a077fa8efcfcee7717318cb59db36be4d632c937acd1eeeb3a48a7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 846,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:55Z"
+}

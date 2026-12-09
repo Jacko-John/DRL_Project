@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q085",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "The system activates the NS (fine-grained sampling) engine. Per R1's applicability conditions and exceptions, when GS predicted performance overlaps the NS performance cone, ScaleGPM chooses NS \"for confidence.\" The GS cost model's shape—preprocessing cost |E|*(w1+p*w2) plus exact search in the sparsified graph, with variance based on Chebyshev (not Chernoff) because matches share edges and variance growing exponentially in k—means its predicted time can overlap the NS cone (NS time modeled as linear in Ns, t_tot=c*W_avg*Ns), so the system defaults to NS rather than risk GS's worse worst-case variance.",
+  "finished_at": "2026-12-09T09:15:08Z"
+}

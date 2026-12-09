@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q083",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "Standard mode: \"1 skipped\". Debugger mode: `sE`, then a traceback from `tearDown` (`NameError: name 'xxx' is not defined`) and entry into PDB post-mortem. The defective behavior is the `--pdb` (debugger) mode, where `tearDown` runs despite the class-level skip. The wrapper's explicit-exception branch builds the raw exception record: `(excepted, self._exception, self._trace)`.",
+  "finished_at": "2026-12-09T08:14:50Z"
+}

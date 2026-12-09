@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "memory": "Uns labeling is 0.84 (almost perfect). Posts with inconsistent labels were filtered out, and the development and testing sets were randomly selected from what was left. Posts in the development and testing sets involved at least one user who appeared in the training set. The number of posts for each stance is shown on the left-hand side of Table TABREF12 . About twenty percent of the posts were labeled with a stance, and the number of supportive (Sup) posts was much larger than that of the unsupportive (Uns) ones: this is thus highly skewed data, which complicates stance classification. On average, 161.1 users were involved in one post. The maximum was 23,297 and the minimum was one (the author). For comments, on average there were 3 comments per post. The maximum was 1,092 and the minimum was zero.\nTo test whether the assumption of this paper – posts attract users who hold the same stance to like them – is reliable, we examine the likes from authors of different stances. Posts in FBFans dataset are used for this analysis. We calculate the like statistics of each distinct author from these 32,595 posts. As the numbers of authors in the Sup, Neu and Uns ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 23
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 15777568178781523658,
+    "candidate_order": [
+      11,
+      13,
+      2,
+      18,
+      4,
+      7,
+      17,
+      12,
+      8,
+      9,
+      20,
+      14,
+      21,
+      3,
+      22,
+      0,
+      5,
+      10,
+      15,
+      1,
+      6,
+      19,
+      16
+    ],
+    "selected_order": [
+      11
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 11,
+      "char_start": 14103,
+      "char_end": 15274,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.17480737499999321,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 15777568178781523658,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 256,
+  "budget_utilization": 0.8858131487889274,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "939df3a27bcc8a3e38f6807c804c756b626bf2f1b433428731687b6340bb9d41",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:26Z"
+}

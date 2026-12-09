@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The README's Testing section (lines 101–113) names three continuous-testing providers and assigns each a distinct role: Travis (link https://travis-ci.org/sphinx-doc/sphinx) for unit tests and style checks on Linux; AppVeyor (https://ci.appveyor.com/project/sphinxdoc/sphinx) for unit tests on Windows; and CircleCI (https://circleci.com/gh/sphinx-doc/sphinx) for large processes like TeX compilation. It also directs readers to the contributors guide (http://www.sphinx-doc.org/en/master/internals/contributing.html) for running tests locally.\n\nThese providers correspond to three of the README's status badges near the top: Travis CI \"Build Status (Travis CI)\" (image https://travis-ci.org/sphinx-doc/sphinx.svg?branch=master, target https://travis-ci.org/sphinx-doc/sphinx, lines 13–15); AppVeyor \"Build Status (AppVeyor)\" (image https://ci.appveyor.com/api/projects/status/github/sphinx-doc/sphinx?branch=master&svg=true, target https://ci.appveyor.com/project/sphinxdoc/sphinx, lines 17–19); and CircleCI \"Build Status (CircleCI)\" (image https://circleci.com/gh/sphinx-doc/sphinx.svg?style=shield, target https://circleci.com/gh/sphinx-doc/sphinx, lines 21–23). The badge targets match the Testing section's reference links exactly. The Travis and AppVeyor badges are branch-specific (branch=master); the CircleCI badge URL carries no branch parameter. Other badges are not tied to the Testing section: PyPI version (lines 5–7), Read the Docs \"Documentation Status\" for version=master (lines 9–11), Codecov \"Code Coverage Status (Codecov)\" for branch/master (lines 25–27), and a static BSD 3-Clause license badge (lines 29–31). Codecov is not mentioned in the Testing section, so the README does not establish a continuous-testing role for it.\n\nThe README does not otherwise describe provider configuration, test commands, or how badges are generated; it only states the provider roles and links. The issue context concerns a separate bug: Autodoc's mock._make_subclass (sphinx/ext/autodoc/mock.py, lines 71–76) concatenates module + '.' + name, which throws TypeError when a TypeVar is passed as name for generically-typed classes; expected behavior is that docs build with generics. The mock module's _MockObject.__getitem__/__getattr__ call _make_subclass with a key, and _MockModule.__getattr__ does likewise. Environment reported: macOS 10.15.5, Python 3.7.7, Sphinx 3.1.1, extensions autodoc, intersphinx, coverage, ifconfig, napoleon.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 604,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2670b7b9-2e6d-997d-9ab3-eb6b58540055",
+      "prompt_sha256": "7966e8a9d5d7b2a050cb92eaf9dbed7cb9996f92c7b661febd83852a73ae219d",
+      "latency_seconds": 6.600305999999989,
+      "api_usage": {
+        "prompt_tokens": 7430,
+        "completion_tokens": 638,
+        "total_tokens": 8068
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 604,
+      "output_text": "The README's Testing section (lines 101–113) names three continuous-testing providers and assigns each a distinct role: Travis (link https://travis-ci.org/sphinx-doc/sphinx) for unit tests and style checks on Linux; AppVeyor (https://ci.appveyor.com/project/sphinxdoc/sphinx) for unit tests on Windows; and CircleCI (https://circleci.com/gh/sphinx-doc/sphinx) for large processes like TeX compilation. It also directs readers to the contributors guide (http://www.sphinx-doc.org/en/master/internals/contributing.html) for running tests locally.\n\nThese providers correspond to three of the README's status badges near the top: Travis CI \"Build Status (Travis CI)\" (image https://travis-ci.org/sphinx-doc/sphinx.svg?branch=master, target https://travis-ci.org/sphinx-doc/sphinx, lines 13–15); AppVeyor \"Build Status (AppVeyor)\" (image https://ci.appveyor.com/api/projects/status/github/sphinx-doc/sphinx?branch=master&svg=true, target https://ci.appveyor.com/project/sphinxdoc/sphinx, lines 17–19); and CircleCI \"Build Status (CircleCI)\" (image https://circleci.com/gh/sphinx-doc/sphinx.svg?style=shield, target https://circleci.com/gh/sphinx-doc/sphinx, lines 21–23). The badge targets match the Testing section's reference links exactly. The Travis and AppVeyor badges are branch-specific (branch=master); the CircleCI badge URL carries no branch parameter. Other badges are not tied to the Testing section: PyPI version (lines 5–7), Read the Docs \"Documentation Status\" for version=master (lines 9–11), Codecov \"Code Coverage Status (Codecov)\" for branch/master (lines 25–27), and a static BSD 3-Clause license badge (lines 29–31). Codecov is not mentioned in the Testing section, so the README does not establish a continuous-testing role for it.\n\nThe README does not otherwise describe provider configuration, test commands, or how badges are generated; it only states the provider roles and links. The issue context concerns a separate bug: Autodoc's mock._make_subclass (sphinx/ext/autodoc/mock.py, lines 71–76) concatenates module + '.' + name, which throws TypeError when a TypeVar is passed as name for generically-typed classes; expected behavior is that docs build with generics. The mock module's _MockObject.__getitem__/__getattr__ call _make_subclass with a key, and _MockModule.__getattr__ does likewise. Environment reported: macOS 10.15.5, Python 3.7.7, Sphinx 3.1.1, extensions autodoc, intersphinx, coverage, ifconfig, napoleon."
+    }
+  ],
+  "llm_total_latency_seconds": 6.600305999999989,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.3681164579999745,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 278378800246822358,
+  "ratio": 0.1,
+  "source_tokens": 6751,
+  "limit_tokens": 675,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 675,
+  "retained_tokens": 604,
+  "budget_utilization": 0.8948148148148148,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "c1b8e78ecf67c0799caffa959fe2d66e33853c7a32f472d9c8efa8bb4c08aee2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 604,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:09:38Z"
+}

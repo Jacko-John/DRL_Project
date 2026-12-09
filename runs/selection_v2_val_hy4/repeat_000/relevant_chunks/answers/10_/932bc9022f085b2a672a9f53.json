@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After `Running migrations:`, the status text shown is:\n\n`  Applying myapp.0002_auto_20200817_1030...`\n\nbefore the normal success suffix ` OK` is written.\n\nThe patch makes the flush effective through the exact line:\n\n`self._out.flush()`\n\nin `OutputWrapper.flush()`.\n\nBefore the fix, `self.stdout.flush()` called `OutputWrapper`’s inherited `io.TextIOBase.flush()`, which is a no-op; it did not forward the flush to the wrapped stream, so the text stayed buffered and only appeared later.",
+  "finished_at": "2026-12-07T14:29:20Z"
+}

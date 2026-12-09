@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "memory": "Airmen's Meteorological Information, is a concise description of weather phenomena that are occurring or may occur (forecast) along an air route that may affect aircraft safety.\n\n[Document 50]\nThis is the British English definition of for the foreseeable future. View American English definition of for the foreseeable future.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 17361123346072101812,
+    "candidate_order": [
+      9,
+      2,
+      3,
+      1,
+      13,
+      12,
+      5,
+      10,
+      4,
+      7,
+      6,
+      11,
+      0,
+      8
+    ],
+    "selected_order": [
+      13
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 15708,
+      "char_end": 16034,
+      "token_count": 61
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.05757954199999915,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 17361123346072101812,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 61,
+  "budget_utilization": 0.3630952380952381,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "aa84c1bd81a24b2e30f7309ae2debeb860e15329ac33f27ce083ba750c686161",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 61,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:25Z"
+}

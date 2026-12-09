@@ -1,0 +1,194 @@
+{
+  "status": "ok",
+  "memory": "discontinued in 1962, when Jamaica gained independence. It was replaced by Independence Day, then observed on the first Monday in August.\n\n[Document 49]\nJamaica's average annual temperature is 80°F / 27°C. The average yearly temperature range is between 78-85°F. Extreme temperatures range from a low of 65°F to a high of 95°F. The rainiest weather in Jamaica occurs in May and June and again in October and November and can sometimes extend into December. Official hurricane season runs from June through November, with August and September being the peak months.\n\n[Document 50]\nTypical Weather in September. Temperatures in Jamaica during September generally vary between an average high during the day of 88.0 degrees and an average low at night of 76.0 degrees. During the early morning hours of an average September day in Jamaica, you can expect the temperature will be in the vicinity of 79.0 degrees.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 16
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "about",
+      "across",
+      "and",
+      "claims",
+      "climate",
+      "consistency",
+      "documents",
+      "internal",
+      "jamaica",
+      "monthly",
+      "norms",
+      "of",
+      "provided",
+      "source",
+      "temperature",
+      "the",
+      "understand",
+      "variations"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      6,
+      3,
+      5,
+      15,
+      12,
+      11,
+      10,
+      4,
+      2,
+      13,
+      9,
+      8,
+      0,
+      7,
+      1,
+      14
+    ],
+    "scores": [
+      {
+        "chunk_id": 6,
+        "score": 0.27853560703811253,
+        "char_start": 6925,
+        "char_end": 8091
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.20507420651787342,
+        "char_start": 3364,
+        "char_end": 4611
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.18610538495671372,
+        "char_start": 5750,
+        "char_end": 6925
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.17548751336528573,
+        "char_start": 17241,
+        "char_end": 18149
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.16842383126089508,
+        "char_start": 13900,
+        "char_end": 15058
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.1595451152149013,
+        "char_start": 12668,
+        "char_end": 13900
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.15875332315516438,
+        "char_start": 11462,
+        "char_end": 12668
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.1246155433878925,
+        "char_start": 4611,
+        "char_end": 5750
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.11608612534512648,
+        "char_start": 2188,
+        "char_end": 3364
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.1126276260540499,
+        "char_start": 15058,
+        "char_end": 16140
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.11146024673702104,
+        "char_start": 10303,
+        "char_end": 11462
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.0895729319241755,
+        "char_start": 9210,
+        "char_end": 10303
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.08739984636880382,
+        "char_start": 0,
+        "char_end": 1123
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.08705135010887811,
+        "char_start": 8091,
+        "char_end": 9210
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.08383578495597586,
+        "char_start": 1123,
+        "char_end": 2188
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.07425451983657934,
+        "char_start": 16140,
+        "char_end": 17241
+      }
+    ],
+    "selected_order": [
+      15
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 15,
+      "char_start": 17241,
+      "char_end": 18149,
+      "token_count": 197
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.163816417,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_93a6b9620b1a3603",
+  "goal_id": "HELMET_93a6b9620b1a3603_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 2747156663421980065,
+  "ratio": 0.05,
+  "source_tokens": 4014,
+  "limit_tokens": 200,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 200,
+  "retained_tokens": 197,
+  "budget_utilization": 0.985,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "93a6b9620b1a36031fa21d3cf7c0ae522705d0007d1dc058e5ce0fe08f2dd628",
+  "memory_sha256": "2055f1cf1957edf2ad4f62824bd9f77360c6de5dff0f3709b451f3dcefcf32bb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "c6c5f16ed7113294cc2b0201e7ed909e55aee17025044a5a22607a6345bbe9ee",
+  "generated_tokens": 197,
+  "truncated": false,
+  "finished_at": "2026-12-08T12:44:04Z"
+}

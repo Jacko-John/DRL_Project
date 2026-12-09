@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_d0b2f3b2ab202c17_q162",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "status": "ok",
+  "answer": "The module is `sphinx.util` (documented as providing utilities for Sphinx extensions). Under its `needs_extensions` version check, comparing minimum version `1.2` with loaded extension version `1.10` treats them as strings, so `'1.2' > '1.10'`; the check fails and produces a `VersionRequirementError` (\"not new enough\" version error).",
+  "finished_at": "2026-12-09T06:19:54Z"
+}

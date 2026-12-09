@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Multi-step arithmetic scenario solving: identify each entity’s base quantity, apply stated fractions/multipliers or reversals, combine partial results, then answer the requested total/difference/rate.\n\nApplicability conditions:\n[R1] Multi-step arithmetic scenario solving: applies when quantities are linked by fractions, ratios, per-item prices, rates, or sequential additions/removals.\n\nExceptions:\n[R1] Weekend water intake -> dinner water replaced by soda, so 3 glasses/day instead of 4.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=1/4,3/8,1/2,4; total=40\n[F2] cookies/brownies: ratio=3:5; prices=$2,$3; total=$210; brownie revenue=$150\n[F3] reading: pages=4,20,7,8; total=39; read=15; remaining=24; days=4; average=6/day\n[F4] water: weekday=4*5=20; weekend=3*2=6",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 659,
+  "post_rewrite_output_tokens": 659,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 659,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 659,
+      "removed_char_start": 800,
+      "removed_char_end": 1783,
+      "removed_text": "; weekly=26\n[F5] boxes: outer=5x6x4 in; wall=1 in; inner=3x4x2=24 in3; 3 boxes=72 in3\n[F6] bees: leave=30; return=15; later leave=60; unreturned=75\n[F7] fries: Dave=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] running: Blake=15*2*100=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] study: chapters=2*3=6 h; worksheets=4*1.5=6 h; study=12 h; breaks/lunch=3 h; total=15 h; max=4 h/day; days=4\n[F10] basketball: total=1000; male:female=3:2; males=600; females=400; players=400+80=480; nonplayers=520=52%\n[F11] followers: Susy=100+40+20+10=170; Sarah=50+90+30+10=180; max=180\n[F12] highlighters: boxes=12*30=360; cost=$120; 5 boxes sold=$15; rest=330/3*$2=$220; revenue=$235; profit=$115\n[F13] fruit baskets: first three=3*(9+15+14)=114; fourth=(7+13+12)=32; total=146\n[F14] fruit prices: 36/3=12 each; orange=$0.50*12=$6; remaining=$60; 1W=4A; 12W+12A=$60; A=$1\n[F15] Bella: marbles=60; frisbees=30; cards=10; +2/5 each ->84,42,14; total=140"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-267f16f7-23ea-90d8-a65c-93dec556ab2b",
+      "prompt_sha256": "00f46c62a1b135f1dcae9b96ed198e0f6bdc1a0db66bed78f90eedd488b94e48",
+      "latency_seconds": 5.553974834000002,
+      "api_usage": {
+        "prompt_tokens": 5140,
+        "completion_tokens": 673,
+        "total_tokens": 5813
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 659,
+      "output_text": "Rules:\n[R1] Multi-step arithmetic scenario solving: identify each entity’s base quantity, apply stated fractions/multipliers or reversals, combine partial results, then answer the requested total/difference/rate.\n\nApplicability conditions:\n[R1] Multi-step arithmetic scenario solving: applies when quantities are linked by fractions, ratios, per-item prices, rates, or sequential additions/removals.\n\nExceptions:\n[R1] Weekend water intake -> dinner water replaced by soda, so 3 glasses/day instead of 4.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=1/4,3/8,1/2,4; total=40\n[F2] cookies/brownies: ratio=3:5; prices=$2,$3; total=$210; brownie revenue=$150\n[F3] reading: pages=4,20,7,8; total=39; read=15; remaining=24; days=4; average=6/day\n[F4] water: weekday=4*5=20; weekend=3*2=6; weekly=26\n[F5] boxes: outer=5x6x4 in; wall=1 in; inner=3x4x2=24 in3; 3 boxes=72 in3\n[F6] bees: leave=30; return=15; later leave=60; unreturned=75\n[F7] fries: Dave=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] running: Blake=15*2*100=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] study: chapters=2*3=6 h; worksheets=4*1.5=6 h; study=12 h; breaks/lunch=3 h; total=15 h; max=4 h/day; days=4\n[F10] basketball: total=1000; male:female=3:2; males=600; females=400; players=400+80=480; nonplayers=520=52%\n[F11] followers: Susy=100+40+20+10=170; Sarah=50+90+30+10=180; max=180\n[F12] highlighters: boxes=12*30=360; cost=$120; 5 boxes sold=$15; rest=330/3*$2=$220; revenue=$235; profit=$115\n[F13] fruit baskets: first three=3*(9+15+14)=114; fourth=(7+13+12)=32; total=146\n[F14] fruit prices: 36/3=12 each; orange=$0.50*12=$6; remaining=$60; 1W=4A; 12W+12A=$60; A=$1\n[F15] Bella: marbles=60; frisbees=30; cards=10; +2/5 each ->84,42,14; total=140"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5224ca0c-befb-9d1c-a38f-6b6204127bac",
+      "prompt_sha256": "007df71a4b1127e8b9f2a9d6b44d73a11eff4ffdfece90c81ac6db59104438d6",
+      "latency_seconds": 3.6645102500000064,
+      "api_usage": {
+        "prompt_tokens": 5844,
+        "completion_tokens": 673,
+        "total_tokens": 6517
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 659,
+      "output_text": "Rules:\n[R1] Multi-step arithmetic scenario solving: identify each entity’s base quantity, apply stated fractions/multipliers or reversals, combine partial results, then answer the requested total/difference/rate.\n\nApplicability conditions:\n[R1] Multi-step arithmetic scenario solving: applies when quantities are linked by fractions, ratios, per-item prices, rates, or sequential additions/removals.\n\nExceptions:\n[R1] Weekend water intake -> dinner water replaced by soda, so 3 glasses/day instead of 4.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=1/4,3/8,1/2,4; total=40\n[F2] cookies/brownies: ratio=3:5; prices=$2,$3; total=$210; brownie revenue=$150\n[F3] reading: pages=4,20,7,8; total=39; read=15; remaining=24; days=4; average=6/day\n[F4] water: weekday=4*5=20; weekend=3*2=6; weekly=26\n[F5] boxes: outer=5x6x4 in; wall=1 in; inner=3x4x2=24 in3; 3 boxes=72 in3\n[F6] bees: leave=30; return=15; later leave=60; unreturned=75\n[F7] fries: Dave=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] running: Blake=15*2*100=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] study: chapters=2*3=6 h; worksheets=4*1.5=6 h; study=12 h; breaks/lunch=3 h; total=15 h; max=4 h/day; days=4\n[F10] basketball: total=1000; male:female=3:2; males=600; females=400; players=400+80=480; nonplayers=520=52%\n[F11] followers: Susy=100+40+20+10=170; Sarah=50+90+30+10=180; max=180\n[F12] highlighters: boxes=12*30=360; cost=$120; 5 boxes sold=$15; rest=330/3*$2=$220; revenue=$235; profit=$115\n[F13] fruit baskets: first three=3*(9+15+14)=114; fourth=(7+13+12)=32; total=146\n[F14] fruit prices: 36/3=12 each; orange=$0.50*12=$6; remaining=$60; 1W=4A; 12W+12A=$60; A=$1\n[F15] Bella: marbles=60; frisbees=30; cards=10; +2/5 each ->84,42,14; total=140"
+    }
+  ],
+  "llm_total_latency_seconds": 9.218485084000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.50655562499999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9281697586643186140,
+  "ratio": 0.05,
+  "source_tokens": 4573,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "bb633a71cb9f42926599282113720159082cc649b9ea2113e0e26cc07f65e0c3",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 659,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:56Z"
+}

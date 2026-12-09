@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "memory": "genfunc = inspect.isgeneratorfunction(func)\n66     return genfunc and not iscoroutinefunction(func)\n67 \n68 \n69 def iscoroutinefunction(func: object) -> bool:\n70     \"\"\"Return True if func is a coroutine function (a function defined with async\n71     def syntax, and doesn't contain yield), or a function decorated with\n72     @asyncio.coroutine.\n73 \n74     Note: copied and modified from Python 3.5's builtin couroutines.py to avoid\n75     importing asyncio directly, which in turns also initializes the \"logging\"\n76     module as a side-effect (see issue #8).\n77     \"\"\"\n78     return inspect.iscoroutinefunction(func) or getattr(func, \"_is_coroutine\", False)\n79 \n80 \n81 def is_async_function(func: object) -> bool:\n82     \"\"\"Return True if the given function seems to be an async function or\n83     an async generator.\"\"\"\n84     return iscoroutinefunction(func) or inspect.isasyncgenfunction(func)\n85 \n86 \n87 def getlocation(function, curdir: Optional[str] = None) -> str:\n88     function = get_real_func(function)\n89     fn = Path(inspect.getfile(function))\nerr < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 40
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 15122159254718014512,
+    "candidate_order": [
+      11,
+      12,
+      0,
+      3,
+      39,
+      1,
+      18,
+      26,
+      5,
+      34,
+      2,
+      28,
+      20,
+      7,
+      31,
+      9,
+      19,
+      6,
+      38,
+      33,
+      25,
+      24,
+      32,
+      35,
+      10,
+      27,
+      23,
+      13,
+      15,
+      29,
+      22,
+      14,
+      4,
+      21,
+      37,
+      17,
+      8,
+      30,
+      16,
+      36
+    ],
+    "selected_order": [
+      11,
+      39
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 11,
+      "char_start": 11018,
+      "char_end": 12079,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 39,
+      "char_start": 40916,
+      "char_end": 41274,
+      "token_count": 81
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.49087799999999504,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 15122159254718014512,
+  "ratio": 0.05,
+  "source_tokens": 9973,
+  "limit_tokens": 498,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 498,
+  "retained_tokens": 336,
+  "budget_utilization": 0.6746987951807228,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "56014357552656bc7e6fe5ca6bc3d81b0f7b53992e4ce16e14f020234f384df6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 336,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:41Z"
+}

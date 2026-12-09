@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q163",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "(a) Module name: `markupsafe._speedups`; C source path: `src/markupsafe/_speedups.c`\n\n(b) True group count: 6 (py313, py312, py311, py310, py39, pypy310 — note: PyPy is excluded by `supports_speedups`, so actually 5 CPython entries are true)\n\nCorrection: `supports_speedups` is false for PyPy, Jython, and GraalVM. The envlist Python entries are py313, py312, py311, py310, py39 (CPython → true) and pypy310 (PyPy → false).\n\n(b) True count: 5\n(c) False count: 1\n(d) 5 − 1 = 4",
+  "finished_at": "2026-12-09T07:11:53Z"
+}

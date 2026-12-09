@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q090",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "The depth variable is `nested_depth`. It is first assigned `len(surrounding_title_styles)`, then reassigned to `surrounding_title_styles.index(title_style)` when `title_style in surrounding_title_styles` (the condition making the second assignment controlling). The promotion-count expression is `n_sects_to_raise = current_depth - nested_depth + 1`, where `current_depth` is computed by walking `self.state.parent` upward, incrementing a counter, then subtracting 2. Superseded depth expression: `len(surrounding_title_styles)`; controlling depth expression: `surrounding_title_styles.index(title_style)`.",
+  "finished_at": "2026-12-09T07:16:22Z"
+}

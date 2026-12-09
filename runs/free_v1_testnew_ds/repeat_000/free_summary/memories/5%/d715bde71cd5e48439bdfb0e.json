@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Cornea marker for refractive keratotomy (radial/chordal RK) marks selected meridians around the central clear zone. A blade assembly holder with meridian indicia holds a rotatable knife blade assembly, preferably snap-fit and replaceable. The assembly has a support frame with a central opening (circular or elliptical) and diametrically opposed, co-planar radial blade pairs; concave cutting edges match the convex corneal surface, and inner blade ends are conspicuously exposed for precise placement. Blade alignment indicia coincide with blade pairs; rotation aligns them to meridians (e.g., 90°,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 159,
+  "post_rewrite_output_tokens": 149,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 149,
+      "kept_tokens": 131,
+      "removed_token_start": 131,
+      "removed_token_end": 149,
+      "removed_char_start": 599,
+      "removed_char_end": 653,
+      "removed_text": " 0°/180°). Blades may have about 47-diopter curvature."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-76404c39-4619-9b38-b1fa-e5379fe342f0",
+      "prompt_sha256": "13f089ced0dd9e14902489544baa5631f725fe3a442f4d518099a378e89ca1b3",
+      "latency_seconds": 1.7914468750000196,
+      "api_usage": {
+        "prompt_tokens": 2730,
+        "completion_tokens": 149,
+        "total_tokens": 2879
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 159,
+      "output_text": "Cornea marker apparatus for refractive keratotomy (radial/chordal RK) marks selected meridians around the central clear zone. It has a blade assembly holder with meridian indicia and a rotatable knife blade assembly with a circumferential bearing surface, preferably snap-fit and replaceable. The assembly has a support frame with a central opening (circular or elliptical) and diametrically opposed, co-planar radial blade pairs; concave cutting edges match the convex corneal surface, and inner blade ends are conspicuously exposed for precise placement. Blade alignment indicia coincide with blade pairs; rotation aligns them to meridians (e.g., 90°, 0°/180°). Blades may have about 47-diopter curvature."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f60dde7c-3d32-9966-9cab-461f6131f7aa",
+      "prompt_sha256": "45960eaf219fefe276f4ade0d658b1fd74c43757c4ef11c9c427ee442370226f",
+      "latency_seconds": 2.265637959000003,
+      "api_usage": {
+        "prompt_tokens": 2909,
+        "completion_tokens": 141,
+        "total_tokens": 3050
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 149,
+      "output_text": "Cornea marker for refractive keratotomy (radial/chordal RK) marks selected meridians around the central clear zone. A blade assembly holder with meridian indicia holds a rotatable knife blade assembly, preferably snap-fit and replaceable. The assembly has a support frame with a central opening (circular or elliptical) and diametrically opposed, co-planar radial blade pairs; concave cutting edges match the convex corneal surface, and inner blade ends are conspicuously exposed for precise placement. Blade alignment indicia coincide with blade pairs; rotation aligns them to meridians (e.g., 90°, 0°/180°). Blades may have about 47-diopter curvature."
+    }
+  ],
+  "llm_total_latency_seconds": 4.0570848340000225,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.061733291000024,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6816365e27562f27",
+  "goal_id": "LEval_6816365e27562f27_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4749084161586173732,
+  "ratio": 0.05,
+  "source_tokens": 2626,
+  "limit_tokens": 131,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 131,
+  "retained_tokens": 131,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6816365e27562f2718b39157a63838e7cbb88a0c06d4a63e35882b1c980270e9",
+  "memory_sha256": "339d1fb9617b463a37877777c8c6ef2feef11dcc276af94ec83ec76951050d21",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 159,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:34:15Z"
+}

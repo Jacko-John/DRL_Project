@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Same-day majority waiver: agree to special rule waiving one-day layover for any special rule on specified matter (must lie over one legislative day); agree to separate special rule setting consideration terms and waiving measure availability (need not lie over); call up, debate, vote on measure.\n\nApplicability conditions:\n[R1] Same-day majority waiver: Rules Committee must have reported the additional special rule on the previous legislative day.\n\nExceptions:\n[R1] Special rule proposes only to waive 72-hour availability for committee/conference reports -> may be considered same day presented; if it also sets consideration terms, must lie over one legislative day.\n\nFacts and relationships:\n[F1] Layover=one legislative day; begins at first meeting after adjournment, ends at adjournment; usually coincides with calendar day.\n[F2] Conference reports: text and joint explanatory statement available in Congressional Record 72 hours, or electronic designated location (docs.house.gov); copies available two hours prior.\n[F3] Conference report 72-hour rule does not apply last six days of session; special-rule layover does not apply last three days; rarely triggered because adjournment date set late.\n[F4] Waivers: unanimous consent; two-thirds vote to suspend rules",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 413,
+  "post_rewrite_output_tokens": 411,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 411,
+      "kept_tokens": 258,
+      "removed_token_start": 258,
+      "removed_token_end": 411,
+      "removed_char_start": 1284,
+      "removed_char_end": 2003,
+      "removed_text": "; two-thirds of Members voting (quorum present) waives special-rule layover.\n[F5] Two legislative days in one calendar day: adjourn briefly, reconvene; special rule presented before adjournment can be considered next legislative day.\n[F6] Reported measures: draft committee report proposed text (excluding supplemental/minority/additional/dissenting views) available 72 hours; members get two calendar days for views if notice given at markup; majority may start clock before receiving views.\n[F7] Unreported bills/joint resolutions: 72 hours availability; generally need procedure waiving reported requirement.\n[F8] \"Same day rules\"/\"martial law\" rules: waive availability; term used at least 15 years, inconsistently."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-739c57fa-65ca-956a-afb0-11a9bd2106e0",
+      "prompt_sha256": "77bce3f701248df09b80f90746c1ce3316b0f20bc128db45d5cff9a228604bf1",
+      "latency_seconds": 3.7313524170000107,
+      "api_usage": {
+        "prompt_tokens": 3189,
+        "completion_tokens": 425,
+        "total_tokens": 3614
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 413,
+      "output_text": "Rules:\n[R1] Same-day majority waiver: agree to special rule waiving one-day layover for any special rule on specified matter (must lie over one legislative day); agree to separate special rule setting consideration terms and waiving measure availability (need not lie over); call up, debate, vote on measure.\n\nApplicability conditions:\n[R1] Same-day majority waiver: Rules Committee must have reported the additional special rule on the previous legislative day.\n\nExceptions:\n[R1] Special rule proposes only to waive 72-hour availability for committee/conference reports -> may be considered same day presented; if it also sets consideration terms, must lie over one legislative day.\n\nFacts and relationships:\n[F1] Layover=one legislative day; legislative day begins at first meeting after adjournment, ends at adjournment; usually coincides with calendar day.\n[F2] Conference reports: text and joint explanatory statement available in Congressional Record 72 hours, or electronic designated location (docs.house.gov); copies available two hours prior.\n[F3] Conference report 72-hour rule does not apply last six days of session; special-rule layover does not apply last three days; rarely triggered because adjournment date set late.\n[F4] Waivers: unanimous consent; two-thirds vote to suspend rules; two-thirds of Members voting (quorum present) waives special-rule layover.\n[F5] Two legislative days in one calendar day: adjourn briefly, reconvene; special rule presented before adjournment can be considered next legislative day.\n[F6] Reported measures: draft committee report proposed text (excluding supplemental/minority/additional/dissenting views) available 72 hours; members get two calendar days for views if notice given at markup; majority may start clock before receiving views.\n[F7] Unreported bills/joint resolutions: 72 hours availability; generally need procedure waiving reported requirement.\n[F8] \"Same day rules\"/\"martial law\" rules: waive availability; term used at least 15 years, inconsistently."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e1b84c31-9991-92ee-ba08-3e862d3ff409",
+      "prompt_sha256": "b786ab0ebd8320ba270120d37071afc367d1b5ee91958282919a65465de17bdb",
+      "latency_seconds": 2.869299374999997,
+      "api_usage": {
+        "prompt_tokens": 3644,
+        "completion_tokens": 423,
+        "total_tokens": 4067
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 411,
+      "output_text": "Rules:\n[R1] Same-day majority waiver: agree to special rule waiving one-day layover for any special rule on specified matter (must lie over one legislative day); agree to separate special rule setting consideration terms and waiving measure availability (need not lie over); call up, debate, vote on measure.\n\nApplicability conditions:\n[R1] Same-day majority waiver: Rules Committee must have reported the additional special rule on the previous legislative day.\n\nExceptions:\n[R1] Special rule proposes only to waive 72-hour availability for committee/conference reports -> may be considered same day presented; if it also sets consideration terms, must lie over one legislative day.\n\nFacts and relationships:\n[F1] Layover=one legislative day; begins at first meeting after adjournment, ends at adjournment; usually coincides with calendar day.\n[F2] Conference reports: text and joint explanatory statement available in Congressional Record 72 hours, or electronic designated location (docs.house.gov); copies available two hours prior.\n[F3] Conference report 72-hour rule does not apply last six days of session; special-rule layover does not apply last three days; rarely triggered because adjournment date set late.\n[F4] Waivers: unanimous consent; two-thirds vote to suspend rules; two-thirds of Members voting (quorum present) waives special-rule layover.\n[F5] Two legislative days in one calendar day: adjourn briefly, reconvene; special rule presented before adjournment can be considered next legislative day.\n[F6] Reported measures: draft committee report proposed text (excluding supplemental/minority/additional/dissenting views) available 72 hours; members get two calendar days for views if notice given at markup; majority may start clock before receiving views.\n[F7] Unreported bills/joint resolutions: 72 hours availability; generally need procedure waiving reported requirement.\n[F8] \"Same day rules\"/\"martial law\" rules: waive availability; term used at least 15 years, inconsistently."
+    }
+  ],
+  "llm_total_latency_seconds": 6.600651792000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.82226116599999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9074027688055346476,
+  "ratio": 0.1,
+  "source_tokens": 2586,
+  "limit_tokens": 258,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 258,
+  "retained_tokens": 258,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "067f3072bd34769dc9bd2a273e5a7346dbfe3d86a4968cfe3f097f748f6916fc",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 413,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:49Z"
+}

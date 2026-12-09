@@ -1,0 +1,343 @@
+{
+  "status": "ok",
+  "memory": "You will be provided with a partial code base and an issue statement explaining a problem to resolve.\n<issue>\nbug with HNF removing rows\nI expect\r\n`np.flip (hermite_normal_form (Matrix (np.flip (np.array ([[5, 8, 12], [0, 0, 1]]))).T).T))`\r\nto give\r\n`[[5,  8, 0], [0,  0, 1]]`\r\nbut instead I get\r\n`[[5,  8, 0]]`\r\nIt seems to be falsely identifying my matrix as rank-deficient and removing the row when I try to achieve a row-style HNF using flips and transposes.\n\n</issue>\n\n<code>\n[start of README.md]\n1 # SymPy\n2 \n3 [![pypi version](https://img.shields.io/pypi/v/sympy.svg)](https://pypi.python.org/pypi/sympy)\n4 [![Build status](https://secure.travis-ci.org/sympy/sympy.svg?branch=master)](https://travis-ci.org/sympy/sympy)\n5 [![Join the chat at https://gitter.im/sympy/sympy](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/sympy/sympy?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)\n6 [![Zenodo Badge](https://zenodo.org/badge/18918/sympy/sympy.svg)](https://zenodo.org/badge/latestdoi/18918/sympy/sympy)\n7 [![codecov Badge](https://codecov.io/gh/sympy/sympy/branch/master/graph/badge.svg)](https://codecov.io/gh/sympy/sympy)\n8 \n9 [![SymPy Banner](https://github.com/sympy/sympy/raw/master/banner.svg)](https://sympy.org/)\n10 \n11 \n12 See the [AUTHORS](AUTHORS) file for the list of authors.\n13 \n14 And many more people helped on the SymPy mailing list, reported bugs,\n15 helped organize SymPy's participation in the Google Summer of Code, the\n16 Google Highly Open Participation Contest, *D*, then\n369         you already believe that *A* has rank $m$, so we do not waste time\n370         checking it for you. If you do want this to be checked (and the\n371         ordinary, non-modulo *D* algorithm to be used if the check fails), then\n372         set *check_rank* to ``True``.\n373 \n374     Returns\n375     =======\n376 \n377     :py:class:`~.DomainMatrix`\n378         The HNF of matrix *A*.\n379 \n380     Raises\n381     ======\n382 \n383     DMDomainError\n384         If the domain of the matrix is not :ref:`ZZ`, or\n385         if *D* is given but is not in :ref:`ZZ`.\n386 \n387     DMShapeError\n388         If the mod *D* algorithm is used but the matrix has more rows than\n389         columns.\n390 \n391     References\n392     ==========\n393 \n394     .. [1] Cohen, H. *A Course in Computational Algebraic Number Theory.*\n395        (See Algorithms 2.4.5 and 2.4.8.)\n396 \n397     \"\"\"\n398     if not ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 34
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "algorithms",
+      "and",
+      "behavior",
+      "columns",
+      "compute",
+      "d",
+      "determine",
+      "form",
+      "hermite",
+      "how",
+      "including",
+      "issue",
+      "matrix",
+      "modulo",
+      "normal",
+      "ordinary",
+      "pivots",
+      "removal",
+      "reported",
+      "returned",
+      "row",
+      "s",
+      "shape",
+      "sympy",
+      "the",
+      "understand",
+      "update"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      1,
+      30,
+      0,
+      14,
+      16,
+      19,
+      24,
+      27,
+      28,
+      25,
+      20,
+      21,
+      22,
+      11,
+      4,
+      23,
+      26,
+      12,
+      2,
+      9,
+      31,
+      8,
+      15,
+      5,
+      10,
+      13,
+      17,
+      3,
+      29,
+      18,
+      6,
+      33,
+      7,
+      32
+    ],
+    "scores": [
+      {
+        "chunk_id": 1,
+        "score": 1.5413430248170452,
+        "char_start": 749,
+        "char_end": 1533
+      },
+      {
+        "chunk_id": 30,
+        "score": 1.5309760438715838,
+        "char_start": 25826,
+        "char_end": 26734
+      },
+      {
+        "chunk_id": 0,
+        "score": 1.4253704162459093,
+        "char_start": 0,
+        "char_end": 749
+      },
+      {
+        "chunk_id": 14,
+        "score": 1.3111562869007003,
+        "char_start": 12541,
+        "char_end": 13526
+      },
+      {
+        "chunk_id": 16,
+        "score": 1.142389078535564,
+        "char_start": 14219,
+        "char_end": 15047
+      },
+      {
+        "chunk_id": 19,
+        "score": 1.12962578343388,
+        "char_start": 16618,
+        "char_end": 17362
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.0864639477832274,
+        "char_start": 20836,
+        "char_end": 21768
+      },
+      {
+        "chunk_id": 27,
+        "score": 1.0836450536512614,
+        "char_start": 23488,
+        "char_end": 24198
+      },
+      {
+        "chunk_id": 28,
+        "score": 1.0740895263298345,
+        "char_start": 24198,
+        "char_end": 24981
+      },
+      {
+        "chunk_id": 25,
+        "score": 1.0703232398971128,
+        "char_start": 21768,
+        "char_end": 22655
+      },
+      {
+        "chunk_id": 20,
+        "score": 1.0193356300045402,
+        "char_start": 17362,
+        "char_end": 18302
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.9758392749064425,
+        "char_start": 18302,
+        "char_end": 19090
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.9744423635605737,
+        "char_start": 19090,
+        "char_end": 19991
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.9480749621564302,
+        "char_start": 9953,
+        "char_end": 10626
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.8787488589586164,
+        "char_start": 3311,
+        "char_end": 4206
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.8187762434192475,
+        "char_start": 19991,
+        "char_end": 20836
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.818211976532391,
+        "char_start": 22655,
+        "char_end": 23488
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.6698513764671958,
+        "char_start": 10626,
+        "char_end": 11571
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.6203514563452464,
+        "char_start": 1533,
+        "char_end": 2447
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.5974051739001489,
+        "char_start": 8000,
+        "char_end": 8997
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.5515513630060107,
+        "char_start": 26734,
+        "char_end": 27587
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.53830956399796,
+        "char_start": 7051,
+        "char_end": 8000
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.4874935557076112,
+        "char_start": 13526,
+        "char_end": 14219
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.4689973452179925,
+        "char_start": 4206,
+        "char_end": 5170
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.4118501879589993,
+        "char_start": 8997,
+        "char_end": 9953
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.4055494047230211,
+        "char_start": 11571,
+        "char_end": 12541
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.3977132869060498,
+        "char_start": 15047,
+        "char_end": 15812
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.3951491698071369,
+        "char_start": 2447,
+        "char_end": 3311
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.36007167239536975,
+        "char_start": 24981,
+        "char_end": 25826
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.3418647021339061,
+        "char_start": 15812,
+        "char_end": 16618
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.34176362161209217,
+        "char_start": 5170,
+        "char_end": 6085
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.29914828262505233,
+        "char_start": 28256,
+        "char_end": 28712
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.21674231892913476,
+        "char_start": 6085,
+        "char_end": 7051
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.02096803781482442,
+        "char_start": 27587,
+        "char_end": 28256
+      }
+    ],
+    "selected_order": [
+      0,
+      1,
+      30
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 749,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 1,
+      "char_start": 749,
+      "char_end": 1533,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 30,
+      "char_start": 25826,
+      "char_end": 26734,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.2145574589999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_576a5423dbf160ee",
+  "goal_id": "LongCodeBench_576a5423dbf160ee_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 5035984823341349471,
+  "ratio": 0.1,
+  "source_tokens": 8478,
+  "limit_tokens": 847,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 847,
+  "retained_tokens": 761,
+  "budget_utilization": 0.898465171192444,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "576a5423dbf160eed2e1eb50b1731e07b61b6ec19784afa7450373629705e596",
+  "memory_sha256": "db0de8e131efe635b39eeaf425745e197bc755a41d183cf1af51c9352f371c62",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "c6c5f16ed7113294cc2b0201e7ed909e55aee17025044a5a22607a6345bbe9ee",
+  "generated_tokens": 761,
+  "truncated": false,
+  "finished_at": "2026-12-08T12:44:06Z"
+}

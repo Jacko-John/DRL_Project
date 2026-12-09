@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "memory": "/testbed && python -m pytest testing/test_pastebin.py -q\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_c59e453c76544b10a75256f6\"}]}\n\n[Step 10; source=agent; statements are historical claims]\n{\"message\": \"\", \"observation\": {\"results\": [{\"content\": \"6:import sys\\n77:        if sys.version_info[0] >= 3:\\n113:        if sys.version_info < (3, 0):\", \"source_call_id\": \"call_5edd0ee6ce904718bb7eb353\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"cd /testbed && grep -n \\\"sys\\\" testing/test_pastebin.py\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_5edd0ee6ce904718bb7eb353\"}]}\n\n[Step 11; source=agent; statements are historical claims]\n{\"message\": \"I changed the `lexer` for the pastebin upload from `python3`/`python` to `text` and updated ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 24
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4318334997879779238,
+    "candidate_order": [
+      22,
+      12,
+      15,
+      2,
+      21,
+      18,
+      8,
+      14,
+      20,
+      5,
+      10,
+      1,
+      7,
+      23,
+      3,
+      6,
+      9,
+      13,
+      17,
+      4,
+      19,
+      0,
+      11,
+      16
+    ],
+    "selected_order": [
+      22
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 22,
+      "char_start": 18883,
+      "char_end": 19707,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.2162934169999886,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4318334997879779238,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 256,
+  "budget_utilization": 0.8677966101694915,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "435db88d6e5262fd834c9740a29d6bd758df77a18bf36577f4336dc724d816b2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:34Z"
+}

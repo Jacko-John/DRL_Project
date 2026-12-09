@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Multistep arithmetic word problems: parse stated quantities/relationships, compute intermediate totals step by step, combine to requested final value.\n\nApplicability conditions:\n[R1] Multistep arithmetic word problems: applies when starting quantities, rates/ratios, and planning constraints are given explicitly.\n\nExceptions:\n[R1] Weekend soda substitution for dinner water -> weekend day counts 3 glasses instead of 4.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=8,12,16,4; total=40\n[F2] charity: total=$210; cookies:brownies=3:5; cookie=$2; brownie=$3; brownie_revenue=$150\n[F3] reading: pages=39; read_Monday=15; remaining=24; days=4; avg=6/day\n[F4] water: weekday=4*5=20; weekend=3*2=6; week_total=26\n[F5] boxes: outer=5x6x4 in; wall=1 in; inner=3x4x2=24 cu in; boxes=3; total=72 cu in\n[F6] bees: left_first6h=30; returned_next6h=15; left_next6h=60; unreturned=90-15=75\n[F7] fries: Dave_ate=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] running: field=100 yd; Blake=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] study: chapters=6h; worksheets=6h; study=12h; breaks=180min=3h; total=15h; max=4h/day; days=4\n[F10] basketball: Mark=84; opponents=117; total=201\n[F11] marbles: marbles=60; frisbees=30; deck_cards=10; +2/5 each -> 84+42+14",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 745,
+  "post_rewrite_output_tokens": 604,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 604,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 604,
+      "removed_char_start": 1318,
+      "removed_char_end": 1702,
+      "removed_text": "=140\n[F12] fruit baskets: first3=114; fourth=32; total=146\n[F13] fruit price: 12 each; oranges=$6; remaining=$60; 1W=4A; apple=$1\n[F14] followers: Susy=170; Sarah=180; max=180\n[F15] highlighters: cost=$120; pens=360; 30 sold for $15; remaining=330; 110 groups*$2=$220; revenue=$235; profit=$115\n[F16] school basketball: M:F=3:2; total=1000; M=600; F=400; play=480; not=520; percent=52"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7fb6880b-1196-9377-bbeb-cecf62d31085",
+      "prompt_sha256": "05128272a0e7214d7cae2113cb235d97fa9ce446fc41bfbfc9de5e2a46d61ed2",
+      "latency_seconds": 5.543894749999993,
+      "api_usage": {
+        "prompt_tokens": 5147,
+        "completion_tokens": 757,
+        "total_tokens": 5904
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 745,
+      "output_text": "Rules:\n[R1] Multistep arithmetic word problems: parse each problem's stated quantities and relationships, compute intermediate totals step by step, then combine to the requested final value.\n\nApplicability conditions:\n[R1] Multistep arithmetic word problems: applies when starting quantities, rates/ratios, and planning constraints are given explicitly in the problem text.\n\nExceptions:\n[R1] Weekend soda substitution for dinner water -> weekend day counts 3 glasses instead of 4.\n\nFacts and relationships:\n[F1] teeth: adults=4; teeth_each=32; removed=1/4*32=8, 3/8*32=12, 1/2*32=16, 4; total=40\n[F2] charity: total=$210; ratio cookies:brownies=3:5; cookie=$2; brownie=$3; brownie_revenue=$150\n[F3] reading: pages=4+20+7+8=39; read_Monday=15; remaining=24; days=4; avg=6/day\n[F4] water: weekday=4 glasses*5=20; weekend=3*2=6; week_total=26\n[F5] boxes: outer=5x6x4 in; wall=1 in; inner=3x4x2=24 cu in; boxes=3; total=72 cu in\n[F6] bees: left_first6h=30; returned_next6h=15; left_next6h=60; unreturned=90-15=75\n[F7] fries: Dave_ate=14; seagull=7; pigeons=3*3=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] running: field=100 yd; Blake=15*2*100=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] study: chapters=2*3h=6h; worksheets=4*1.5h=6h; study=12h; breaks=120+30+30=180min=3h; total=15h; max=4h/day; days=4\n[F10] basketball: Mark=25*2+8*3+10=84; opponents=100+12+5=117; total=201\n[F11] marbles: marbles=60; frisbees=30; deck_cards=10; +2/5 each -> 84+42+14=140\n[F12] fruit baskets: first3=3*38=114; fourth=7+13+12=32; total=146\n[F13] fruit price: 36/3=12 each; orange=$0.50*12=$6; remaining=$60; 1W=4A; 60A=$60; apple=$1\n[F14] followers: Susy=100+40+20+10=170; Sarah=50+90+30+10=180; max=180\n[F15] highlighters: boxes=12*$10=$120; pens=360; 5 boxes*6=30 sold for $15; remaining=330; 110 groups*$2=$220; revenue=$235; profit=$115\n[F16] school basketball: ratio M:F=3:2; total=1000; M=600; F=400; play=400+80=480; not=520; percent=52"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-949beb47-6b30-95d4-aaa1-931194c74551",
+      "prompt_sha256": "84f92a25e2da2b898f81b4914c0a87f230e3f78059039f30cf00be61739d5a4f",
+      "latency_seconds": 3.477795125,
+      "api_usage": {
+        "prompt_tokens": 5935,
+        "completion_tokens": 614,
+        "total_tokens": 6549
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 604,
+      "output_text": "Rules:\n[R1] Multistep arithmetic word problems: parse stated quantities/relationships, compute intermediate totals step by step, combine to requested final value.\n\nApplicability conditions:\n[R1] Multistep arithmetic word problems: applies when starting quantities, rates/ratios, and planning constraints are given explicitly.\n\nExceptions:\n[R1] Weekend soda substitution for dinner water -> weekend day counts 3 glasses instead of 4.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=8,12,16,4; total=40\n[F2] charity: total=$210; cookies:brownies=3:5; cookie=$2; brownie=$3; brownie_revenue=$150\n[F3] reading: pages=39; read_Monday=15; remaining=24; days=4; avg=6/day\n[F4] water: weekday=4*5=20; weekend=3*2=6; week_total=26\n[F5] boxes: outer=5x6x4 in; wall=1 in; inner=3x4x2=24 cu in; boxes=3; total=72 cu in\n[F6] bees: left_first6h=30; returned_next6h=15; left_next6h=60; unreturned=90-15=75\n[F7] fries: Dave_ate=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] running: field=100 yd; Blake=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] study: chapters=6h; worksheets=6h; study=12h; breaks=180min=3h; total=15h; max=4h/day; days=4\n[F10] basketball: Mark=84; opponents=117; total=201\n[F11] marbles: marbles=60; frisbees=30; deck_cards=10; +2/5 each -> 84+42+14=140\n[F12] fruit baskets: first3=114; fourth=32; total=146\n[F13] fruit price: 12 each; oranges=$6; remaining=$60; 1W=4A; apple=$1\n[F14] followers: Susy=170; Sarah=180; max=180\n[F15] highlighters: cost=$120; pens=360; 30 sold for $15; remaining=330; 110 groups*$2=$220; revenue=$235; profit=$115\n[F16] school basketball: M:F=3:2; total=1000; M=600; F=400; play=480; not=520; percent=52"
+    }
+  ],
+  "llm_total_latency_seconds": 9.021689874999993,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.519596332999981,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 10278049083158643746,
+  "ratio": 0.1,
+  "source_tokens": 4573,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "83ec16a1d208831930b4d621dc18754cb4b10b4f75bc5fc4f9ce10d3ebc93a50",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 745,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:00Z"
+}

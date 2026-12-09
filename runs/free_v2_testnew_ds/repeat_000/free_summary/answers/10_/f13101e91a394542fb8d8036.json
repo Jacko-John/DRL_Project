@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q070",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "status": "ok",
+  "answer": "The automated test-suite attempt (`python -m pytest tests/core_tests/test_files`) failed because pytest was not installed in the environment, so the suite was not run. Instead, manual snippets recorded: lock EX on a TemporaryFile → True; LOCK_EX|LOCK_NB on a new file → True; unlock → True; and with two fds on the same file, f1 LOCK_EX → True, f2 LOCK_EX|LOCK_NB → False, f1 unlock → True.",
+  "finished_at": "2026-12-09T08:17:55Z"
+}

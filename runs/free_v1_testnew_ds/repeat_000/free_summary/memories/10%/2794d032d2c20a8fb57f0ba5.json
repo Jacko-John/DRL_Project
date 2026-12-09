@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The source concerns a patch to pytest's bpaste.net pastebin uploader. The user reported that the `--pastebin` option submits pytest output to bpaste.net with `lexer=python3`, which for some `contents` raises \"HTTP Error 400: Bad Request\"; this was described as the underlying cause of problems mentioned in issue #5764. The user said the call succeeds if `lexer` is changed from `python3` to `text`, and argued this is right anyway because uploaded pytest console output is arbitrary text, not Python code.\n\nThe original `create_new_paste(contents)` in `src/_pytest/pastebin.py` (contents documented as utf-8 encoded bytes) built params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posted to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, then searched the utf-8-decoded response with regex `href=\"/raw/(\\w+)\"`; on a match it returned `\"%s/show/%s\" % (url, m.group(1))`, otherwise `\"bad response: \" + response`. The plugin's `pytest_unconfigure` and `pytest_terminal_summary` call `create_new_paste` for `--pastebin=all` and `--pastebin=failed` respectively.\n\nThe agent changed the params so `lexer` is hardcoded to `\"text\"` (removing the version-dependent `python3`/`python` expression). It also edited `testing/test_pastebin.py`'s `test_create_new_paste`, replacing the version-dependent lexer computation and `assert \"lexer=%s\" % lexer in data.decode()` with `assert \"lexer=text\" in data.decode()`. That test uses a `mocked_urlopen` fixture that records `(url, data)` calls and returns a DummyFile whose `read()` yields `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`; it asserts the result is `\"https://bpaste.net/show/3c0c6750bd\"`, exactly one call, `type(data) is bytes`, `url == \"https://bpaste.net\"`, and that the decoded data contains `lexer=text`, `code=full-paste-contents`, and `expiry=1week`. After the edits, running `python -m pytest testing/test_pastebin.py -q` gave 4 passed. The agent summarized that the lexer is now hardcoded to `\"text\"` and the test assertion updated.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 542,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9a906fc7-fca0-9f62-9dd2-69c0e3d95eb3",
+      "prompt_sha256": "95234f2773ad0f1e42c9fc509bf961dd89e2a88981537eea0fba3005071c9a15",
+      "latency_seconds": 5.241503082999998,
+      "api_usage": {
+        "prompt_tokens": 6234,
+        "completion_tokens": 583,
+        "total_tokens": 6817
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 542,
+      "output_text": "The source concerns a patch to pytest's bpaste.net pastebin uploader. The user reported that the `--pastebin` option submits pytest output to bpaste.net with `lexer=python3`, which for some `contents` raises \"HTTP Error 400: Bad Request\"; this was described as the underlying cause of problems mentioned in issue #5764. The user said the call succeeds if `lexer` is changed from `python3` to `text`, and argued this is right anyway because uploaded pytest console output is arbitrary text, not Python code.\n\nThe original `create_new_paste(contents)` in `src/_pytest/pastebin.py` (contents documented as utf-8 encoded bytes) built params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, posted to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`, then searched the utf-8-decoded response with regex `href=\"/raw/(\\w+)\"`; on a match it returned `\"%s/show/%s\" % (url, m.group(1))`, otherwise `\"bad response: \" + response`. The plugin's `pytest_unconfigure` and `pytest_terminal_summary` call `create_new_paste` for `--pastebin=all` and `--pastebin=failed` respectively.\n\nThe agent changed the params so `lexer` is hardcoded to `\"text\"` (removing the version-dependent `python3`/`python` expression). It also edited `testing/test_pastebin.py`'s `test_create_new_paste`, replacing the version-dependent lexer computation and `assert \"lexer=%s\" % lexer in data.decode()` with `assert \"lexer=text\" in data.decode()`. That test uses a `mocked_urlopen` fixture that records `(url, data)` calls and returns a DummyFile whose `read()` yields `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`; it asserts the result is `\"https://bpaste.net/show/3c0c6750bd\"`, exactly one call, `type(data) is bytes`, `url == \"https://bpaste.net\"`, and that the decoded data contains `lexer=text`, `code=full-paste-contents`, and `expiry=1week`. After the edits, running `python -m pytest testing/test_pastebin.py -q` gave 4 passed. The agent summarized that the lexer is now hardcoded to `\"text\"` and the test assertion updated."
+    }
+  ],
+  "llm_total_latency_seconds": 5.241503082999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.242296832999955,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16260226074636812780,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 542,
+  "budget_utilization": 0.9186440677966101,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "ca12273c24931c630936713924c5197d96dc8ab692c7fa8a4ed60dc1ea534e0c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 542,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:36:52Z"
+}

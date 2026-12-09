@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "memory": "Figure FIGREF4 , they might become different because of their different engaged users. The output comment representation together with the commenter vector embedding INLINEFORM2 and topic vector embedding INLINEFORM3 are concatenated and a maximum pooling layer is added to select the most important feature for comments. Instead of requiring that the comment stance agree with the post, UTCNN simply extracts the most important features of the comment contents; they could be helpful, whether they show obvious agreement or disagreement. Therefore when combining comment information here, the maximum pooling layer is more appropriate than other pooling or merging layers. Indeed, we believe this is one reason for UTCNN's performance gains.\nFinally, the pooled comment representation, together with user vector embedding INLINEFORM0 , topic vector embedding INLINEFORM1 , and document representation are fed to a fully connected network, and softmax is applied to yield the final stance label prediction for the post.\nExperiment\nWe start with the experimental dataset and then describe the training process as well as the implementation of the baselines. We also implement several variations to reveal the effects of features: authors, likers, comment, and commenters. In the results section we compare our model with related work.\nDataset\nWe tested the proposed UTCNN on two different datasets: FBFans and ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 23
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 10792205223417761321,
+    "candidate_order": [
+      9,
+      18,
+      5,
+      6,
+      17,
+      10,
+      19,
+      14,
+      21,
+      8,
+      1,
+      3,
+      4,
+      0,
+      12,
+      16,
+      13,
+      11,
+      15,
+      22,
+      7,
+      2,
+      20
+    ],
+    "selected_order": [
+      9
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 9,
+      "char_start": 11586,
+      "char_end": 12995,
+      "token_count": 254
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.15376737500000104,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 10792205223417761321,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 254,
+  "budget_utilization": 0.8788927335640139,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "ecd75d8b38bfd9ff920351e56db26a6b0155c8e50db455d34ade65864b037bf7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 254,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:26Z"
+}

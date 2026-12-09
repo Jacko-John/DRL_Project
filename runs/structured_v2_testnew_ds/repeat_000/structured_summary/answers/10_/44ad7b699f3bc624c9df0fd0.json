@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_8b970bebc38da58f_q184",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "status": "ok",
+  "answer": "The five methods and their `%s` counts:\n\n- `_print_DMP(self, p)` → `return \"DMP(%s%s)\" % (srepr(p.rep), ringstr)` → **2**\n- `_print_MonogenicFiniteExtension(self, ext)` → `return \"FiniteExtension(%s)\" % str(ext.modulus)` → **1**\n- `_print_Manifold(self, manifold)` → `return \"%s(%s, %s)\" % (type(manifold).__name__, srepr(manifold.name), srepr(manifold.dim))` → **3**\n- `_print_CoordSystem(self, coords)` → `return \"%s(%s, %s)\" % (type(coords).__name__, srepr(coords.name), srepr(coords.dim))` → **3**\n- `_print_BaseScalarField(self, bsf)` → `return \"%s(%s, %s)\" % (type(bsf).__name__, srepr(bsf._coord_sys), srepr(bsf._index))` → **3**\n\nAscending order (ties in source order):\n1. `_print_MonogenicFiniteExtension` (1)\n2. `_print_DMP` (2)\n3. `_print_Manifold` (3)\n4. `_print_CoordSystem` (3)\n5. `_print_BaseScalarField` (3)\n\nDifference between largest and smallest counts: 3 − 1 = **2**.",
+  "finished_at": "2026-12-09T09:18:58Z"
+}

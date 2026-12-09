@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Judgment creditor wins money judgment; debtor owes it. Creditor may garnish wages, levy bank accounts, or lien real estate.\n- Judgment-proof debtor: creditor can obtain judgment but cannot collect.\n- Collection steps: judgment order, execution order (fi fa), then judgment mortgage.\n- Lien removal: pay judgment; creditor completes notarized Acknowledgment of Satisfaction (EJ-100); either party eFiles; certified copy recorded in county.\n- If creditor refuses/cannot be located, payment evidence (check/money order) suffices.\n- FCRA: judgment may appear at least 7 years, longer per state law.\n- North Carolina: enforceable 10 years; extendable once for 10 years.\n- Connecticut: good 20 years; renewable 20 more.\n- Arizona: good ",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 274,
+  "post_rewrite_output_tokens": 274,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 274,
+      "kept_tokens": 172,
+      "removed_token_start": 172,
+      "removed_token_end": 274,
+      "removed_char_start": 757,
+      "removed_char_end": 1311,
+      "removed_text": "5 years.\n- Execution: default judgment immediately; otherwise after 30-day appeal deadline if no appeal.\n- Appeal filed: cannot execute hearing judgment; can execute favorable appeal judgment after appeal deadline if contested.\n\nRules:\n- Declaratory judgment declares rights/opinion without ordering action or damages; no enforcement.\n\nApplicability conditions:\n- Declaratory judgment requires actual, justiciable controversy within jurisdiction.\n\nExceptions:\n- Criminal/juvenile restitution may become civil judgment, enforceable 10 years and renewable."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f4bdccf5-9a60-9a86-b793-23c2d327b4d8",
+      "prompt_sha256": "82ffea3a1a68191d02c73d96db0c08bcf9db851cf609a26c44f3686a8d7b0dc9",
+      "latency_seconds": 3.688624500000003,
+      "api_usage": {
+        "prompt_tokens": 3712,
+        "completion_tokens": 270,
+        "total_tokens": 3982
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 274,
+      "output_text": "Facts and relationships:\n- Judgment creditor wins money judgment; debtor owes it. Creditor may garnish wages, levy bank accounts, or lien real estate.\n- Judgment-proof debtor: creditor can obtain judgment but cannot collect.\n- Collection steps: judgment order, execution order (fi fa), then judgment mortgage.\n- Lien removal: pay judgment; creditor completes notarized Acknowledgment of Satisfaction (EJ-100); either party eFiles; certified copy recorded in county.\n- If creditor refuses/cannot be located, payment evidence (check/money order) suffices.\n- FCRA: judgment may appear at least 7 years, longer per state law.\n- North Carolina: enforceable 10 years; extendable once for 10 years.\n- Connecticut: good 20 years; renewable 20 more.\n- Arizona: good 5 years.\n- Execution: default judgment immediately; otherwise after 30-day appeal deadline if no appeal.\n- Appeal filed: cannot execute hearing judgment; can execute favorable appeal judgment after appeal deadline if contested.\n\nRules:\n- Declaratory judgment declares rights/opinion without ordering action or damages; no enforcement.\n\nApplicability conditions:\n- Declaratory judgment requires actual, justiciable controversy within jurisdiction.\n\nExceptions:\n- Criminal/juvenile restitution may become civil judgment, enforceable 10 years and renewable."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a0a2bf14-1721-9a30-b0d3-7e2d37c1196a",
+      "prompt_sha256": "bf5b822c287e79bef01ff3c904e9f8231c9503978340050ece749b78e10b3d00",
+      "latency_seconds": 3.214900499999999,
+      "api_usage": {
+        "prompt_tokens": 4012,
+        "completion_tokens": 270,
+        "total_tokens": 4282
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 274,
+      "output_text": "Facts and relationships:\n- Judgment creditor wins money judgment; debtor owes it. Creditor may garnish wages, levy bank accounts, or lien real estate.\n- Judgment-proof debtor: creditor can obtain judgment but cannot collect.\n- Collection steps: judgment order, execution order (fi fa), then judgment mortgage.\n- Lien removal: pay judgment; creditor completes notarized Acknowledgment of Satisfaction (EJ-100); either party eFiles; certified copy recorded in county.\n- If creditor refuses/cannot be located, payment evidence (check/money order) suffices.\n- FCRA: judgment may appear at least 7 years, longer per state law.\n- North Carolina: enforceable 10 years; extendable once for 10 years.\n- Connecticut: good 20 years; renewable 20 more.\n- Arizona: good 5 years.\n- Execution: default judgment immediately; otherwise after 30-day appeal deadline if no appeal.\n- Appeal filed: cannot execute hearing judgment; can execute favorable appeal judgment after appeal deadline if contested.\n\nRules:\n- Declaratory judgment declares rights/opinion without ordering action or damages; no enforcement.\n\nApplicability conditions:\n- Declaratory judgment requires actual, justiciable controversy within jurisdiction.\n\nExceptions:\n- Criminal/juvenile restitution may become civil judgment, enforceable 10 years and renewable."
+    }
+  ],
+  "llm_total_latency_seconds": 6.903525000000002,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.906075291000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_16b65f49e4ac32b9",
+  "goal_id": "HELMET_16b65f49e4ac32b9_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16679120735412008820,
+  "ratio": 0.05,
+  "source_tokens": 3441,
+  "limit_tokens": 172,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 172,
+  "retained_tokens": 172,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "16b65f49e4ac32b951147f88385385c8db4ecf7f8f50b31632664e1069720e28",
+  "memory_sha256": "de2f87aa9f04979d4cd06ce830eb3d1b9fdbbb6b5c6b52bd120670e99eea0f0a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 274,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:37:44Z"
+}

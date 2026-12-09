@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "README: Sphinx is a documentation tool using reStructuredText/Docutils, created by Georg Brandl; features include HTML and other output formats, cross-references, hierarchical structure, indices, Pygments highlighting, Jinja 2 HTML output, extensions, and Setuptools integration. Install from PyPI via `pip install -U sphinx`; beta releases via `pip install -U --pre sphinx`.\n\nBadges and targets: PyPI version → PyPI Sphinx project; Read the Docs (version=master) → sphinx-doc.org; AppVeyor (branch=master) → AppVeyor sphinxdoc/sphinx; CircleCI → CircleCI sphinx-doc/sphinx; Codecov (branch/master) → Codecov sphinx-doc/sphinx; BSD 3-Clause license → opensource.org BSD-3-Clause; CodeTriage → codetriage.com/sphinx-doc/sphinx.\n\nContinuous testing: Travis for unit tests and style checks on Linux, AppVeyor for unit tests on Windows, CircleCI for large processes such as TeX compilation. Local testing info is in the contributors guide.\n\nRelease signatures: keys 498D6B9E and 5EBA0E07, each linked to pgp.mit.edu key lookups.\n\nIssue: in sphinx/extension.py, `verify_needs_extensions` compares `reqversion > extension.version` as strings,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 381,
+  "post_rewrite_output_tokens": 348,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 348,
+      "kept_tokens": 284,
+      "removed_token_start": 284,
+      "removed_token_end": 348,
+      "removed_char_start": 1136,
+      "removed_char_end": 1380,
+      "removed_text": " so '0.6' > '0.10' is treated as true, incorrectly rejecting sphinx-gallery 0.10.0 when 0.6.0 is the minimum. It also raises VersionRequirementError if the extension version is 'unknown version', and warns if a required extension is not loaded."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c269e463-d5f6-93a4-aec3-0d67d025f3d6",
+      "prompt_sha256": "3a5d101423748dd1718e530b032f1c2339f5e3f2f80e6d917cad17dfb0a3b95c",
+      "latency_seconds": 2.7596620830000234,
+      "api_usage": {
+        "prompt_tokens": 3284,
+        "completion_tokens": 401,
+        "total_tokens": 3685
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 381,
+      "output_text": "The README presents Sphinx as a documentation tool using reStructuredText/Docutils, created by Georg Brandl, with features including HTML and other output formats, cross-references, hierarchical structure, indices, Pygments highlighting, Jinja 2 HTML output, extensions, and Setuptools integration. It is published on PyPI (installable via `pip install -U sphinx`; beta releases via `pip install -U --pre sphinx`).\n\nBadge images and their link targets: PyPI version badge → PyPI Sphinx project; Read the Docs badge (version=master) → sphinx-doc.org; AppVeyor badge (branch=master) → AppVeyor sphinxdoc/sphinx project; CircleCI badge → CircleCI sphinx-doc/sphinx; Codecov badge (branch/master) → Codecov sphinx-doc/sphinx; BSD 3-Clause license badge → opensource.org BSD-3-Clause; CodeTriage badge → codetriage.com/sphinx-doc/sphinx.\n\nContinuous testing: Travis for unit tests and style checks on Linux, AppVeyor for unit tests on Windows, and CircleCI for large processes such as TeX compilation. Local testing information is in the contributors guide.\n\nRelease signatures: releases are signed with keys 498D6B9E and 5EBA0E07, each linked to pgp.mit.edu key lookups.\n\nThe issue concerns `needs_extensions` version checking in sphinx/extension.py: `verify_needs_extensions` compares `reqversion > extension.version` as strings, so e.g. '0.6' > '0.10' is treated as true, incorrectly rejecting sphinx-gallery 0.10.0 when 0.6.0 is the minimum. It also raises VersionRequirementError if the extension version is 'unknown version', and warns if a required extension is not loaded."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d110857c-0d4b-91c1-9d26-cf128c935cd7",
+      "prompt_sha256": "ee7c2c3902726367f41c780794232dae69009c8e8b10e9b638e5295f0e02c09e",
+      "latency_seconds": 3.254382249999992,
+      "api_usage": {
+        "prompt_tokens": 3715,
+        "completion_tokens": 364,
+        "total_tokens": 4079
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 348,
+      "output_text": "README: Sphinx is a documentation tool using reStructuredText/Docutils, created by Georg Brandl; features include HTML and other output formats, cross-references, hierarchical structure, indices, Pygments highlighting, Jinja 2 HTML output, extensions, and Setuptools integration. Install from PyPI via `pip install -U sphinx`; beta releases via `pip install -U --pre sphinx`.\n\nBadges and targets: PyPI version → PyPI Sphinx project; Read the Docs (version=master) → sphinx-doc.org; AppVeyor (branch=master) → AppVeyor sphinxdoc/sphinx; CircleCI → CircleCI sphinx-doc/sphinx; Codecov (branch/master) → Codecov sphinx-doc/sphinx; BSD 3-Clause license → opensource.org BSD-3-Clause; CodeTriage → codetriage.com/sphinx-doc/sphinx.\n\nContinuous testing: Travis for unit tests and style checks on Linux, AppVeyor for unit tests on Windows, CircleCI for large processes such as TeX compilation. Local testing info is in the contributors guide.\n\nRelease signatures: keys 498D6B9E and 5EBA0E07, each linked to pgp.mit.edu key lookups.\n\nIssue: in sphinx/extension.py, `verify_needs_extensions` compares `reqversion > extension.version` as strings, so '0.6' > '0.10' is treated as true, incorrectly rejecting sphinx-gallery 0.10.0 when 0.6.0 is the minimum. It also raises VersionRequirementError if the extension version is 'unknown version', and warns if a required extension is not loaded."
+    }
+  ],
+  "llm_total_latency_seconds": 6.014044333000015,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.697239292000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4352167773294975034,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 284,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "555feb96845cc3861a1ee1fee6f084cf777c820ddb2c612b119e52cba6f862eb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 381,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:33Z"
+}

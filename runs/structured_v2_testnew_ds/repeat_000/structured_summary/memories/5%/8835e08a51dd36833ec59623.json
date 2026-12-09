@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] MHRA adoption (Council Bill 118940): amend land-use map for downtown/South Lake Union; adopt mandatory program applying to all new development while retaining incentive zoning; 60% AMI, 75-year income restriction; four amendments considered (findings of fact; family-size units/transportation management; assumed-lot reporting; Herbold 5%/$14.75 amendment).\n\nApplicability conditions:\n[R1] MHRA adoption: downtown and South Lake Union; citywide program to follow next year.\n\nExceptions:\n[R1] Herbold amendment (5% performance, $14.75/sq ft payment) -> failed; bill passed as amended three times.\n\nFacts and relationships:\n[F1] Targets: 6000 units/10 years citywide; 2100 units downtown/SLU and elsewhere; equals 2016 housing levy; one third of target.\n[F2] Voluntary incentive zoning established 2001; HALA resolution 2014.\n[F3] Affordability: 60% AMI = individual ~$35–40k, family of four ~$55k.\n[F4] Rates: 75% of downtown/SLU neighborhoods pay 4%+; some ~2.1% or 2.9%.\n[F5] Herbold assumptions: 5% vacancy, 5.25% cap rate, $3.04/sq ft rent; actual: 4% vacancy, ~4% cap, $3.25 rent; 2013 option 20%",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 454,
+  "post_rewrite_output_tokens": 451,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 451,
+      "kept_tokens": 320,
+      "removed_token_start": 320,
+      "removed_token_end": 451,
+      "removed_char_start": 1112,
+      "removed_char_end": 1507,
+      "removed_text": " at 80% AMI, 6.8% return vs adopted 5%, 9.2%.\n[F6] Herbold estimate: ~$1.3M/year more fees, up to $3.9M/year matched, ~350 units/20 years.\n[F7] Amendment 2: extra height for 10 units of 3+ bedrooms with outdoor space; residential transportation management.\n[F8] Amendment 3: OPCD/SDCI report by September 30, 2017 on lot subareas.\n[F9] Vote: all in favor, unopposed; June 2018 review of numbers."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9838a5ba-47b3-9a86-9ef8-a8b46b90471c",
+      "prompt_sha256": "17c534137e965ab82beaf1cb5ec8de3d7a278144ef291499013d542f0fc73939",
+      "latency_seconds": 3.6885727499999916,
+      "api_usage": {
+        "prompt_tokens": 6992,
+        "completion_tokens": 456,
+        "total_tokens": 7448
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 454,
+      "output_text": "Rules:\n[R1] MHRA adoption (Council Bill 118940): amend land-use map for downtown/South Lake Union; adopt mandatory program applying to all new development, retaining incentive zoning; 60% AMI, 75-year income restriction; four amendments considered (findings of fact; family-size units/transportation management; assumed-lot reporting; Herbold 5%/$14.75 amendment, which failed).\n\nApplicability conditions:\n[R1] MHRA adoption: downtown and South Lake Union; citywide program to follow next year.\n\nExceptions:\n[R1] Herbold amendment (5% performance, $14.75/sq ft payment) -> failed; bill passed as amended three times.\n\nFacts and relationships:\n[F1] Targets: 6000 units/10 years citywide; 2100 units downtown/SLU and elsewhere; equals 2016 housing levy; one third of target.\n[F2] Voluntary incentive zoning established 2001; HALA resolution 2014.\n[F3] Affordability: 60% AMI = individual ~$35–40k, family of four ~$55k.\n[F4] Rates: 75% of downtown/SLU neighborhoods pay 4%+; some ~2.1% or 2.9%.\n[F5] Herbold assumptions: 5% vacancy, 5.25% cap rate, $3.04/sq ft rent; actual: 4% vacancy, ~4% cap, $3.25 rent; 2013 option 20% at 80% AMI, 6.8% return vs adopted 5%, 9.2%.\n[F6] Herbold estimate: ~$1.3M/year more fees, up to $3.9M/year matched, ~350 units/20 years.\n[F7] Amendment 2: extra height for 10 units of 3+ bedrooms with outdoor space; residential transportation management.\n[F8] Amendment 3: OPCD/SDCI report by September 30, 2017 on lot subareas.\n[F9] Vote: all in favor, unopposed; June 2018 review of numbers."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c46401e9-07af-91b6-a9a1-4e2b354a116f",
+      "prompt_sha256": "296b6914f98937b73abb2df6b335a79b972123afad9a8eb6f4c1f7440681f4e7",
+      "latency_seconds": 3.3179489999999987,
+      "api_usage": {
+        "prompt_tokens": 7478,
+        "completion_tokens": 453,
+        "total_tokens": 7931
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 451,
+      "output_text": "Rules:\n[R1] MHRA adoption (Council Bill 118940): amend land-use map for downtown/South Lake Union; adopt mandatory program applying to all new development while retaining incentive zoning; 60% AMI, 75-year income restriction; four amendments considered (findings of fact; family-size units/transportation management; assumed-lot reporting; Herbold 5%/$14.75 amendment).\n\nApplicability conditions:\n[R1] MHRA adoption: downtown and South Lake Union; citywide program to follow next year.\n\nExceptions:\n[R1] Herbold amendment (5% performance, $14.75/sq ft payment) -> failed; bill passed as amended three times.\n\nFacts and relationships:\n[F1] Targets: 6000 units/10 years citywide; 2100 units downtown/SLU and elsewhere; equals 2016 housing levy; one third of target.\n[F2] Voluntary incentive zoning established 2001; HALA resolution 2014.\n[F3] Affordability: 60% AMI = individual ~$35–40k, family of four ~$55k.\n[F4] Rates: 75% of downtown/SLU neighborhoods pay 4%+; some ~2.1% or 2.9%.\n[F5] Herbold assumptions: 5% vacancy, 5.25% cap rate, $3.04/sq ft rent; actual: 4% vacancy, ~4% cap, $3.25 rent; 2013 option 20% at 80% AMI, 6.8% return vs adopted 5%, 9.2%.\n[F6] Herbold estimate: ~$1.3M/year more fees, up to $3.9M/year matched, ~350 units/20 years.\n[F7] Amendment 2: extra height for 10 units of 3+ bedrooms with outdoor space; residential transportation management.\n[F8] Amendment 3: OPCD/SDCI report by September 30, 2017 on lot subareas.\n[F9] Vote: all in favor, unopposed; June 2018 review of numbers."
+    }
+  ],
+  "llm_total_latency_seconds": 7.00652174999999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.216712666999996,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_5ed3f9d5f25bb338",
+  "goal_id": "MeetingBank_5ed3f9d5f25bb338_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 17109166208577415078,
+  "ratio": 0.05,
+  "source_tokens": 6404,
+  "limit_tokens": 320,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 320,
+  "retained_tokens": 320,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5ed3f9d5f25bb338cabc9685cb1e915c6c47d4a64484277254604a13e92dfebc",
+  "memory_sha256": "ba24745c602f7e3d37c826aa6e1e40051d58ba46199ffd0532084364cd5ca9c0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 454,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:27Z"
+}

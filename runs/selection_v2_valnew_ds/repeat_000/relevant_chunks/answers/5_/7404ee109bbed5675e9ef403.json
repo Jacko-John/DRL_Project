@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q071",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "(a) The callback checks whether the receiver is still present in the signal's receiver bookkeeping (i.e., whether it has any remaining connections); if the check passes, it invokes the private cleanup operation `_cleanup_bookkeeping()`.\n\n(b) `_cleanup_bookkeeping()` prunes stale sender/receiver bookkeeping — it removes the disconnected receiver/sender pairs from the signal's connection bookkeeping, discarding entries for senders that no longer have any connected receivers.\n\n(c) If the callback runs during interpreter finalization, the cleanup is not performed (the bookkeeping is left as-is), since the private operation is not threadsafe and is skipped during shutdown.",
+  "finished_at": "2026-12-08T12:50:28Z"
+}

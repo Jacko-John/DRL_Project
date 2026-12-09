@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The user reported that PostgreSQL dbshell additional parameters must be passed before the dbname, because psql expects all options before the database name; otherwise psql warns that extra command-line arguments like `-c` and the SQL are ignored. The agent inspected `/testbed/django/db/backends/postgresql/client.py`, where `DatabaseClient.settings_to_cmd_args_env` originally appended `dbname` before `args.extend(parameters)`. The agent edited it to call `args.extend(parameters)` first, then append `dbname` if present. The base client's `runshell` calls `settings_to_cmd_args_env` and runs the args via `subprocess.run(..., check=True)`.\n\nThe agent also updated `tests/dbshell/test_postgresql.py`'s `test_parameters` to expect `[\"psql\", \"--help\", \"dbname\"]` instead of `[\"psql\", \"dbname\", \"--help\"]`. The test class is `PostgreSqlDbshellCommandTestCase`; `test_sigint_handler` is decorated with `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`.\n\nValidation attempts: `python -m pytest` failed because pytest was not installed; `python -m django test dbshell.test_postgresql` failed with `ImproperlyConfigured` because `DJANGO_SETTINGS_MODULE` was not configured. The successful run was `cd /testbed && python tests/runtests.py dbshell.test_postgresql --verbosity 2`: 10 tests found, all OK, with 1 skipped (`test_sigint_handler`, \"Requires a PostgreSQL connection\"); database setup for default/other was skipped as unused. The agent concluded the fix was complete and tests passed.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 341,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-915551e0-fe95-91b9-bc5a-c39cede343db",
+      "prompt_sha256": "d03aa7cf01e12c6ac76e69b3f7ab54224519e8cf6215b642dc267ba417420478",
+      "latency_seconds": 3.5662072920000014,
+      "api_usage": {
+        "prompt_tokens": 9844,
+        "completion_tokens": 381,
+        "total_tokens": 10225
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 341,
+      "output_text": "The user reported that PostgreSQL dbshell additional parameters must be passed before the dbname, because psql expects all options before the database name; otherwise psql warns that extra command-line arguments like `-c` and the SQL are ignored. The agent inspected `/testbed/django/db/backends/postgresql/client.py`, where `DatabaseClient.settings_to_cmd_args_env` originally appended `dbname` before `args.extend(parameters)`. The agent edited it to call `args.extend(parameters)` first, then append `dbname` if present. The base client's `runshell` calls `settings_to_cmd_args_env` and runs the args via `subprocess.run(..., check=True)`.\n\nThe agent also updated `tests/dbshell/test_postgresql.py`'s `test_parameters` to expect `[\"psql\", \"--help\", \"dbname\"]` instead of `[\"psql\", \"dbname\", \"--help\"]`. The test class is `PostgreSqlDbshellCommandTestCase`; `test_sigint_handler` is decorated with `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`.\n\nValidation attempts: `python -m pytest` failed because pytest was not installed; `python -m django test dbshell.test_postgresql` failed with `ImproperlyConfigured` because `DJANGO_SETTINGS_MODULE` was not configured. The successful run was `cd /testbed && python tests/runtests.py dbshell.test_postgresql --verbosity 2`: 10 tests found, all OK, with 1 skipped (`test_sigint_handler`, \"Requires a PostgreSQL connection\"); database setup for default/other was skipped as unused. The agent concluded the fix was complete and tests passed."
+    }
+  ],
+  "llm_total_latency_seconds": 3.5662072920000014,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.568390041999976,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16834654531698516497,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 341,
+  "budget_utilization": 0.7527593818984547,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "040d69d2dc2e15a875e09cd490786d65f1c3b6710fa36709bd3e235da0fa4b9e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 341,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:36:58Z"
+}

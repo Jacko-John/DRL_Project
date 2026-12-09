@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_7e2d8dae9230aebb_q052",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "status": "ok",
+  "answer": "34.05 / (36.61−36.36 + 36.61−35.41 + 36.61−34.47 + 36.61−34.05) = 34.05 / (0.25 + 1.20 + 2.14 + 2.56) = 34.05 / 6.15 ≈ 553.7% — wait, that is not a percentage of the whole in the intended sense.\n\nLet me recompute the reductions from the full model (ET-RR = 36.61):\n- – inter-choice: 36.61 − 36.36 = 0.25\n- – passage-choice: 36.61 − 35.41 = 1.20\n- – question-choice: 36.61 − 34.47 = 2.14\n- – passage-question: 36.61 − 34.05 = 2.56\n\nTotal of the four reductions = 0.25 + 1.20 + 2.14 + 2.56 = 6.15\n\nLargest reduction = 2.56 (omitting passage-question attention).\n\nPercentage = 2.56 / 6.15 × 100 ≈ 41.6%\n\nAnswer: Approximately 41.6% (the passage-question attention component).",
+  "finished_at": "2026-12-09T07:14:19Z"
+}

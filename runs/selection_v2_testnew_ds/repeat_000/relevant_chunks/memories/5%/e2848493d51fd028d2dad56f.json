@@ -1,0 +1,410 @@
+{
+  "status": "ok",
+  "memory": "This item requires an oath. Item one report from Financial Management. Recommendation to receive supporting documentation into the record. Conclude the hearing and grant an entertainment permit with conditions on the application of Naples Restaurant located at 190 North Marina Drive for entertainment with dancing by patrons. District three can return this over to Mr. Modica. Thank you, Mr. Mayor, members of the City Council. The staff presentation will be handled by Jason. MacDonald, our purchasing and business services manager. Mr. Mayor, Council Members. Jason McDonald Purchasing Business Services Bureau Manager for the Financial Management Department. Thank you. The entertainment license is important to us. Mr.",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 37
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_bm25_partial_fit_v2",
+    "selection_version": "v2",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "bm25_fallback",
+    "fallback_reason": "no_llm_client",
+    "goal_terms": [
+      "boathouse",
+      "city",
+      "claims",
+      "concerning",
+      "conflicting",
+      "council",
+      "decision",
+      "details",
+      "dispute",
+      "entertainment",
+      "hearing",
+      "participants",
+      "permit",
+      "positions",
+      "record",
+      "relevant",
+      "restaurant",
+      "supporting"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 0,
+      "prompt_tokens": null,
+      "chunk_ids": [],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "not_applicable",
+      "new_call_count": 0,
+      "ranking": null
+    },
+    "candidate_order": [
+      0,
+      2,
+      33,
+      25,
+      7,
+      4,
+      5,
+      13,
+      8,
+      11,
+      34,
+      10,
+      36,
+      17,
+      23,
+      22,
+      28,
+      29,
+      30,
+      35,
+      24,
+      26,
+      6,
+      1,
+      3,
+      9,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      27,
+      31,
+      32
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 13.83820285594688,
+        "char_start": 0,
+        "char_end": 377
+      },
+      {
+        "chunk_id": 2,
+        "score": 9.354016352348307,
+        "char_start": 669,
+        "char_end": 1134
+      },
+      {
+        "chunk_id": 33,
+        "score": 6.362787546051598,
+        "char_start": 10801,
+        "char_end": 11186
+      },
+      {
+        "chunk_id": 25,
+        "score": 5.785729534641087,
+        "char_start": 7999,
+        "char_end": 8350
+      },
+      {
+        "chunk_id": 7,
+        "score": 4.143529350426984,
+        "char_start": 2529,
+        "char_end": 2910
+      },
+      {
+        "chunk_id": 4,
+        "score": 4.030562794761623,
+        "char_start": 1560,
+        "char_end": 1834
+      },
+      {
+        "chunk_id": 5,
+        "score": 3.879634828495452,
+        "char_start": 1834,
+        "char_end": 2130
+      },
+      {
+        "chunk_id": 13,
+        "score": 3.6950090305907186,
+        "char_start": 4438,
+        "char_end": 4806
+      },
+      {
+        "chunk_id": 8,
+        "score": 3.621364191980824,
+        "char_start": 2910,
+        "char_end": 3186
+      },
+      {
+        "chunk_id": 11,
+        "score": 3.184019718293933,
+        "char_start": 3844,
+        "char_end": 4193
+      },
+      {
+        "chunk_id": 34,
+        "score": 2.992073835677962,
+        "char_start": 11186,
+        "char_end": 11603
+      },
+      {
+        "chunk_id": 10,
+        "score": 2.8884426329170747,
+        "char_start": 3506,
+        "char_end": 3844
+      },
+      {
+        "chunk_id": 36,
+        "score": 2.516120561226931,
+        "char_start": 11990,
+        "char_end": 12048
+      },
+      {
+        "chunk_id": 17,
+        "score": 2.2523046726845846,
+        "char_start": 5618,
+        "char_end": 5867
+      },
+      {
+        "chunk_id": 23,
+        "score": 2.133508762950112,
+        "char_start": 7313,
+        "char_end": 7636
+      },
+      {
+        "chunk_id": 22,
+        "score": 1.9963585673584572,
+        "char_start": 7012,
+        "char_end": 7313
+      },
+      {
+        "chunk_id": 28,
+        "score": 1.908015966865954,
+        "char_start": 9103,
+        "char_end": 9550
+      },
+      {
+        "chunk_id": 29,
+        "score": 1.8737715488734912,
+        "char_start": 9550,
+        "char_end": 9887
+      },
+      {
+        "chunk_id": 30,
+        "score": 1.8737715488734912,
+        "char_start": 9887,
+        "char_end": 10235
+      },
+      {
+        "chunk_id": 35,
+        "score": 1.8650191879269793,
+        "char_start": 11603,
+        "char_end": 11990
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.623164242954197,
+        "char_start": 7636,
+        "char_end": 7999
+      },
+      {
+        "chunk_id": 26,
+        "score": 1.5559325879205912,
+        "char_start": 8350,
+        "char_end": 8799
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.552131698350029,
+        "char_start": 2130,
+        "char_end": 2529
+      },
+      {
+        "chunk_id": 1,
+        "score": 0,
+        "char_start": 377,
+        "char_end": 669
+      },
+      {
+        "chunk_id": 3,
+        "score": 0,
+        "char_start": 1134,
+        "char_end": 1560
+      },
+      {
+        "chunk_id": 9,
+        "score": 0,
+        "char_start": 3186,
+        "char_end": 3506
+      },
+      {
+        "chunk_id": 12,
+        "score": 0,
+        "char_start": 4193,
+        "char_end": 4438
+      },
+      {
+        "chunk_id": 14,
+        "score": 0,
+        "char_start": 4806,
+        "char_end": 5073
+      },
+      {
+        "chunk_id": 15,
+        "score": 0,
+        "char_start": 5073,
+        "char_end": 5344
+      },
+      {
+        "chunk_id": 16,
+        "score": 0,
+        "char_start": 5344,
+        "char_end": 5618
+      },
+      {
+        "chunk_id": 18,
+        "score": 0,
+        "char_start": 5867,
+        "char_end": 6144
+      },
+      {
+        "chunk_id": 19,
+        "score": 0,
+        "char_start": 6144,
+        "char_end": 6445
+      },
+      {
+        "chunk_id": 20,
+        "score": 0,
+        "char_start": 6445,
+        "char_end": 6696
+      },
+      {
+        "chunk_id": 21,
+        "score": 0,
+        "char_start": 6696,
+        "char_end": 7012
+      },
+      {
+        "chunk_id": 27,
+        "score": 0,
+        "char_start": 8799,
+        "char_end": 9103
+      },
+      {
+        "chunk_id": 31,
+        "score": 0,
+        "char_start": 10235,
+        "char_end": 10522
+      },
+      {
+        "chunk_id": 32,
+        "score": 0,
+        "char_start": 10522,
+        "char_end": 10801
+      }
+    ],
+    "selected_order": [
+      0,
+      2,
+      4,
+      25,
+      33
+    ],
+    "partial_fill_count": 4
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 377,
+      "token_count": 65
+    },
+    {
+      "chunk_id": 2,
+      "char_start": 669,
+      "char_end": 954,
+      "token_count": 52,
+      "partial": true,
+      "retained_char_end": 954,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 4,
+      "char_start": 1560,
+      "char_end": 1571,
+      "token_count": 3,
+      "partial": true,
+      "retained_char_end": 1571,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 25,
+      "char_start": 7999,
+      "char_end": 8045,
+      "token_count": 8,
+      "partial": true,
+      "retained_char_end": 8045,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 33,
+      "char_start": 10801,
+      "char_end": 10805,
+      "token_count": 2,
+      "partial": true,
+      "retained_char_end": 10805,
+      "partial_boundary": "sentence"
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [],
+  "llm_calls_shared": false,
+  "llm_total_latency_seconds": 0,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 0.04400020900000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 11062424187074280737,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "8918b624d5e736df85729e2c4f67c079596a0757ac6f22a1916839c65f4b6e89",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ff28b9bb77488194d9748172c61d6fb9cd398a2cc4266a10bb751e1a7abd5ab1",
+  "generated_tokens": 130,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:41:02Z"
+}

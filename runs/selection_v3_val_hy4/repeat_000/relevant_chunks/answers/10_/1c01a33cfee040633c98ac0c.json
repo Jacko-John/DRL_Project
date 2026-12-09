@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "All start calls use `ending=\"\"` and immediately call `self.stdout.flush()`. All completion calls wrap the status text with `self.style.SUCCESS(...)`.\n\n- Applying: start writes `\"  Applying %s...\"`; completion suffix is `\" OK%s\"` — elapsed time if timed, `\" (fake)\"` if fake, otherwise empty.\n- Unapplying: start writes `\"  Unapplying %s...\"`; completion suffix is `\" OK%s\"` with the same elapsed/fake behavior.\n- Rendering model states: start writes `\"  Rendering model states...\"`; completion suffix is `\" DONE%s\"` — elapsed time if timed, otherwise empty.",
+  "finished_at": "2026-12-07T15:05:13Z"
+}

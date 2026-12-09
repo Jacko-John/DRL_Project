@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The relevant source is G² Miner (paper 4). Its CPU baseline is a 4-socket Intel Xeon Gold 5120 2.2 GHz machine with **56 cores**, so under the stated assumption that is **56 active threads**.\n\nThe source states G² Miner is **48.3× faster than Peregrine on the 56-core CPU** (and 5.4× faster than Pangolin on V100). Using the GPU-vs-CPU active-thread comparison implied by that speedup: 56 × 48.3 = **2,704.8**, so the smallest integer number of active GPU threads is **2,705**.",
+  "finished_at": "2026-12-09T07:43:17Z"
+}

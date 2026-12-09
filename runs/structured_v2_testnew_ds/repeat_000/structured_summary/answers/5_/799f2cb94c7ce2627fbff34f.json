@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The tox envlist is `py3{13,12,11,10,9}, pypy310, style, typing, docs`. The setup.py support predicate excludes PyPy, Jython, and GraalVM. The only tox environment whose interpreter implementation is in that exclusion set is **pypy310** (PyPy).\n\nFor pypy310, `supports_speedups` is false, so the C speedup extension is not built. The package import logic in `src/markupsafe/__init__.py` will fail to import `._speedups` and fall back to `from ._native import _escape_inner`, using the **pure-Python native implementation** of the escaping function.",
+  "finished_at": "2026-12-09T09:14:16Z"
+}

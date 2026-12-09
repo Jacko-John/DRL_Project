@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q157",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "Windows branch: LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2. fcntl-import-failure branch: LOCK_EX=LOCK_SH=LOCK_NB=0. Differing assignments: LOCK_EX (0x2 vs 0), LOCK_SH (0 vs 0 — same), LOCK_NB (0x1 vs 0). So the constants that differ are LOCK_EX and LOCK_NB (LOCK_SH is 0 in both). Pre-fix POSIX lock() on a successful flock: flock returns None on success, and the code returns ret==0, so None==0 is False — lock() returns False.",
+  "finished_at": "2026-12-09T09:18:05Z"
+}

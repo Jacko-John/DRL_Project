@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "memory": "five. I District six i district seven. By. District eight, district nine. I. Motion carries.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 20
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 6069633690846850542,
+    "candidate_order": [
+      10,
+      2,
+      8,
+      0,
+      11,
+      9,
+      14,
+      19,
+      5,
+      4,
+      6,
+      16,
+      13,
+      15,
+      12,
+      3,
+      18,
+      1,
+      17,
+      7
+    ],
+    "selected_order": [
+      19
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 19,
+      "char_start": 22379,
+      "char_end": 22471,
+      "token_count": 22
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.122198209000004,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_50f2032cd37bb238",
+  "goal_id": "MeetingBank_50f2032cd37bb238_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 6069633690846850542,
+  "ratio": 0.05,
+  "source_tokens": 4860,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 22,
+  "budget_utilization": 0.09053497942386832,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "50f2032cd37bb238c1407470aa0bcf62ec3ea22ef96e03e6bf7189e4bd6a0d67",
+  "memory_sha256": "d1a4e82bf68dcc73cc8b759c5b6a7525da9783b2f83637b7eb93518c345dd772",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 22,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:29Z"
+}

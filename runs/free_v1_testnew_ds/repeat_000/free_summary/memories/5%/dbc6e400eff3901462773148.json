@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Multistep arithmetic problems combine starting quantities, proportional/weekly growth, and planning rules. Four adults with 32 teeth each: removals 1/4, 3/8, 1/2, and 4 teeth total 40. Emily’s cookie:brownie ratio 3:5, cookies $2, brownies $3; of $210, $150 from brownies. Solo: 39 pages total, 15 read, 24 remain over 4 days = 6/day. John: 4 glasses weekdays, 3 weekend days (soda replaces dinner water) = 26 weekly. Box inner dimensions subtract twice 1-inch thickness: 5×6×4 → 3×4×2 = 24 cubic inches each; 3 boxes = 72. Bees: 30 leave, 15 return, 60 leave; 90 − 15 = 75 still out. Dave’s fries reverse-solve to 48. Blake 3000 yards, Kelly 2920; difference 80. Angelo/Melanie: 12 study hours + 3",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 400,
+  "post_rewrite_output_tokens": 362,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 362,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 362,
+      "removed_char_start": 698,
+      "removed_char_end": 1117,
+      "removed_text": " break/lunch hours = 15, at ≤4 hours/day, requiring 4 days. Mark’s team 84, opponents 117, total 201. Bella’s items total 140. Four baskets total 146 fruits. 36 fruits evenly split among oranges, apples, watermelons; oranges cost $6; 1 watermelon = 4 apples; 12W + 12A = $60, so apples cost $1. Susy 170 followers, Sarah 180. Sam’s profit $115. In 1000 students with male:female 3:2, 480 play basketball, so 52% do not."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b7e09762-c3a6-99fc-8536-412966500bfe",
+      "prompt_sha256": "3cfee94ac34045e252a13e2152e8baf3a9653f8abc0c028d8616b08a4e22d34f",
+      "latency_seconds": 5.409992291000009,
+      "api_usage": {
+        "prompt_tokens": 4786,
+        "completion_tokens": 408,
+        "total_tokens": 5194
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 400,
+      "output_text": "The source contains multistep arithmetic word problems whose reusable elements include starting quantities, proportional or weekly growth patterns, and planning rules. Examples: four adults each have 32 teeth; removals are 1/4, 3/8, 1/2, and 4 teeth, totaling 40. Emily’s cookie:brownie sales ratio is 3:5, with cookies $2 and brownies $3; of $210 raised, $150 came from brownies. Solo’s reading totals 39 pages; after 15 pages, 24 remain over 4 days, averaging 6 pages/day. John drinks 4 glasses on weekdays and 3 on weekend days (soda replaces dinner water), totaling 26 weekly. Box inner dimensions subtract twice the 1-inch wall thickness; 5×6×4 becomes 3×4×2 = 24 cubic inches each, 72 for 3 boxes. Beehive: 30 leave, 15 return, then 60 leave; 90 total left minus 15 returned = 75 still out. Dave’s fries reverse-solve to 48. Blake runs 3000 yards; Kelly 2920; difference 80. Angelo and Melanie plan 12 study hours plus 3 break/lunch hours = 15, at ≤4 hours/day, requiring 4 days. Mark’s team scores 84; opponents 117; total 201. Bella’s items total 140. Four baskets total 146 fruits. With 36 fruits split evenly among oranges, apples, watermelons, oranges cost $6; 1 watermelon = 4 apples; 12W + 12A = $60, so apples cost $1. Susy ends with 170 followers; Sarah with 180. Sam’s profit is $115. In a 1000-student school with male:female 3:2, 480 play basketball, so 52% do not."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-971390dc-dc5a-980e-afd6-307558a1d130",
+      "prompt_sha256": "0884d60cbece45ce4ac5b01bb6e07aa665cb747521041c8219c81bd786f68a34",
+      "latency_seconds": 2.539165374999982,
+      "api_usage": {
+        "prompt_tokens": 5224,
+        "completion_tokens": 367,
+        "total_tokens": 5591
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 362,
+      "output_text": "Multistep arithmetic problems combine starting quantities, proportional/weekly growth, and planning rules. Four adults with 32 teeth each: removals 1/4, 3/8, 1/2, and 4 teeth total 40. Emily’s cookie:brownie ratio 3:5, cookies $2, brownies $3; of $210, $150 from brownies. Solo: 39 pages total, 15 read, 24 remain over 4 days = 6/day. John: 4 glasses weekdays, 3 weekend days (soda replaces dinner water) = 26 weekly. Box inner dimensions subtract twice 1-inch thickness: 5×6×4 → 3×4×2 = 24 cubic inches each; 3 boxes = 72. Bees: 30 leave, 15 return, 60 leave; 90 − 15 = 75 still out. Dave’s fries reverse-solve to 48. Blake 3000 yards, Kelly 2920; difference 80. Angelo/Melanie: 12 study hours + 3 break/lunch hours = 15, at ≤4 hours/day, requiring 4 days. Mark’s team 84, opponents 117, total 201. Bella’s items total 140. Four baskets total 146 fruits. 36 fruits evenly split among oranges, apples, watermelons; oranges cost $6; 1 watermelon = 4 apples; 12W + 12A = $60, so apples cost $1. Susy 170 followers, Sarah 180. Sam’s profit $115. In 1000 students with male:female 3:2, 480 play basketball, so 52% do not."
+    }
+  ],
+  "llm_total_latency_seconds": 7.949157665999991,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.393471375000018,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g06",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5027837643716348264,
+  "ratio": 0.05,
+  "source_tokens": 4573,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "75d653cc0b7d703a81e7f3f33db44e31449c95ce9e9971ab7eebc3ce94811344",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 400,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:23Z"
+}

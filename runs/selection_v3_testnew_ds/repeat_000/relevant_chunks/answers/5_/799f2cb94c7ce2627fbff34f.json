@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The tox envlist includes `pypy310`. The setup.py predicate `supports_speedups` excludes `\"PyPy\"`, `\"Jython\"`, and `\"GraalVM\"`. So the only tox environment whose interpreter implementation is in that exclusion set is `pypy310` (PyPy). For that environment, `supports_speedups` is false, so `run_setup(False)` is called and the C extension (`markupsafe._speedups`) is not built; the package import logic falls back to the pure-Python implementation of the escaping function.",
+  "finished_at": "2026-12-09T07:11:51Z"
+}

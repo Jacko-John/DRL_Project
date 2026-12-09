@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "memory": "commonwealth, territory, county, city, municipality, town, township or village.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 16
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 15580708572400810266,
+    "candidate_order": [
+      11,
+      1,
+      4,
+      10,
+      3,
+      14,
+      7,
+      12,
+      2,
+      15,
+      13,
+      0,
+      5,
+      9,
+      8,
+      6
+    ],
+    "selected_order": [
+      15
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 15,
+      "char_start": 17889,
+      "char_end": 17968,
+      "token_count": 17
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.0724375829999957,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 15580708572400810266,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 17,
+  "budget_utilization": 0.08900523560209424,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "b34b06ce73f731641ae3416378d10d81cdbd78e1efbae2bf0d3da6828e792a0e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 17,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:23Z"
+}

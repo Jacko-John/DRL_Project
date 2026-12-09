@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_9072e3151ddcadc9_q177",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "status": "ok",
+  "answer": "A sample size supports predictions/conclusions about the whole population (a sample is a representative part of the population).\n\nThe source gives only one fully specified sample-size example (population 500, 95% confidence, 5% margin → sample ≈218; changing margin to 3% → sample ≈341) and one fully specified margin-of-error example (population ~80 million, sample 500, 99% confidence → margin of error ≈6%). It does not provide a \"middle-school candy-preference\" calculation, so that example cannot be compared.\n\nRatios of population to sample size:\n- Sample-size example: 500 / 218 ≈ 2.29 (and 500 / 341 ≈ 1.47 for the 3% margin case).\n- Margin-of-error example: 80,000,000 / 500 = 160,000.\n\nThe margin-of-error (new-drug) example better illustrates the statement about using a sample rather than the full population, because its population-to-sample ratio (160,000:1) is vastly larger, showing sampling where analyzing the entire population would be impractical.",
+  "finished_at": "2026-12-09T08:49:26Z"
+}

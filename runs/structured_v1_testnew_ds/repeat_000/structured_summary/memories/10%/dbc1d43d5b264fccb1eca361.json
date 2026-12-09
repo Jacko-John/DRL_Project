@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- AIRMET (plural AIRMETs/airmets): notice of potentially hazardous weather (turbulence, icing, low visibility) along a planned flight route, given to the pilot before takeoff; compare SIGMET. Also Airmen's Meteorological Information: concise description of weather phenomena occurring or forecast along an air route that may affect aircraft safety.\n- SIGMET (plural SIGMETs/sigmets): notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in a large area, given to the pilot before takeoff; compare AIRMET. Also Significant Meteorological Information: advisory concerning safety of all aircraft; two types, convective and non-convective.\n- Convective SIGMET: advisory concerning convective weather significant to safety of all aircraft.\n- AIRMETs/SIGMETs are issued by authorities forecasting significant weather events potentially hazardous to flights in the area for which issued; refreshed every 30 minutes; clicking one shows full text.\n- Forecasted areas of high-level significant weather available up to a 24-hour period in six-hour increments. Recorded lightning strikes on map updated every 15 minutes. Map shows day/night at a glance.\n- SIGMET message first line: referred area of observation/forecast (or where issued to), identifier and daily sequence number, period of validity (beginning and ending), and station making the observation/forecast originating the message. Header: message type, issuing country or territory, bulletin number, creator (generally the FIR where observation/forecast is), and date/time of dissemination.\n- SPC issues daily convective outlooks for organized severe",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 651,
+  "post_rewrite_output_tokens": 610,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 610,
+      "kept_tokens": 337,
+      "removed_token_start": 337,
+      "removed_token_end": 610,
+      "removed_char_start": 1657,
+      "removed_char_end": 2844,
+      "removed_text": " thunderstorms over the U.S. based on observations and forecast models. When high probability of severe weather exists, a tornado or severe thunderstorm watch is issued; watches may be issued hours before any severe storm hits. If conditions favorable for tornadoes develop, SPC forecasters issue a severe thunderstorm or tornado watch, typically lasting four to six hours.\n\nRules:\n- Convective SIGMETs issued for tornadoes, lines of thunderstorms, embedded thunderstorms of any intensity level, areas of thunderstorms ≥ VIP level 4 with area coverage of 4/10 (40%) or more, and hail 3/4 inch or greater.\n- Non-convective SIGMET criteria: severe or greater turbulence over a 3,000-square-mile (7,800 km²) area, severe or greater icing over such an area, or IMC over such an area due to dust, sand, or volcanic ash.\n- SIGMET issued when significant flight/weather events are observed or forecast, by the responsible office.\n\nApplicability conditions:\n- SIGMETs issued for embedded (EMBD) or frequent (FRQ) cumulonimbus (CB) or thunderstorms (TS); severe icing (SEV ICE).\n- Responsible offices: Bracknell for London, Scottish and Shanwick Oceanic FIRs; Dublin for Shannon FIR.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ccc28095-e4c6-998f-bc8a-3f4ac775536f",
+      "prompt_sha256": "e5aeec10a4ddde132fe3b88e1c4f3c8c307c76d98a9db40dc105df2c4f638694",
+      "latency_seconds": 5.586472834000006,
+      "api_usage": {
+        "prompt_tokens": 3609,
+        "completion_tokens": 639,
+        "total_tokens": 4248
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 651,
+      "output_text": "Facts and relationships:\n- AIRMET (plural AIRMETs/airmets): notice of potentially hazardous weather conditions (turbulence, icing, low visibility) along a planned flight route, provided to the pilot before takeoff; compare SIGMET.\n- AIRMET is Airmen's Meteorological Information: concise description of weather phenomena occurring or forecast along an air route that may affect aircraft safety.\n- SIGMET (plural SIGMETs/sigmets): notice of significant hazardous weather conditions (extreme turbulence, icing, poor visibility) in a large area, provided to the pilot before takeoff; compare AIRMET.\n- SIGMET is Significant Meteorological Information: weather advisory containing meteorological information concerning safety of all aircraft; two types: convective and non-convective.\n- Convective SIGMET: weather advisory concerning convective weather significant to safety of all aircraft.\n- AIRMETs/SIGMETs are issued by authorities forecasting significant weather events potentially hazardous to flights in the area for which issued; refreshed every 30 minutes; clicking an AIRMET/SIGMET shows full text.\n- Forecasted areas of high-level significant weather available for up to a 24-hour period in six-hour increments.\n- Recorded lightning strikes shown on map, updated every 15 minutes.\n- Map shows day/night at a glance.\n- SIGMET message first line contains referred area of observation/forecast (or where issued to), identifier and daily sequence number, period of validity (beginning and ending), and station making the observation/forecast originating the message.\n- SIGMET header contains message type, issuing country or territory, bulletin number, creator (generally the FIR where observation/forecast is), and date/time of dissemination.\n- SPC issues daily forecasts, or convective outlooks, for organized severe thunderstorms over the U.S. based on current weather observations and forecast models.\n- When high probability of severe weather exists, a tornado or severe thunderstorm watch is issued; watches may be issued hours before any severe storm hits the area.\n- If conditions favorable for tornadoes develop, SPC forecasters issue a severe thunderstorm or tornado watch, typically lasting four to six hours.\n\nRules:\n- Convective SIGMETs are issued for tornadoes, lines of thunderstorms, embedded thunderstorms of any intensity level, areas of thunderstorms ≥ VIP level 4 with area coverage of 4/10 (40%) or more, and hail 3/4 inch or greater.\n- Non-convective SIGMET criteria: severe or greater turbulence over a 3,000-square-mile (7,800 km²) area, severe or greater icing over such an area, or IMC over such an area due to dust, sand, or volcanic ash.\n- SIGMET issued when significant flight/weather events are observed or forecast, by the responsible office.\n\nApplicability conditions:\n- SIGMETs are issued for embedded (EMBD) or frequent (FRQ) cumulonimbus (CB) or thunderstorms (TS); severe icing (SEV ICE).\n- Responsible offices: Bracknell for London, Scottish and Shanwick Oceanic FIRs; Dublin for Shannon FIR.\n\nExceptions:"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-100a3dfb-94d0-92b5-982d-f14c2ea2a232",
+      "prompt_sha256": "250388110744feca57c0592d241d1a684370f9668af09799ec24560cc4f349e8",
+      "latency_seconds": 3.9148012500000107,
+      "api_usage": {
+        "prompt_tokens": 4278,
+        "completion_tokens": 601,
+        "total_tokens": 4879
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 610,
+      "output_text": "Facts and relationships:\n- AIRMET (plural AIRMETs/airmets): notice of potentially hazardous weather (turbulence, icing, low visibility) along a planned flight route, given to the pilot before takeoff; compare SIGMET. Also Airmen's Meteorological Information: concise description of weather phenomena occurring or forecast along an air route that may affect aircraft safety.\n- SIGMET (plural SIGMETs/sigmets): notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in a large area, given to the pilot before takeoff; compare AIRMET. Also Significant Meteorological Information: advisory concerning safety of all aircraft; two types, convective and non-convective.\n- Convective SIGMET: advisory concerning convective weather significant to safety of all aircraft.\n- AIRMETs/SIGMETs are issued by authorities forecasting significant weather events potentially hazardous to flights in the area for which issued; refreshed every 30 minutes; clicking one shows full text.\n- Forecasted areas of high-level significant weather available up to a 24-hour period in six-hour increments. Recorded lightning strikes on map updated every 15 minutes. Map shows day/night at a glance.\n- SIGMET message first line: referred area of observation/forecast (or where issued to), identifier and daily sequence number, period of validity (beginning and ending), and station making the observation/forecast originating the message. Header: message type, issuing country or territory, bulletin number, creator (generally the FIR where observation/forecast is), and date/time of dissemination.\n- SPC issues daily convective outlooks for organized severe thunderstorms over the U.S. based on observations and forecast models. When high probability of severe weather exists, a tornado or severe thunderstorm watch is issued; watches may be issued hours before any severe storm hits. If conditions favorable for tornadoes develop, SPC forecasters issue a severe thunderstorm or tornado watch, typically lasting four to six hours.\n\nRules:\n- Convective SIGMETs issued for tornadoes, lines of thunderstorms, embedded thunderstorms of any intensity level, areas of thunderstorms ≥ VIP level 4 with area coverage of 4/10 (40%) or more, and hail 3/4 inch or greater.\n- Non-convective SIGMET criteria: severe or greater turbulence over a 3,000-square-mile (7,800 km²) area, severe or greater icing over such an area, or IMC over such an area due to dust, sand, or volcanic ash.\n- SIGMET issued when significant flight/weather events are observed or forecast, by the responsible office.\n\nApplicability conditions:\n- SIGMETs issued for embedded (EMBD) or frequent (FRQ) cumulonimbus (CB) or thunderstorms (TS); severe icing (SEV ICE).\n- Responsible offices: Bracknell for London, Scottish and Shanwick Oceanic FIRs; Dublin for Shannon FIR.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 9.501274084000016,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.505181499999992,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14524549217653840238,
+  "ratio": 0.1,
+  "source_tokens": 3370,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 337,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "802ad9df6d01d0172e4bbd344d890dc7cc7e015a5577d386ff823d9b37dbef99",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 651,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:02Z"
+}

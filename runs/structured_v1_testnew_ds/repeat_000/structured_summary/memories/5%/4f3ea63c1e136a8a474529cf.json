@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Kin selection (Hamilton) explains sibling/maternal/paternal love; full siblings share half of newly minted genes.\n- Kin-recognition mechanisms are fallible, detect correlates of kinship, and operate unconsciously; bonding can occur without genetic relation (Kimberly Mays; surrogate mothers).\n- Maternal bonding involves birth hormones, including oxytocin; breast-feeding releases oxytocin.\n- Virtually all genes are shared with any random human.\n\nRules:\n- Genetic relationship and conscious awareness of it are not prerequisites for love.\n- Blood-tie appeals after voluntarily missing bonding should count for zilch.\n\nApplicability conditions:\n- Adoptive parents can bond through magic moments",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 192,
+  "post_rewrite_output_tokens": 170,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 170,
+      "kept_tokens": 145,
+      "removed_token_start": 145,
+      "removed_token_end": 170,
+      "removed_char_start": 721,
+      "removed_char_end": 857,
+      "removed_text": " unrelated to birth or breast-feeding.\n\nExceptions:\n- Cross-ethnic adoption may cause social difficulties, not ancestral genetic memory."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8c96c6cd-b217-9d72-99fd-ff496c8f9d19",
+      "prompt_sha256": "13898503a9c82d488d93daab795a1c4782d96b283e8abd414825fd53e2abfa4a",
+      "latency_seconds": 3.131698666999995,
+      "api_usage": {
+        "prompt_tokens": 3135,
+        "completion_tokens": 189,
+        "total_tokens": 3324
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 192,
+      "output_text": "Facts and relationships:\n- Kin selection (William Hamilton) explains sibling, maternal, paternal love: Loving Bob’s gene spreads despite rescue risk because full siblings share half of newly minted genes.\n- Kin-recognition mechanisms are fallible, identify correlates of kinship, and operate unconsciously; bonding can occur without genetic relation (Kimberly Mays; surrogate mothers).\n- Maternal bonding involves birth hormones, including oxytocin; breast-feeding releases oxytocin.\n- Virtually all genes are shared with any random human; “half their genes” refers to newly minted genes.\n\nRules:\n- Genetic relationship and conscious awareness of it are not prerequisites for love.\n- Appeals to blood ties after voluntarily missing bonding should count for zilch.\n\nApplicability conditions:\n- Adoptive parents can bond through many magic moments unrelated to birth or breast-feeding.\n\nExceptions:\n- Cross-ethnic adoption may involve social difficulties, not ancestral genetic memory."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2e6f8122-e8db-987e-a189-5f9d983fbd00",
+      "prompt_sha256": "8b3f762f48a4f2fc20d5823fc2b8c0ae9d20cf6ddaeaa455b41c3b9c8f086ae7",
+      "latency_seconds": 1.6520092500000203,
+      "api_usage": {
+        "prompt_tokens": 3354,
+        "completion_tokens": 165,
+        "total_tokens": 3519
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 170,
+      "output_text": "Facts and relationships:\n- Kin selection (Hamilton) explains sibling/maternal/paternal love; full siblings share half of newly minted genes.\n- Kin-recognition mechanisms are fallible, detect correlates of kinship, and operate unconsciously; bonding can occur without genetic relation (Kimberly Mays; surrogate mothers).\n- Maternal bonding involves birth hormones, including oxytocin; breast-feeding releases oxytocin.\n- Virtually all genes are shared with any random human.\n\nRules:\n- Genetic relationship and conscious awareness of it are not prerequisites for love.\n- Blood-tie appeals after voluntarily missing bonding should count for zilch.\n\nApplicability conditions:\n- Adoptive parents can bond through magic moments unrelated to birth or breast-feeding.\n\nExceptions:\n- Cross-ethnic adoption may cause social difficulties, not ancestral genetic memory."
+    }
+  ],
+  "llm_total_latency_seconds": 4.783707917000015,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.786211709000014,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7655bedcfae2230f",
+  "goal_id": "LEval_7655bedcfae2230f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 948079561837377491,
+  "ratio": 0.05,
+  "source_tokens": 2902,
+  "limit_tokens": 145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 145,
+  "retained_tokens": 145,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7655bedcfae2230f35cacf33d0f18d9d6529461db21e12195246bf9a8a529c92",
+  "memory_sha256": "cc8ff8c2bdfed065efd93db812cdd699c622667eefc8cfb0f0f35de7cf65cedd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 192,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:51Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q142",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "(i) The current-user-name function in `src/_pytest/tmpdir.py` catches `KeyError` and `ImportError` (2 distinct types).  \n(ii) The expression-cache evaluation function in `src/_pytest/mark/evaluate.py` catches `TEST_OUTCOME` (1 distinct type).  \n(iii) The terminal-summary handler in `src/_pytest/pastebin.py` catches `AttributeError` (1 distinct type).\n\nThe `tmpdir.py` function catches the most distinct exception types: 2, which is 1 more than each of the other two functions (1 each).",
+  "finished_at": "2026-12-09T08:51:19Z"
+}

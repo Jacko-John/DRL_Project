@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q191",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The automatic cleanup callback (`_make_cleanup_receiver`) only calls `self._disconnect(receiver_id, ANY_ID)` (and skips it during interpreter finalization); it does not emit the `receiver_disconnected` signal. In the explicit `disconnect` path, the signal is sent only if `\"receiver_disconnected\"` exists in `self.__dict__` and `self.receiver_disconnected.receivers` is non-empty.",
+  "finished_at": "2026-12-08T12:56:23Z"
+}

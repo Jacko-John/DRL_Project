@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "memory": "jacques de loutherbourg loutherbourg arrived in england in 1771 ,  and immediately went to work as a set designer at the famous drury lane theater in london from his first shows ,  loutherbourg showed a knack for imagination and stage design ,  all in the interest of creating illusions that allowed the audience to suspend disbelief completely he accomplished this by giving the stage a greater feeling of depth ,  which he did by cutting up some of the rigid background scenery ,  and placing it at various angles and distances from the audience another realistic touch was using three dimensional objects on the set ,  like rocks and bushes as opposed to two dimensional painted scenery he also paid much more attention to lighting and sound than had been done before now ,  these sets were so elaborate that many people attended the theater more for them than for the actors or the story at the time ,  people were wild for travel and for experiencing new places  but not everyone could afford it loutherbourg outdid himself ,  however ,  with a show that he set up in his own home he called it the  eidophusikon  eidophusikon  means something like representation of nature ,  and that's exactly what he intended to do  create realistic moving scenes that ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 15
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 12692773161724646906,
+    "candidate_order": [
+      11,
+      2,
+      10,
+      12,
+      5,
+      0,
+      3,
+      9,
+      13,
+      6,
+      7,
+      14,
+      4,
+      1,
+      8
+    ],
+    "selected_order": [
+      11
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 11,
+      "char_start": 12922,
+      "char_end": 14182,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06924650000000554,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g05",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 12692773161724646906,
+  "ratio": 0.1,
+  "source_tokens": 3706,
+  "limit_tokens": 370,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 370,
+  "retained_tokens": 256,
+  "budget_utilization": 0.6918918918918919,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "9ee2d7a837bb07dfec38797afceed73e4e0b164f138271a0c0190da5226d350e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:25Z"
+}

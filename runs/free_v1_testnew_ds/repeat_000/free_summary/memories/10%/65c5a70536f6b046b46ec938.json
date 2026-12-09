@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "MarkupSafe’s build and packaging setup centers on an optional C speedups extension named `markupsafe._speedups`, built from `src/markupsafe/_speedups.c`. `setup.py` defines this as the sole `Extension` and uses a custom `build_ext` subclass, `ve_build_ext`, to allow C extension build failures. Its `run` method converts `PlatformError` into `BuildFailed`; `build_extension` converts `CCompilerError`, `ExecError`, and `PlatformError` into `BuildFailed`, and also converts a `ValueError` into `BuildFailed` only when the error text contains `\"'path'\"` (noted as possible on Windows 64-bit, Python issue 7511); other `ValueError`s are re-raised.\n\nSpeedups support is determined by `platform.python_implementation() not in {\"PyPy\", \"Jython\", \"GraalVM\"}`. If `CIBUILDWHEEL` equals `\"1\"` and speedups are supported, setup runs with the binary extension and does not fall back. If speedups are supported but `CIBUILDWHEEL` is not `\"1\"`, setup first tries with the extension; on `BuildFailed`, it prints a warning that the C extension could not be compiled and speedups are disabled, retries without the extension, then prints that the plain-Python build succeeded. If the implementation is PyPy, Jython, or GraalVM, setup builds without the extension and warns that C extensions are not supported on that Python platform and that the plain-Python build succeeded. `run_setup(with_binary)` passes `cmdclass={\"build_ext\": ve_build_ext}` and `ext_modules=ext_modules` only when `with_binary` is true, otherwise an empty list.\n\nAt runtime, `src/markupsafe/__init__.py` tries `from ._speedups import _escape_inner` and falls back to `from ._native import _escape_inner` on `ImportError`. The native implementation replaces `&`, `>`, `<`, `'`, and `\"` with `&amp;`, `&gt;`, `&lt;`, `&#39;`, and `&#34;`. The C module exposes `_escape_inner` and handles 1-, 2-, and 4-byte Unicode kinds; it returns the input unchanged if no escaping is needed. It conditionally calls `PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED)` under `Py_GIL_DISABLED`. A stub `src/markupsafe/_speedups.pyi` declares `_escape_inner(s: str, /) -> str`, and `py.typed` is included.\n\nPackaging metadata is in `pyproject.toml`: project name `MarkupSafe`, version `3.1.0.dev`, `requires-python = \">=3.9\"`, license file `LICENSE.txt`, and build system requiring `setuptools>=70.1` with backend `setuptools.build_meta`. `CHANGES.rst` records that 3.0.2 fixed `__str__` returning a `str` subclass and required setuptools >= 70.1; 3.0.0 dropped Python 3.7/3.8, moved to `pyproject.toml`, changed `distutils` imports to `setuptools`, deprecated `__version__`, and simplified speedups; 2.1.0 disabled the speedups module for GraalPython; 0.13 stopped attempting to compile the extension for PyPy or Jython and worked around 64-bit Windows issues; 1.1.0 built wheels for Linux, Mac, and Windows so systems without a compiler can use the C speedups.\n\n`MANIFEST.in` includes `CHANGES.rst`, `tox.ini`, `requirements/*.txt`, grafts `docs` and `tests`, prunes `docs/_build`, includes `src/markupsafe/py.typed` and `src/markupsafe/*.pyi`, and globally excludes `*.pyc`. `tox.ini` tests Python 3.13–3.9 and pypy310, plus style, typing, and docs environments; test environments build a wheel, use frozen constraints from `requirements/tests.txt`, and run `pytest -v --tb=short --basetemp={envtmpdir}`. Style runs pre-commit on all files; typing runs mypy with `requirements/typing.txt`; docs runs `sphinx-build -E -W -b dirhtml docs docs/_build/dirhtml`. Update environments regenerate actions, pre-commit, and pip-compiled requirements (`build.in`, `docs.in`, `tests.in`, `typing.in`, `dev.in`).\n\n`requirements/dev.in` includes docs, tests, and typing requirements plus pre-commit and tox. `requirements/build.in` contains `build`; `requirements/typing.in` contains mypy, pyright, and pytest; `requirements/docs.in` contains pallets-sphinx-themes, sphinx, and sphinxcontrib-log-cabinet. The compiled files are generated with pip-compile under Python 3.13. `.readthedocs.yaml` uses Ubuntu 24.04 and Python 3.12, installs `requirements/docs.txt` and the project via pip, builds with dirhtml, and fails on warnings. `docs/conf.py` uses Pallets Sphinx themes, autodoc, extlinks for issues/PRs, and Python intersphinx. `bench.py` benchmarks `escape` using `markupsafe._native._escape_inner` and `markupsafe._speedups._escape_inner` via pyperf. `.pre-commit-config.yaml` uses Ruff v0.7.1 (`ruff`, `ruff-format`) and pre-commit-hooks v5.0.0 (merge-conflict check, debug-statements, byte-order marker, trailing whitespace, end-of-file fixer). `.editorconfig` sets 4-space indentation, final newline, trailing-whitespace trimming, LF, UTF-8, max line length 88, and 2-space indentation for listed web/data formats. The devcontainer creates a venv, installs `requirements/dev.txt` and editable MarkupSafe, and installs pre-commit hooks.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 1277,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-573d5914-cbb3-9aeb-b7b9-0cac18fa7e77",
+      "prompt_sha256": "77109ce65ae16f9aa411a0f0cb10b8abf7c26b12adf4d3172ae6717458a54cb5",
+      "latency_seconds": 10.36954020799999,
+      "api_usage": {
+        "prompt_tokens": 16462,
+        "completion_tokens": 1361,
+        "total_tokens": 17823
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1277,
+      "output_text": "MarkupSafe’s build and packaging setup centers on an optional C speedups extension named `markupsafe._speedups`, built from `src/markupsafe/_speedups.c`. `setup.py` defines this as the sole `Extension` and uses a custom `build_ext` subclass, `ve_build_ext`, to allow C extension build failures. Its `run` method converts `PlatformError` into `BuildFailed`; `build_extension` converts `CCompilerError`, `ExecError`, and `PlatformError` into `BuildFailed`, and also converts a `ValueError` into `BuildFailed` only when the error text contains `\"'path'\"` (noted as possible on Windows 64-bit, Python issue 7511); other `ValueError`s are re-raised.\n\nSpeedups support is determined by `platform.python_implementation() not in {\"PyPy\", \"Jython\", \"GraalVM\"}`. If `CIBUILDWHEEL` equals `\"1\"` and speedups are supported, setup runs with the binary extension and does not fall back. If speedups are supported but `CIBUILDWHEEL` is not `\"1\"`, setup first tries with the extension; on `BuildFailed`, it prints a warning that the C extension could not be compiled and speedups are disabled, retries without the extension, then prints that the plain-Python build succeeded. If the implementation is PyPy, Jython, or GraalVM, setup builds without the extension and warns that C extensions are not supported on that Python platform and that the plain-Python build succeeded. `run_setup(with_binary)` passes `cmdclass={\"build_ext\": ve_build_ext}` and `ext_modules=ext_modules` only when `with_binary` is true, otherwise an empty list.\n\nAt runtime, `src/markupsafe/__init__.py` tries `from ._speedups import _escape_inner` and falls back to `from ._native import _escape_inner` on `ImportError`. The native implementation replaces `&`, `>`, `<`, `'`, and `\"` with `&amp;`, `&gt;`, `&lt;`, `&#39;`, and `&#34;`. The C module exposes `_escape_inner` and handles 1-, 2-, and 4-byte Unicode kinds; it returns the input unchanged if no escaping is needed. It conditionally calls `PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED)` under `Py_GIL_DISABLED`. A stub `src/markupsafe/_speedups.pyi` declares `_escape_inner(s: str, /) -> str`, and `py.typed` is included.\n\nPackaging metadata is in `pyproject.toml`: project name `MarkupSafe`, version `3.1.0.dev`, `requires-python = \">=3.9\"`, license file `LICENSE.txt`, and build system requiring `setuptools>=70.1` with backend `setuptools.build_meta`. `CHANGES.rst` records that 3.0.2 fixed `__str__` returning a `str` subclass and required setuptools >= 70.1; 3.0.0 dropped Python 3.7/3.8, moved to `pyproject.toml`, changed `distutils` imports to `setuptools`, deprecated `__version__`, and simplified speedups; 2.1.0 disabled the speedups module for GraalPython; 0.13 stopped attempting to compile the extension for PyPy or Jython and worked around 64-bit Windows issues; 1.1.0 built wheels for Linux, Mac, and Windows so systems without a compiler can use the C speedups.\n\n`MANIFEST.in` includes `CHANGES.rst`, `tox.ini`, `requirements/*.txt`, grafts `docs` and `tests`, prunes `docs/_build`, includes `src/markupsafe/py.typed` and `src/markupsafe/*.pyi`, and globally excludes `*.pyc`. `tox.ini` tests Python 3.13–3.9 and pypy310, plus style, typing, and docs environments; test environments build a wheel, use frozen constraints from `requirements/tests.txt`, and run `pytest -v --tb=short --basetemp={envtmpdir}`. Style runs pre-commit on all files; typing runs mypy with `requirements/typing.txt`; docs runs `sphinx-build -E -W -b dirhtml docs docs/_build/dirhtml`. Update environments regenerate actions, pre-commit, and pip-compiled requirements (`build.in`, `docs.in`, `tests.in`, `typing.in`, `dev.in`).\n\n`requirements/dev.in` includes docs, tests, and typing requirements plus pre-commit and tox. `requirements/build.in` contains `build`; `requirements/typing.in` contains mypy, pyright, and pytest; `requirements/docs.in` contains pallets-sphinx-themes, sphinx, and sphinxcontrib-log-cabinet. The compiled files are generated with pip-compile under Python 3.13. `.readthedocs.yaml` uses Ubuntu 24.04 and Python 3.12, installs `requirements/docs.txt` and the project via pip, builds with dirhtml, and fails on warnings. `docs/conf.py` uses Pallets Sphinx themes, autodoc, extlinks for issues/PRs, and Python intersphinx. `bench.py` benchmarks `escape` using `markupsafe._native._escape_inner` and `markupsafe._speedups._escape_inner` via pyperf. `.pre-commit-config.yaml` uses Ruff v0.7.1 (`ruff`, `ruff-format`) and pre-commit-hooks v5.0.0 (merge-conflict check, debug-statements, byte-order marker, trailing whitespace, end-of-file fixer). `.editorconfig` sets 4-space indentation, final newline, trailing-whitespace trimming, LF, UTF-8, max line length 88, and 2-space indentation for listed web/data formats. The devcontainer creates a venv, installs `requirements/dev.txt` and editable MarkupSafe, and installs pre-commit hooks."
+    }
+  ],
+  "llm_total_latency_seconds": 10.36954020799999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.074888665999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 13176674548518581345,
+  "ratio": 0.1,
+  "source_tokens": 15219,
+  "limit_tokens": 1521,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1521,
+  "retained_tokens": 1277,
+  "budget_utilization": 0.8395792241946088,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "f2d9f9b283b4fb353f00d5eaaff184daa7a9a0201dcd389dea49891bf532082c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 1277,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:37:23Z"
+}

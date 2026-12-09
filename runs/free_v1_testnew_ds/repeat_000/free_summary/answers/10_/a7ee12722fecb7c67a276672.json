@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q020",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "The temporary assignments overwrite `self.state.memo.title_styles` and `self.state.memo.section_level` with temporary values before `nested_parse`. The `finally` block reassigns those attributes to restore them. Because the restoration happens in `finally`, whether `nested_parse` raises an exception or the early `return [node]` is taken, the original saved values of `title_styles` and `section_level` are guaranteed to be in effect after the method exits.",
+  "finished_at": "2026-12-09T07:46:51Z"
+}

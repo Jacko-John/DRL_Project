@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Item 23 public comment: mayor moves item 23 up at request; city attorney presents clean ordinance plus redline vs AB 1482; ten speakers get 90 seconds, first five called in order (Tushnet, Sutton, Romer, Tommasini, Lopez), final five (Lopez, Wynn, Norris, Zwirner Curtis, Murchison); then council questions and votes on urgency and substance.\n\nApplicability conditions:\n[R1] Public comment: applies to item 23 just-cause ordinance reading; speaker limit 90 seconds due to ten speakers.\n\nExceptions:\n[R1] Urgency component passes with five votes -> no second reading; immediately effective today; pending notices null and void retroactive to January 1.\n\nFacts and relationships:\n[F1] AB 1482 sunset=January 1, 2030 (Civil Code 1940 6.2 J); ordinance expiration=2030.\n[F2] Permit term=90 days code; staff practice=no action until six months; extensions freely granted; extension to 120/180 days requires municipal code amendment.\n[F3] Sutton: 72 hours agenda notice, no data, no stakeholder input; Murchison: page six redline,",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 289,
+  "post_rewrite_output_tokens": 288,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 288,
+      "kept_tokens": 258,
+      "removed_token_start": 258,
+      "removed_token_end": 288,
+      "removed_char_start": 1036,
+      "removed_char_end": 1152,
+      "removed_text": " \"reasonably\" arbiter question; judge decides validity in unlawful detainer.\n[F4] Lopez: 40 cases of 60-day notices."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-39f75c31-9e93-9054-bd57-4da5a3266f5d",
+      "prompt_sha256": "bd1ea2a03d0f53e93c06e291f53b28769e1fd0ca770402e72e0fe710c2fcbfc2",
+      "latency_seconds": 2.852717874999996,
+      "api_usage": {
+        "prompt_tokens": 5761,
+        "completion_tokens": 292,
+        "total_tokens": 6053
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 289,
+      "output_text": "Rules:\n[R1] Public comment on item 23: mayor moves item 23 up at request; city attorney presents clean ordinance plus redline vs AB 1482; ten speakers get 90 seconds, first five called in order (Tushnet, Sutton, Romer, Tommasini, Lopez), final five (Lopez, Wynn, Norris, Zwirner Curtis, Murchison); then council questions and votes on urgency and substance.\n\nApplicability conditions:\n[R1] Public comment: applies to item 23 just-cause ordinance reading; speaker limit 90 seconds due to ten speakers.\n\nExceptions:\n[R1] Urgency component passes with five votes -> no second reading; immediately effective today; pending notices null and void retroactive to January 1.\n\nFacts and relationships:\n[F1] AB 1482 sunset=January 1, 2030 (Civil Code 1940 6.2 J); ordinance expiration=2030.\n[F2] Permit term=90 days code; staff practice=no action until six months; extensions freely granted; extension to 120/180 days requires municipal code amendment.\n[F3] Sutton: 72 hours agenda notice, no data, no stakeholder input; Murchison: page six redline, \"reasonably\" arbiter question; judge decides validity in unlawful detainer.\n[F4] Lopez: 40 cases of 60-day notices."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4fdd168d-b977-9225-b73d-0e5d18c9bdca",
+      "prompt_sha256": "9685ed3154eae5d73f14024ae7acaed42c3e037ca8021bb5e436fb3edd5cc926",
+      "latency_seconds": 2.108881624999981,
+      "api_usage": {
+        "prompt_tokens": 6083,
+        "completion_tokens": 291,
+        "total_tokens": 6374
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 288,
+      "output_text": "Rules:\n[R1] Item 23 public comment: mayor moves item 23 up at request; city attorney presents clean ordinance plus redline vs AB 1482; ten speakers get 90 seconds, first five called in order (Tushnet, Sutton, Romer, Tommasini, Lopez), final five (Lopez, Wynn, Norris, Zwirner Curtis, Murchison); then council questions and votes on urgency and substance.\n\nApplicability conditions:\n[R1] Public comment: applies to item 23 just-cause ordinance reading; speaker limit 90 seconds due to ten speakers.\n\nExceptions:\n[R1] Urgency component passes with five votes -> no second reading; immediately effective today; pending notices null and void retroactive to January 1.\n\nFacts and relationships:\n[F1] AB 1482 sunset=January 1, 2030 (Civil Code 1940 6.2 J); ordinance expiration=2030.\n[F2] Permit term=90 days code; staff practice=no action until six months; extensions freely granted; extension to 120/180 days requires municipal code amendment.\n[F3] Sutton: 72 hours agenda notice, no data, no stakeholder input; Murchison: page six redline, \"reasonably\" arbiter question; judge decides validity in unlawful detainer.\n[F4] Lopez: 40 cases of 60-day notices."
+    }
+  ],
+  "llm_total_latency_seconds": 4.961599499999977,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.804259957999989,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f99f3369382b3bd3",
+  "goal_id": "MeetingBank_f99f3369382b3bd3_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 447274600262471589,
+  "ratio": 0.05,
+  "source_tokens": 5169,
+  "limit_tokens": 258,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 258,
+  "retained_tokens": 258,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f99f3369382b3bd31b9c4160e6c10de8bf19725534b962924495bf5635361404",
+  "memory_sha256": "6f308b1550426aca61753803fa2333ed010b8316ba9815131109be3667c05d62",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 289,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:36Z"
+}

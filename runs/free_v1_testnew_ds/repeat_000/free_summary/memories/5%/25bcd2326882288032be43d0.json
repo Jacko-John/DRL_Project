@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Boathouse on the Bay hearing (Naples Restaurant Group, 190 Marina Drive, District 3): residents of 203 North Marina Drive complained of amplified outdoor music until 10 p.m. and sought no amplification; Larry Good also opposed amplification. Owner Eric Johnson said entertainment is important but they want to be good neighbors. Councilwoman Price moved approval with modified conditions: indoor entertainment Sunday–Wednesday until 9 p.m., Thursday–Saturday and Sundays before holiday Mondays until 1 a.m.; outdoor limited to three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Fridays/Saturdays, with",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 166,
+  "post_rewrite_output_tokens": 147,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 147,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 147,
+      "removed_char_start": 615,
+      "removed_char_end": 674,
+      "removed_text": " 10 p.m. exceptions on listed holidays. Motion carried 7–0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-571f2a08-96f8-9cdd-868a-7d83406f3157",
+      "prompt_sha256": "51c192c1e4692bb8e8fe0092ba21f4473296a680bbe3d0dddf85fdefd458134c",
+      "latency_seconds": 2.431970791000026,
+      "api_usage": {
+        "prompt_tokens": 2815,
+        "completion_tokens": 165,
+        "total_tokens": 2980
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 166,
+      "output_text": "At the public hearing on the Boathouse on the Bay (Naples Restaurant Group, 190 Marina Drive, District 3), residents Mike Leshner and Paul Franks of 203 North Marina Drive complained of loud amplified outdoor music from the open patio until 10 p.m.; they sought no amplification. Larry Good also opposed amplification. Owner Eric Johnson said entertainment is important but they want to be good neighbors. Councilwoman Price moved approval with modified conditions: indoor entertainment Sunday–Wednesday until 9 p.m., Thursday–Saturday and Sundays before holiday Mondays until 1 a.m.; outdoor entertainment limited to three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Fridays/Saturdays, with 10 p.m. exceptions on listed holidays. Motion carried 7–0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3d36160d-dd11-9f78-9cdc-e6a4694caaa2",
+      "prompt_sha256": "f46e0ec6b7fe32996e803fc73c7f063c6fbf6657a4e960583820f478dedd8e06",
+      "latency_seconds": 1.9730838749999862,
+      "api_usage": {
+        "prompt_tokens": 3010,
+        "completion_tokens": 147,
+        "total_tokens": 3157
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 147,
+      "output_text": "Boathouse on the Bay hearing (Naples Restaurant Group, 190 Marina Drive, District 3): residents of 203 North Marina Drive complained of amplified outdoor music until 10 p.m. and sought no amplification; Larry Good also opposed amplification. Owner Eric Johnson said entertainment is important but they want to be good neighbors. Councilwoman Price moved approval with modified conditions: indoor entertainment Sunday–Wednesday until 9 p.m., Thursday–Saturday and Sundays before holiday Mondays until 1 a.m.; outdoor limited to three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Fridays/Saturdays, with 10 p.m. exceptions on listed holidays. Motion carried 7–0."
+    }
+  ],
+  "llm_total_latency_seconds": 4.405054666000012,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.190922582999974,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14332170911319517402,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "01255bddc1cdfc00b49c55b9c7f018cf8df46c3ecb647992d46461183645bdbb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 166,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:08Z"
+}

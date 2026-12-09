@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "memory": "fcntl.flock(_fd(f), fcntl.LOCK_UN)\\n    except OSError:\\n        return False\\n    else:\\n        return True\\n```\\n\\nI verified the behavior with a manual test that exercises the actual `fcntl` code path:\\n- `lock(...)` with a normal lock returns `True`\\n- A non-blocking lock on an already-locked file correctly returns `False`\\n- `unlock(...)` returns `True`\\n\\n(`pytest` isn't installed in this environment, so I couldn't run the test suite, but the code path was verified directly.)\"}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 17
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 3536487002697218476,
+    "candidate_order": [
+      11,
+      13,
+      3,
+      10,
+      9,
+      1,
+      0,
+      8,
+      7,
+      2,
+      5,
+      4,
+      6,
+      16,
+      15,
+      12,
+      14
+    ],
+    "selected_order": [
+      16
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 13299,
+      "char_end": 13788,
+      "token_count": 124
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.10077129199999035,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 3536487002697218476,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 124,
+  "budget_utilization": 0.5961538461538461,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "43964643cdd2d510628b4aee90d569a060386a88b93f84e148c6a29dc82f97b5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 124,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:30Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q090",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "The two assigned expressions are `current_depth = 0` (superseded) and `current_depth = len(state.parent) - 2` (controlling). The second assignment controls because it occurs in the `else` branch taken when the promotion condition is not met (i.e., when there are surrounding/nested title styles, `title_styles[0]` is in `surrounding_title_styles`, and `state.parent` exists). The promotion-count expression is `n_sects_to_raise = current_depth - nested_depth + 1`, where `current_depth = len(state.parent) - 2` and `nested_depth` is the index of `title_style` in `surrounding_title_styles` (or `len(surrounding_title_styles)` if absent).",
+  "finished_at": "2026-12-09T09:18:48Z"
+}

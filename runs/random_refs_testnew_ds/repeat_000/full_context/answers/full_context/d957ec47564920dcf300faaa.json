@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_d0b2f3b2ab202c17_q003",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "status": "ok",
+  "answer": "Count the `.. image::` directives before \"Sphinx is a tool\" (line 33): lines 5, 9, 13, 17, 21, 25 — six image directives.\n\nTheir targets:\n- line 6: pypi.org/project/Sphinx/\n- line 10: readthedocs.org/projects/sphinx/badge/?version=master\n- line 14: ci.appveyor.com/api/projects/status/github/sphinx-doc/sphinx?branch=master&svg=true\n- line 18: circleci.com/gh/sphinx-doc/sphinx.svg?style=shield\n- line 22: codecov.io/gh/sphinx-doc/sphinx/branch/master/graph/badge.svg\n- line 26: img.shields.io/badge/License-BSD%203--Clause-blue.svg\n\nTesting-service link targets after \"Continuous testing is provided by\" (lines 110–112):\n- travis-ci.org/sphinx-doc/sphinx\n- ci.appveyor.com/project/sphinxdoc/sphinx\n- circleci.com/gh/sphinx-doc/sphinx\n\nMatching targets: AppVeyor (line 14 matches ci.appveyor.com host/path pattern) and CircleCI (line 18 matches circleci.com/gh/sphinx-doc/sphinx). That is 2 of 6.\n\nFraction in lowest terms: **1/3**",
+  "finished_at": "2026-12-09T05:48:45Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Facts and relationships:**\nReported measures need draft committee report (proposed text, excluding views) available 72 hours (Rule XIII, 4(a)); unreported bills/joint resolutions 72 hours (Rule XXI, 11); conference reports need text and joint explanatory statement in Congressional Record 72 hours or electronic designated location, plus copies 2 hours prior (Rule XXII, 8(a)). Special rules can waive these and must lie over one legislative day.\n\n**Rules:**\nA special rule waiving only 72-hour requirements may be considered same day; if it also sets consideration terms, layover applies.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 288,
+  "post_rewrite_output_tokens": 273,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 273,
+      "kept_tokens": 129,
+      "removed_token_start": 129,
+      "removed_token_end": 273,
+      "removed_char_start": 591,
+      "removed_char_end": 1271,
+      "removed_text": " Layover waived by two-thirds vote (quorum present). Majority can pass a measure same day via two special rules: first waives layover for second (first lies over); second sets consideration and waives availability.\n\n**Applicability conditions:**\nLegislative day begins at first meeting after adjournment, ends at adjournment; usually coincides with calendar day. Two legislative days can occur in one calendar day via brief adjournment.\n\n**Exceptions:**\nConference report 72-hour rule inapplicable last six days of session (until January 3); special-rule layover inapplicable last three days. Adjournment dates rarely set in advance, so these exceptions are usually not triggered."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a9cafa07-ef54-98f9-9d19-7e6a07b74682",
+      "prompt_sha256": "1270044a36cb0a92cc66a6fa02db4938d404f0ccdb7855d31236a54b7098524b",
+      "latency_seconds": 3.95619366599999,
+      "api_usage": {
+        "prompt_tokens": 2856,
+        "completion_tokens": 290,
+        "total_tokens": 3146
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 288,
+      "output_text": "**Facts and relationships:**\n- Reported measures: draft committee report (proposed text, excluding views) available 72 hours (Rule XIII, 4(a)).\n- Unreported bills/joint resolutions: 72 hours (Rule XXI, 11).\n- Conference reports: text and joint explanatory statement in Congressional Record 72 hours, or electronic designated location; copies available 2 hours prior (Rule XXII, 8(a)).\n- Special rules (Rules Committee) can waive availability rules; must lie over one legislative day.\n\n**Rules:**\n- Special rule waiving only 72-hour requirements may be considered same day; if it also sets consideration terms, one-day layover applies.\n- Layover waived by two-thirds vote (quorum present).\n- Majority can pass measure same day via two special rules: first waives layover for second (first lies over); second sets consideration and waives availability.\n\n**Applicability conditions:**\n- Legislative day begins at first meeting after adjournment, ends at adjournment; usually coincides with calendar day.\n- Two legislative days can occur in one calendar day via brief adjournment.\n\n**Exceptions:**\n- Conference report 72-hour rule inapplicable last six days of session (until January 3); special-rule layover inapplicable last three days.\n- Adjournment dates rarely set in advance, so these exceptions are usually not triggered."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-72e0d59e-2c12-9a14-916e-39648eeae428",
+      "prompt_sha256": "6b088c0c29c8fce9e78d18aee3c00070e3cc86d59d7dce04f9680b1b6728a6d2",
+      "latency_seconds": 2.086152249999998,
+      "api_usage": {
+        "prompt_tokens": 3176,
+        "completion_tokens": 274,
+        "total_tokens": 3450
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 273,
+      "output_text": "**Facts and relationships:**\nReported measures need draft committee report (proposed text, excluding views) available 72 hours (Rule XIII, 4(a)); unreported bills/joint resolutions 72 hours (Rule XXI, 11); conference reports need text and joint explanatory statement in Congressional Record 72 hours or electronic designated location, plus copies 2 hours prior (Rule XXII, 8(a)). Special rules can waive these and must lie over one legislative day.\n\n**Rules:**\nA special rule waiving only 72-hour requirements may be considered same day; if it also sets consideration terms, layover applies. Layover waived by two-thirds vote (quorum present). Majority can pass a measure same day via two special rules: first waives layover for second (first lies over); second sets consideration and waives availability.\n\n**Applicability conditions:**\nLegislative day begins at first meeting after adjournment, ends at adjournment; usually coincides with calendar day. Two legislative days can occur in one calendar day via brief adjournment.\n\n**Exceptions:**\nConference report 72-hour rule inapplicable last six days of session (until January 3); special-rule layover inapplicable last three days. Adjournment dates rarely set in advance, so these exceptions are usually not triggered."
+    }
+  ],
+  "llm_total_latency_seconds": 6.042345915999988,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.6612076249999745,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14626010799764131802,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 129,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "9cd717da97201a354d561cbabfae666c28eaea08e142c4d375a5d68d3e59bdc3",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 288,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:23Z"
+}

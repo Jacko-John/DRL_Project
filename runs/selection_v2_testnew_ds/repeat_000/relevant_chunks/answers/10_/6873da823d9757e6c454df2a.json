@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b1ab1e5c05f59eb6_q086",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "status": "ok",
+  "answer": "Let me work through the two aggregates using only the source context.\n\n**Aggregate (i):**\n- Packages in the reproduction steps' pip install command: The issue text does not include a pip install command with packages. (No such command appears in the supplied source.) → 0\n- Continuous-testing providers named in the sentence describing continuous testing: The README mentions Travis CI and AppVeyor badges, and the sentence \"For information on running tests locally, refer to the contributors guide\" — but no sentence explicitly names continuous-testing providers in prose. The badges reference Travis CI and AppVeyor. Counting providers named: Travis CI and AppVeyor → 2.\n\nAggregate (i) = 0 + 2 = 2.\n\n**Aggregate (ii):**\n- Sphinx extensions under environment info: sphinx.ext.autodoc, sphinx.ext.intersphinx, sphinx.ext.coverage, sphinx.ext.ifconfig, sphinx.ext.napoleon → 5.\n- pip installation commands in Installation section's PyPI and beta-release instructions: The supplied source does not contain an Installation section with pip commands. → 0.\n\nAggregate (ii) = 5 + 0 = 5.\n\n**Signed difference (first minus second):** 2 − 5 = **−3**.\n\nAnswer: −3",
+  "finished_at": "2026-12-09T06:50:03Z"
+}

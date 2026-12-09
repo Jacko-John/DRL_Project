@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Investigate Granite City claim: Actuarvac rejects claim card with notation \"Investigate the Ozark village of Granite City\"; Madison researches records, travels to Granite City, interviews Marshal Thompson and Professor Parnell, inspects quarry, then plans to drive Parnell out.\n\nApplicability conditions:\n[R1] Investigate Granite City claim: triggered by Actuarvac rejection; no more settlements with Granite City until Madison returns.\n\nExceptions:\n[R1] Driving a car in Granite City -> suicide; no resident owns a car; gas/oil stoves and bathtubs also avoided (showers with nonskid mats and handrails instead).\n\nFacts and relationships:\n[F1] claims: Manhattan-Universal paid Granite City ~three quarters of a megabuck over ~forty years; most claims paid as genuine with eye-witness reports; no automobile accident claim ever filed.\n[F2] Thompson: marshal and company agent; expected investigator for 41 years; only telephone in village.\n[F3] Parnell: Dr. Arnold Parnell, Duke University, on sabbatical 5 months, held in town; traveler's checks not cashed; Haskel holds only motor vehicle and Post Office/Telefax concession; monorail ships granite once a year (~4 months away).\n[F4] Parnell theory: residents have no psionic ability (telepathy, precognition, telekinesis); granite's radioactive radiation inhibits psi genes and current abilities; granite exported worldwide.\n[F5] quarry: high-level operation; granite",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 341,
+  "post_rewrite_output_tokens": 338,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 338,
+      "kept_tokens": 322,
+      "removed_token_start": 322,
+      "removed_token_end": 338,
+      "removed_char_start": 1430,
+      "removed_char_end": 1514,
+      "removed_text": " boom for decoration; accident rise out of proportion to production; foreman Kelvin."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0203f690-1889-99dd-a82b-a343e09e13f9",
+      "prompt_sha256": "c768caa6e4343d7a11abc2d890616fe8e61493a02ead3c2e109af565eb9ed07d",
+      "latency_seconds": 3.3202790410000063,
+      "api_usage": {
+        "prompt_tokens": 7088,
+        "completion_tokens": 355,
+        "total_tokens": 7443
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 341,
+      "output_text": "Rules:\n[R1] Investigate Granite City claim: Actuarvac rejects claim card with notation \"Investigate the Ozark village of Granite City\"; Madison researches records, travels to Granite City, interviews Marshal Thompson and Professor Parnell, inspects quarry, then plans to drive Parnell out.\n\nApplicability conditions:\n[R1] Investigate Granite City claim: triggered by Actuarvac rejection; no more settlements made with Granite City until Madison returns.\n\nExceptions:\n[R1] Driving a car in Granite City -> suicide; no resident owns a car; gas/oil stoves and bathtubs also avoided (showers with nonskid mats and handrails instead).\n\nFacts and relationships:\n[F1] claims: Manhattan-Universal paid Granite City ~three quarters of a megabuck over ~forty years; most claims paid as genuine with eye-witness reports; no automobile accident claim ever filed.\n[F2] Thompson: marshal and company agent; expected investigator for 41 years; only telephone in village.\n[F3] Parnell: Dr. Arnold Parnell, Duke University, on sabbatical 5 months, held in town; traveler's checks not cashed; Haskel holds only motor vehicle and Post Office/Telefax concession; monorail ships granite once a year (~4 months away).\n[F4] Parnell theory: Granite City residents have no psionic ability (telepathy, precognition, telekinesis); granite's radioactive radiation inhibits psi genes and current abilities; granite exported worldwide.\n[F5] quarry: high-level operation; granite boom for decoration; accident rise out of proportion to production; foreman Kelvin."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e4b1f7ba-9c4a-9434-b33a-9c5cf249cbe4",
+      "prompt_sha256": "143765ea6bd64481ab09d7424da40f2c7b3b4e8a0477f49c9d97028c8fa0c7fc",
+      "latency_seconds": 2.5815412080000044,
+      "api_usage": {
+        "prompt_tokens": 7473,
+        "completion_tokens": 351,
+        "total_tokens": 7824
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 338,
+      "output_text": "Rules:\n[R1] Investigate Granite City claim: Actuarvac rejects claim card with notation \"Investigate the Ozark village of Granite City\"; Madison researches records, travels to Granite City, interviews Marshal Thompson and Professor Parnell, inspects quarry, then plans to drive Parnell out.\n\nApplicability conditions:\n[R1] Investigate Granite City claim: triggered by Actuarvac rejection; no more settlements with Granite City until Madison returns.\n\nExceptions:\n[R1] Driving a car in Granite City -> suicide; no resident owns a car; gas/oil stoves and bathtubs also avoided (showers with nonskid mats and handrails instead).\n\nFacts and relationships:\n[F1] claims: Manhattan-Universal paid Granite City ~three quarters of a megabuck over ~forty years; most claims paid as genuine with eye-witness reports; no automobile accident claim ever filed.\n[F2] Thompson: marshal and company agent; expected investigator for 41 years; only telephone in village.\n[F3] Parnell: Dr. Arnold Parnell, Duke University, on sabbatical 5 months, held in town; traveler's checks not cashed; Haskel holds only motor vehicle and Post Office/Telefax concession; monorail ships granite once a year (~4 months away).\n[F4] Parnell theory: residents have no psionic ability (telepathy, precognition, telekinesis); granite's radioactive radiation inhibits psi genes and current abilities; granite exported worldwide.\n[F5] quarry: high-level operation; granite boom for decoration; accident rise out of proportion to production; foreman Kelvin."
+    }
+  ],
+  "llm_total_latency_seconds": 5.901820249000011,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.286485958,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_821c5164f023a769",
+  "goal_id": "LEval_821c5164f023a769_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16761742830927584299,
+  "ratio": 0.05,
+  "source_tokens": 6454,
+  "limit_tokens": 322,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 322,
+  "retained_tokens": 322,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "821c5164f023a769a2da78227c25f3c05f0c31714dbde552e6b279724770c73e",
+  "memory_sha256": "ddf3171ab6257c6e31805f53ed866a8835635553077fe72dd99681e9fbef9b84",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 341,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:42Z"
+}

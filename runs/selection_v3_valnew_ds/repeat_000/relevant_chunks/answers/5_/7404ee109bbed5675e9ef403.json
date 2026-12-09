@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q071",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "(a) The callback checks `if not sys.is_finalizing():` and, when that passes, calls `self._disconnect(receiver_id, ANY_ID)`.\n\n(b) Because `sender_id == ANY_ID`, `_disconnect` pops the receiver from `_by_receiver` (if present), discards the receiver_id from every bucket in `_by_sender.values()`, and pops the receiver from `self.receivers`.\n\n(c) If the interpreter is finalizing, the check fails and `_disconnect` is not called, so no bookkeeping changes occur.",
+  "finished_at": "2026-12-08T12:56:22Z"
+}

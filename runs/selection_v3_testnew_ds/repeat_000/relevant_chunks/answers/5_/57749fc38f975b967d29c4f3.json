@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After the patch, the status text that appears before the success suffix is `\"  Applying %s...\"` (the \"Applying <migration>...\" message). The exact source-code line that makes flushing effective is `self._out.flush()` (the explicit `flush()` method added to `OutputWrapper`). The pre-fix flush call failed to show the text because `flush()` was found directly on the class via MRO, so Python's attribute lookup never reached the `__getattr__` fallback; the wrapper's `write` calls went to the underlying output but `flush()` did not, leaving buffered data unflushed until the final success `write` forced it out.",
+  "finished_at": "2026-12-09T07:11:25Z"
+}

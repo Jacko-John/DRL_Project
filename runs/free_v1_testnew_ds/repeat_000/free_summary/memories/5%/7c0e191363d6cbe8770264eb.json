@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "House rules generally require 72-hour availability before floor consideration: draft committee reports (proposed text, excluding supplemental/minority/additional/dissenting views) for reported measures; unreported bills and joint resolutions; and conference reports plus joint explanatory statements (in the Congressional Record or electronically at a House Administration–designated location), with copies available two hours prior. Rules Committee resolutions are exempt. Special rules require one legislative-day layover (not necessarily a calendar day). Exceptions: same-day consideration if the rule only waives the 72-hour requirements; last three days of session; two-thirds waiver; or a Rules Committee rule waiving lay",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 191,
+  "post_rewrite_output_tokens": 191,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 191,
+      "kept_tokens": 129,
+      "removed_token_start": 129,
+      "removed_token_end": 191,
+      "removed_char_start": 727,
+      "removed_char_end": 1036,
+      "removed_text": "over for later rules. Conference-report 72-hour rule does not apply in the last six days before January 3, but adjournment timing often makes this unknowable. Availability can be waived by unanimous consent, two-thirds suspension, or majority via two special rules or two legislative days in one calendar day."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c90aa5cf-5f13-9117-bbf6-815ebb8172f1",
+      "prompt_sha256": "24aab4d205b43e6288c688f7f240d8bf69f73035731dfd3662c222e555f4ae28",
+      "latency_seconds": 3.1904183750000072,
+      "api_usage": {
+        "prompt_tokens": 2829,
+        "completion_tokens": 193,
+        "total_tokens": 3022
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 191,
+      "output_text": "House rules generally require 72-hour availability before floor consideration: draft committee reports (proposed text, excluding supplemental/minority/additional/dissenting views) for reported measures; unreported bills and joint resolutions; and conference reports plus joint explanatory statements (in the Congressional Record or electronically at a House Administration–designated location), with copies available two hours prior. Rules Committee resolutions are exempt. Special rules require one legislative-day layover (not necessarily a calendar day). Exceptions: same-day consideration if the rule only waives the 72-hour requirements; last three days of session; two-thirds waiver; or a Rules Committee rule waiving layover for later rules. Conference-report 72-hour rule does not apply in the last six days before January 3, but adjournment timing often makes this unknowable. Availability can be waived by unanimous consent, two-thirds suspension, or majority via two special rules or two legislative days in one calendar day."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c01bfe6f-8d22-95e9-801d-e63761667b18",
+      "prompt_sha256": "5018c4e677db1f13974b7951ee1f7bab6a19b4aacabdd64bc6ca5d01257f2f2e",
+      "latency_seconds": 1.7882349169999827,
+      "api_usage": {
+        "prompt_tokens": 3052,
+        "completion_tokens": 193,
+        "total_tokens": 3245
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 191,
+      "output_text": "House rules generally require 72-hour availability before floor consideration: draft committee reports (proposed text, excluding supplemental/minority/additional/dissenting views) for reported measures; unreported bills and joint resolutions; and conference reports plus joint explanatory statements (in the Congressional Record or electronically at a House Administration–designated location), with copies available two hours prior. Rules Committee resolutions are exempt. Special rules require one legislative-day layover (not necessarily a calendar day). Exceptions: same-day consideration if the rule only waives the 72-hour requirements; last three days of session; two-thirds waiver; or a Rules Committee rule waiving layover for later rules. Conference-report 72-hour rule does not apply in the last six days before January 3, but adjournment timing often makes this unknowable. Availability can be waived by unanimous consent, two-thirds suspension, or majority via two special rules or two legislative days in one calendar day."
+    }
+  ],
+  "llm_total_latency_seconds": 4.97865329199999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.261180249999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 15505353294277453344,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 129,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "b15b3d2770d6c1ae8073d50151e33e67cf7aa55263b52d876e7888670b76ce3a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 191,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:09Z"
+}

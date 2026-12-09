@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Water Works round-three executive grant funding: Grant Ranking Committee reviews applications and recommends allocations; 23 projects totaling $1.86M.\n\nApplicability conditions:\n[R1] Water Works round-three: biennial cycle awarding all 2017-2018 funding; two-step process (letter of intent, then full application).\n\nExceptions:\n[R1] Initially proposed wastewater-treatment-division project -> management preferred outside entities; committee reconvened, awarded its $113,000 to last two listed projects.\n\nFacts and relationships:\n[F1] program=sewer-rate-funded; rate≈$3.6M/bi",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 212,
+  "post_rewrite_output_tokens": 204,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 204,
+      "kept_tokens": 132,
+      "removed_token_start": 132,
+      "removed_token_end": 204,
+      "removed_char_start": 587,
+      "removed_char_end": 824,
+      "removed_text": "ennium; this portion≈$2M; to date 82 projects=$5.8M; started with 80 proposals; 11 new organizations; 2 Native American-led; leverage=$6.8M match.\n[F2] geography: 21% Seattle-only; ~45% multiple districts; ~30%+ entirely outside Seattle."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f12d89b5-2cf9-98db-b475-9181c6dea587",
+      "prompt_sha256": "6831dc337ac9810947350488382a7dfe33448e992c10dda5a8c06a985dcf4bfd",
+      "latency_seconds": 2.6274276659999884,
+      "api_usage": {
+        "prompt_tokens": 3234,
+        "completion_tokens": 210,
+        "total_tokens": 3444
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 212,
+      "output_text": "Rules:\n[R1] Water Works round-three grant funding: executive portion goes through Grant Ranking Committee, which reviews applications and recommends allocations; 23 projects totaling $1.86 million.\n\nApplicability conditions:\n[R1] Water Works round-three: biennial cycle awarding all 2017 and 2018 funding; two-step process (letter of intent, then full application).\n\nExceptions:\n[R1] One initially proposed wastewater-treatment-division project -> management preferred outside entities; committee reconvened and awarded its $113,000 to the last two listed projects.\n\nFacts and relationships:\n[F1] program=sewer-rate-funded; rate≈$3.6M/biennium; this portion≈$2M; to date 82 projects=$5.8M; started with 80 proposals; 11 new organizations; 2 Native American-led; leverage=$6.8M match.\n[F2] geography: 21% Seattle-only; ~45% multiple districts; ~30%+ entirely outside Seattle."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b7234380-aea6-93e7-9bfc-37f1eb201ac1",
+      "prompt_sha256": "047b6787458f45efbb9d3a3df3d419b713983dbbf5d895a73d2520a214cb7047",
+      "latency_seconds": 4.728251916000005,
+      "api_usage": {
+        "prompt_tokens": 3474,
+        "completion_tokens": 202,
+        "total_tokens": 3676
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 204,
+      "output_text": "Rules:\n[R1] Water Works round-three executive grant funding: Grant Ranking Committee reviews applications and recommends allocations; 23 projects totaling $1.86M.\n\nApplicability conditions:\n[R1] Water Works round-three: biennial cycle awarding all 2017-2018 funding; two-step process (letter of intent, then full application).\n\nExceptions:\n[R1] Initially proposed wastewater-treatment-division project -> management preferred outside entities; committee reconvened, awarded its $113,000 to last two listed projects.\n\nFacts and relationships:\n[F1] program=sewer-rate-funded; rate≈$3.6M/biennium; this portion≈$2M; to date 82 projects=$5.8M; started with 80 proposals; 11 new organizations; 2 Native American-led; leverage=$6.8M match.\n[F2] geography: 21% Seattle-only; ~45% multiple districts; ~30%+ entirely outside Seattle."
+    }
+  ],
+  "llm_total_latency_seconds": 7.355679581999993,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.112037458999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11939912854159869229,
+  "ratio": 0.05,
+  "source_tokens": 2651,
+  "limit_tokens": 132,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 132,
+  "retained_tokens": 132,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "5f61279b338114beb039b30b1766ad91c54231b83647b93795f03319d5bc6472",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 212,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:05Z"
+}

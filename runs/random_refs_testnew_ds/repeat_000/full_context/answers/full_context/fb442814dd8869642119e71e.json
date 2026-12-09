@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q181",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "status": "ok",
+  "answer": "The fallback prefix is `_('Author: ')` (the `else` branch in `Author.run`). The class is registered in `setup` under `sectionauthor` and `moduleauthor` (and also `codeauthor`). No registered name reaches the fallback: `sectionauthor` maps to `_('Section author: ')`, `moduleauthor` to `_('Module author: ')`, and `codeauthor` to `_('Code author: ')`, so the `else` fallback is unreachable for any registered directive name.",
+  "finished_at": "2026-12-09T05:48:55Z"
+}

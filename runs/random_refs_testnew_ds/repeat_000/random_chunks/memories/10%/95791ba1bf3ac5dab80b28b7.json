@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "memory": "layer. In the input layer, all text inputs—the question, answer choices, and passages, i.e., retrieved evidence—are converted into embedded representations. Similar to Wang (2018), we consider the following components for each word:\nWord Embedding. Pre-trained GloVe word embedding with dimensionality dw = 300.\nPart-of-Speech Embedding and Named-Entity Embedding. The part-of-speech tags and named entities for each word are mapped to embeddings with dimension 16.\nRelation Embedding. A relation between each word in P and any word in Q or C is mapped to an embedding with dimension 10. In the case that multiple relations exist, we select one uniformly at random. The relation is obtained by querying ConceptNet (Speer et al., 2017).\nFeature Embeddings. Three handcrafted features are used to enhance the word representations:\n1. Word Match. If a word or its lemma of P exists in Q or C, then this feature is 1 (0 otherwise).\n2. Word Frequency. A logarithmic term frequency is calculated for each word.\n3. Essential Term. For the i-th word in Q, this feature, denoted as wei , is 1 if the word is an essential term (0 otherwise). of the terms in each question are labelled as essential.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 19
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 2256842739819642402,
+    "candidate_order": [
+      18,
+      5,
+      13,
+      9,
+      11,
+      7,
+      2,
+      1,
+      6,
+      3,
+      4,
+      0,
+      17,
+      10,
+      15,
+      8,
+      14,
+      16,
+      12
+    ],
+    "selected_order": [
+      5,
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 5,
+      "char_start": 6037,
+      "char_end": 7169,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 19400,
+      "char_end": 19456,
+      "token_count": 11
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.11999862500000091,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 2256842739819642402,
+  "ratio": 0.1,
+  "source_tokens": 4595,
+  "limit_tokens": 459,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 459,
+  "retained_tokens": 266,
+  "budget_utilization": 0.579520697167756,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "d393fbc49432007635c3935a3b721c7eeea4dbc8d25b4ff107c8699ba7967316",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 266,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:27Z"
+}

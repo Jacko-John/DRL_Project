@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q197",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "The capture path in full-session mode (`--pastebin=all`) works as follows:\n\n1. In `pytest_configure`, a temporary binary file is created with `tempfile.TemporaryFile(\"w+b\")`, and the terminal reporter's `_tw.write` is wrapped by `tee_write`.\n2. `tee_write` writes to the terminal as before, then, if the string is `six.text_type` (Unicode text), encodes it to UTF-8 bytes before writing to `config._pastebinfile`. Thus the pastebin file always receives UTF-8-encoded bytes.\n3. In `pytest_unconfigure`, the file is rewound, read back as bytes (`sessionlog = config._pastebinfile.read()`), closed, and passed to `create_new_paste(sessionlog)`.\n\nByte-level guarantee: the captured session log is UTF-8 encoded bytes (non-ASCII characters such as `☺` are preserved as their UTF-8 byte sequences), and the data handed to `create_new_paste` is a bytes object (documented as \"paste contents as utf-8 encoded bytes\"), not a text string.",
+  "finished_at": "2026-12-09T05:48:27Z"
+}

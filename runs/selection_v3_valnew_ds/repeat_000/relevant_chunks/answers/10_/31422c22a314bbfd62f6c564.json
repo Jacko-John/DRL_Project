@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q191",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "No. The automatic cleanup path does not emit the dedicated disconnection notification signal; the documentation states that `receiver_disconnected` is emitted **only** when `disconnect` is called explicitly and cannot be emitted by an automatic disconnect when a weakly referenced receiver or sender goes out of scope.\n\nIn the explicit path, the signal is sent only if `\"receiver_disconnected\"` is in the signal's `__dict__` **and** `self.receiver_disconnected.receivers` is non-empty (i.e., the signal exists and has connected receivers).",
+  "finished_at": "2026-12-08T12:57:30Z"
+}

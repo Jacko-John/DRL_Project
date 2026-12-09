@@ -1,0 +1,394 @@
+{
+  "status": "ok",
+  "memory": "You will be provided with a partial code base and an issue statement explaining a problem to resolve.\n<issue>\nunittest.TestCase.tearDown executed for classes marked with `unittest.skip` when running --pdb\n<!--\r\nThanks for submitting an issue!\r\n\r\nQuick check-list while reporting bugs:\r\n-->\r\n\r\n- [x] a detailed description of the bug or problem you are having\r\n- [x] output of `pip list` from the virtual environment you are using\r\n- [x] pytest and operating system versions\r\n- [x] minimal example if possible\r\n\r\nRunning `pytest --pdb` will run the `tearDown()` of `unittest.TestCase` classes that are decorated with `unittest.skip` on the class level.\r\n\r\nIdentical to #7215 , but with the `skip()` on the class level rather than on the function level.\r\n\r\nMinimal test (adapted from #7215), `test_repro_skip_class.py`:\r\n```python\r\nimport unittest\r\n\r\n@unittest.skip(\"hello\")\r\nclass MyTestCase(unittest.TestCase):\r\n    def setUp(self):\r\n        xxx\r\n    def test_one(self):\r\n        pass\r\n    def tearDown(self):\r\n        xxx\r\n```\r\nSome versions (full below):\r\n```\r\n$ python --version\r\nPython 3.10.5\r\n$ pytest in range(128) if i not in range(32, 127)\n204 }\n205 _non_printable_ascii_translate_table.update(\n206     {ord(\"\\t\"): \"\\\\t\", ord(\"\\r\"): \"\\\\r\", ord(\"\\n\"): \"\\\\n\"}\n207 )\n208 \n209 \n210 def _translate_non_printable(s: str) -> str:\n211     return s.translate(_non_printable_ascii_translate_table)\n212 \n213 \n214 STRING_TYPES = bytes, str\n215 \n216 \n217 def _bytes_to_ascii(val: bytes) -> str:\n218     return val.decode(\"ascii\", \"backslashreplace\")\n219 \n220 \n221 def ascii_escaped(val: Union[bytes, str]) -> str:\n222     r\"\"\"If val is pure ASCII, return it as an str, otherwise, escape\n223     bytes objects into a sequence of escaped bytes:\n224 \n225     b'\\xc3\\xb4\\xc5\\xd6' -> r'\\xc3\\xb4\\xc5\\xd6'\n226 \n227     and escapes unicode objects into a sequence of escaped unicode\n228     ids, e.g.:\n229 \n230     import sys\n3 import traceback\n4 import types\n5 from typing import Any\n6 from typing import Callable\n7 from typing import Generator\n8 from typing import Iterable\n9 from typing import List\n10 from typing import Optional\n11 from typing import Tuple\n12 from typing import Type\n13 from typing import TYPE_CHECKING\n14 from typing import Union\n15 \n16 import _pytest._code\n17 import pytest\n18 from _pytest.compat import getimfunc\n19 from _pytest.compat import is_async_function\n20 from _pytest.config import hookimpl\n21 from _pytest.fixtures import FixtureRequest\n22 from _pytest.nodes import Collector\n23 from _pytest.nodes import Item\n24 from _pytest.outcomes import exit\n25 from _pytest.outcomes import fail\n26 from _pytest.outcomes import skip\n27 from _pytest.outcomes import xfail\n28 from _pytest.python import Class\n29 from _pytest.python import Function\n30 from _pytest.python import Module\n31 from _pytest.runner import CallInfo\n32 from _pytest.scope import Scope\n33 \n34 if TYPE_CHECKING:\n35     import unittest\n36     import twisted.trial.unittest\n37 \n38     _SysExcInfoType = Union[\n39         False))\n415 \n[end of src/_pytest/unittest.py]\n[start of src/pytest/__main__.py]\n1 \"\"\"The pytest entry point.\"\"\"\n2 import pytest\n3 \n4 if __name__ == \"__main__\":\n5     raise SystemExit(pytest.console_main())\n6 \n[end of src/pytest/__main__.py]\n</code>\n\nHere is an example of a patch file. It consists of changes to the code base. It specifies the file names, the line numbers of each change, and the removed and added lines. A single patch file can contain changes to multiple files.\n<patch>\n--- a/file.py\n+++ b/file.py\n@@ -1,27 +1,35 @@\n def euclidean(a, b):\n-    while b:\n-        a, b = b, a % b\n-    return a\n+    if b == 0:\n+        return a\n+    return euclidean(b, a % b)\n \n \n def bresenham(x0, y0, x1, y1):\n     points = []\n     dx = abs(x1 - x0)\n     dy = abs(y1 - y0)\n-    sx = 1 if x0 < x1 else -1\n-    ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 40
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "_pytest",
+      "and",
+      "annotations",
+      "associated",
+      "compatibility",
+      "control",
+      "defect",
+      "documents",
+      "exception",
+      "execution",
+      "handling",
+      "how",
+      "implements",
+      "including",
+      "layer",
+      "lifecycle",
+      "paths",
+      "py",
+      "pytest",
+      "recording",
+      "s",
+      "skip",
+      "src",
+      "teardown",
+      "testcasefunction",
+      "the",
+      "trial",
+      "twisted",
+      "understand",
+      "unittest"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      37,
+      23,
+      6,
+      35,
+      22,
+      1,
+      7,
+      8,
+      32,
+      3,
+      31,
+      28,
+      9,
+      30,
+      33,
+      13,
+      4,
+      2,
+      27,
+      34,
+      29,
+      36,
+      5,
+      25,
+      24,
+      11,
+      19,
+      20,
+      14,
+      17,
+      26,
+      12,
+      16,
+      18,
+      15,
+      10,
+      39,
+      38
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 2.1616647884491322,
+        "char_start": 0,
+        "char_end": 1107
+      },
+      {
+        "chunk_id": 37,
+        "score": 2.1231620513098197,
+        "char_start": 39387,
+        "char_end": 40198
+      },
+      {
+        "chunk_id": 23,
+        "score": 2.0368998141395354,
+        "char_start": 23454,
+        "char_end": 24550
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.7451305564225041,
+        "char_start": 5916,
+        "char_end": 6856
+      },
+      {
+        "chunk_id": 35,
+        "score": 1.729657768565712,
+        "char_start": 37224,
+        "char_end": 38283
+      },
+      {
+        "chunk_id": 22,
+        "score": 1.5542061938765763,
+        "char_start": 22444,
+        "char_end": 23454
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.4949176632215488,
+        "char_start": 1107,
+        "char_end": 2369
+      },
+      {
+        "chunk_id": 7,
+        "score": 1.4250465305759108,
+        "char_start": 6856,
+        "char_end": 7999
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.3401271916434687,
+        "char_start": 7999,
+        "char_end": 9104
+      },
+      {
+        "chunk_id": 32,
+        "score": 1.2287682895162968,
+        "char_start": 33779,
+        "char_end": 34901
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.1811719087214956,
+        "char_start": 3148,
+        "char_end": 3970
+      },
+      {
+        "chunk_id": 31,
+        "score": 1.1418807603317989,
+        "char_start": 32729,
+        "char_end": 33779
+      },
+      {
+        "chunk_id": 28,
+        "score": 1.11784380040724,
+        "char_start": 29037,
+        "char_end": 30294
+      },
+      {
+        "chunk_id": 9,
+        "score": 1.0949538422329348,
+        "char_start": 9104,
+        "char_end": 10109
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.9759332957968391,
+        "char_start": 31344,
+        "char_end": 32729
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.9483623585821284,
+        "char_start": 34901,
+        "char_end": 36131
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.8907897730054317,
+        "char_start": 13086,
+        "char_end": 14200
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.8760537227489098,
+        "char_start": 3970,
+        "char_end": 4851
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.8557354542672089,
+        "char_start": 2369,
+        "char_end": 3148
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.8432492873927259,
+        "char_start": 27873,
+        "char_end": 29037
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.7845121647026031,
+        "char_start": 36131,
+        "char_end": 37224
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.7748541058054514,
+        "char_start": 30294,
+        "char_end": 31344
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.7720891313125227,
+        "char_start": 38283,
+        "char_end": 39387
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.6943619936072992,
+        "char_start": 4851,
+        "char_end": 5916
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.6231364043445973,
+        "char_start": 25578,
+        "char_end": 26703
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.5135856433358874,
+        "char_start": 24550,
+        "char_end": 25578
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.4669347802677194,
+        "char_start": 11018,
+        "char_end": 12079
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.4537513272176202,
+        "char_start": 19333,
+        "char_end": 20397
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.43355579185827214,
+        "char_start": 20397,
+        "char_end": 21457
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.42637495169241035,
+        "char_start": 14200,
+        "char_end": 15323
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.3801039887388019,
+        "char_start": 17223,
+        "char_end": 18236
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.37941326285207505,
+        "char_start": 26703,
+        "char_end": 27873
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.37284120507993657,
+        "char_start": 12079,
+        "char_end": 13086
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.30222276150687216,
+        "char_start": 16428,
+        "char_end": 17223
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.2903030259893605,
+        "char_start": 18236,
+        "char_end": 19333
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.28855494242033997,
+        "char_start": 15323,
+        "char_end": 16428
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.17375510755629328,
+        "char_start": 10109,
+        "char_end": 11018
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.151479615212106,
+        "char_start": 40916,
+        "char_end": 41274
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.06124303635704679,
+        "char_start": 40198,
+        "char_end": 40916
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.0,
+        "char_start": 21457,
+        "char_end": 22444
+      }
+    ],
+    "selected_order": [
+      0,
+      16,
+      23,
+      37
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1107,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 16428,
+      "char_end": 17223,
+      "token_count": 232
+    },
+    {
+      "chunk_id": 23,
+      "char_start": 23454,
+      "char_end": 24550,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 37,
+      "char_start": 39387,
+      "char_end": 40198,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.28283487499999893,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 17401470212490317136,
+  "ratio": 0.1,
+  "source_tokens": 9973,
+  "limit_tokens": 997,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 997,
+  "retained_tokens": 996,
+  "budget_utilization": 0.9989969909729187,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "3fda434914f076debbf4a01f429191fa917ec3ee89c1707467a26d7e0d9e3c99",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 996,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:59Z"
+}

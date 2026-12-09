@@ -1,0 +1,165 @@
+{
+  "status": "ok",
+  "memory": "session. Opponents of these end-of-session resolutions sometimes argue that all Representatives should be guaranteed some time to examine legislative proposals regardless of when they are presented during the course of a session.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 11
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "availability",
+      "end",
+      "exceptions",
+      "house",
+      "how",
+      "including",
+      "layover",
+      "mechanisms",
+      "of",
+      "operate",
+      "requirements",
+      "rule",
+      "s",
+      "session",
+      "source",
+      "special",
+      "the",
+      "them",
+      "to",
+      "understand",
+      "used",
+      "waive"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      9,
+      8,
+      3,
+      6,
+      7,
+      4,
+      2,
+      10,
+      5,
+      1,
+      0
+    ],
+    "scores": [
+      {
+        "chunk_id": 9,
+        "score": 1.3761881637325246,
+        "char_start": 11905,
+        "char_end": 13238
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.8407274418514981,
+        "char_start": 10588,
+        "char_end": 11905
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.7483749792911794,
+        "char_start": 4108,
+        "char_end": 5429
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.6743181718825458,
+        "char_start": 8024,
+        "char_end": 9300
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.645069654948776,
+        "char_start": 9300,
+        "char_end": 10588
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.5903100541162918,
+        "char_start": 5429,
+        "char_end": 6679
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.5873570357869551,
+        "char_start": 2764,
+        "char_end": 4108
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.4930292196824664,
+        "char_start": 13238,
+        "char_end": 13467
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.43285576526606345,
+        "char_start": 6679,
+        "char_end": 8024
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.3529826230227086,
+        "char_start": 1489,
+        "char_end": 2764
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.31944462894991177,
+        "char_start": 0,
+        "char_end": 1489
+      }
+    ],
+    "selected_order": [
+      10
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 10,
+      "char_start": 13238,
+      "char_end": 13467,
+      "token_count": 37
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.02352129200000519,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 678216571259708693,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 37,
+  "budget_utilization": 0.2868217054263566,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "4b95311839597b678d18041a51aa013f302e9e6f05e328fcbd237f8396cc16e8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 37,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:43Z"
+}

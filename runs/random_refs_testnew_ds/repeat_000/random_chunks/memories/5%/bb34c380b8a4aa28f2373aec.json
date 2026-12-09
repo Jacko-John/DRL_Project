@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "memory": "MANIFEST.in\\n-rw-r--r--   1 root root  2131 Aug 13 01:16 README.rst\\ndrwxrwxrwx  19 root root  4096 Aug 13 01:17 django\\ndrwxrwxrwx  13 root root  4096 Aug 13 01:16 docs\\ndrwxrwxrwx   2 root root  4096 Aug 13 01:16 extras\\ndrwxrwxrwx   4 root root  4096 Aug 13 01:16 js_tests\\n-rw-r--r--   1 root root   369 Aug 13 01:16 package.json\\ndrwxrwxrwx   2 root root  4096 Aug 13 01:16 scripts\\n-rw-r--r--   1 root root  2195 Aug 13 01:16 setup.cfg\\n-rw-r--r--   1 root root  2368 Aug 13 01:16 setup.py\\ndrwxrwxrwx 212 root root 12288 Aug 13 01:16 \"source_call_id\": \"call_bb7c5734fd25483b9108e8a1\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"grep -rn \\\"OutputWrapper\\\\|flush\\\" django/core/management/base.py tests/*/management* 2>/dev/null | head -50\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_bb7c5734fd25483b9108e8a1\"}]}\n\n[Step 6; source=agent; statements are historical claims]\n{\"message\": \"\", \"observation\": {\"results\": [{\"content\": \"True\\n<method 'flush' of '_io._IOBase' objects>\", \"source_call_id\": \"call_14ee8a482c614d8c801bd48c\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"python -c \\\"import io; print(hasattr(io.TextIOBase, 'flush')); print(io.TextIOBase.flush)\\\"\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": user_commands.tests.CommandTests.test_outputwrapper_flush` passes\\n- Full `user_commands` suite (44 tests) passes\"}, \"function_name\": \"finish\", \"tool_call_id\": \"call_4b43855bd85b449c806f3eac\"}]}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 49
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 624690452776473442,
+    "candidate_order": [
+      3,
+      9,
+      45,
+      20,
+      14,
+      36,
+      33,
+      41,
+      23,
+      12,
+      31,
+      22,
+      46,
+      47,
+      42,
+      43,
+      6,
+      30,
+      34,
+      4,
+      10,
+      27,
+      24,
+      44,
+      39,
+      35,
+      17,
+      15,
+      5,
+      11,
+      8,
+      32,
+      7,
+      16,
+      18,
+      37,
+      29,
+      38,
+      26,
+      40,
+      19,
+      28,
+      1,
+      0,
+      2,
+      25,
+      48,
+      21,
+      13
+    ],
+    "selected_order": [
+      3,
+      9,
+      48
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 2215,
+      "char_end": 2756,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 9,
+      "char_start": 7443,
+      "char_end": 8202,
+      "token_count": 237
+    },
+    {
+      "chunk_id": 48,
+      "char_start": 44856,
+      "char_end": 45050,
+      "token_count": 56
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.5267051250000065,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g05",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 624690452776473442,
+  "ratio": 0.05,
+  "source_tokens": 12163,
+  "limit_tokens": 608,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 608,
+  "retained_tokens": 543,
+  "budget_utilization": 0.8930921052631579,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4cde7960bf08540a16f768443e5ff5f288136194f2b23d31f3bb32459254c54c",
+  "memory_sha256": "0fdd8908bd087180bef61810e21f37024b1905895f3dd1d8d02535112ad733af",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 543,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:32Z"
+}

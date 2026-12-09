@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q143",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "status": "ok",
+  "answer": "Field names before the patch: `code`, `lexer`, `expiry`.\n\nField whose value differs: `lexer`.\n\n- Pre-patch value rule: `\"python3\" if sys.version_info[0] >= 3 else \"python\"`.\n- Replacement value: `\"text\"`.\n\nFields unchanged: `code` (the utf-8 contents) and `expiry` (`\"1week\"`).\n\nUpdated test assertion requires the exact substring: `\"lexer=text\"`.",
+  "finished_at": "2026-12-09T08:13:49Z"
+}

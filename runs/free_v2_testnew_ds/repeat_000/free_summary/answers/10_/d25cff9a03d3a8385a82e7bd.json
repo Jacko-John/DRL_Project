@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_56e8aa266f9a3a76_q190",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "status": "ok",
+  "answer": "The assertion inside the patched `subprocess.run` would observe the handler as `SIG_IGN` (still passing), while the assertion after the call would observe the handler still set to `SIG_IGN` instead of the original handler—so the post-call assertion would fail.",
+  "finished_at": "2026-12-09T08:18:16Z"
+}

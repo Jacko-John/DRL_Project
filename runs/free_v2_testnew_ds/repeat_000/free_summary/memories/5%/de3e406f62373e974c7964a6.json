@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Empty Quarter lakes formed in two rainy periods: older lakes began ~37,000 years ago; more recent ~1,000 years ago. A study of only 19 of ~1,000 documented limestone formations proposes torrential rain that could not soak in, plus runoff carrying clay/silt down dunes; where these settled they formed an impermeable pan, and further runoff collected into a lake. Older lakes (~half the formations) are up to 1 km long but only a few meters wide, in valleys between dunes on the desert floor; similar ancient desert lakes lasted months to a few years. Recent lakes were smaller and may have dried faster. Key distinction: recent limestone beds lie high in the dunes. At 37,000 years ago dunes were rounded, so water ran to the floor; thousands of years of wind then chopped dune tops into hollows/ridges that captured later rain",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 271,
+  "post_rewrite_output_tokens": 261,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 261,
+      "kept_tokens": 185,
+      "removed_token_start": 185,
+      "removed_token_end": 261,
+      "removed_char_start": 827,
+      "removed_char_end": 1188,
+      "removed_text": ". Fossils: older sites have hippopotamus, water buffalo (water-standing animals) and cattle; recent sites only cattle, suggesting smaller, shallower lakes since cattle need less water. Clams and snail shells occur, but no fish fossils; possibly water was too salty, as in other desert lakes. Animals likely migrated from nearby habitats and died as lakes dried."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-132b7ab1-8b65-9816-a91f-2ab152bbb90d",
+      "prompt_sha256": "806585f0803642095c9d441ce8a1a2be894fc67bf0722a288f8b403f2d92b56e",
+      "latency_seconds": 4.266705166000008,
+      "api_usage": {
+        "prompt_tokens": 3977,
+        "completion_tokens": 264,
+        "total_tokens": 4241
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 271,
+      "output_text": "Empty Quarter lakes formed in two rainy periods: older lakes began ~37,000 years ago; more recent ones ~1,000 years ago. A recent study of only 19 of ~1,000 documented limestone formations proposes two formation factors: torrential rain that could not soak into ground, and runoff carrying clay/silt down dunes; where these settled they formed an impermeable pan, and further runoff collected into a lake. Older lakes (~half the formations) are up to 1 km long but only a few meters wide, scattered in valleys between dunes on the desert floor; similar ancient desert lakes lasted months to a few years. More recent lakes were smaller and may have dried faster. Key distinguishing evidence: recent limestone beds lie high in the dunes. At 37,000 years ago dunes were rounded, so water ran to the floor; thousands of years of wind then chopped dune tops into hollows/ridges that captured later rain. Fossils: older sites have hippopotamus, water buffalo (water-standing animals) and cattle; recent sites only cattle, suggesting smaller, shallower lakes since cattle need less water. Clams and snail shells occur, but no fish fossils; possibly water was too salty, as in other desert lakes. Animals likely migrated from nearby habitats and died as lakes dried."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6677d566-ebc0-9333-bf27-f123391dc70d",
+      "prompt_sha256": "d8264ab88a880cbc9ba7a5f33034270869b890bc218eaa048ea96d6958fb0290",
+      "latency_seconds": 2.320988749999998,
+      "api_usage": {
+        "prompt_tokens": 4280,
+        "completion_tokens": 254,
+        "total_tokens": 4534
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 261,
+      "output_text": "Empty Quarter lakes formed in two rainy periods: older lakes began ~37,000 years ago; more recent ~1,000 years ago. A study of only 19 of ~1,000 documented limestone formations proposes torrential rain that could not soak in, plus runoff carrying clay/silt down dunes; where these settled they formed an impermeable pan, and further runoff collected into a lake. Older lakes (~half the formations) are up to 1 km long but only a few meters wide, in valleys between dunes on the desert floor; similar ancient desert lakes lasted months to a few years. Recent lakes were smaller and may have dried faster. Key distinction: recent limestone beds lie high in the dunes. At 37,000 years ago dunes were rounded, so water ran to the floor; thousands of years of wind then chopped dune tops into hollows/ridges that captured later rain. Fossils: older sites have hippopotamus, water buffalo (water-standing animals) and cattle; recent sites only cattle, suggesting smaller, shallower lakes since cattle need less water. Clams and snail shells occur, but no fish fossils; possibly water was too salty, as in other desert lakes. Animals likely migrated from nearby habitats and died as lakes dried."
+    }
+  ],
+  "llm_total_latency_seconds": 6.587693916000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.826244083000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 2417469919040771661,
+  "ratio": 0.05,
+  "source_tokens": 3706,
+  "limit_tokens": 185,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 185,
+  "retained_tokens": 185,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "1d696a82fbc5cea2dd70951f0ef067205960dbbdbbdd9dba86ac7b6f5a798077",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 271,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:05:50Z"
+}

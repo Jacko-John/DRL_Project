@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Credit reduction avoidance: repay by Nov 9 all loans for one-year period ending Nov 9 plus potential additional taxes; have sufficient UTF state-account funds for last-quarter compensation without a loan; alter state law to increase net solvency -> no reduction.\n\nApplicability conditions:\n[R1] Credit reduction avoidance: delinquent state, Section 272 of P.L. 97-248.\n\nExceptions:\n[R1] BCR add-on may be waived if Secretary of Labor determines state took no legislative/other action decreasing net solvency -> 2.7 add-on replaces BCR add-on.\n\nFacts and relationships:\n[F1] Basic credit reduction=0.3 pp for year beginning with calendar year in which second consecutive Jan 1 passes with loan outstanding; +0.3 pp each year outstanding; year1 net",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 396,
+  "post_rewrite_output_tokens": 396,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 396,
+      "kept_tokens": 173,
+      "removed_token_start": 173,
+      "removed_token_end": 396,
+      "removed_char_start": 758,
+      "removed_char_end": 1589,
+      "removed_text": " rate 0.6%->0.9% (+$21/employee); year2 1.2% (+$42 cumulative).\n[F2] 2.7 add-on begins year3; BCR add-on begins year5 and replaces 2.7 add-on; any Jan 1 without outstanding balance restarts year count.\n[F3] Repayment deadline=Nov 10 after second consecutive Jan 1 outstanding; ~22-34 months depending on loan start.\n[F4] Cap criteria: no action in 12 months ending Sep 30 decreasing tax effort; no action decreasing net solvency; average state tax rate on total wages exceeds five-year average benefit-cost rate; Sep 30 loan balance not greater than three years before.\n[F5] South Carolina met avoidance requirements 2011-2014 -> no credit reduction.\n[F6] 2011: 20 states and Virgin Islands faced increased FUTA rates; as of Jan 29, 2019, ~$68.3 million federal UTF loans outstanding; only U.S. Virgin Islands had outstanding loan."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-27d7c425-9b37-9c5e-a00a-f5082cd6741a",
+      "prompt_sha256": "9a9422b7ec65f1dd43ab16462b4467024737904d4a727b927bec2054d1143290",
+      "latency_seconds": 3.3992211670000074,
+      "api_usage": {
+        "prompt_tokens": 4037,
+        "completion_tokens": 398,
+        "total_tokens": 4435
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 396,
+      "output_text": "Rules:\n[R1] Credit reduction avoidance: repay by Nov 9 all loans for one-year period ending Nov 9 plus potential additional taxes; have sufficient UTF state-account funds for last-quarter compensation without a loan; alter state law to increase net solvency -> no reduction.\n\nApplicability conditions:\n[R1] Credit reduction avoidance: delinquent state, Section 272 of P.L. 97-248.\n\nExceptions:\n[R1] BCR add-on may be waived if Secretary of Labor determines state took no legislative/other action decreasing net solvency -> 2.7 add-on replaces BCR add-on.\n\nFacts and relationships:\n[F1] Basic credit reduction=0.3 pp for year beginning with calendar year in which second consecutive Jan 1 passes with loan outstanding; +0.3 pp each year outstanding; year1 net rate 0.6%->0.9% (+$21/employee); year2 1.2% (+$42 cumulative).\n[F2] 2.7 add-on begins year3; BCR add-on begins year5 and replaces 2.7 add-on; any Jan 1 without outstanding balance restarts year count.\n[F3] Repayment deadline=Nov 10 after second consecutive Jan 1 outstanding; ~22-34 months depending on loan start.\n[F4] Cap criteria: no action in 12 months ending Sep 30 decreasing tax effort; no action decreasing net solvency; average state tax rate on total wages exceeds five-year average benefit-cost rate; Sep 30 loan balance not greater than three years before.\n[F5] South Carolina met avoidance requirements 2011-2014 -> no credit reduction.\n[F6] 2011: 20 states and Virgin Islands faced increased FUTA rates; as of Jan 29, 2019, ~$68.3 million federal UTF loans outstanding; only U.S. Virgin Islands had outstanding loan."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c48a9137-4627-9789-88de-f84a91b46a20",
+      "prompt_sha256": "6b092aa0ce8198006efbd1fc0fe292aea6dbf769c090cdb0b017c3808e2d4f1a",
+      "latency_seconds": 2.5156754590000077,
+      "api_usage": {
+        "prompt_tokens": 4465,
+        "completion_tokens": 398,
+        "total_tokens": 4863
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 396,
+      "output_text": "Rules:\n[R1] Credit reduction avoidance: repay by Nov 9 all loans for one-year period ending Nov 9 plus potential additional taxes; have sufficient UTF state-account funds for last-quarter compensation without a loan; alter state law to increase net solvency -> no reduction.\n\nApplicability conditions:\n[R1] Credit reduction avoidance: delinquent state, Section 272 of P.L. 97-248.\n\nExceptions:\n[R1] BCR add-on may be waived if Secretary of Labor determines state took no legislative/other action decreasing net solvency -> 2.7 add-on replaces BCR add-on.\n\nFacts and relationships:\n[F1] Basic credit reduction=0.3 pp for year beginning with calendar year in which second consecutive Jan 1 passes with loan outstanding; +0.3 pp each year outstanding; year1 net rate 0.6%->0.9% (+$21/employee); year2 1.2% (+$42 cumulative).\n[F2] 2.7 add-on begins year3; BCR add-on begins year5 and replaces 2.7 add-on; any Jan 1 without outstanding balance restarts year count.\n[F3] Repayment deadline=Nov 10 after second consecutive Jan 1 outstanding; ~22-34 months depending on loan start.\n[F4] Cap criteria: no action in 12 months ending Sep 30 decreasing tax effort; no action decreasing net solvency; average state tax rate on total wages exceeds five-year average benefit-cost rate; Sep 30 loan balance not greater than three years before.\n[F5] South Carolina met avoidance requirements 2011-2014 -> no credit reduction.\n[F6] 2011: 20 states and Virgin Islands faced increased FUTA rates; as of Jan 29, 2019, ~$68.3 million federal UTF loans outstanding; only U.S. Virgin Islands had outstanding loan."
+    }
+  ],
+  "llm_total_latency_seconds": 5.914896626000015,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.778299374999989,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6849003302127309234,
+  "ratio": 0.05,
+  "source_tokens": 3470,
+  "limit_tokens": 173,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 173,
+  "retained_tokens": 173,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "c7b0ef5e8755ea3a76cc0fd7754a01f1a1ad672025faad43a7369d36dd55a05f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 396,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:50Z"
+}

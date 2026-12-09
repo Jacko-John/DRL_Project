@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\nResolution 31 917 dockets proposed comprehensive plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend. Six amendments, including retitling Single Family Zoning as neighborhood residential. Name change requested in 2018 companion resolution and 2019 docketing; recommended by Planning Commission and housing advocates; omitted from 2020 transmitted legislation. Adopted 9-0.\n\nRules:\nAmendments are evaluated against criteria in Resolution 37.\n\nApplicability conditions:\nName change do",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 153,
+  "post_rewrite_output_tokens": 139,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 139,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 139,
+      "removed_char_start": 549,
+      "removed_char_end": 718,
+      "removed_text": "cketed a third time for next year’s amendment consideration.\n\nExceptions:\nTree canopy target date change deferred to Urban Forest Management Plan and new tree ordinance."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-32693831-e81a-99a4-bc5b-341fb7f51b5c",
+      "prompt_sha256": "f39867f7f1b4ebbff318ce10a5b3d58da158c1df1bf50bf7045e40f0a8b59f68",
+      "latency_seconds": 1.7693995409999843,
+      "api_usage": {
+        "prompt_tokens": 2437,
+        "completion_tokens": 153,
+        "total_tokens": 2590
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 153,
+      "output_text": "Facts and relationships:\n- Resolution 31 917 identifies proposed comprehensive plan amendments for possible adoption in 2021; OPCD and Planning Commission review and recommend.\n- Six potential amendments on docket, including retitling Single Family Zoning to names such as neighborhood residential.\n- Name change requested in 2018 companion resolution and 2019 docketing; recommended by Planning Commission and housing advocates; not included in 2020 transmitted legislation.\n- Resolution adopted 9-0.\n\nRules:\n- Amendments evaluated against criteria in Resolution 37.\n\nApplicability conditions:\n- Name change included for docketing a third time for next year's amendment consideration.\n\nExceptions:\n- Tree canopy target date change deferred to Urban Forest Management Plan and new tree ordinance."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9b0b64a6-947a-908e-bf3d-31860134e04e",
+      "prompt_sha256": "5956a1362a32c24f1c6553ad775f4e8079193aeda3c070b83b4e824b32227287",
+      "latency_seconds": 2.510431791999963,
+      "api_usage": {
+        "prompt_tokens": 2620,
+        "completion_tokens": 140,
+        "total_tokens": 2760
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 139,
+      "output_text": "Facts and relationships:\nResolution 31 917 dockets proposed comprehensive plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend. Six amendments, including retitling Single Family Zoning as neighborhood residential. Name change requested in 2018 companion resolution and 2019 docketing; recommended by Planning Commission and housing advocates; omitted from 2020 transmitted legislation. Adopted 9-0.\n\nRules:\nAmendments are evaluated against criteria in Resolution 37.\n\nApplicability conditions:\nName change docketed a third time for next year’s amendment consideration.\n\nExceptions:\nTree canopy target date change deferred to Urban Forest Management Plan and new tree ordinance."
+    }
+  ],
+  "llm_total_latency_seconds": 4.279831332999947,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.800468959,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3427299882525691871,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "3b09dc5ce610abc80c4e0253cf2f9a3084175c686fe033cfd4913786353573d9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 153,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:18Z"
+}

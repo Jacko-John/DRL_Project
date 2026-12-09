@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Water Works round three is sewer-rate-funded, improving water quality in the Wastewater Treatment Division service area.\n- Executive portion (~$2M) goes through the Grant Ranking Committee; a separate council portion exists.\n- 23 recommended projects total $1.86M, leveraging $6.8M match.\n- 11 organizations newly funded; two projects led by Native American organizations.\n- To date, 82 projects totaling $5.8M funded.\n\nRules:\n- Competitive track: biennial cycle; two-step process (letter of intent, then full application).\n\nApplicability conditions:\n- Committee reviews geography; applicants",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 166,
+  "post_rewrite_output_tokens": 164,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 164,
+      "kept_tokens": 132,
+      "removed_token_start": 132,
+      "removed_token_end": 164,
+      "removed_char_start": 619,
+      "removed_char_end": 784,
+      "removed_text": " specify districts; projects may span multiple districts.\n\nExceptions:\n- One division-proposed project was redirected; $113,000 went to the last two listed projects."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1dd70105-8242-9cf0-a107-f1a62c7677b0",
+      "prompt_sha256": "359a35bdf3623300489990aca054ba11e624c961219da4c07ff99a9f1b47bebf",
+      "latency_seconds": 2.4761625419999973,
+      "api_usage": {
+        "prompt_tokens": 2900,
+        "completion_tokens": 166,
+        "total_tokens": 3066
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 166,
+      "output_text": "Facts and relationships:\n- Water Works round three is sewer-rate-funded, addressing water quality in the Wastewater Treatment Division service area.\n- Executive portion (~$2M) goes through the Grant Ranking Committee; a separate council portion exists.\n- 23 recommended projects total $1.86M, leveraging $6.8M match.\n- 11 organizations are newly funded; two projects are led by Native American organizations.\n- To date, 82 projects totaling $5.8M funded.\n\nRules:\n- Competitive track: biennial cycle; two-step process (letter of intent, then full application).\n\nApplicability conditions:\n- Committee reviews geography; applicants specify districts; projects may span multiple districts.\n\nExceptions:\n- One division-proposed project was redirected; $113,000 went to the last two listed projects."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1522b58f-9a1d-96c6-a842-be6743e6f563",
+      "prompt_sha256": "0542f2308bef0251b8655f9b14ff65fd11e4a684729d0f1aced4211d6d08dd5e",
+      "latency_seconds": 1.552965916000005,
+      "api_usage": {
+        "prompt_tokens": 3096,
+        "completion_tokens": 164,
+        "total_tokens": 3260
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 164,
+      "output_text": "Facts and relationships:\n- Water Works round three is sewer-rate-funded, improving water quality in the Wastewater Treatment Division service area.\n- Executive portion (~$2M) goes through the Grant Ranking Committee; a separate council portion exists.\n- 23 recommended projects total $1.86M, leveraging $6.8M match.\n- 11 organizations newly funded; two projects led by Native American organizations.\n- To date, 82 projects totaling $5.8M funded.\n\nRules:\n- Competitive track: biennial cycle; two-step process (letter of intent, then full application).\n\nApplicability conditions:\n- Committee reviews geography; applicants specify districts; projects may span multiple districts.\n\nExceptions:\n- One division-proposed project was redirected; $113,000 went to the last two listed projects."
+    }
+  ],
+  "llm_total_latency_seconds": 4.029128458000002,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.032149416999971,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11939912854159869229,
+  "ratio": 0.05,
+  "source_tokens": 2651,
+  "limit_tokens": 132,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 132,
+  "retained_tokens": 132,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "ba529dc2eda1c9e82552eea515ddb22bd847bb8ce1e663b00d9fe331bffcea1c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 166,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:45Z"
+}

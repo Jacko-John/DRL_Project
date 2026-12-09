@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The Sphinx README’s Testing section states that continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes such as TeX compilation). It directs readers to the contributors guide for information on running tests locally.\n\nThe README’s status badges correspond to these providers: a Travis CI build-status badge for branch master, an AppVeyor build-status badge for branch master, and a CircleCI build-status badge. The README also includes PyPI, Read the Docs documentation-status, Codecov coverage, and BSD 3-Clause license badges. The Travis, AppVeyor, and CircleCI badge targets are the providers’ Sphinx project pages; the Testing section’s reference links point to the same Travis, AppVeyor, and CircleCI URLs, plus the contributors guide.\n\nThe issue concerns Autodoc’s mock file: building docs for a generically typed class raises TypeError because `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. Expected behavior is that docs can still be built when generics are involved. Reported environment: macOS 10.15.5, Python 3.7.7, Sphinx 3.1.1, with autodoc, intersphinx, coverage, ifconfig, and napoleon extensions.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 272,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-67212b5b-8cac-921e-8228-b6188d591578",
+      "prompt_sha256": "9872d48bd1937cd63d2d12f9216efe49a6f9a4bda88c657da2fa3c48adf9389a",
+      "latency_seconds": 2.374694792000014,
+      "api_usage": {
+        "prompt_tokens": 7347,
+        "completion_tokens": 287,
+        "total_tokens": 7634
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 272,
+      "output_text": "The Sphinx README’s Testing section states that continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes such as TeX compilation). It directs readers to the contributors guide for information on running tests locally.\n\nThe README’s status badges correspond to these providers: a Travis CI build-status badge for branch master, an AppVeyor build-status badge for branch master, and a CircleCI build-status badge. The README also includes PyPI, Read the Docs documentation-status, Codecov coverage, and BSD 3-Clause license badges. The Travis, AppVeyor, and CircleCI badge targets are the providers’ Sphinx project pages; the Testing section’s reference links point to the same Travis, AppVeyor, and CircleCI URLs, plus the contributors guide.\n\nThe issue concerns Autodoc’s mock file: building docs for a generically typed class raises TypeError because `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. Expected behavior is that docs can still be built when generics are involved. Reported environment: macOS 10.15.5, Python 3.7.7, Sphinx 3.1.1, with autodoc, intersphinx, coverage, ifconfig, and napoleon extensions."
+    }
+  ],
+  "llm_total_latency_seconds": 2.374694792000014,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.741003291000027,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7829981520123796674,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 272,
+  "budget_utilization": 0.8071216617210683,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "570b195bb5a3a1f8ebf47d7b7663548302bcad397a566deb12409a3e9b7f4bed",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 272,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:37:45Z"
+}

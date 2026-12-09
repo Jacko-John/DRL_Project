@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "SymPy's `srepr` is implemented by `ReprPrinter` in `sympy/printing/repr.py`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`. Its purpose is executable code such that `eval(srepr(expr)) == expr` in an appropriate environment. `printmethod` is `\"_sympyrepr\"`; defaults are `order=None`, `perm_cyclic=True`.\n\n`reprify(args, sep)` prints each item with `self.doprint` and joins with `sep`. `emptyPrinter` fallback: strings returned as-is; objects with `__srepr__` use it; objects with iterable `args` print as `ClassName(arg1, arg2, ...)`; objects with `__module__` and `__name__` become `<'module.name'>`; otherwise `str(expr)`.\n\nIssue: `srepr` prints `list` and `tuple` elements correctly (`srepr([x,y])` gives `[Symbol('x'), Symbol('y')]`; tuples similarly), but `dict` and `set` wrongly: `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`. The issue asks if intended; if not, fixing is described as easy. Source has `_print_list` (`\"[%s]\" % self.reprify(expr, \", \")`) and `_print_tuple` (single element `\"(%s,)\"`, else `\"(%s)\" % self.reprify(expr, \", \")`), but no `_print_dict` or `_print_set`, consistent with the behavior.\n\nOther behavior: `_print_str` returns `repr(expr)`. `_print_Add`/`_print_Mul` use ordered",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 641,
+  "post_rewrite_output_tokens": 610,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 610,
+      "kept_tokens": 371,
+      "removed_token_start": 371,
+      "removed_token_end": 610,
+      "removed_char_start": 1254,
+      "removed_char_end": 2159,
+      "removed_text": " terms/factors (unless `order` is `'old'`/`'none'` for Mul) and, with more than 255 args (Issue #10259, Python < 3.7), emit `ClassName(*[...])`; otherwise `ClassName(...)`. `_print_Symbol` includes assumptions from `expr._assumptions.generator`, adding `dummy_index` for Dummies; with none it emits `ClassName(name)`. `_print_Integer` emits `Integer(%i)`; `_print_Half` emits `Rational(1, 2)`; `_print_Rational` emits `Rational(p, q)`; `_print_Float` uses mpmath `mlib_to_str` with `repr_dps(expr._prec)` and emits `ClassName('value', precision=prec)`. `_print_Function` prints function then args; `_print_FunctionClass` emits `Function(%r)` for `AppliedUndef` subclasses, else the name. `_print_Permutation` handles cyclic vs array form, including empty permutations and singleton-cycle reordering. Matrix printing delegates to `_print_MatrixBase`, with a special case when exactly one dimension is zero."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d0f0b6e1-e2f4-91e1-b775-5bbdae009d2d",
+      "prompt_sha256": "89e898d46cb25b87f4648e5c31279877abb753ad8dce69d54e41954474e9cfb6",
+      "latency_seconds": 4.12116125,
+      "api_usage": {
+        "prompt_tokens": 7893,
+        "completion_tokens": 689,
+        "total_tokens": 8582
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 641,
+      "output_text": "SymPy's `srepr` is implemented by `ReprPrinter` in `sympy/printing/repr.py`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`. The printer's purpose is to generate executable code such that `eval(srepr(expr)) == expr` in an appropriate environment. `printmethod` is `\"_sympyrepr\"`; default settings are `order=None` and `perm_cyclic=True`.\n\n`reprify(args, sep)` prints each item with `self.doprint` and joins with `sep`. `emptyPrinter` is the fallback: strings are returned as-is; objects with `__srepr__` use it; objects with iterable `args` are printed as `ClassName(arg1, arg2, ...)`; objects with `__module__` and `__name__` become `<'module.name'>`; otherwise `str(expr)`.\n\nThe issue: `srepr` correctly prints elements of `list` and `tuple` (e.g. `srepr([x,y])` gives `[Symbol('x'), Symbol('y')]`; tuples similarly), but `dict` and `set` print elements wrongly: `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`. The issue asks whether this is intended; if not, fixing it is described as easy. The source shows `_print_list` (`\"[%s]\" % self.reprify(expr, \", \")`) and `_print_tuple` (single-element special case `\"(%s,)\"`, otherwise `\"(%s)\" % self.reprify(expr, \", \")`), but no `_print_dict` or `_print_set` methods, consistent with the reported behavior.\n\nOther relevant printer behavior: `_print_str` returns `repr(expr)`. `_print_Add` and `_print_Mul` use ordered terms/factors (unless `order` is `'old'`/`'none'` for Mul) and, when more than 255 args (Issue #10259, Python < 3.7), emit `ClassName(*[...])`; otherwise `ClassName(...)`. `_print_Symbol` includes assumptions from `expr._assumptions.generator`, adding `dummy_index` for Dummies; with no assumptions it emits `ClassName(name)`. `_print_Integer` emits `Integer(%i)`; `_print_Half` emits `Rational(1, 2)`; `_print_Rational` emits `Rational(p, q)`; `_print_Float` uses mpmath `mlib_to_str` with `repr_dps(expr._prec)` and emits `ClassName('value', precision=prec)`. `_print_Function` prints the function then its args; `_print_FunctionClass` emits `Function(%r)` for `AppliedUndef` subclasses, else the name. `_print_Permutation` handles cyclic vs array form, including empty permutations and singleton-cycle reordering. Matrix printing delegates to `_print_MatrixBase`, with a special case when exactly one dimension is zero."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-27c2d7fc-51c5-917c-9d1f-4d1a04dc25ec",
+      "prompt_sha256": "c80275facc30d3e8adc69a785abbc569e2008b2e5edd6e983a9267882ff75330",
+      "latency_seconds": 3.6640865409999606,
+      "api_usage": {
+        "prompt_tokens": 8612,
+        "completion_tokens": 657,
+        "total_tokens": 9269
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 610,
+      "output_text": "SymPy's `srepr` is implemented by `ReprPrinter` in `sympy/printing/repr.py`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`. Its purpose is executable code such that `eval(srepr(expr)) == expr` in an appropriate environment. `printmethod` is `\"_sympyrepr\"`; defaults are `order=None`, `perm_cyclic=True`.\n\n`reprify(args, sep)` prints each item with `self.doprint` and joins with `sep`. `emptyPrinter` fallback: strings returned as-is; objects with `__srepr__` use it; objects with iterable `args` print as `ClassName(arg1, arg2, ...)`; objects with `__module__` and `__name__` become `<'module.name'>`; otherwise `str(expr)`.\n\nIssue: `srepr` prints `list` and `tuple` elements correctly (`srepr([x,y])` gives `[Symbol('x'), Symbol('y')]`; tuples similarly), but `dict` and `set` wrongly: `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`. The issue asks if intended; if not, fixing is described as easy. Source has `_print_list` (`\"[%s]\" % self.reprify(expr, \", \")`) and `_print_tuple` (single element `\"(%s,)\"`, else `\"(%s)\" % self.reprify(expr, \", \")`), but no `_print_dict` or `_print_set`, consistent with the behavior.\n\nOther behavior: `_print_str` returns `repr(expr)`. `_print_Add`/`_print_Mul` use ordered terms/factors (unless `order` is `'old'`/`'none'` for Mul) and, with more than 255 args (Issue #10259, Python < 3.7), emit `ClassName(*[...])`; otherwise `ClassName(...)`. `_print_Symbol` includes assumptions from `expr._assumptions.generator`, adding `dummy_index` for Dummies; with none it emits `ClassName(name)`. `_print_Integer` emits `Integer(%i)`; `_print_Half` emits `Rational(1, 2)`; `_print_Rational` emits `Rational(p, q)`; `_print_Float` uses mpmath `mlib_to_str` with `repr_dps(expr._prec)` and emits `ClassName('value', precision=prec)`. `_print_Function` prints function then args; `_print_FunctionClass` emits `Function(%r)` for `AppliedUndef` subclasses, else the name. `_print_Permutation` handles cyclic vs array form, including empty permutations and singleton-cycle reordering. Matrix printing delegates to `_print_MatrixBase`, with a special case when exactly one dimension is zero."
+    }
+  ],
+  "llm_total_latency_seconds": 7.785247790999961,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.009268625000004,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16394969417604634103,
+  "ratio": 0.05,
+  "source_tokens": 7431,
+  "limit_tokens": 371,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 371,
+  "retained_tokens": 371,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "5ad2760dc3810098abb3ec87ee99f07de141b43acf31625f389cc0d56bc837e9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 641,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:57Z"
+}

@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "memory": "132 -------\n133 \n134 Copyright Holger Krekel and others, 2004-2019.\n135 \n136 Distributed under the terms of the `MIT`_ license, pytest is free and open source software.\n137 \n138 .. _`MIT`: https://github.com/pytest-dev/pytest/blob/master/LICENSE\n139 \n[end of README.rst]\n[start of src/_pytest/reports.py]\n1 from pprint import pprint\n2 from typing import Optional\n3 \n4 import py\n5 \n6 from _pytest._code.code import ExceptionInfo\n7 from _pytest._code.code import ReprEntry\n8 from _pytest._code.code import ReprEntryNative\n9 from _pytest._code.code import ReprExceptionInfo\n10 from _pytest._code.code import ReprFileLocation\n11 from _pytest._code.code import ReprFuncArgs\n12 from _pytest._code.code import ReprLocals\n13 from _pytest._code.code import ReprTraceback\n14 from _pytest._code.code import TerminalRepr\n15 from _pytest.outcomes import skip\n16 from _pytest.pathlib import Path\n17 \n18 \n19 def getslaveinfoline(node):\n20     try:\n21         return apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 12389445237621638789,
+    "candidate_order": [
+      8,
+      14,
+      4,
+      11,
+      20,
+      10,
+      17,
+      22,
+      24,
+      3,
+      9,
+      7,
+      5,
+      6,
+      12,
+      18,
+      16,
+      0,
+      13,
+      2,
+      19,
+      23,
+      21,
+      15,
+      1
+    ],
+    "selected_order": [
+      8,
+      24
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 8,
+      "char_start": 8692,
+      "char_end": 9643,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 24,
+      "char_start": 26060,
+      "char_end": 26194,
+      "token_count": 25
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.22346662500000036,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 12389445237621638789,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 277,
+  "budget_utilization": 0.9081967213114754,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "698c116a5b9bdda5a5f275971549815fe66562842171cf2b7ad243b862c0726e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 277,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:38Z"
+}

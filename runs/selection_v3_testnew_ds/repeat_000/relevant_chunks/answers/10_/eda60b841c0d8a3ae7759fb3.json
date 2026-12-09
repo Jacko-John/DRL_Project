@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_4c21e0b7c08a1775_q143",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g01",
+  "status": "ok",
+  "answer": "Count the compact author list in the readable citation:\n\nMeurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A.\n\nThat is 27 authors.\n\nNow check the BibTeX author field for first given-name tokens beginning with ASCII “S”:\n\n- Smith, Christopher P. → S\n- Singh, Sartaj → S\n- Vig, Sean → first given name is Sean, not S\n- Vats, Shivam → S\n- Saboo, Amit → first given name is Amit, not S\n\nSo the authors whose first given-name token begins with S are Smith, Singh, and Vats: 3 authors.\n\nProportion = 3/27 = 1/9.\n\nAnswer: 1/9",
+  "finished_at": "2026-12-09T07:16:48Z"
+}

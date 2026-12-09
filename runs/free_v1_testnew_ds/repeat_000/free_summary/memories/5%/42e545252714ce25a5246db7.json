@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net classifies each question word as essential (1/0) using question plus concatenated choices, choice-aware attention, and BiLSTM; evaluation threshold is 0.5. Selected terms concatenated with each choice form the retrieval query (e.g., Elastic Search); top K sentences become that choice’s passage. The reader processes (question, choice, passage) triples through input, attention, sequence modeling, fusion, and output layers. Inputs use 300-d GloVe, 16-d POS/NER, 10-d ConceptNet relation, and features: word match, log frequency, essential-term indicator. Attention types: question-aware passage, question-aware choice, passage-aware choice. BiLSTMs produce hidden states; fusion yields question and choice vectors and question-aware passage representation. Choice interaction max-pools differences from other choices; final scores combine passage-choice and question-choice bilinear matches, softmax over choices, cross-entropy training. Settings: 96-d hidden states, 1-layer BiLSTMs, dropout",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 456,
+  "post_rewrite_output_tokens": 444,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 444,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 444,
+      "removed_char_start": 1095,
+      "removed_char_end": 1776,
+      "removed_text": " 0.4, Adamax lr 0.02, batch 32, 100 epochs; K=10.\n\nET-Net on 2,223 annotated questions (8:1:1 split): precision 0.74, recall 0.90, F1 0.81, comparable to ET Classifier (F1 0.80). ET-RR reaches 36.61% ARC test accuracy, first on the leaderboard, a relative 8.1% improvement over BiLSTM Max-out. RACE-Open and MCScript-Open improve relatively 24.6% and 10.5% over the IR solver. Ablations: removing passage-question attention hurts most (34.05); then question-choice (34.47), passage-choice (35.41), inter-choice (36.36, so choice interaction adds 0.24%). ET-Net consistently beats Concat and TF-IDF queries across K; all models peak at K=10, and TF-IDF at K=10 is worse than Concat."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e8902d83-f825-9cff-9f42-d580d723f530",
+      "prompt_sha256": "c58f4d8cd34fae4be46437d33630ef0602cf13eb560fc36524828f6bd242d73d",
+      "latency_seconds": 5.948933375000024,
+      "api_usage": {
+        "prompt_tokens": 4862,
+        "completion_tokens": 471,
+        "total_tokens": 5333
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 456,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net, a recurrent selector, classifies each question word as essential (1/0), using question plus concatenated choices, choice-aware attention, and BiLSTM; evaluation threshold is 0.5. Selected terms concatenated with each answer choice form the query for retrieval (e.g., Elastic Search); top K sentences become that choice’s passage. The reader takes (question, choice, passage) triples through input, attention, sequence modeling, fusion, and output layers. Inputs use 300-d GloVe, 16-d POS/NER, 10-d ConceptNet relation, and features: word match, log frequency, essential-term indicator. Attention types are question-aware passage, question-aware choice, and passage-aware choice. BiLSTMs produce hidden states; fusion yields question and choice vectors and question-aware passage representation. A choice-interaction module max-pools differences from other choices; final scores combine passage-choice and question-choice bilinear matches, softmax over choices, cross-entropy training. Settings: 96-d hidden states, 1-layer BiLSTMs, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs; K=10.\n\nET-Net on 2,223 annotated questions (8:1:1 split) scores precision 0.74, recall 0.90, F1 0.81, comparable to ET Classifier (F1 0.80). ET-RR reaches 36.61% ARC test accuracy, first on the leaderboard, a relative 8.1% improvement over BiLSTM Max-out. RACE-Open and MCScript-Open improve relatively 24.6% and 10.5% over the IR solver. Ablations: removing passage-question attention hurts most (34.05); then question-choice (34.47), passage-choice (35.41), inter-choice (36.36, so choice interaction adds 0.24%). ET-Net consistently beats Concat and TF-IDF queries across K; all models peak at K=10, and TF-IDF at K=10 is worse than Concat."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fc32006e-777e-9b03-b90b-922f41a9e6ec",
+      "prompt_sha256": "d316b0279939cb3113e6aa58722d48a0b23d9077571ffa449aeb60ba535c59db",
+      "latency_seconds": 2.7415259999999932,
+      "api_usage": {
+        "prompt_tokens": 5363,
+        "completion_tokens": 459,
+        "total_tokens": 5822
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 444,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net classifies each question word as essential (1/0) using question plus concatenated choices, choice-aware attention, and BiLSTM; evaluation threshold is 0.5. Selected terms concatenated with each choice form the retrieval query (e.g., Elastic Search); top K sentences become that choice’s passage. The reader processes (question, choice, passage) triples through input, attention, sequence modeling, fusion, and output layers. Inputs use 300-d GloVe, 16-d POS/NER, 10-d ConceptNet relation, and features: word match, log frequency, essential-term indicator. Attention types: question-aware passage, question-aware choice, passage-aware choice. BiLSTMs produce hidden states; fusion yields question and choice vectors and question-aware passage representation. Choice interaction max-pools differences from other choices; final scores combine passage-choice and question-choice bilinear matches, softmax over choices, cross-entropy training. Settings: 96-d hidden states, 1-layer BiLSTMs, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs; K=10.\n\nET-Net on 2,223 annotated questions (8:1:1 split): precision 0.74, recall 0.90, F1 0.81, comparable to ET Classifier (F1 0.80). ET-RR reaches 36.61% ARC test accuracy, first on the leaderboard, a relative 8.1% improvement over BiLSTM Max-out. RACE-Open and MCScript-Open improve relatively 24.6% and 10.5% over the IR solver. Ablations: removing passage-question attention hurts most (34.05); then question-choice (34.47), passage-choice (35.41), inter-choice (36.36, so choice interaction adds 0.24%). ET-Net consistently beats Concat and TF-IDF queries across K; all models peak at K=10, and TF-IDF at K=10 is worse than Concat."
+    }
+  ],
+  "llm_total_latency_seconds": 8.690459375000017,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.691983791000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11707810333125533200,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "fd7ea351d53aa0109012e4cf3445030e25f3b566202c2b2791b42717e611b529",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 456,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:34:59Z"
+}

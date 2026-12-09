@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "For a 4-clique pattern (k = 4), each NS sample builds a subgraph by sampling edges until it has k vertices, i.e., 3 edges per sample (Algorithm 1: start with 1 edge, then add edges for j = 2 to k−1 = 3). So across N_s samples: 3·N_s sampled edges.\n\nEach sample contains at most one match (the source states each NS sample contains at most one match), so the maximum total number of matches is N_s.\n\nDifference: 3·N_s − N_s = 2·N_s.\n\nExecution-time expression (from the NS cost model): t_tot = t_avg · N_s = c · W_avg · N_s, where W_avg is the average work per sample and c is a hardware-specific constant.",
+  "finished_at": "2026-12-09T05:45:13Z"
+}

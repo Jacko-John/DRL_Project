@@ -1,0 +1,104 @@
+{
+  "status": "ok",
+  "memory": "bugs,\n16 helped organize SymPy's participation in the Google Summer of Code, the\n17 Google Highly Open Participation Contest, Google Code-In, wrote and\n18 blogged about SymPy...\n19 \n20 License: New BSD License (see the LICENSE file for details) covers all\n21 files in the sympy repository unless stated otherwise.\n22 \n23 Our mailing list is at\n24 <https://groups.google.com/forum/?fromgroups#!forum/sympy>.\n25 \n26 We have community chat at [Gitter](https://gitter.im/sympy/sympy). Feel\n27 free to ask us anything there. We have a very welcoming and helpful\n28 community.\n29 \n30 ## Download\n31 \n32 The recommended installation method is through Anaconda,\n33 <https://www.anaconda.com/download/>\n34 \n35 You can also get the latest version of SymPy from\n36 <https://pypi.python.org/pypi/sympy/>\n37 \n38 To get the git version do\n39 \n40     $ git clone git://github.com/sympy/sympy.git\n41 \n42 For other options (tarballs, debs, etc.), see\n43 Fabian and Curry, Matthew J. and Terrel, Andy R. and Rou\\v{c}ka, \\v{S}t\\v{e}p\\'{a}n and Saboo, Ashutosh and Fernando, Isuru and Kulal, Sumith and Cimrman, Robert and Scopatz, Anthony},\n250  year = 2017,\n251  month = Jan,\n252  keywords = {Python, Computer algebra system, Symbolics},\n253  abstract = {\n254             SymPy is an open-source computer algebra system written in pure Python. It is built with a focus on extensibility and ease of use, through both interactive and programmatic applications. These characteristics have led SymPy to become a popular symbolic library for the scientific Python ecosystem. This paper presents the architecture of SymPy, a description of its features, and a discussion of select submodules. The supplementary material provides additional examples and further outlines details of the architecture and features of SymPy.\n255          },\n256  volume = 3,\n257  pages = {e103},\n258  journal = {PeerJ Computer Science},\n259  issn = {2376-5992},\n260  url = / 2.0\n+        while y != y1:\n+            points.append((x, y))\n+            err -= dx\n+            if err < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 30
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 8108472897093757289,
+    "candidate_order": [
+      12,
+      29,
+      2,
+      17,
+      26,
+      1,
+      21,
+      8,
+      5,
+      23,
+      6,
+      18,
+      27,
+      24,
+      20,
+      3,
+      11,
+      10,
+      19,
+      22,
+      15,
+      7,
+      16,
+      13,
+      14,
+      28,
+      9,
+      25,
+      0,
+      4
+    ],
+    "selected_order": [
+      2,
+      12,
+      29
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 2,
+      "char_start": 1498,
+      "char_end": 2435,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 12,
+      "char_start": 10523,
+      "char_end": 11514,
+      "token_count": 248
+    },
+    {
+      "chunk_id": 29,
+      "char_start": 26610,
+      "char_end": 27072,
+      "token_count": 113
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.24017704099999548,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g08",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 8108472897093757289,
+  "ratio": 0.1,
+  "source_tokens": 7431,
+  "limit_tokens": 743,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 743,
+  "retained_tokens": 611,
+  "budget_utilization": 0.8223418573351279,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "657a32b1809dc11a7c41d21e3463be8afe855dbd20e251a2563e7b1c44b60335",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 611,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:40Z"
+}

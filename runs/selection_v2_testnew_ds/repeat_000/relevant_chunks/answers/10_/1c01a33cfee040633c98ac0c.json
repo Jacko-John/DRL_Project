@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "For the applying phase: start writes `\"  Applying %s...\"` with `ending=\"\"` followed by `self.stdout.flush()`; completion writes `self.style.SUCCESS(\" OK\" + elapsed)` (or `\" FAKED\" + elapsed` when fake).\n\nFor the unapplying phase: start writes `\"  Unapplying %s...\"` with `ending=\"\"` followed by `self.stdout.flush()`; completion writes `self.style.SUCCESS(...)` with the corresponding success suffix.\n\nFor the rendering-model-states phase: start writes with `ending=\"\"` and calls `self.stdout.flush()`; completion writes via `self.style.SUCCESS(...)`.\n\nThe exact completion status suffixes are `\" OK\"` (applied), `\" FAKED\"` (faked), and the unapply/render equivalents as shown (`\" OK\"`-style success suffixes). Start calls consistently use `ending=\"\"` plus an explicit `self.stdout.flush()`; completion calls are wrapped in `self.style.SUCCESS(...)`.",
+  "finished_at": "2026-12-09T06:49:17Z"
+}

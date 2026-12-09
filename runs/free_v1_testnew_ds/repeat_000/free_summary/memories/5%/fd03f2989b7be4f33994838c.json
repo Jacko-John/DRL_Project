@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "In `src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, POSTs `urlencode(params).encode(\"ascii\")` to `https://bpaste.net` via `urlopen`, and parses the decoded response with regex `href=\"/raw/(\\w+)\"`, returning `\"%s/show/%s\" % (url, m.group(1))` or `\"bad response: \" + response`. The issue: `lexer=python3` causes HTTP 400 Bad Request for some contents; uploaded pytest console output is arbitrary text, not Python code, so the lexer should be `text`. Fix: set lexer to `\"text\"`, removing the version-conditional python3/python selection.\n\n`--pastebin` (choices `failed`, `all`, default None) is in the \"terminal reporting\" group. `pytest_configure` (trylast) for mode `all` gets terminalreporter; if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and patches `tr._tw.write` with `tee_write`, which calls the old write and writes utf-8-encoded text to the file. `pytest_unconfigure` seeks/reads/closes/deletes the file, removes patched `write` from `tr._tw.__dict__`, writes a separator, calls `create_new_paste(sessionlog)`, and prints the URL. `pytest_terminal_summary` handles mode `failed`: per failed report, tries `rep.longrepr.reprtraceback.reprentries[-1].reprfileloc`, falling back to `tr._getfailureheadline(rep)` on AttributeError; renders via `rep.toterminal(tw)` into a stringio terminal writer, asserts non-empty, pastes, prints `\"%s --> %s\"`.\n\nMark evaluation (`src/_pytest/mark/evaluate.py`): `cached_eval` lazily creates `config._evalcache`, returns cached value by expr, else compiles expr in eval mode via `_pytest._code.compile`, stores and returns `eval",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 879,
+  "post_rewrite_output_tokens": 844,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 844,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 844,
+      "removed_char_start": 1719,
+      "removed_char_end": 3227,
+      "removed_text": "(exprcode, d)`. `MarkEvaluator._istrue` caches `self.result`; iterates marks, using `mark.kwargs[\"condition\"]` if present else `mark.args`; string exprs evaluated with globals from `_getglobals` (os, sys, platform, config, plus `item.obj.__globals__` if available); non-string exprs require `reason` kwarg or `fail`; first truthy result sets result/reason/expr and returns True; empty args means True. `istrue` catches TEST_OUTCOME, stores exc, formats SyntaxError with caret or traceback, fails with pytrace=False. `invalidraise` checks `raises` kwarg. `getexplanation` uses reason or `\"condition: \" + expr`.\n\nTmpdir (`src/_pytest/tmpdir.py`): `TempPathFactory.getbasetemp` memoizes `_basetemp`; given basetemp is abspath'd, reset via `ensure_reset_dir`, resolved; otherwise uses `PYTEST_DEBUG_TEMPROOT` or `tempfile.gettempdir()`, subdir `pytest-of-{user}` (getpass user, \"unknown\" on ImportError/KeyError), and `make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT)`. `mktemp` numbered uses `make_numbered_dir`, else mkdir under basetemp. `pytest_configure` monkeypatches config `_tmp_path_factory`, `_tmpdirhandler`, and `pytest.ensuretemp`, registering `mp.undo` in `config._cleanup`. Fixtures: session-scoped `tmpdir_factory`/`tmp_path_factory`; function-scoped `tmp_path` via `_mk_tmp` (node name, non-word chars to `_`, truncated to 30) and `tmpdir` wrapping tmp_path as py.path.local. `TempdirFactory` is a backward-compat wrapper; `ensuretemp` warns PYTEST_ENSURETEMP."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a1005053-fac7-9aa3-8142-9dddd2f85171",
+      "prompt_sha256": "0d2d9a53b369d7a89975b6a3687e790885fc99f2503d6af967499261a7b8d555",
+      "latency_seconds": 10.211617332999992,
+      "api_usage": {
+        "prompt_tokens": 9697,
+        "completion_tokens": 973,
+        "total_tokens": 10670
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 879,
+      "output_text": "The pastebin submission in `src/_pytest/pastebin.py` builds `params` with `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, and `\"expiry\": \"1week\"`, then POSTs `urlencode(params).encode(\"ascii\")` to `https://bpaste.net` via `urlopen` (urllib/urllib.request depending on Python version). The issue: `lexer=python3` causes HTTP 400 Bad Request for some contents; the uploaded pytest console output is arbitrary text, not Python code, so the lexer should be `text`. Fix: change the lexer value to `\"text\"` (removing the version-conditional python3/python selection). Response parsing uses regex `href=\"/raw/(\\w+)\"` on the decoded response, returning `\"%s/show/%s\" % (url, m.group(1))`, else `\"bad response: \" + response`.\n\nOther relevant behavior: `--pastebin` option (choices `failed`, `all`, default None) is added to the \"terminal reporting\" group. In `pytest_configure` (trylast), mode `all` gets the terminalreporter plugin; if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and monkeypatches `tr._tw.write` with `tee_write`, which calls the old write and writes utf-8-encoded text to the file. `pytest_unconfigure` seeks/reads/closes/deletes the file, removes the patched `write` from `tr._tw.__dict__`, writes a separator, calls `create_new_paste(sessionlog)`, and prints the URL. `pytest_terminal_summary` handles mode `failed`: for each failed report it tries `rep.longrepr.reprtraceback.reprentries[-1].reprfileloc`, falling back to `tr._getfailureheadline(rep)` on AttributeError; renders via `rep.toterminal(tw)` into a stringio terminal writer, asserts non-empty, pastes, and prints `\"%s --> %s\"`.\n\nMark evaluation (`src/_pytest/mark/evaluate.py`): `cached_eval` lazily creates `config._evalcache` dict, returns cached value by expr, else compiles expr in eval mode via `_pytest._code.compile`, stores and returns `eval(exprcode, d)`. `MarkEvaluator._istrue` caches `self.result`; iterates marks, using `mark.kwargs[\"condition\"]` if present else `mark.args`; string exprs are evaluated with globals from `_getglobals` (os, sys, platform, config, plus item.obj.__globals__ if available); non-string exprs require `reason` kwarg or `fail`; first truthy result sets result/reason/expr and returns True; empty args means True. `istrue` catches TEST_OUTCOME, stores exc, formats SyntaxError with caret or traceback, and fails with pytrace=False. `invalidraise` checks `raises` kwarg. `getexplanation` uses reason or \"condition: \" + expr.\n\nTmpdir (`src/_pytest/tmpdir.py`): `TempPathFactory.getbasetemp` memoizes `_basetemp`; given basetemp is abspath'd, reset via `ensure_reset_dir`, resolved; otherwise uses `PYTEST_DEBUG_TEMPROOT` or `tempfile.gettempdir()`, subdir `pytest-of-{user}` (user from getpass, \"unknown\" on ImportError/KeyError), and `make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT)`. `mktemp` numbered uses `make_numbered_dir`, else mkdir under basetemp. `pytest_configure` monkeypatches config `_tmp_path_factory`, `_tmpdirhandler`, and `pytest.ensuretemp`, registering `mp.undo` in `config._cleanup`. Fixtures: session-scoped `tmpdir_factory`/`tmp_path_factory`; function-scoped `tmp_path` via `_mk_tmp` (node name, non-word chars to `_`, truncated to 30) and `tmpdir` wrapping tmp_path as py.path.local. `TempdirFactory` is a backward-compat wrapper; `ensuretemp` warns PYTEST_ENSURETEMP."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-db693e66-0d64-967b-88af-a174366ff4fc",
+      "prompt_sha256": "e7a86b0ad4e7bde118e2974735b4a87b6914984e52311e317b1a8307ea3dde18",
+      "latency_seconds": 6.676333874999955,
+      "api_usage": {
+        "prompt_tokens": 10700,
+        "completion_tokens": 936,
+        "total_tokens": 11636
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 844,
+      "output_text": "In `src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params `{\"code\": contents, \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\", \"expiry\": \"1week\"}`, POSTs `urlencode(params).encode(\"ascii\")` to `https://bpaste.net` via `urlopen`, and parses the decoded response with regex `href=\"/raw/(\\w+)\"`, returning `\"%s/show/%s\" % (url, m.group(1))` or `\"bad response: \" + response`. The issue: `lexer=python3` causes HTTP 400 Bad Request for some contents; uploaded pytest console output is arbitrary text, not Python code, so the lexer should be `text`. Fix: set lexer to `\"text\"`, removing the version-conditional python3/python selection.\n\n`--pastebin` (choices `failed`, `all`, default None) is in the \"terminal reporting\" group. `pytest_configure` (trylast) for mode `all` gets terminalreporter; if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and patches `tr._tw.write` with `tee_write`, which calls the old write and writes utf-8-encoded text to the file. `pytest_unconfigure` seeks/reads/closes/deletes the file, removes patched `write` from `tr._tw.__dict__`, writes a separator, calls `create_new_paste(sessionlog)`, and prints the URL. `pytest_terminal_summary` handles mode `failed`: per failed report, tries `rep.longrepr.reprtraceback.reprentries[-1].reprfileloc`, falling back to `tr._getfailureheadline(rep)` on AttributeError; renders via `rep.toterminal(tw)` into a stringio terminal writer, asserts non-empty, pastes, prints `\"%s --> %s\"`.\n\nMark evaluation (`src/_pytest/mark/evaluate.py`): `cached_eval` lazily creates `config._evalcache`, returns cached value by expr, else compiles expr in eval mode via `_pytest._code.compile`, stores and returns `eval(exprcode, d)`. `MarkEvaluator._istrue` caches `self.result`; iterates marks, using `mark.kwargs[\"condition\"]` if present else `mark.args`; string exprs evaluated with globals from `_getglobals` (os, sys, platform, config, plus `item.obj.__globals__` if available); non-string exprs require `reason` kwarg or `fail`; first truthy result sets result/reason/expr and returns True; empty args means True. `istrue` catches TEST_OUTCOME, stores exc, formats SyntaxError with caret or traceback, fails with pytrace=False. `invalidraise` checks `raises` kwarg. `getexplanation` uses reason or `\"condition: \" + expr`.\n\nTmpdir (`src/_pytest/tmpdir.py`): `TempPathFactory.getbasetemp` memoizes `_basetemp`; given basetemp is abspath'd, reset via `ensure_reset_dir`, resolved; otherwise uses `PYTEST_DEBUG_TEMPROOT` or `tempfile.gettempdir()`, subdir `pytest-of-{user}` (getpass user, \"unknown\" on ImportError/KeyError), and `make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT)`. `mktemp` numbered uses `make_numbered_dir`, else mkdir under basetemp. `pytest_configure` monkeypatches config `_tmp_path_factory`, `_tmpdirhandler`, and `pytest.ensuretemp`, registering `mp.undo` in `config._cleanup`. Fixtures: session-scoped `tmpdir_factory`/`tmp_path_factory`; function-scoped `tmp_path` via `_mk_tmp` (node name, non-word chars to `_`, truncated to 30) and `tmpdir` wrapping tmp_path as py.path.local. `TempdirFactory` is a backward-compat wrapper; `ensuretemp` warns PYTEST_ENSURETEMP."
+    }
+  ],
+  "llm_total_latency_seconds": 16.887951207999947,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 16.895811166999977,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 6451222368488933872,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "704ae8c9a1745634846123586de777e68190c4696dc4ac5374f8dfbc3b16c07e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 879,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:38:14Z"
+}

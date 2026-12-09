@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Merger accounting: CCT holders got 2.3552 FSIC shares per CCT share (292.3M total); CCT investments written down to stock fair value then up to fair value -> $717M unrealized depreciation in 10-K; no impact on FSK performance or incentive fees.\n\nApplicability conditions:\n[R1] Merger accounting: CCT/FSIC merger closed Dec 19, 2018; Q4 results FSIC-only until Dec 19, combined for remaining 12 days.\n\nExceptions:\n[R1] Merger accounting -> adjustments removed from earnings slides; all Dec 31 assets at fair value.\n\nFacts and relationships:\n[F1] Deployment: FSK Q4=$220M (Q3=$184M); CCT+FSIC Q4=$534M (Q3=$475M); FSK sales/paydowns Q4=$397M; CCT+FSIC=$613M.\n[F2] Pro forma 3 quarters: FSK deployed $1.84B vs $1.65B sales/paydowns (excl. JV sales); BDC franchise ~",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 822,
+  "post_rewrite_output_tokens": 804,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 804,
+      "kept_tokens": 231,
+      "removed_token_start": 231,
+      "removed_token_end": 804,
+      "removed_char_start": 774,
+      "removed_char_end": 2236,
+      "removed_text": "$4.5B vs $3.9B.\n[F3] Jan 1-Feb 22: fundings $413M, net deployment ~$206M.\n[F4] KKR Credit reviewed ~1,250 opportunities in 2018; closed ~3% vs ~5% long-term average.\n[F5] Portfolio 12/31/18: fair value $7.4B, 204 companies, 74% senior secured (54% first lien), equity 7% (from 13%), top-10 19% (from 36% Q3), avg hold 0.5% (from 1%), median EBITDA $56M, avg leverage 5x, gross yield 10.8% (Q3 11.1%), nonaccrual 1% (pro forma 1.9% at 9/30/18).\n[F6] Q4 NII $0.19/share (Q3 $0.23; Q4'17 $0.22); FY NII $0.82; NAV $7.84 (merger $7.92; 9/30/18 $8.64); net realized/unrealized losses $172M/$0.62 (ThermaSys $68M, energy $15M, other $90M).\n[F7] Balance sheet: cash $104M, total assets $7.7B, debt $3.4B, committed debt $4.6B, net debt/equity 79%, cost of debt ~4.6%, $400M 2019 unsecured bond due July, $1.2B undrawn revolver.\n[F8] Dividends: Q4 regular $0.19 (9.7% annualized yield on year-end NAV), special $0.09; FY2018 total $0.85; Q1 2019 $0.19 payable ~April 2 to holders of record March 20.\n[F9] Buybacks: $200M authorized; ~$40M purchased; combined FSK ~$140M since March 2018; $325M since CCT listing November 2017.\n[F10] Deals: Tangoe $300M unitranche, FSK $99M (incl. $52M CCT pre-merger); Pure Fishing $180M second lien, FSK $81M (incl. $43M CCT); Lipari $665M, FSK $127M; Athenahealth ~$1B+ club, FSK $169M.\n[F11] Credit facility: $2.1B revolver within $3.4B five-year omnibus facility shared with FSIC II and III; projected ~$10M annual interest savings."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-dac6076a-1743-9f60-a8c3-ab76bd4f600e",
+      "prompt_sha256": "95651eaf729ad3de1c88298df255f8477423aa589c0f211f475bfcc25760a010",
+      "latency_seconds": 5.400409624999995,
+      "api_usage": {
+        "prompt_tokens": 5222,
+        "completion_tokens": 843,
+        "total_tokens": 6065
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 822,
+      "output_text": "Rules:\n[R1] Merger accounting: CCT shareholders received 2.3552 FSIC shares per CCT share (total 292.3M shares); CCT investments written down to fair value of stock issued then written back up to fair value -> $717M unrealized depreciation in 10-K; no impact on FSK reported performance or incentive fees.\n\nApplicability conditions:\n[R1] Merger accounting: applies to CCT/FSIC merger closed December 19, 2018; Q4 results reflect FSIC-only until Dec 19, combined entity for remaining 12 days.\n\nExceptions:\n[R1] Merger accounting -> merger adjustments removed from earnings presentation slides; all Dec 31 assets valued at fair value.\n\nFacts and relationships:\n[F1] Deployment: FSK Q4=$220M (Q3=$184M); CCT+FSIC Q4=$534M (Q3=$475M); FSK sales/paydowns Q4=$397M; CCT+FSIC=$613M.\n[F2] Pro forma 3 quarters: FSK deployed $1.84B vs $1.65B sales/paydowns (excl. JV sales); BDC franchise deployed ~$4.5B vs $3.9B.\n[F3] Post-quarter Jan 1-Feb 22: fundings $413M, net deployment ~$206M.\n[F4] KKR Credit reviewed ~1,250 opportunities in 2018; closed ~3% vs ~5% long-term average.\n[F5] Portfolio 12/31/18: fair value $7.4B, 204 companies, 74% senior secured (54% first lien), equity 7% (from 13%), top-10 19% (from 36% Q3), avg hold 0.5% (from 1%), median EBITDA $56M, avg leverage 5x, gross yield 10.8% (Q3 11.1%), nonaccrual 1% (pro forma 1.9% at 9/30/18).\n[F6] Q4 NII $0.19/share (Q3 $0.23; Q4'17 $0.22); FY NII $0.82; NAV $7.84 (merger $7.92; 9/30/18 $8.64); net realized/unrealized losses $172M/$0.62 (ThermaSys $68M, energy $15M, other $90M).\n[F7] Balance sheet: cash $104M, total assets $7.7B, debt $3.4B, committed debt $4.6B, net debt/equity 79%, cost of debt ~4.6%, $400M 2019 unsecured bond maturing July, $1.2B undrawn revolver.\n[F8] Dividends: Q4 regular $0.19 (9.7% annualized yield on year-end NAV), special $0.09; FY2018 total $0.85; Q1 2019 $0.19 payable ~April 2 to holders of record March 20.\n[F9] Buybacks: $200M authorized; ~$40M purchased; combined FSK ~$140M since March 2018; $325M since CCT listing November 2017.\n[F10] Deals: Tangoe $300M unitranche, FSK $99M (incl. $52M CCT pre-merger); Pure Fishing $180M second lien, FSK $81M (incl. $43M CCT); Lipari $665M, FSK $127M; Athenahealth ~$1B+ club, FSK $169M.\n[F11] Credit facility: $2.1B revolver within $3.4B five-year omnibus facility shared with FSIC II and III; projected ~$10M annual interest savings."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b91838a0-cb5c-97d7-9ec6-70d0341c714a",
+      "prompt_sha256": "751b5a1171ce52082ebb685162eacdd0a91cd6fd86cbb256f489c3cf8eb5a8d7",
+      "latency_seconds": 3.84368637499999,
+      "api_usage": {
+        "prompt_tokens": 6095,
+        "completion_tokens": 825,
+        "total_tokens": 6920
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 804,
+      "output_text": "Rules:\n[R1] Merger accounting: CCT holders got 2.3552 FSIC shares per CCT share (292.3M total); CCT investments written down to stock fair value then up to fair value -> $717M unrealized depreciation in 10-K; no impact on FSK performance or incentive fees.\n\nApplicability conditions:\n[R1] Merger accounting: CCT/FSIC merger closed Dec 19, 2018; Q4 results FSIC-only until Dec 19, combined for remaining 12 days.\n\nExceptions:\n[R1] Merger accounting -> adjustments removed from earnings slides; all Dec 31 assets at fair value.\n\nFacts and relationships:\n[F1] Deployment: FSK Q4=$220M (Q3=$184M); CCT+FSIC Q4=$534M (Q3=$475M); FSK sales/paydowns Q4=$397M; CCT+FSIC=$613M.\n[F2] Pro forma 3 quarters: FSK deployed $1.84B vs $1.65B sales/paydowns (excl. JV sales); BDC franchise ~$4.5B vs $3.9B.\n[F3] Jan 1-Feb 22: fundings $413M, net deployment ~$206M.\n[F4] KKR Credit reviewed ~1,250 opportunities in 2018; closed ~3% vs ~5% long-term average.\n[F5] Portfolio 12/31/18: fair value $7.4B, 204 companies, 74% senior secured (54% first lien), equity 7% (from 13%), top-10 19% (from 36% Q3), avg hold 0.5% (from 1%), median EBITDA $56M, avg leverage 5x, gross yield 10.8% (Q3 11.1%), nonaccrual 1% (pro forma 1.9% at 9/30/18).\n[F6] Q4 NII $0.19/share (Q3 $0.23; Q4'17 $0.22); FY NII $0.82; NAV $7.84 (merger $7.92; 9/30/18 $8.64); net realized/unrealized losses $172M/$0.62 (ThermaSys $68M, energy $15M, other $90M).\n[F7] Balance sheet: cash $104M, total assets $7.7B, debt $3.4B, committed debt $4.6B, net debt/equity 79%, cost of debt ~4.6%, $400M 2019 unsecured bond due July, $1.2B undrawn revolver.\n[F8] Dividends: Q4 regular $0.19 (9.7% annualized yield on year-end NAV), special $0.09; FY2018 total $0.85; Q1 2019 $0.19 payable ~April 2 to holders of record March 20.\n[F9] Buybacks: $200M authorized; ~$40M purchased; combined FSK ~$140M since March 2018; $325M since CCT listing November 2017.\n[F10] Deals: Tangoe $300M unitranche, FSK $99M (incl. $52M CCT pre-merger); Pure Fishing $180M second lien, FSK $81M (incl. $43M CCT); Lipari $665M, FSK $127M; Athenahealth ~$1B+ club, FSK $169M.\n[F11] Credit facility: $2.1B revolver within $3.4B five-year omnibus facility shared with FSIC II and III; projected ~$10M annual interest savings."
+    }
+  ],
+  "llm_total_latency_seconds": 9.244095999999985,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.098625458,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6c25f52ffa9281bf",
+  "goal_id": "LEval_6c25f52ffa9281bf_g09",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15308234623420489430,
+  "ratio": 0.05,
+  "source_tokens": 4620,
+  "limit_tokens": 231,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 231,
+  "retained_tokens": 231,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6c25f52ffa9281bf8f1cdfa7690d0fc0be14fbc2e506257b970c5a3af8d87357",
+  "memory_sha256": "6aaa5dbf0d19156d57fdf44074b5da5ec261ac10e188174381ffea1ab364c356",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 822,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:33Z"
+}

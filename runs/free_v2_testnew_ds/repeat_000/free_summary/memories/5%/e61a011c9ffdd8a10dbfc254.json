@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The bug: `source-read` fires for included files and the extension mutates `source[0]`, but the change never reaches HTML. Only the top-level document's `&REPLACE_ME;` becomes `REPLACED`; the included file's stays `&amp;REPLACE_ME;`. Reproduced on Sphinx 5.0.2 (Linux, Python 3.10) with a custom extension connecting `source-read` and doing string replacement.\n\nIn `sphinx/directives/other.py`, `Include` subclasses docutils' `BaseInclude` plus `SphinxDirective`. Its `run()`: if the argument is wrapped in `<...>` (docutils \"standard\" includes), it skips path processing and calls `super().run()`; otherwise it resolves the path via `self.env.relfn2path(self.arguments[0])`, rewrites `self.arguments[0]` to the absolute filename, calls `self.env.note_included(filename)`, then `super().run()`. So included content is read by docutils' include machinery, not through Sphinx's source-read pipeline — explaining why the event's mutation is discarded for includes.\n\nOther directives: `TocTree` builds `addnodes.toctree` (parent, entries, includefiles, maxdepth default -1, caption, glob/hidden/includehidden/titlesonly flags, numbered via `int_or_nothing` returning 999 for empty); `parse_content` globs targets, skips generated virtual docnames, strips source suffix",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 575,
+  "post_rewrite_output_tokens": 554,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 554,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 554,
+      "removed_char_start": 1263,
+      "removed_char_end": 2230,
+      "removed_text": "es, absolutises via `docname_join`, warns on excluded/nonexisting/duplicate entries and calls `note_reread`, honors `reversed`. `Only` handles nested-section promotion: saves `memo.title_styles`/`section_level`, resets them to `[]`/0, nested-parses with `match_titles=True`; if nested title styles exist and the first is in surrounding styles, computes `current_depth` by walking parents minus 2, `nested_depth` from the index of the title style, raises `n_sects_to_raise = current_depth - nested_depth + 1` ancestors, appends the node to that parent and returns `[]`; otherwise returns `[node]`; `finally` restores memo. `HList` distributes bullet-list items across `columns` (default 2) using `divmod`, giving the first `nmore` columns one extra item. `Acks`/`HList` warn and return `[]` if content isn't a single bullet list. `Author` returns `[]` unless `show_authors`. `setup()` registers all directives and returns version `'builtin'`, parallel read/write safe."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-85ed91d8-0a24-9b66-b9ad-4408d4640280",
+      "prompt_sha256": "ca237420df1e6705ad2b7023be35e1896bac531fc9e1e5da889aae480f7a5441",
+      "latency_seconds": 9.045192042000053,
+      "api_usage": {
+        "prompt_tokens": 7229,
+        "completion_tokens": 603,
+        "total_tokens": 7832
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 575,
+      "output_text": "The issue: `source-read` fires for included files (e.g. `something-to-include.rst`) and the extension mutates `source[0]`, but the replacement never reaches the final HTML; only the top-level document's `&REPLACE_ME;` becomes `REPLACED`, while the included file's stays `&amp;REPLACE_ME;`. Reproduced on Sphinx 5.0.2 (Linux, Python 3.10) with a custom extension connecting `source-read` and doing string replacement.\n\nIn `sphinx/directives/other.py`, `Include` subclasses docutils' `BaseInclude` plus `SphinxDirective`. Its `run()`: if the argument is wrapped in `<...>` (docutils \"standard\" includes), it skips path processing and calls `super().run()`; otherwise it resolves the path via `self.env.relfn2path(self.arguments[0])`, rewrites `self.arguments[0]` to the absolute filename, calls `self.env.note_included(filename)`, then `super().run()`. So included content is read by docutils' include machinery, not through Sphinx's source-read pipeline — explaining why the event's mutation is discarded for includes.\n\nOther directives in the file: `TocTree` (builds `addnodes.toctree` with parent, entries, includefiles, maxdepth default -1, caption, glob/hidden/includehidden/titlesonly flags, numbered via `int_or_nothing` returning 999 for empty; `parse_content` globs targets, skips generated virtual docnames, strips source suffixes, absolutises via `docname_join`, warns on excluded/nonexisting/duplicate entries and calls `note_reread`, honors `reversed`). `Only` handles nested-section promotion: saves `memo.title_styles`/`section_level`, resets them to `[]`/0, nested-parses with `match_titles=True`, then if nested title styles exist and the first is in surrounding styles, computes `current_depth` by walking parents minus 2, `nested_depth` from the index of the title style, raises `n_sects_to_raise = current_depth - nested_depth + 1` ancestors, appends the node to that parent and returns `[]`; otherwise returns `[node]`; `finally` restores memo. `HList` distributes bullet-list items across `columns` (default 2) using `divmod`, giving the first `nmore` columns one extra item. `Acks`/`HList` warn and return `[]` if content isn't a single bullet list. `Author` returns `[]` unless `show_authors`. `setup()` registers all directives and returns version `'builtin'`, parallel read/write safe."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2f371c3e-f758-974a-82a8-ecc297d30d2f",
+      "prompt_sha256": "f9d1fbea26b50d8ee86a055984e7d3573bd5d87e64c988766f0d0b3457773ac3",
+      "latency_seconds": 3.282985042000007,
+      "api_usage": {
+        "prompt_tokens": 7871,
+        "completion_tokens": 583,
+        "total_tokens": 8454
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 554,
+      "output_text": "The bug: `source-read` fires for included files and the extension mutates `source[0]`, but the change never reaches HTML. Only the top-level document's `&REPLACE_ME;` becomes `REPLACED`; the included file's stays `&amp;REPLACE_ME;`. Reproduced on Sphinx 5.0.2 (Linux, Python 3.10) with a custom extension connecting `source-read` and doing string replacement.\n\nIn `sphinx/directives/other.py`, `Include` subclasses docutils' `BaseInclude` plus `SphinxDirective`. Its `run()`: if the argument is wrapped in `<...>` (docutils \"standard\" includes), it skips path processing and calls `super().run()`; otherwise it resolves the path via `self.env.relfn2path(self.arguments[0])`, rewrites `self.arguments[0]` to the absolute filename, calls `self.env.note_included(filename)`, then `super().run()`. So included content is read by docutils' include machinery, not through Sphinx's source-read pipeline — explaining why the event's mutation is discarded for includes.\n\nOther directives: `TocTree` builds `addnodes.toctree` (parent, entries, includefiles, maxdepth default -1, caption, glob/hidden/includehidden/titlesonly flags, numbered via `int_or_nothing` returning 999 for empty); `parse_content` globs targets, skips generated virtual docnames, strips source suffixes, absolutises via `docname_join`, warns on excluded/nonexisting/duplicate entries and calls `note_reread`, honors `reversed`. `Only` handles nested-section promotion: saves `memo.title_styles`/`section_level`, resets them to `[]`/0, nested-parses with `match_titles=True`; if nested title styles exist and the first is in surrounding styles, computes `current_depth` by walking parents minus 2, `nested_depth` from the index of the title style, raises `n_sects_to_raise = current_depth - nested_depth + 1` ancestors, appends the node to that parent and returns `[]`; otherwise returns `[node]`; `finally` restores memo. `HList` distributes bullet-list items across `columns` (default 2) using `divmod`, giving the first `nmore` columns one extra item. `Acks`/`HList` warn and return `[]` if content isn't a single bullet list. `Author` returns `[]` unless `show_authors`. `setup()` registers all directives and returns version `'builtin'`, parallel read/write safe."
+    }
+  ],
+  "llm_total_latency_seconds": 12.32817708400006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.333841708000023,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 15726815063904101851,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "21f89304028a0d6855aefe0b304015e2fde3b472e2d08f43d56cd6b4a04456b5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 575,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:33Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- FBFans: private, single-topic, Chinese, unbalanced Facebook dataset from anti-nuclear-power fan groups, Sept 2013–Aug 2014; includes posts, author and liker IDs.\n- FBFans: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users.\n- FBFans labels Sup/Neu/Uns; annotators used only post content. Raw agreement 0.91; Cohen’s Kappa 0.58 (Neu/not Neu), 0.84 (Sup/Uns). Inconsistent posts filtered out.\n- FBFans dev/test posts involved at least one training-set user. About 20% labeled with stance; Sup much larger than Uns. Average 161.1 users/post (max 23,297, min 1); average 3 comments/post (max 1,092, min 0).\n- Like analysis on 32,595 FBFans posts, normalized by stance user counts: stance posts attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers.\n- CreateDebate: public, multiple-topic, English, balanced forum dataset; topics abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); labels for (F)/against (A); replies",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 515,
+  "post_rewrite_output_tokens": 505,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 505,
+      "kept_tokens": 289,
+      "removed_token_start": 289,
+      "removed_token_end": 505,
+      "removed_char_start": 1025,
+      "removed_char_end": 2039,
+      "removed_text": " also labeled with stance and treated as posts; 977 unique users; five-fold cross-validation.\n- CreateDebate lacks like and comment features; model used content, author, and topic.\n- UTCNN uses user, topic, comment information; user embeddings can be generated for users who never posted.\n\nRules:\n- FBFans: LDA learned 100 latent topics; top three assigned per post. CreateDebate used predefined topic labels directly.\n- FBFans evaluation: class-based and macro-average f-scores; CreateDebate: accuracy.\n- Oversampling used on SVMs, CNN, RCNN for FBFans; not used for UTCNN or CreateDebate.\n- Final UTCNN trains two user matrix embeddings per user: author/liker role and commenter role.\n\nApplicability conditions:\n- Comments treated as short documents with authors only, no likers or own comments.\n- Comment maximum pooling extracts important features whether comments agree or disagree.\n\nExceptions:\n- Simply adding comments to post contents added noise because commenters do not always share the author’s stance."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-dd8207a9-d7f2-914a-814f-1f3a4ccf97be",
+      "prompt_sha256": "7a2e5a08df4c06dabe44ea479949f03270dd3f4ed8bf759ac3fc055933d8adb9",
+      "latency_seconds": 5.200267583999988,
+      "api_usage": {
+        "prompt_tokens": 6166,
+        "completion_tokens": 519,
+        "total_tokens": 6685
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 515,
+      "output_text": "Facts and relationships:\n- FBFans: private, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Chinese Facebook fan groups, Sept 2013–Aug 2014; includes posts, author and liker IDs.\n- FBFans totals: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users.\n- FBFans labels: Sup, Neu, Uns. Two annotators used only post content. Raw agreement 0.91; Cohen’s Kappa 0.58 for Neu/not Neu, 0.84 for Sup/Uns. Inconsistent posts filtered out.\n- FBFans dev/test posts involved at least one user appearing in training. About 20% of posts labeled with a stance; Sup much larger than Uns. Average 161.1 users/post (max 23,297, min 1); average 3 comments/post (max 1,092, min 0).\n- Like analysis on 32,595 FBFans posts, normalized by stance user counts: posts with stances attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers.\n- CreateDebate: public, multiple-topic, English, balanced forum dataset; topics abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); labels for (F) and against (A); replies also labeled with stance and treated as posts; 977 unique users; five-fold cross-validation.\n- CreateDebate lacks like and comment features; model used content, author, and topic.\n- UTCNN uses user, topic, comment information; user embeddings can be generated for users who never posted.\n\nRules:\n- FBFans: LDA learned 100 latent topics; top three assigned per post. CreateDebate used predefined topic labels directly.\n- FBFans evaluation: class-based and macro-average f-scores; CreateDebate: accuracy.\n- Oversampling used on SVMs, CNN, RCNN for FBFans; not used for UTCNN or CreateDebate.\n- Final UTCNN trains two user matrix embeddings per user: author/liker role and commenter role.\n\nApplicability conditions:\n- Comments treated as short documents with authors only, no likers or own comments.\n- Comment maximum pooling extracts important features whether comments agree or disagree.\n\nExceptions:\n- Simply adding comments to post contents added noise because commenters do not always share the author’s stance."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4a00df1d-e6ca-94e4-b419-45f18513fbab",
+      "prompt_sha256": "74c7bd65e5cd750fcc4da578067cb8ceb473f1ec4825ad04085c8de34b69b650",
+      "latency_seconds": 4.428596249999998,
+      "api_usage": {
+        "prompt_tokens": 6715,
+        "completion_tokens": 506,
+        "total_tokens": 7221
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 505,
+      "output_text": "Facts and relationships:\n- FBFans: private, single-topic, Chinese, unbalanced Facebook dataset from anti-nuclear-power fan groups, Sept 2013–Aug 2014; includes posts, author and liker IDs.\n- FBFans: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users.\n- FBFans labels Sup/Neu/Uns; annotators used only post content. Raw agreement 0.91; Cohen’s Kappa 0.58 (Neu/not Neu), 0.84 (Sup/Uns). Inconsistent posts filtered out.\n- FBFans dev/test posts involved at least one training-set user. About 20% labeled with stance; Sup much larger than Uns. Average 161.1 users/post (max 23,297, min 1); average 3 comments/post (max 1,092, min 0).\n- Like analysis on 32,595 FBFans posts, normalized by stance user counts: stance posts attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers.\n- CreateDebate: public, multiple-topic, English, balanced forum dataset; topics abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); labels for (F)/against (A); replies also labeled with stance and treated as posts; 977 unique users; five-fold cross-validation.\n- CreateDebate lacks like and comment features; model used content, author, and topic.\n- UTCNN uses user, topic, comment information; user embeddings can be generated for users who never posted.\n\nRules:\n- FBFans: LDA learned 100 latent topics; top three assigned per post. CreateDebate used predefined topic labels directly.\n- FBFans evaluation: class-based and macro-average f-scores; CreateDebate: accuracy.\n- Oversampling used on SVMs, CNN, RCNN for FBFans; not used for UTCNN or CreateDebate.\n- Final UTCNN trains two user matrix embeddings per user: author/liker role and commenter role.\n\nApplicability conditions:\n- Comments treated as short documents with authors only, no likers or own comments.\n- Comment maximum pooling extracts important features whether comments agree or disagree.\n\nExceptions:\n- Simply adding comments to post contents added noise because commenters do not always share the author’s stance."
+    }
+  ],
+  "llm_total_latency_seconds": 9.628863833999986,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.888809250000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6420569188395592817,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 289,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "5e7451faa7d81854502815b4c195ad07468751246d5ce3b574750ed5e56ac19f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 515,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:20Z"
+}

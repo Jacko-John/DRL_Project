@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Councilwoman Price moved approval of the entertainment-with-dancing permit for Naples Restaurant Group LLC, DBA The Boathouse on the Bay, 190 Marina Drive, District 3, with modified conditions; it carried 7–0. Indoor music: Sunday–Wednesday until 9 p.m.; Thursday–Saturday and Sundays before holiday Mondays until 1 a.m. Outdoor: no more than three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Friday–Saturday, with 10 p.m. holiday exceptions. Staff (Jason McDonald) said all departments reviewed it and at least one complaint existed. Residents Mike",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 187,
+  "post_rewrite_output_tokens": 177,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 177,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 177,
+      "removed_char_start": 564,
+      "removed_char_end": 790,
+      "removed_text": " Leshner and Paul Franks (203 N. Marina Drive) cited noise since mid-2014 and sought no amplification; Larry Good also opposed amplification. Partner Eric Johnson called entertainment important but wanted to be good neighbors."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-643cdea1-7831-95f4-9d59-363554601e72",
+      "prompt_sha256": "a1364696d5753d9a1b74834462cdef3feb3ef69615eb439c6514b6bb5351b612",
+      "latency_seconds": 3.0273195420000434,
+      "api_usage": {
+        "prompt_tokens": 2905,
+        "completion_tokens": 187,
+        "total_tokens": 3092
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 187,
+      "output_text": "Hearing on entertainment-with-dancing permit for Naples Restaurant Group LLC, DBA The Boathouse on the Bay, 190 Marina Drive, District 3; staff (Jason McDonald, Financial Management) reported all departments reviewed it and at least one complaint. Opponents Mike Leshner and Paul Franks (203 N. Marina Drive liveaboards) cited noise since mid-2014 and sought no outdoor amplification; Larry Good also opposed amplification. Partner Eric Johnson said entertainment is important but they want to be good neighbors. Councilwoman Price moved approval with modified conditions: indoor music Sunday–Wednesday until 9 p.m., Thursday–Saturday and Sundays before holiday Mondays until 1 a.m.; outdoor no more than three live performers, ending 9 p.m. Sunday–Thursday, 10 p.m. Friday–Saturday, with 10 p.m. exceptions on listed holidays. Motion carried 7–0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-127472a1-f38d-98f1-a9ed-0e145d9d38e4",
+      "prompt_sha256": "2b725bc0ef49c13bbb0a54e756eb0f44eb71a5645fe9420d31e3df0dcea8a8ec",
+      "latency_seconds": 2.7166083330000106,
+      "api_usage": {
+        "prompt_tokens": 3131,
+        "completion_tokens": 176,
+        "total_tokens": 3307
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 177,
+      "output_text": "Councilwoman Price moved approval of the entertainment-with-dancing permit for Naples Restaurant Group LLC, DBA The Boathouse on the Bay, 190 Marina Drive, District 3, with modified conditions; it carried 7–0. Indoor music: Sunday–Wednesday until 9 p.m.; Thursday–Saturday and Sundays before holiday Mondays until 1 a.m. Outdoor: no more than three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Friday–Saturday, with 10 p.m. holiday exceptions. Staff (Jason McDonald) said all departments reviewed it and at least one complaint existed. Residents Mike Leshner and Paul Franks (203 N. Marina Drive) cited noise since mid-2014 and sought no amplification; Larry Good also opposed amplification. Partner Eric Johnson called entertainment important but wanted to be good neighbors."
+    }
+  ],
+  "llm_total_latency_seconds": 5.743927875000054,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.2228688749999606,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 2002494194131365207,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "8bbe503276a1afacffbd4756bc95e82b3fa8eed01e2e261b2511ff81b9ccf86f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 187,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:53Z"
+}

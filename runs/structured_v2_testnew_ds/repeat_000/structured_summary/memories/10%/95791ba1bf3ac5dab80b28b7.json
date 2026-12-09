@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] ET-RR pipeline: ET-Net selects essential terms E⊂Q; E+Cn queried in retriever (e.g. Elastic Search); top K sentences concatenated into Pn; reader scores {Q,Cn,Pn}; highest-scoring choice selected.\n\nApplicability conditions:\n[R1] ET-RR pipeline: open-domain multiple-choice QA with sentence-level corpus; K=10 in all experiments; ET-Net trained first, then reader on ARC, RACE-Open, MCScript-Open.\n\nExceptions:\n[R1] RACE-Open adaptation -> only questions with more than 15 words kept; MCScript-Open -> questions with more than 10 words kept.\n\nFacts and relationships:\n[F1] ET-Net eval: yi>0.5 = essential term; binary cross-entropy loss.\n[F2] Training: hidden=96-dim; 1-layer BiLSTMs; dropout=0.4 (embedding and BiLSTM output); adamax; lr=0.02; batch=32; 100 epochs.\n[F3] Embeddings: GloVe dw=300; POS/NER=16; relation=10 (ConceptNet; multiple relations -> one uniformly at random).\n[F4] Selector data: Khashabi et al. (2017), 2,223 annotated questions, four choices each; split 8:1:1.\n[F5] metric(score; Precision|Recall|F1): MaxPMI=0.88|0.65|0.75; SumPMI=0.88|0.65|0.75; PropSurf=0.68|0.64|0.66; PropLem=0.76|0.64|0.69; ET Classifier=0.91|0.71|0.80; ET-Net=0.74|0.90|0.81.\n[F6] metric(count; Train|Dev|Test|Corpus): ARC=1,119|299|1,172|1.46M; RACE-Open=9,531|473|528|0.52M; MCScript-Open=1,036|156",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 737,
+  "post_rewrite_output_tokens": 702,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 702,
+      "kept_tokens": 459,
+      "removed_token_start": 459,
+      "removed_token_end": 702,
+      "removed_char_start": 1310,
+      "removed_char_end": 2106,
+      "removed_text": "|319|24.2K.\n[F7] metric(ARC test accuracy %; ablated feature): ET-RR=36.61; –inter-choice=36.36; –passage-choice=35.41; –question-choice=34.47; –passage-question=34.05.\n[F8] ARC: ET-RR 36.61% test, first on official leaderboard; relative 8.1% improvement over BiLSTM Max-out SOTA.\n[F9] RACE-Open and MCScript-Open: relative test improvement 24.6% and 10.5% vs IR solver.\n[F10] Ablation: passage-question removal drops most; choice interaction gives further 0.24% test boost; all models best at K=10; at K=10 ET-RR (TF-IDF) worse than ET-RR (Concat); TF-IDF top 30% words (about 30% of terms labelled essential).\n[F11] ARC uses 'Challenge' set with provided corpus; RACE-Open concatenates all passages with sentence deduplication; ARC results from official leaderboard snapshot September 26, 2018."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cd2f716c-639d-9061-a066-17ec3e738fd7",
+      "prompt_sha256": "bed9823a8d0a62dd278c62f77452ecd83c99c5dd18f1b2dbe474b93aa05f8e83",
+      "latency_seconds": 4.704615666999999,
+      "api_usage": {
+        "prompt_tokens": 5223,
+        "completion_tokens": 760,
+        "total_tokens": 5983
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 737,
+      "output_text": "Rules:\n[R1] ET-RR pipeline: for question Q with N answer choices C, ET-Net selects essential terms E⊂Q; E+Cn is queried in retriever (e.g. Elastic Search); top K retrieved sentences concatenated into passage Pn; reader scores each triple {Q,Cn,Pn}; choice with highest score selected.\n\nApplicability conditions:\n[R1] ET-RR pipeline: open-domain multiple-choice QA with sentence-level corpus; K=10 in all experiments; ET-Net trained first, then reader trained/evaluated on ARC, RACE-Open, MCScript-Open.\n\nExceptions:\n[R1] RACE-Open adaptation -> only questions with more than 15 words kept; MCScript-Open -> questions with more than 10 words kept.\n\nFacts and relationships:\n[F1] ET-Net eval: words with yi>0.5 taken as essential terms; binary cross-entropy loss.\n[F2] Training: hidden states=96-dim; 1-layer BiLSTMs; dropout=0.4 (embedding layer and BiLSTM output layer); adamax; learning rate=0.02; batch size=32; 100 epochs.\n[F3] Embeddings: GloVe dw=300; POS/NER dim=16; relation dim=10 (ConceptNet; multiple relations -> one uniformly at random).\n[F4] Selector data: Khashabi et al. (2017) public dataset, 2,223 annotated questions, four answer choices each; split 8:1:1.\n[F5] metric(score; Precision|Recall|F1): MaxPMI=0.88|0.65|0.75; SumPMI=0.88|0.65|0.75; PropSurf=0.68|0.64|0.66; PropLem=0.76|0.64|0.69; ET Classifier=0.91|0.71|0.80; ET-Net=0.74|0.90|0.81.\n[F6] metric(count; Train|Dev|Test|Corpus): ARC=1,119|299|1,172|1.46M; RACE-Open=9,531|473|528|0.52M; MCScript-Open=1,036|156|319|24.2K.\n[F7] metric(ARC test accuracy %; ablated feature): ET-RR=36.61; –inter-choice=36.36; –passage-choice=35.41; –question-choice=34.47; –passage-question=34.05.\n[F8] ARC: ET-RR 36.61% test, ranked first on official leaderboard; relative 8.1% improvement over BiLSTM Max-out SOTA.\n[F9] RACE-Open and MCScript-Open: relative test improvement 24.6% and 10.5% vs IR solver.\n[F10] Ablation: passage-question attention removal drops most; choice interaction layer gives further 0.24% test boost; all models best at K=10; at K=10 ET-RR (TF-IDF) worse than ET-RR (Concat); TF-IDF top 30% words (about 30% of terms labelled essential).\n[F11] ARC uses 'Challenge' set with provided corpus; RACE-Open concatenates all passages with sentence deduplication; ARC results from official leaderboard snapshot September 26, 2018."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e15ca30c-ea49-9b04-b603-eed2301984b5",
+      "prompt_sha256": "c52142f2070ce6cde7b003fde125424f715b4f793d453ea3e5b1670d0a5a1d24",
+      "latency_seconds": 3.5711304999999953,
+      "api_usage": {
+        "prompt_tokens": 6013,
+        "completion_tokens": 726,
+        "total_tokens": 6739
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 702,
+      "output_text": "Rules:\n[R1] ET-RR pipeline: ET-Net selects essential terms E⊂Q; E+Cn queried in retriever (e.g. Elastic Search); top K sentences concatenated into Pn; reader scores {Q,Cn,Pn}; highest-scoring choice selected.\n\nApplicability conditions:\n[R1] ET-RR pipeline: open-domain multiple-choice QA with sentence-level corpus; K=10 in all experiments; ET-Net trained first, then reader on ARC, RACE-Open, MCScript-Open.\n\nExceptions:\n[R1] RACE-Open adaptation -> only questions with more than 15 words kept; MCScript-Open -> questions with more than 10 words kept.\n\nFacts and relationships:\n[F1] ET-Net eval: yi>0.5 = essential term; binary cross-entropy loss.\n[F2] Training: hidden=96-dim; 1-layer BiLSTMs; dropout=0.4 (embedding and BiLSTM output); adamax; lr=0.02; batch=32; 100 epochs.\n[F3] Embeddings: GloVe dw=300; POS/NER=16; relation=10 (ConceptNet; multiple relations -> one uniformly at random).\n[F4] Selector data: Khashabi et al. (2017), 2,223 annotated questions, four choices each; split 8:1:1.\n[F5] metric(score; Precision|Recall|F1): MaxPMI=0.88|0.65|0.75; SumPMI=0.88|0.65|0.75; PropSurf=0.68|0.64|0.66; PropLem=0.76|0.64|0.69; ET Classifier=0.91|0.71|0.80; ET-Net=0.74|0.90|0.81.\n[F6] metric(count; Train|Dev|Test|Corpus): ARC=1,119|299|1,172|1.46M; RACE-Open=9,531|473|528|0.52M; MCScript-Open=1,036|156|319|24.2K.\n[F7] metric(ARC test accuracy %; ablated feature): ET-RR=36.61; –inter-choice=36.36; –passage-choice=35.41; –question-choice=34.47; –passage-question=34.05.\n[F8] ARC: ET-RR 36.61% test, first on official leaderboard; relative 8.1% improvement over BiLSTM Max-out SOTA.\n[F9] RACE-Open and MCScript-Open: relative test improvement 24.6% and 10.5% vs IR solver.\n[F10] Ablation: passage-question removal drops most; choice interaction gives further 0.24% test boost; all models best at K=10; at K=10 ET-RR (TF-IDF) worse than ET-RR (Concat); TF-IDF top 30% words (about 30% of terms labelled essential).\n[F11] ARC uses 'Challenge' set with provided corpus; RACE-Open concatenates all passages with sentence deduplication; ARC results from official leaderboard snapshot September 26, 2018."
+    }
+  ],
+  "llm_total_latency_seconds": 8.275746166999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.383061833,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 17345113360186857942,
+  "ratio": 0.1,
+  "source_tokens": 4595,
+  "limit_tokens": 459,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 459,
+  "retained_tokens": 459,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "cfd091fd11e12fd24810ea57b266d46266dce74c682636ea09b221d821c56e10",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 737,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:44Z"
+}

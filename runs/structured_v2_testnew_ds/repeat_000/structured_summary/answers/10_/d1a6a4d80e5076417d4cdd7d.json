@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_7e2d8dae9230aebb_q069",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "status": "ok",
+  "answer": "The per-word component list includes word match, log term frequency, and essential term weight (F2). The concatenated vector feeding the projection after the sequence-modeling hidden state is [Hq; we] (F5), which includes the essential term weight embedding (we) but not word match or log term frequency. Those features are not removed from the model because they are still included among the input features (F2); the [Hq; we] concatenation is an additional fusion step, not the sole input path.",
+  "finished_at": "2026-12-09T09:16:41Z"
+}

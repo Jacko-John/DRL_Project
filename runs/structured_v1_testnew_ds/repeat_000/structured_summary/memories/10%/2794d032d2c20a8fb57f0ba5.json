@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- The `--pastebin` option submits pytest output to bpaste.net; choices are `failed` and `all`.\n- `create_new_paste(contents)` builds params: `code` = contents (utf-8 encoded bytes), `lexer`, `expiry` = `1week`; posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`.\n- Original lexer was `\"python3\"` on Python 3 and `\"python\"` on Python 2.\n- User claim: with `lexer=python3`, some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` succeeds. User says this is the underlying cause of problems in #5764, and that uploaded pytest console output is arbitrary text, not Python code.\n- Paste URL construction: regex `href=\"/raw/(\\w+)\"` on the decoded response; if matched, returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise returns `\"bad response: \" + response`.\n- `pytest_unconfigure` reads the temp pastebin file, closes/deletes it, restores the terminal writer, then calls `create_new_paste(sessionlog)` and writes `pastebin session-log: %s`.\n- `pytest_terminal_summary` acts only when option is `failed`; for each failed report it builds text via `rep.toterminal(tw)` and writes `\"%s --> %s\" % (msg, pastebinurl)`.\n- Test fixture `mocked_urlopen` records `(url, data)` calls and returns a DummyFile whose `read()` returns `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`.\n- `test_create_new_paste` originally asserted result `https://bpaste.net/show/3c0c6750bd`, one call, `type(data) is bytes`, url `https://bpaste.net`, version-dependent `lexer=%s`, `code=full-paste-contents`, `expiry=1week`.\n\nRules:\n- Patch: hardcode `lexer` to `\"text\"` in `create_new_paste` params.\n- Update `test_create_new_paste` to assert `\"lexer=text\" in data.decode()` instead of the version-dependent lexer assertion.\n\nApplicability conditions:\n- The lexer change applies to the bpaste.net uploader in `src/_pytest/pastebin.py`.\n- Test assertions apply to `testing/test_pastebin.py::TestPaste::test_create_new_paste`.\n\nExceptions:\n- Agent-reported observation: after both edits, `python -m pytest testing/test_pastebin.py -q` showed 4 passed in 4.86 seconds.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 565,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-30f83ed9-654c-9a2b-b379-c9a6b94dde35",
+      "prompt_sha256": "5e3788518d88567b08c154120ffe97a04287afd61556a9cd6c49fd9f4150c022",
+      "latency_seconds": 5.456530458000032,
+      "api_usage": {
+        "prompt_tokens": 6261,
+        "completion_tokens": 604,
+        "total_tokens": 6865
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 565,
+      "output_text": "Facts and relationships:\n- The `--pastebin` option submits pytest output to bpaste.net; choices are `failed` and `all`.\n- `create_new_paste(contents)` builds params: `code` = contents (utf-8 encoded bytes), `lexer`, `expiry` = `1week`; posts to `https://bpaste.net` via `urlopen(url, data=urlencode(params).encode(\"ascii\")).read()`.\n- Original lexer was `\"python3\"` on Python 3 and `\"python\"` on Python 2.\n- User claim: with `lexer=python3`, some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` succeeds. User says this is the underlying cause of problems in #5764, and that uploaded pytest console output is arbitrary text, not Python code.\n- Paste URL construction: regex `href=\"/raw/(\\w+)\"` on the decoded response; if matched, returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise returns `\"bad response: \" + response`.\n- `pytest_unconfigure` reads the temp pastebin file, closes/deletes it, restores the terminal writer, then calls `create_new_paste(sessionlog)` and writes `pastebin session-log: %s`.\n- `pytest_terminal_summary` acts only when option is `failed`; for each failed report it builds text via `rep.toterminal(tw)` and writes `\"%s --> %s\" % (msg, pastebinurl)`.\n- Test fixture `mocked_urlopen` records `(url, data)` calls and returns a DummyFile whose `read()` returns `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`.\n- `test_create_new_paste` originally asserted result `https://bpaste.net/show/3c0c6750bd`, one call, `type(data) is bytes`, url `https://bpaste.net`, version-dependent `lexer=%s`, `code=full-paste-contents`, `expiry=1week`.\n\nRules:\n- Patch: hardcode `lexer` to `\"text\"` in `create_new_paste` params.\n- Update `test_create_new_paste` to assert `\"lexer=text\" in data.decode()` instead of the version-dependent lexer assertion.\n\nApplicability conditions:\n- The lexer change applies to the bpaste.net uploader in `src/_pytest/pastebin.py`.\n- Test assertions apply to `testing/test_pastebin.py::TestPaste::test_create_new_paste`.\n\nExceptions:\n- Agent-reported observation: after both edits, `python -m pytest testing/test_pastebin.py -q` showed 4 passed in 4.86 seconds."
+    }
+  ],
+  "llm_total_latency_seconds": 5.456530458000032,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.782638458000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6412634785320814026,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 565,
+  "budget_utilization": 0.9576271186440678,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "495c0aa58c2be1ffb9571d94ccbf7dbb89fca978484a0009f960acd99536b101",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 565,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:41:09Z"
+}

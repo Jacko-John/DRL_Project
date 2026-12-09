@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "For applying, unapplying, and rendering-model-states start calls: text is written with `ending=\"\"` and then `self.stdout.flush()` is called. Completion suffixes: applying → `\" OK\"` (or `\" FAKED\"` if fake); unapplying → `\" OK\"` (or `\" FAKED\"` if fake); rendering-model-states → `\" DONE\"`. Completion calls write without flush, using the style wrapper (style_func) applied by OutputWrapper.write.",
+  "finished_at": "2026-12-09T09:18:09Z"
+}

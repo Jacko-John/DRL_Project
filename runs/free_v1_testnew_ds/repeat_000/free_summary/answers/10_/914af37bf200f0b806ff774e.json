@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q085",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "When the predicted GS performance overlaps the NS performance cone (i.e., it is not entirely above or entirely below it), ScaleGPM chooses NS, to guarantee high confidence.\n\nThe GS cost model explains the shape that creates this overlap: GS time = preprocessing + exact search. Preprocessing work is |E|·(w1 + p·w2). Exact search work is Π i_j · o_j over nested loops, with candidate-set sizes estimated via degree bounds for set differences and min/GraphPi-style bounds for intersections. This captures the exponential decrease in GS work as colors c = 1/p increase, plus a stabilization window where GS time becomes dominated by preprocessing. When c is extremely small (e.g., c < 5), the steep slope makes modeling hard—such needle-in-the-hay cases would favor NS or exact counting anyway. Thus the GS curve can cross or sit near the NS cone, producing the overlap that triggers the NS choice.",
+  "finished_at": "2026-12-09T07:43:14Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_576a5423dbf160ee_q164",
+  "context_id": "LongCodeBench_576a5423dbf160ee",
+  "goal_id": "LongCodeBench_576a5423dbf160ee_g04",
+  "status": "ok",
+  "answer": "3 rows. The loop starts with `k = m - 1` (3 for 4 rows), and each zero-pivot branch does `k += 1`; taking it once makes `k = 4`, so the final return selects columns `0` through `k - 1` = `0..3`, i.e. 4 columns. Transposing back gives 4 rows.",
+  "finished_at": "2026-12-08T12:46:20Z"
+}

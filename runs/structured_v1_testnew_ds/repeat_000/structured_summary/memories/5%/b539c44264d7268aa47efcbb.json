@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- FSK = FS KKR Capital Corp.; Q4/FY2018 call; CCT merger closed Dec 19, 2018.\n- Speakers: Michael Forman (CEO), Dan Pietrzak (CIO), Brian Gerson (Head of Private Credit, FS Investments); also Bill Goebel (CFO), Craig Larson (KKR IR), Robert Paun (IR).\n- KKR Credit reviewed ~1,250 private credit opportunities in 2018; closed ~3% vs. ~5% long-term average.\n- Total BDC franchise deployed ~$4.5B over past three quarters vs. $3.9B sales/paydowns; pro forma FSK ~$1.84B vs. $1.65B (excluding JV sales).\n- Q4 FSK deployment $220M (Q3 $184M); combined CCT+FSIC $534M (Q3 $475M); FSK sales/paydowns $397M; combined $613M.\n- Yearend: $7.4B fair value, 204 companies; top-10 ",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 674,
+  "post_rewrite_output_tokens": 639,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 639,
+      "kept_tokens": 231,
+      "removed_token_start": 231,
+      "removed_token_end": 639,
+      "removed_char_start": 693,
+      "removed_char_end": 2177,
+      "removed_text": "19% (from 36% Q3); average hold 0.5% (from 1%); 74% senior secured, 54% first lien; median EBITDA $56M; average leverage 5x.\n- Equity 7% (from 13%); ~$119M proceeds from six exits.\n- Gross yield 10.8% (from 11.1% Q3).\n- ThermaSys restructuring: ~$68M Q4 loss; subordinated debt, cyclical industry, originated 2012.\n- Q4 NII $0.19/share; FY $0.82/share; NAV $7.84/share; net debt/equity 79%; weighted average cost of debt ~4.6%.\n- $400M unsecured bond matures July 2019; $1.2B undrawn revolver at yearend.\n- $200M repurchase authorized; ~$40M purchased; ~$140M since March 2018; $325M since CCT listing Nov 2017.\n- Nontraded funds will not be merged into FSK at this time.\n\nRules:\n- New originations focused on upper middle market with financial covenants, significant equity cushion, call protection, deleveraging mechanisms (hard amortization, cash flow sweeps).\n- Strategy: senior secured over unsecured mezzanine to smaller EBITDA businesses; reduce equity/nonincome-producing exposure; increase asset-based finance and JV exposure.\n\nApplicability conditions:\n- Q4 volatility mainly technical despite stable fundamentals and near-historic-low defaults; retail outflows continued in leveraged loans.\n- FSK results reflect FSIC-only until Dec 19, 2018; combined entity for remaining 12 days.\n\nExceptions:\n- $717M unrealized depreciation from merger accounting; no impact on reported performance or incentive fees.\n- ~1% of portfolio on nonaccrual at yearend (from 1.9% pro forma Q3)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e51f0eed-4854-9c07-a216-55406832a07c",
+      "prompt_sha256": "344e6d9591d4d315fd68b108cd4c8a13ebe9e49e01262d652be43e8a95e0a133",
+      "latency_seconds": 7.859568916000001,
+      "api_usage": {
+        "prompt_tokens": 4887,
+        "completion_tokens": 671,
+        "total_tokens": 5558
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 674,
+      "output_text": "Facts and relationships:\n- FSK = FS KKR Capital Corp.; Q4/FY2018 earnings call; merger with Corporate Capital Trust (CCT) closed Dec 19, 2018.\n- Speakers: Michael Forman (Chairman/CEO), Dan Pietrzak (CIO), Brian Gerson (Head of Private Credit, FS Investments); also Bill Goebel (CFO), Craig Larson (KKR IR), Robert Paun (IR).\n- KKR Credit reviewed ~1,250 private credit opportunities in 2018; closed ~3% vs. long-term average ~5%.\n- Total BDC franchise deployed ~$4.5B over past three quarters vs. $3.9B sales/paydowns; pro forma FSK deployed ~$1.84B vs. $1.65B sales/paydowns (excluding JV sales).\n- Q4 FSK deployment $220M (Q3 $184M); combined CCT+FSIC $534M (Q3 $475M); FSK sales/paydowns $397M; combined $613M.\n- Yearend portfolio: $7.4B fair value, 204 companies; top-10 19% (from 36% Q3); average hold 0.5% (from 1%); 74% senior secured, 54% first lien; median EBITDA $56M; average leverage 5x.\n- Equity 7% of portfolio (from 13%); ~$119M proceeds from six exits.\n- Gross portfolio yield 10.8% (from 11.1% Q3).\n- ThermaSys restructuring: ~$68M of Q4 net realized/unrealized loss; subordinated debt in cyclical industry originated 2012.\n- Q4 net investment income $0.19/share; FY $0.82/share; NAV $7.84/share; net debt/equity 79%; weighted average cost of debt ~4.6%.\n- $400M unsecured bond matures July 2019; $1.2B undrawn revolver capacity at yearend.\n- $200M share repurchase authorized; ~$40M purchased; ~$140M since March 2018; $325M since CCT listing Nov 2017.\n- Nontraded funds will not be merged into FSK at this time.\n\nRules:\n- New originations focused on upper end of middle market with structural protections: financial covenants, significant equity cushion, call protection, deleveraging mechanisms (hard amortization, cash flow sweeps).\n- Strategy: senior secured over unsecured mezzanine to smaller EBITDA businesses; reduce equity/nonincome-producing exposure; increase asset-based finance and JV exposure.\n\nApplicability conditions:\n- Q4 market volatility mainly technical despite stable fundamentals and near-historic-low defaults; retail outflows continued in leveraged loans.\n- FSK financial results reflect FSIC-only until Dec 19, 2018, combined entity for remaining 12 days.\n\nExceptions:\n- $717M unrealized depreciation from merger accounting; no impact on reported performance or incentive fees.\n- ~1% of portfolio on nonaccrual at yearend (from 1.9% pro forma Q3)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-38556c6c-c57d-9267-b629-c8122f4bd939",
+      "prompt_sha256": "7b3cbd15586d31134bf97a54cc42629b776017677e73b0fb4e59d4a02fc538e4",
+      "latency_seconds": 4.708742165999979,
+      "api_usage": {
+        "prompt_tokens": 5588,
+        "completion_tokens": 637,
+        "total_tokens": 6225
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 639,
+      "output_text": "Facts and relationships:\n- FSK = FS KKR Capital Corp.; Q4/FY2018 call; CCT merger closed Dec 19, 2018.\n- Speakers: Michael Forman (CEO), Dan Pietrzak (CIO), Brian Gerson (Head of Private Credit, FS Investments); also Bill Goebel (CFO), Craig Larson (KKR IR), Robert Paun (IR).\n- KKR Credit reviewed ~1,250 private credit opportunities in 2018; closed ~3% vs. ~5% long-term average.\n- Total BDC franchise deployed ~$4.5B over past three quarters vs. $3.9B sales/paydowns; pro forma FSK ~$1.84B vs. $1.65B (excluding JV sales).\n- Q4 FSK deployment $220M (Q3 $184M); combined CCT+FSIC $534M (Q3 $475M); FSK sales/paydowns $397M; combined $613M.\n- Yearend: $7.4B fair value, 204 companies; top-10 19% (from 36% Q3); average hold 0.5% (from 1%); 74% senior secured, 54% first lien; median EBITDA $56M; average leverage 5x.\n- Equity 7% (from 13%); ~$119M proceeds from six exits.\n- Gross yield 10.8% (from 11.1% Q3).\n- ThermaSys restructuring: ~$68M Q4 loss; subordinated debt, cyclical industry, originated 2012.\n- Q4 NII $0.19/share; FY $0.82/share; NAV $7.84/share; net debt/equity 79%; weighted average cost of debt ~4.6%.\n- $400M unsecured bond matures July 2019; $1.2B undrawn revolver at yearend.\n- $200M repurchase authorized; ~$40M purchased; ~$140M since March 2018; $325M since CCT listing Nov 2017.\n- Nontraded funds will not be merged into FSK at this time.\n\nRules:\n- New originations focused on upper middle market with financial covenants, significant equity cushion, call protection, deleveraging mechanisms (hard amortization, cash flow sweeps).\n- Strategy: senior secured over unsecured mezzanine to smaller EBITDA businesses; reduce equity/nonincome-producing exposure; increase asset-based finance and JV exposure.\n\nApplicability conditions:\n- Q4 volatility mainly technical despite stable fundamentals and near-historic-low defaults; retail outflows continued in leveraged loans.\n- FSK results reflect FSIC-only until Dec 19, 2018; combined entity for remaining 12 days.\n\nExceptions:\n- $717M unrealized depreciation from merger accounting; no impact on reported performance or incentive fees.\n- ~1% of portfolio on nonaccrual at yearend (from 1.9% pro forma Q3)."
+    }
+  ],
+  "llm_total_latency_seconds": 12.56831108199998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.952327875000009,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6c25f52ffa9281bf",
+  "goal_id": "LEval_6c25f52ffa9281bf_g11",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4915695337717510730,
+  "ratio": 0.05,
+  "source_tokens": 4620,
+  "limit_tokens": 231,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 231,
+  "retained_tokens": 231,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6c25f52ffa9281bf8f1cdfa7690d0fc0be14fbc2e506257b970c5a3af8d87357",
+  "memory_sha256": "33a95f0eac865767b4d3964b8bbf10722652201e078a69a10f43f3827addf99d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 674,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:47Z"
+}

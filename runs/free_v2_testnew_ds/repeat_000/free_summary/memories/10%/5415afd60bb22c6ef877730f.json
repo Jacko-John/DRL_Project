@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Sample size, confidence level, and margin of error jointly determine how reliably a sample supports conclusions about a whole population. A sample is a part of a population that is representative of it; the goal is to get enough information from a small group to make predictions or conclusions about the whole population. Sampling is more cost-effective and faster than surveying everyone, but a small sample can create uncertainty and sampling bias—when some population members are overrepresented or underrepresented (e.g., surveying only cat owners with smartphones). Random sampling, in which every possible type of sample has an equal chance of being chosen, helps address this.\n\nSample-size calculation: online or spreadsheet calculators require population size, confidence level, and margin of error. Worked example: student population 500, confidence level 95%, margin of error 5% → sample size about 218. If 55% of those 218 preferred chocolate, you could be fairly confident that is true of all 500; 218 is the minimum needed under those criteria. Changing margin of error from 5% to 3% raises the required sample size to about 341, making results more representative. Confidence level and margin of error are independent and need not sum to 100%.\n\nConfidence level is the probability that your sample accurately reflects the greater population. 99% is ideal; most industries hope for at least 90% or 95%. Pharmaceuticals usually want it as high as possible because they test medicines for safety and efficacy; for a paint company testing new colors, a lower confidence level is okay.\n\nMargin of error is the maximum that sample results are expected to differ from those of the actual population; it indicates how reliable hypothesis-testing data is. The closer to zero, the closer sample results match the overall population. It is counted in both directions from the survey result. Example: nationwide survey of five-day workers found 60% prefer a four-day workweek with a 10% margin of error → between 50% and 70% of the whole population would agree; with a 95% confidence level, there is a 95% chance the population's responses fall in that range. Because the range overlaps 50%, you cannot say for sure the public likes the idea—the survey is inconclusive. A 5% margin of error (range 55–65%) would require increasing sample size. If sample size is already given, you can calculate margin of error yourself from population size, sample size, and confidence level. Drug-study example: sample 500, population about 80 million (condition affects 1% of the world), confidence level 99% → margin of error close to 6%, plus or minus, applied to results to judge reliability. In general, more people in a survey makes the sample more likely to be representative; decreasing the confidence level has the same effect but makes the survey less likely to be accurate.\n\nStatistical power is the probability of getting meaningful results from a test; usually shown as a value out of one (0.6 = 60%). Larger samples generally increase the chance of statistically significant results—results that are real and not an error caused by random chance. At 60%",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 998,
+  "post_rewrite_output_tokens": 978,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 978,
+      "kept_tokens": 646,
+      "removed_token_start": 646,
+      "removed_token_end": 978,
+      "removed_char_start": 3155,
+      "removed_char_end": 4850,
+      "removed_text": " power, there is a 60% chance results are reliable and real and a 40% chance the result is wrong. Usually at least 0.8 or 80% is needed to consider results statistically significant. Milkshake-ad example: 50 customers is likely too few (may include no milkshake likers); use as many customers as possible. Birthday-cake-milkshake example: before choosing how many locations, consider confounders—other promotions, novelty-seeking customers, nearby construction—so any effect is most likely due to the new flavor; measurable effects are increased sales or customer counts.\n\nData integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; strong analysis depends on it, and compromised data can make analysis wrong even if the analyst did nothing wrong. Risks arise whenever data is replicated (out-of-sync copies), transferred (interrupted transfers yield incomplete data), manipulated (errors reduce efficiency), or affected by human error, viruses, malware, hacking, and system failures. Duplicate rows can cause double-counting (e.g., counting users twice and misreporting customers to a CEO). Insufficient data can be handled by identifying trends with available data, waiting for more data, adjusting the objective with stakeholders, or finding a new data set; limitations include single-source, still-updating, outdated, and geographically limited data. A support-center forecast required at least a couple of years of data to account for year-to-year and seasonal changes (e.g., January refund spikes). Sample size is usually set before reaching the data, but analysts should still confirm the data is representative and fits the objective."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b5c8d743-19d2-984d-9fbf-a5a2bf8d6356",
+      "prompt_sha256": "7e401fc7b84457226fb8c3e00ea69eb40e371153a1816df381a4465abc4026e4",
+      "latency_seconds": 6.980531791999994,
+      "api_usage": {
+        "prompt_tokens": 6771,
+        "completion_tokens": 1000,
+        "total_tokens": 7771
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 998,
+      "output_text": "**Core relationship:** Sample size, confidence level, and margin of error jointly determine how reliably a sample supports conclusions about a whole population. A sample is a part of a population that is representative of it; the goal is to get enough information from a small group to make predictions or conclusions about the whole population. Sampling is more cost-effective and faster than surveying everyone, but a small sample can create uncertainty and sampling bias—when some population members are overrepresented or underrepresented (e.g., surveying only cat owners with smartphones). Random sampling, in which every possible type of sample has an equal chance of being chosen, helps address this.\n\n**Sample-size calculation:** Online calculators (or a spreadsheet calculator) require three inputs: population size, confidence level, and margin of error. Worked example: student population 500, confidence level 95%, margin of error 5% → sample size about 218. If 55% of those 218 preferred chocolate, you could be fairly confident that is true of all 500; 218 is the minimum needed under those criteria. Changing margin of error from 5% to 3% raises the required sample size to about 341, making results more representative. Confidence level and margin of error are independent and need not sum to 100%.\n\n**Confidence level:** the probability that your sample accurately reflects the greater population. 99% is ideal; most industries hope for at least 90% or 95%. Pharmaceuticals usually want it as high as possible because they test medicines for safety and efficacy; for a paint company testing new colors, a lower confidence level is okay.\n\n**Margin of error:** the maximum that sample results are expected to differ from those of the actual population; it indicates how reliable hypothesis-testing data is. The closer to zero, the closer sample results match the overall population. It is counted in both directions from the survey result. Example: nationwide survey of five-day workers found 60% prefer a four-day workweek with a 10% margin of error → between 50% and 70% of the whole population would agree; with a 95% confidence level, there is a 95% chance the population's responses fall in that range. Because the range overlaps 50%, you cannot say for sure the public likes the idea—the survey is inconclusive. A 5% margin of error (range 55–65%) would require increasing sample size. If sample size is already given, you can calculate margin of error yourself from population size, sample size, and confidence level. Drug-study example: sample 500, population about 80 million (condition affects 1% of the world), confidence level 99% → margin of error close to 6%, plus or minus, applied to results to judge reliability. In general, more people in a survey makes the sample more likely to be representative; decreasing the confidence level has the same effect but makes the survey less likely to be accurate.\n\n**Statistical power:** the probability of getting meaningful results from a test; usually shown as a value out of one (0.6 = 60%). Larger samples generally increase the chance of statistically significant results—results that are real and not an error caused by random chance. At 60% power, there is a 60% chance results are reliable and real and a 40% chance the result is wrong. Usually at least 0.8 or 80% is needed to consider results statistically significant. Milkshake-ad example: 50 customers is likely too few (may include no milkshake likers); use as many customers as possible. Birthday-cake-milkshake example: before choosing how many locations, consider confounders—other promotions, novelty-seeking customers, nearby construction—so any effect is most likely due to the new flavor; measurable effects are increased sales or customer counts.\n\n**Data integrity context:** Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; strong analysis depends on it, and compromised data can make analysis wrong even if the analyst did nothing wrong. Risks arise whenever data is replicated (out-of-sync copies), transferred (interrupted transfers yield incomplete data), manipulated (errors reduce efficiency), or affected by human error, viruses, malware, hacking, and system failures. Duplicate rows can cause double-counting (e.g., counting users twice and misreporting customers to a CEO). Insufficient data can be handled by identifying trends with available data, waiting for more data, adjusting the objective with stakeholders, or finding a new data set; limitations include single-source, still-updating, outdated, and geographically limited data. A support-center forecast required at least a couple of years of data to account for year-to-year and seasonal changes (e.g., January refund spikes). Sample size is usually set before reaching the data, but analysts should still confirm the data is representative and fits the objective."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c7f4db6c-7a98-9054-bd01-c0b6e83fb199",
+      "prompt_sha256": "21bcc246291495d3a0fd7eda773687ed3022deb56153288a2258831350ec4b2d",
+      "latency_seconds": 7.537997791999999,
+      "api_usage": {
+        "prompt_tokens": 7810,
+        "completion_tokens": 980,
+        "total_tokens": 8790
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 978,
+      "output_text": "Sample size, confidence level, and margin of error jointly determine how reliably a sample supports conclusions about a whole population. A sample is a part of a population that is representative of it; the goal is to get enough information from a small group to make predictions or conclusions about the whole population. Sampling is more cost-effective and faster than surveying everyone, but a small sample can create uncertainty and sampling bias—when some population members are overrepresented or underrepresented (e.g., surveying only cat owners with smartphones). Random sampling, in which every possible type of sample has an equal chance of being chosen, helps address this.\n\nSample-size calculation: online or spreadsheet calculators require population size, confidence level, and margin of error. Worked example: student population 500, confidence level 95%, margin of error 5% → sample size about 218. If 55% of those 218 preferred chocolate, you could be fairly confident that is true of all 500; 218 is the minimum needed under those criteria. Changing margin of error from 5% to 3% raises the required sample size to about 341, making results more representative. Confidence level and margin of error are independent and need not sum to 100%.\n\nConfidence level is the probability that your sample accurately reflects the greater population. 99% is ideal; most industries hope for at least 90% or 95%. Pharmaceuticals usually want it as high as possible because they test medicines for safety and efficacy; for a paint company testing new colors, a lower confidence level is okay.\n\nMargin of error is the maximum that sample results are expected to differ from those of the actual population; it indicates how reliable hypothesis-testing data is. The closer to zero, the closer sample results match the overall population. It is counted in both directions from the survey result. Example: nationwide survey of five-day workers found 60% prefer a four-day workweek with a 10% margin of error → between 50% and 70% of the whole population would agree; with a 95% confidence level, there is a 95% chance the population's responses fall in that range. Because the range overlaps 50%, you cannot say for sure the public likes the idea—the survey is inconclusive. A 5% margin of error (range 55–65%) would require increasing sample size. If sample size is already given, you can calculate margin of error yourself from population size, sample size, and confidence level. Drug-study example: sample 500, population about 80 million (condition affects 1% of the world), confidence level 99% → margin of error close to 6%, plus or minus, applied to results to judge reliability. In general, more people in a survey makes the sample more likely to be representative; decreasing the confidence level has the same effect but makes the survey less likely to be accurate.\n\nStatistical power is the probability of getting meaningful results from a test; usually shown as a value out of one (0.6 = 60%). Larger samples generally increase the chance of statistically significant results—results that are real and not an error caused by random chance. At 60% power, there is a 60% chance results are reliable and real and a 40% chance the result is wrong. Usually at least 0.8 or 80% is needed to consider results statistically significant. Milkshake-ad example: 50 customers is likely too few (may include no milkshake likers); use as many customers as possible. Birthday-cake-milkshake example: before choosing how many locations, consider confounders—other promotions, novelty-seeking customers, nearby construction—so any effect is most likely due to the new flavor; measurable effects are increased sales or customer counts.\n\nData integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; strong analysis depends on it, and compromised data can make analysis wrong even if the analyst did nothing wrong. Risks arise whenever data is replicated (out-of-sync copies), transferred (interrupted transfers yield incomplete data), manipulated (errors reduce efficiency), or affected by human error, viruses, malware, hacking, and system failures. Duplicate rows can cause double-counting (e.g., counting users twice and misreporting customers to a CEO). Insufficient data can be handled by identifying trends with available data, waiting for more data, adjusting the objective with stakeholders, or finding a new data set; limitations include single-source, still-updating, outdated, and geographically limited data. A support-center forecast required at least a couple of years of data to account for year-to-year and seasonal changes (e.g., January refund spikes). Sample size is usually set before reaching the data, but analysts should still confirm the data is representative and fits the objective."
+    }
+  ],
+  "llm_total_latency_seconds": 14.518529583999992,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.52663020899999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 17714616649242010406,
+  "ratio": 0.1,
+  "source_tokens": 6461,
+  "limit_tokens": 646,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 646,
+  "retained_tokens": 646,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "56b5cac3539f55fd889197d3cd2028d0c82f8264fb9927af40fe9f3cee6faedc",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 998,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:18Z"
+}

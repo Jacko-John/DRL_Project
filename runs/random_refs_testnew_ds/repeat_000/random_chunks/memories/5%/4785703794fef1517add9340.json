@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "memory": "from the data set.\nIf the question is about customer reviews, then you'd pull up the reviews table to analyze the average ratings. But before digging into any analysis, you need to consider a few limitations that might affect it. If the data hasn't been cleaned properly, then you won't be able to use it yet. You would need to wait until a thorough cleaning has been done. Now, let's say you're trying to find how much an average customer spends. You notice the same customer's data showing up in more than one row. This is called duplicate data. To fix this, you might need to change the format of the data, or you might need to change the way you calculate the average. Otherwise, it will seem like the data is for two different people, and you'll be stuck with misleading calculations. You might also realize there's not enough data to complete an accurate analysis. Maybe you only have a couple of months' worth of sales data. There's slim chance you could wait for more data, but it's more likely that you'll have to change your process or find alternate sources of data while still meeting your objective. I like to think of a data set like a picture. Take this picture. What are we looking at?\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 26
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 5664424828066072762,
+    "candidate_order": [
+      6,
+      23,
+      2,
+      9,
+      12,
+      14,
+      22,
+      0,
+      11,
+      25,
+      8,
+      5,
+      20,
+      4,
+      3,
+      17,
+      18,
+      19,
+      7,
+      16,
+      15,
+      13,
+      24,
+      10,
+      1,
+      21
+    ],
+    "selected_order": [
+      6
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 6,
+      "char_start": 7577,
+      "char_end": 8779,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.15998916600000257,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 5664424828066072762,
+  "ratio": 0.05,
+  "source_tokens": 6461,
+  "limit_tokens": 323,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 323,
+  "retained_tokens": 255,
+  "budget_utilization": 0.7894736842105263,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "ce1d8a6545375b2061cf78d0db4c05eb256c1ac4b87f15647529296fe46c1534",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 255,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:28Z"
+}

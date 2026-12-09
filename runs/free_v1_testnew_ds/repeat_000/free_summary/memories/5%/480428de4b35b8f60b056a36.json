@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Health triangle: physical, mental, social health; all three need attention for optimal wellness. WHO (1948): health is complete physical, mental, and social well-being, not merely absence of disease/infirmity; The Lancet questions this. Mental health is integral, more than absence of disorders. Wellness covers mental, emotional, physical, spiritual, social, relationship health. Social health = interacting well and satisfying relationships; mental health includes learning/growing intellectually. Determinants of health: personal, social, economic, environmental factors determining health status; multiple and interactive; may be biological, socioeconomic, psychosocial, behavioral, or social. Five population determinants: biology/genetics (sex, age), individual behavior, social environment, physical environment, health services. Social determinants: circumstances of birth, growth, living, work, aging, and illness systems, shaped",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 263,
+  "post_rewrite_output_tokens": 235,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 235,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 235,
+      "removed_char_start": 938,
+      "removed_char_end": 1244,
+      "removed_text": " by economics, social policies, politics, and distribution of money, power, resources; affect health outcomes and interact with individual behaviors. No single SDOH definition, but commonalities. Chronic stress is hypothesized as a major SDOH influence, with direct and indirect effects on health outcomes."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1be59d32-67bd-97e2-975c-9f5ac9c07518",
+      "prompt_sha256": "793625fc66f4489a5b5e0e46cacec0f65b7370535b8407cdb206a5de4e6afc90",
+      "latency_seconds": 2.43560149999999,
+      "api_usage": {
+        "prompt_tokens": 3675,
+        "completion_tokens": 254,
+        "total_tokens": 3929
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 263,
+      "output_text": "Health frameworks: the health triangle measures overall health by physical, mental, and social health; all three need attention for optimal wellness. WHO (1948) defines health as complete physical, mental, and social well-being, not merely absence of disease or infirmity; The Lancet questions this. Mental health is integral to health, more than absence of disorders. Wellness covers mental, emotional, physical, spiritual, social, and relationship health. Social health is ability to interact well and have satisfying relationships; mental health includes learning/growing intellectually. Determinants of health are personal, social, economic, environmental factors determining health status; factors are multiple and interactive, possibly biological, socioeconomic, psychosocial, behavioral, or social. Five population determinants: biology/genetics (sex, age), individual behavior, social environment, physical environment, health services. Social determinants: circumstances of birth, growth, living, work, aging, and illness systems, shaped by economics, social policies, politics, and distribution of money, power, resources; include social/physical environments, health services, structural factors; affect health outcomes and interact with individual behaviors. No single SDOH definition, but commonalities. Chronic stress is hypothesized as major SDOH influence, with direct and indirect effects on health outcomes."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7eb13d24-cfdf-9825-a5dd-4b4992611f95",
+      "prompt_sha256": "420f91a40ff98134b02a505164a12af43517f4bc31f772500a8ec8a6216533d1",
+      "latency_seconds": 2.5091316669999912,
+      "api_usage": {
+        "prompt_tokens": 3959,
+        "completion_tokens": 228,
+        "total_tokens": 4187
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 235,
+      "output_text": "Health triangle: physical, mental, social health; all three need attention for optimal wellness. WHO (1948): health is complete physical, mental, and social well-being, not merely absence of disease/infirmity; The Lancet questions this. Mental health is integral, more than absence of disorders. Wellness covers mental, emotional, physical, spiritual, social, relationship health. Social health = interacting well and satisfying relationships; mental health includes learning/growing intellectually. Determinants of health: personal, social, economic, environmental factors determining health status; multiple and interactive; may be biological, socioeconomic, psychosocial, behavioral, or social. Five population determinants: biology/genetics (sex, age), individual behavior, social environment, physical environment, health services. Social determinants: circumstances of birth, growth, living, work, aging, and illness systems, shaped by economics, social policies, politics, and distribution of money, power, resources; affect health outcomes and interact with individual behaviors. No single SDOH definition, but commonalities. Chronic stress is hypothesized as a major SDOH influence, with direct and indirect effects on health outcomes."
+    }
+  ],
+  "llm_total_latency_seconds": 4.944733166999981,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.3890135419999865,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5340870784796178307,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "04bccd9ed0f6ad287c775e5322eacf7cd7fd36bb3e9307e97d99d9e3a6a6fc62",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 263,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:44Z"
+}

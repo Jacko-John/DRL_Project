@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Data integrity = accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; strong analysis depends on it.\n- Low integrity can range from a lost image pixel to an incorrect medical decision; one missing piece can make all data useless.\n- Data can be compromised when replicated, transferred, or manipulated, and by human error, viruses, malware, hacking, and system failures.\n- Replication stores data in multiple locations; replication at different times/places can leave data out of sync, causing inconsistencies.\n- Transfer copies data from storage to memory or between computers; interruption can yield an incomplete dataset.\n- Manipulation changes data to make it more organized/readable; an error can compromise efficiency.\n- In many companies, the data warehouse or data engineering team ensures integrity; analysts should still check it.\n- Duplicate data (e.g., one row per subscription type) can cause users to be counted twice, producing wrong analysis and reports.\n- Data must align with the business objective; limitations may require cleaning, format/calculation changes, or alternate data sources.\n- Population = all possible data values in a dataset. A sample is part of a population representative of it; sample size supports predictions/conclusions about the whole population.\n- Sampling bias occurs when a sample is not representative, over- or under-representing members (e.g., surveying only smartphone owners).\n- Random sampling selects a sample so every possible type of sample has an equal chance of being chosen.\n- Statistical power is the probability of getting meaningful results from a test; usually shown as a value out of one (0.6 = 60%).\n- Statistically significant means results are real and not an error caused by random chance.\n- Confidence level is the probability that a sample accurately reflects the greater population.\n- Margin of error is the maximum expected difference between sample results and actual population results; closer to zero means sample results more closely match the population.\n- Margin of error is counted in both directions from the survey result (60% ± 10% = 50–70%).\n- To calculate sample size, input confidence level, population size, and margin of error. To calculate margin of error, input population size, sample size, and confidence level.\n- Example: population 500, 95% confidence, 5% margin → sample ≈218; changing margin to 3% → sample ≈341.\n- Example: drug study, population ~80 million, sample 500, 99% confidence → margin of error ≈6% (±).\n- Confidence level and margin of error are independent and need not sum to 100%.\n\nRules:\n- Check data integrity before analysis to help ensure accurate conclusions.\n- Use a sample when analyzing an entire population is too time-consuming or expensive; sampling is more cost-effective and faster.\n- Larger sample size generally increases the chance of statistically significant results (statistical power).\n- Usually a statistical power of at least 0.8 (80%) is needed to consider results statistically significant.\n- Increasing sample size lowers margin of error; decreasing confidence level also lowers margin of error but makes accuracy less likely.\n- If margin of error overlaps a key",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 852,
+  "post_rewrite_output_tokens": 845,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 845,
+      "kept_tokens": 646,
+      "removed_token_start": 646,
+      "removed_token_end": 845,
+      "removed_char_start": 3258,
+      "removed_char_end": 4231,
+      "removed_text": " threshold (e.g., 50%), the survey is inconclusive.\n- With insufficient data: identify trends with available data, wait for more data if time allows, adjust the objective with stakeholders, or find a new dataset.\n\nApplicability conditions:\n- Ideal confidence level is 99%; most industries hope for at least 90–95%.\n- Pharmaceuticals usually want confidence as high as possible; lower confidence may be acceptable for other studies (e.g., testing paint colors).\n- Sufficient historical data (at least a couple of years) is needed to account for year-to-year and seasonal changes (e.g., January refund spike).\n- Insufficient-data limitations include single-source data, still-updating/incomplete data, outdated data, and geographically limited data.\n- Statistical power may need to be calculated by the analyst; the source does not cover the calculations.\n\nExceptions:\n- If sample size is already known (e.g., given survey results), the analyst can calculate margin of error."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ea58daea-c281-9c99-9bc5-f333b2b39499",
+      "prompt_sha256": "b237f6936785d6d5c59acf713eb5a37be855c84198f8fb578abda1e238564f77",
+      "latency_seconds": 10.297351375000005,
+      "api_usage": {
+        "prompt_tokens": 6715,
+        "completion_tokens": 844,
+        "total_tokens": 7559
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 852,
+      "output_text": "Facts and relationships:\n- Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; a strong analysis depends on it.\n- Low data integrity can cause effects ranging from a lost image pixel to an incorrect medical decision; one missing piece can make all data useless.\n- Data can be compromised when replicated, transferred, or manipulated, and by human error, viruses, malware, hacking, and system failures.\n- Data replication stores data in multiple locations; replication at different times/places can leave data out of sync, causing inconsistencies.\n- Data transfer copies data from storage to memory or between computers; interruption can yield an incomplete dataset.\n- Data manipulation changes data to make it more organized/readable; an error can compromise efficiency.\n- In many companies, the data warehouse or data engineering team ensures data integrity; analysts should still check it.\n- Duplicate data (e.g., one row per subscription type) can cause users to be counted twice, producing wrong analysis and reports.\n- Data must align with the business objective; limitations may require cleaning, format/calculation changes, or alternate data sources.\n- Population = all possible data values in a dataset. A sample is part of a population representative of it; sample size supports predictions/conclusions about the whole population.\n- Sampling bias occurs when a sample is not representative, over- or under-representing members (e.g., surveying only smartphone owners).\n- Random sampling selects a sample so every possible type of sample has an equal chance of being chosen.\n- Statistical power is the probability of getting meaningful results from a test; usually shown as a value out of one (0.6 = 60%).\n- Statistically significant means results are real and not an error caused by random chance.\n- Confidence level is the probability that a sample accurately reflects the greater population.\n- Margin of error is the maximum expected difference between sample results and actual population results; closer to zero means sample results more closely match the population.\n- Margin of error is counted in both directions from the survey result (60% ± 10% = 50–70%).\n- To calculate sample size, input confidence level, population size, and margin of error. To calculate margin of error, input population size, sample size, and confidence level.\n- Example: population 500, 95% confidence, 5% margin → sample ≈218; changing margin to 3% → sample ≈341.\n- Example: drug study, population ~80 million, sample 500, 99% confidence → margin of error ≈6% (±).\n- Confidence level and margin of error are independent and need not sum to 100%.\n\nRules:\n- Check data integrity before analysis to help ensure accurate conclusions.\n- Use a sample when analyzing an entire population is too time-consuming or expensive; sampling is more cost-effective and faster.\n- Larger sample size generally increases the chance of statistically significant results (statistical power).\n- Usually a statistical power of at least 0.8 (80%) is needed to consider results statistically significant.\n- Increasing sample size lowers margin of error; decreasing confidence level also lowers margin of error but makes accuracy less likely.\n- If margin of error overlaps a key threshold (e.g., 50%), the survey is inconclusive.\n- With insufficient data: identify trends with available data, wait for more data if time allows, adjust the objective with stakeholders, or find a new dataset.\n\nApplicability conditions:\n- Ideal confidence level is 99%; most industries hope for at least 90–95%.\n- Pharmaceuticals usually want confidence as high as possible; lower confidence may be acceptable for other studies (e.g., testing paint colors).\n- Sufficient historical data (at least a couple of years) is needed to account for year-to-year and seasonal changes (e.g., January refund spike).\n- Insufficient-data limitations include single-source data, still-updating/incomplete data, outdated data, and geographically limited data.\n- Statistical power may need to be calculated by the analyst; the source does not cover the calculations.\n\nExceptions:\n- If sample size is already known (e.g., given survey results), the analyst can calculate margin of error."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-79c85961-774c-928d-bad4-56634116bba3",
+      "prompt_sha256": "b6ed03dc818bbab0e0e350ce10add499c4ba63c83b8b99f25d9948b02a7a4f10",
+      "latency_seconds": 5.70978554200002,
+      "api_usage": {
+        "prompt_tokens": 7589,
+        "completion_tokens": 837,
+        "total_tokens": 8426
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 845,
+      "output_text": "Facts and relationships:\n- Data integrity = accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; strong analysis depends on it.\n- Low integrity can range from a lost image pixel to an incorrect medical decision; one missing piece can make all data useless.\n- Data can be compromised when replicated, transferred, or manipulated, and by human error, viruses, malware, hacking, and system failures.\n- Replication stores data in multiple locations; replication at different times/places can leave data out of sync, causing inconsistencies.\n- Transfer copies data from storage to memory or between computers; interruption can yield an incomplete dataset.\n- Manipulation changes data to make it more organized/readable; an error can compromise efficiency.\n- In many companies, the data warehouse or data engineering team ensures integrity; analysts should still check it.\n- Duplicate data (e.g., one row per subscription type) can cause users to be counted twice, producing wrong analysis and reports.\n- Data must align with the business objective; limitations may require cleaning, format/calculation changes, or alternate data sources.\n- Population = all possible data values in a dataset. A sample is part of a population representative of it; sample size supports predictions/conclusions about the whole population.\n- Sampling bias occurs when a sample is not representative, over- or under-representing members (e.g., surveying only smartphone owners).\n- Random sampling selects a sample so every possible type of sample has an equal chance of being chosen.\n- Statistical power is the probability of getting meaningful results from a test; usually shown as a value out of one (0.6 = 60%).\n- Statistically significant means results are real and not an error caused by random chance.\n- Confidence level is the probability that a sample accurately reflects the greater population.\n- Margin of error is the maximum expected difference between sample results and actual population results; closer to zero means sample results more closely match the population.\n- Margin of error is counted in both directions from the survey result (60% ± 10% = 50–70%).\n- To calculate sample size, input confidence level, population size, and margin of error. To calculate margin of error, input population size, sample size, and confidence level.\n- Example: population 500, 95% confidence, 5% margin → sample ≈218; changing margin to 3% → sample ≈341.\n- Example: drug study, population ~80 million, sample 500, 99% confidence → margin of error ≈6% (±).\n- Confidence level and margin of error are independent and need not sum to 100%.\n\nRules:\n- Check data integrity before analysis to help ensure accurate conclusions.\n- Use a sample when analyzing an entire population is too time-consuming or expensive; sampling is more cost-effective and faster.\n- Larger sample size generally increases the chance of statistically significant results (statistical power).\n- Usually a statistical power of at least 0.8 (80%) is needed to consider results statistically significant.\n- Increasing sample size lowers margin of error; decreasing confidence level also lowers margin of error but makes accuracy less likely.\n- If margin of error overlaps a key threshold (e.g., 50%), the survey is inconclusive.\n- With insufficient data: identify trends with available data, wait for more data if time allows, adjust the objective with stakeholders, or find a new dataset.\n\nApplicability conditions:\n- Ideal confidence level is 99%; most industries hope for at least 90–95%.\n- Pharmaceuticals usually want confidence as high as possible; lower confidence may be acceptable for other studies (e.g., testing paint colors).\n- Sufficient historical data (at least a couple of years) is needed to account for year-to-year and seasonal changes (e.g., January refund spike).\n- Insufficient-data limitations include single-source data, still-updating/incomplete data, outdated data, and geographically limited data.\n- Statistical power may need to be calculated by the analyst; the source does not cover the calculations.\n\nExceptions:\n- If sample size is already known (e.g., given survey results), the analyst can calculate margin of error."
+    }
+  ],
+  "llm_total_latency_seconds": 16.007136917000025,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 16.39030841700003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 8068270315119746888,
+  "ratio": 0.1,
+  "source_tokens": 6461,
+  "limit_tokens": 646,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 646,
+  "retained_tokens": 646,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "0e2ade32ac730bc620366944d5394952e34506cdb1bc8d29179c6295b5163001",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 852,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:56Z"
+}

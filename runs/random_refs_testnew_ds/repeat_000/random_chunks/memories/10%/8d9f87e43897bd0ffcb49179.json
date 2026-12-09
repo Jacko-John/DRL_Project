@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "memory": "File \\\"/testbed/django/core/management/base.py\\\", line 357, in create_parser\\n    self.add_arguments(parser)\\n  File \\\"/testbed/django/core/management/commands/test.py\\\", line 54, in add_arguments\\n    test_runner_class = get_runner(settings, self.test_runner)\\n  File \\\"/testbed/django/test/utils.py\\\", line 387, in get_runner\\n    test_runner_class = test_runner_class or settings.TEST_RUNNER\\n  File \\\"/testbed/django/conf/__init__.py\\\", line 92, in __getattr__\\n    self._setup(name)\\n  File \\\"/testbed/django/conf/__init__.py\\\", line 72, in _setup\\n    raise ImproperlyConfigured(\\ndjango.core.exceptions.ImproperlyConfigured: Requested setting TEST_RUNNER, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.\", \"source_call_id\": \"call_8bd426aacc0f4c4f9287b552\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"cd /testbed && python -m django test dbshell.test_postgresql auth_tests                   datetimes             file_storage               humanize_tests         many_to_many                     model_regress            queryset_pickle          signals               timezones\\nadmin_changelist        backends                     db_functions          file_uploads               i18n                   many_to_one                      model_utils              raw_query                signed_cookies_tests  transaction_hooks\\nadmin_checks            base                         db_typecasts          files                      import_error_package   many_to_one_null                 modeladmin               redirects_tests          signing               transactions\\nadmin_custom_urls       bash_completion              db_utils              filtered_relation          indexes                max_lengths                      multiple_database        requests                 sitemaps_tests        unmanaged_models\\nadmin_default_site      basic                        dbshell               fixtures                   inline_formsets        messages_tests                   mutually_referential     requirements             sites_framework       update\\nadmin_docs              builtin_server               decorators            fixtures_model_package     inspectdb              middleware                       nested_foreign_keys      reserved_names           sites_tests           update_only_fields\\nadmin_filters           bulk_create                  defer                 fixtures_regress           introspection          middleware_exceptions            no_models                resolve_url              staticfiles_tests     urlpatterns\\nadmin_inlines           cache                        defer_regress         flatpages_tests            invalid_models_tests   migrate_signals                  null_fk                  responses                str                   urlpatterns_reverse\\nadmin_ordering          check_framework              os.environ[\\\"DJANGO_SETTINGS_MODULE\\\"] = options.settings\\ntests/runtests.py:728:        os.environ.setdefault(\\\"DJANGO_SETTINGS_MODULE\\\", \\\"test_sqlite\\\")\\ntests/runtests.py:729:        options.settings = os.environ[\\\"DJANGO_SETTINGS_MODULE\\\"]\\ntests/i18n/sampleproject/manage.py:8:    os.environ.setdefault(\\\"DJANGO_SETTINGS_MODULE\\\", \\\"sampleproject.settings\\\")\\ntests/settings_tests/tests.py:317:            \\\"must either define the environment variable DJANGO_SETTINGS_MODULE \\\"\\ntests/postgres_tests/test_integration.py:11:        if \\\"DJANGO_SETTINGS_MODULE\\\" in test_environ:\\ntests/postgres_tests/test_integration.py:12:            del test_environ[\\\"DJANGO_SETTINGS_MODULE\\\"]\\ntests/admin_scripts/tests.py:4:DJANGO_SETTINGS_MODULE and default settings.py files.\\ntests/admin_scripts/tests.py:125:            test_environ[\\\"DJANGO_SETTINGS_MODULE\\\"] = settings_file\", \"source_call_id\": \"call_27de927ff8e745bf99b56f33\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"cd /testbed && git log --oneline -5 && ls tests/ && cat \\\"dbname\\\"]` instead of `[\\\"psql\\\", \\\"dbname\\\", \\\"--help\\\"]`).\\n\\nAll 10 tests in `dbshell.test_postgresql` pass (1 skipped as it requires a live PostgreSQL connection).\"}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 37
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 9498971231222465148,
+    "candidate_order": [
+      27,
+      32,
+      29,
+      24,
+      36,
+      6,
+      1,
+      34,
+      35,
+      14,
+      23,
+      4,
+      8,
+      19,
+      2,
+      7,
+      13,
+      33,
+      17,
+      22,
+      5,
+      28,
+      12,
+      20,
+      18,
+      9,
+      15,
+      30,
+      10,
+      3,
+      16,
+      25,
+      31,
+      21,
+      26,
+      0,
+      11
+    ],
+    "selected_order": [
+      27,
+      29,
+      32,
+      36
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 27,
+      "char_start": 23635,
+      "char_end": 24617,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 29,
+      "char_start": 25705,
+      "char_end": 27698,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 32,
+      "char_start": 30883,
+      "char_end": 31912,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 36,
+      "char_start": 34798,
+      "char_end": 34969,
+      "token_count": 47
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.4125493340000048,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 9498971231222465148,
+  "ratio": 0.1,
+  "source_tokens": 9061,
+  "limit_tokens": 906,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 906,
+  "retained_tokens": 810,
+  "budget_utilization": 0.8940397350993378,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "4e3b7c5022cdbc29076441e6cac98991046e29c47213a71d96c475b0f53ea24a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 810,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:35Z"
+}

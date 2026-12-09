@@ -1,0 +1,450 @@
+{
+  "status": "ok",
+  "memory": " The last two projects on the list. Yeah, great. So that was the one change that was made. So the round three recommended projects list starts on page 50 of your packet, and there are 23 projects totaling $1.86 million. There's a wide variety in project types, in size of projects that also location and I, things that are different this round. The recommended projects include 11 organizations that have not been previously funded by Water Works and two led by Native American organizations. So overall, this $1.86 million in water works funding is leveraging another $6.8 million in match, both cash and volunteer time. So this represents a significant community investment in water quality improvements. Excellent. Do members have questions or comments on this item? Councilmember Building. So I can respond that that the committee does look at the geography of where the projects are. And so what we do is we look at the we ask the applicants what districts their project takes, takes, takes place. And that's where we have this information from the table here. And many of the projects take place in more than one district. So we do put we put together a map, kind of a preliminary map showing where the different projects were. We are also limited by where the applicants are coming from. So.",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 35
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "llm_rerank_bm25_shortlist_partial_fit_v3",
+    "selection_version": "v3",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "llm",
+    "fallback_reason": null,
+    "goal_terms": [
+      "committee",
+      "competitive",
+      "discussion",
+      "district",
+      "equity",
+      "fairness",
+      "funding",
+      "grant",
+      "leverage",
+      "locations",
+      "presented",
+      "process",
+      "project",
+      "recommendations",
+      "round",
+      "scrutinized",
+      "three",
+      "water",
+      "works"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 35,
+      "prompt_tokens": 2949,
+      "chunk_ids": [
+        0,
+        6,
+        4,
+        9,
+        10,
+        5,
+        3,
+        22,
+        8,
+        23,
+        15,
+        2,
+        13,
+        26,
+        19,
+        7,
+        11,
+        24,
+        30,
+        18,
+        25,
+        27,
+        1,
+        14,
+        17,
+        34,
+        28,
+        20,
+        16,
+        12,
+        21,
+        32,
+        31,
+        29,
+        33
+      ],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "hit",
+      "new_call_count": 0,
+      "ranking": {
+        "returned_count": 35,
+        "valid_count": 35,
+        "invalid_or_unknown_count": 0,
+        "duplicated_count": 0,
+        "missing_count": 0,
+        "repaired": false
+      }
+    },
+    "candidate_order": [
+      9,
+      10,
+      15,
+      16,
+      17,
+      13,
+      11,
+      14,
+      18,
+      19,
+      20,
+      21,
+      26,
+      8,
+      7,
+      6,
+      5,
+      4,
+      1,
+      0,
+      2,
+      3,
+      12,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 11.965028525530997,
+        "char_start": 0,
+        "char_end": 319
+      },
+      {
+        "chunk_id": 6,
+        "score": 11.61260759433678,
+        "char_start": 2080,
+        "char_end": 2560
+      },
+      {
+        "chunk_id": 4,
+        "score": 8.598412289524072,
+        "char_start": 1306,
+        "char_end": 1709
+      },
+      {
+        "chunk_id": 9,
+        "score": 7.621411343613621,
+        "char_start": 3363,
+        "char_end": 3707
+      },
+      {
+        "chunk_id": 10,
+        "score": 7.012287582409484,
+        "char_start": 3707,
+        "char_end": 4069
+      },
+      {
+        "chunk_id": 5,
+        "score": 6.69113432251558,
+        "char_start": 1709,
+        "char_end": 2080
+      },
+      {
+        "chunk_id": 3,
+        "score": 6.289690247069558,
+        "char_start": 948,
+        "char_end": 1306
+      },
+      {
+        "chunk_id": 22,
+        "score": 5.759886498655466,
+        "char_start": 7918,
+        "char_end": 8278
+      },
+      {
+        "chunk_id": 8,
+        "score": 5.34240088381681,
+        "char_start": 2934,
+        "char_end": 3363
+      },
+      {
+        "chunk_id": 23,
+        "score": 5.325834784834164,
+        "char_start": 8278,
+        "char_end": 8657
+      },
+      {
+        "chunk_id": 15,
+        "score": 5.1283628253149445,
+        "char_start": 5485,
+        "char_end": 5820
+      },
+      {
+        "chunk_id": 2,
+        "score": 4.8065031424829225,
+        "char_start": 623,
+        "char_end": 948
+      },
+      {
+        "chunk_id": 13,
+        "score": 4.60574894851101,
+        "char_start": 4830,
+        "char_end": 5165
+      },
+      {
+        "chunk_id": 26,
+        "score": 4.4244406664139175,
+        "char_start": 9330,
+        "char_end": 9658
+      },
+      {
+        "chunk_id": 19,
+        "score": 4.357885293166339,
+        "char_start": 6806,
+        "char_end": 7331
+      },
+      {
+        "chunk_id": 7,
+        "score": 4.162566175329573,
+        "char_start": 2560,
+        "char_end": 2934
+      },
+      {
+        "chunk_id": 11,
+        "score": 3.9976252022212035,
+        "char_start": 4069,
+        "char_end": 4502
+      },
+      {
+        "chunk_id": 24,
+        "score": 2.9588680684744455,
+        "char_start": 8657,
+        "char_end": 9006
+      },
+      {
+        "chunk_id": 30,
+        "score": 2.2131544479064726,
+        "char_start": 10680,
+        "char_end": 10956
+      },
+      {
+        "chunk_id": 18,
+        "score": 2.1547280607885932,
+        "char_start": 6530,
+        "char_end": 6806
+      },
+      {
+        "chunk_id": 25,
+        "score": 2.063917092504575,
+        "char_start": 9006,
+        "char_end": 9330
+      },
+      {
+        "chunk_id": 27,
+        "score": 2.0297004200939046,
+        "char_start": 9658,
+        "char_end": 10026
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.773689745211203,
+        "char_start": 319,
+        "char_end": 623
+      },
+      {
+        "chunk_id": 14,
+        "score": 1.6918075094815996,
+        "char_start": 5165,
+        "char_end": 5485
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.6471499604303184,
+        "char_start": 6222,
+        "char_end": 6530
+      },
+      {
+        "chunk_id": 34,
+        "score": 1.4243293144624185,
+        "char_start": 11980,
+        "char_end": 12235
+      },
+      {
+        "chunk_id": 12,
+        "score": 0,
+        "char_start": 4502,
+        "char_end": 4830
+      },
+      {
+        "chunk_id": 16,
+        "score": 0,
+        "char_start": 5820,
+        "char_end": 6222
+      },
+      {
+        "chunk_id": 20,
+        "score": 0,
+        "char_start": 7331,
+        "char_end": 7630
+      },
+      {
+        "chunk_id": 21,
+        "score": 0,
+        "char_start": 7630,
+        "char_end": 7918
+      },
+      {
+        "chunk_id": 28,
+        "score": 0,
+        "char_start": 10026,
+        "char_end": 10323
+      },
+      {
+        "chunk_id": 29,
+        "score": 0,
+        "char_start": 10323,
+        "char_end": 10680
+      },
+      {
+        "chunk_id": 31,
+        "score": 0,
+        "char_start": 10956,
+        "char_end": 11304
+      },
+      {
+        "chunk_id": 32,
+        "score": 0,
+        "char_start": 11304,
+        "char_end": 11646
+      },
+      {
+        "chunk_id": 33,
+        "score": 0,
+        "char_start": 11646,
+        "char_end": 11980
+      }
+    ],
+    "selected_order": [
+      9,
+      10,
+      11,
+      15,
+      16
+    ],
+    "partial_fill_count": 2
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 9,
+      "char_start": 3363,
+      "char_end": 3707,
+      "token_count": 77
+    },
+    {
+      "chunk_id": 10,
+      "char_start": 3707,
+      "char_end": 4069,
+      "token_count": 66
+    },
+    {
+      "chunk_id": 11,
+      "char_start": 4069,
+      "char_end": 4156,
+      "token_count": 16,
+      "partial": true,
+      "retained_char_end": 4156,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 5485,
+      "char_end": 5820,
+      "token_count": 70
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 5820,
+      "char_end": 5990,
+      "token_count": 36,
+      "partial": true,
+      "retained_char_end": 5990,
+      "partial_boundary": "sentence"
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [
+    {
+      "stage": "selection",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5d496170-6e81-99cf-8be3-bdc0e214d70b",
+      "prompt_sha256": "be9d3c1771dd8f8f60b2cf29d0f4e3d08c404d1181a194799268e1d5aa4563c5",
+      "latency_seconds": 1.2283152500000085,
+      "api_usage": {
+        "prompt_tokens": 3070,
+        "completion_tokens": 109,
+        "total_tokens": 3179
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 108,
+      "output_text": "{\"ranking\": [9, 10, 15, 16, 17, 13, 11, 14, 18, 19, 20, 21, 26, 8, 7, 6, 5, 4, 1, 0, 2, 3, 12, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34]}"
+    }
+  ],
+  "llm_calls_shared": true,
+  "llm_total_latency_seconds": 1.2283152500000085,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 1.2325854169999957,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g05",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 12643539148299176503,
+  "ratio": 0.1,
+  "source_tokens": 2651,
+  "limit_tokens": 265,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 265,
+  "retained_tokens": 265,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "c8a56c7728f119d24c75dc4fdb973524bb5a30139f015697908239e557ea555e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "442462b5c8060e93b1ff5a96538cd753e0a8a82a72fa21af3620abb898b6c927",
+  "generated_tokens": 265,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:07:41Z"
+}

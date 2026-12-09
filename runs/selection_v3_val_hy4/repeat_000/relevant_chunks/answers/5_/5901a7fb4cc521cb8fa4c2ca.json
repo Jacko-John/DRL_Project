@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q158",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "With `ending` omitted, `write()` uses the default line ending, so the changed call sends the start message plus a newline to the wrapped output, e.g.:\n\n```python\n\"  Applying ...\\n\"\n```\n\nThe patched `flush()` then flushes that line immediately. The later success write of `\" OK\"` therefore appears on the next line, as `\" OK\"`, not appended to the start text.\n\nIn the source’s original callback, `ending=\"\"` suppressed the newline, so the start text was flushed as a partial line and the final `\" OK\"` was appended to it, producing one line:\n\n```text\n  Applying ... OK\n```",
+  "finished_at": "2026-12-07T15:02:40Z"
+}

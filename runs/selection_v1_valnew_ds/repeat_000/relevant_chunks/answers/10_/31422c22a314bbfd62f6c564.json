@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q191",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "No. The automatic weakref cleanup path does not emit the dedicated disconnection notification signal (`receiver_disconnected`); the documentation states that signal is emitted **only** when `disconnect` is called explicitly, and cannot be emitted by an automatic disconnect when a weakly referenced receiver or sender goes out of scope. In the explicit path, `disconnect` must be called explicitly for `receiver_disconnected` to be sent.",
+  "finished_at": "2026-12-08T12:46:12Z"
+}

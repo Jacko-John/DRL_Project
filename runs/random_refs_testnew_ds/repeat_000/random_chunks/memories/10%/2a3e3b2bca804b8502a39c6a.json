@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "memory": "19     :target: https://codecov.io/gh/pytest-dev/pytest\n20     :alt: Code coverage Status\n21 \n22 .. image:: https://travis-ci.org/pytest-dev/pytest.svg?branch=master\n23     :target: https://travis-ci.org/pytest-dev/pytest\n24 \n25 .. image:: https://dev.azure.com/pytest-dev/pytest/_apis/build/status/pytest-CI?branchName=master\n26     :target: https://dev.azure.com/pytest-dev/pytest\n27 \n28 .. image:: https://img.shields.io/badge/code%20style-black-000000.svg\n29     :target: https://github.com/psf/black\n30 \n31 .. image:: https://www.codetriage.com/pytest-dev/pytest/badges/users.svg\n32     :target: https://www.codetriage.com/pytest-dev/pytest\n33 \n34 The ``pytest`` framework makes it easy to write small tests, yet\n35 scales to support complex functional testing for applications and libraries.\n36 \n37 An example of a simple test:\n38 \n39 .. code-block:: python\n40 \n41     # content of test_sample.py\n42     220                 reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n221                 reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n222 \n223                 unserialized_entries = []\n224                 reprentry = None\n225                 for entry_data in reprtraceback[\"reprentries\"]:\n226                     data = entry_data[\"data\"]\n227                     entry_type = entry_data[\"type\"]\n228                     if entry_type == \"ReprEntry\":\n229                         reprfuncargs = None\n230                         reprfileloc = None\n231                         reprlocals = None\n232                         if data[\"reprfuncargs\"]:\n233                             reprfuncargs = ReprFuncArgs(**data[\"reprfuncargs\"])\n234                         if data[\"reprfileloc\"]:\n235                             reprfileloc = ReprFileLocation(**data[\"reprfileloc\"])\n236                         if data[\"reprlocals\"]:\n237                             reprlocals = ReprLocals(data[\"reprlocals\"][\"lines\"])\n238 \n239                         reprentry = ReprEntry(\n240                             lines=data[\"lines\"],\n241                             reprfuncargs=reprfuncargs,\n242                             reprlocals=reprlocals,\n243                             filelocrepr=reprfileloc,\n244                             style=data[\"style\"],\n245                         )\n246                     elif entry_type apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 1658586800863278084,
+    "candidate_order": [
+      15,
+      4,
+      8,
+      12,
+      13,
+      21,
+      5,
+      6,
+      14,
+      7,
+      3,
+      17,
+      18,
+      23,
+      22,
+      20,
+      24,
+      0,
+      10,
+      16,
+      1,
+      2,
+      9,
+      19,
+      11
+    ],
+    "selected_order": [
+      4,
+      15,
+      24
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 4,
+      "char_start": 4666,
+      "char_end": 5576,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 16307,
+      "char_end": 17722,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 24,
+      "char_start": 26060,
+      "char_end": 26194,
+      "token_count": 25
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.22627104200000758,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 1658586800863278084,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 536,
+  "budget_utilization": 0.8772504091653028,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "1d2ec2a631b3d52d90e9a83297846af1d6251d3b58c43f67c6db5716a087a5c4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 536,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:39Z"
+}

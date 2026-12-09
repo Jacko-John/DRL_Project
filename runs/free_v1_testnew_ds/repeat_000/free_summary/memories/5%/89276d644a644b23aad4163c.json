@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "SymPy’s README gives its development history and citation. SymPy was started by Ondřej Čertík in 2005; he wrote code in summer 2005 and more in summer 2006. In February 2007 Fabian Pedregosa joined, helped fix many things, contributed documentation, and “made it alive again.” During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy “incredibly.” Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it 10x to 100x faster. Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active in the community but is too busy with work and family for a lead development role. Since then more people have joined and some have left; the full list is in doc/src/aboutus.rst or the online SymPy development team page. Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n\nThe cited publication is Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python.” PeerJ Computer Science ",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 739,
+  "post_rewrite_output_tokens": 739,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 739,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 739,
+      "removed_char_start": 1637,
+      "removed_char_end": 2615,
+      "removed_text": "3:e103, DOI 10.7717/peerj-cs.103. The BibTeX key is 10.7717/peerj-cs.103; volume 3, pages e103, journal PeerJ Computer Science, ISSN 2376-5992, year 2017, month Jan, keywords Python, Computer algebra system, Symbolics. SymPy is BSD licensed; citation is requested but not required by the license.\n\nThe issue concerns a bug in is_subset(Reals) arising from solving issue #19513. For S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), current behavior gives 2 in S1 as False but 2 in S1.intersect(Reals) as True, which is incorrect. Correct behavior: 2 in S1 is False; 2 in S1.intersect(Reals) is False; with S2 = Reals, S1.intersect(S2) should be {-1, 1}. The relevant code is sympy/sets/handlers/intersection.py, especially the ImageSet/Set intersection handler’s branch for other == S.Reals, which computes real and imaginary parts, handles zero imaginary part, excludes values making the imaginary part zero or denominators zero, and returns imageset(lam, base_set)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-18f6789e-797b-9362-ab55-7b8246ecca7a",
+      "prompt_sha256": "8f2765445d73be3ba270ac942b2aa74625a83f3b41d47f69221eb0a3d971ed26",
+      "latency_seconds": 4.405325541000025,
+      "api_usage": {
+        "prompt_tokens": 9670,
+        "completion_tokens": 733,
+        "total_tokens": 10403
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 739,
+      "output_text": "SymPy’s README gives its development history and citation. SymPy was started by Ondřej Čertík in 2005; he wrote code in summer 2005 and more in summer 2006. In February 2007 Fabian Pedregosa joined, helped fix many things, contributed documentation, and “made it alive again.” During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy “incredibly.” Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it 10x to 100x faster. Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active in the community but is too busy with work and family for a lead development role. Since then more people have joined and some have left; the full list is in doc/src/aboutus.rst or the online SymPy development team page. Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n\nThe cited publication is Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python.” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103. The BibTeX key is 10.7717/peerj-cs.103; volume 3, pages e103, journal PeerJ Computer Science, ISSN 2376-5992, year 2017, month Jan, keywords Python, Computer algebra system, Symbolics. SymPy is BSD licensed; citation is requested but not required by the license.\n\nThe issue concerns a bug in is_subset(Reals) arising from solving issue #19513. For S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), current behavior gives 2 in S1 as False but 2 in S1.intersect(Reals) as True, which is incorrect. Correct behavior: 2 in S1 is False; 2 in S1.intersect(Reals) is False; with S2 = Reals, S1.intersect(S2) should be {-1, 1}. The relevant code is sympy/sets/handlers/intersection.py, especially the ImageSet/Set intersection handler’s branch for other == S.Reals, which computes real and imaginary parts, handles zero imaginary part, excludes values making the imaginary part zero or denominators zero, and returns imageset(lam, base_set)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-477e9587-ff91-9688-9ffb-1497aa14050c",
+      "prompt_sha256": "28683fa98257e522234c238a38d177a592fe9171ad27bc635fe5f45f32fe6338",
+      "latency_seconds": 4.603857000000005,
+      "api_usage": {
+        "prompt_tokens": 10433,
+        "completion_tokens": 733,
+        "total_tokens": 11166
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 739,
+      "output_text": "SymPy’s README gives its development history and citation. SymPy was started by Ondřej Čertík in 2005; he wrote code in summer 2005 and more in summer 2006. In February 2007 Fabian Pedregosa joined, helped fix many things, contributed documentation, and “made it alive again.” During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy “incredibly.” Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it 10x to 100x faster. Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active in the community but is too busy with work and family for a lead development role. Since then more people have joined and some have left; the full list is in doc/src/aboutus.rst or the online SymPy development team page. Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n\nThe cited publication is Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python.” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103. The BibTeX key is 10.7717/peerj-cs.103; volume 3, pages e103, journal PeerJ Computer Science, ISSN 2376-5992, year 2017, month Jan, keywords Python, Computer algebra system, Symbolics. SymPy is BSD licensed; citation is requested but not required by the license.\n\nThe issue concerns a bug in is_subset(Reals) arising from solving issue #19513. For S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), current behavior gives 2 in S1 as False but 2 in S1.intersect(Reals) as True, which is incorrect. Correct behavior: 2 in S1 is False; 2 in S1.intersect(Reals) is False; with S2 = Reals, S1.intersect(S2) should be {-1, 1}. The relevant code is sympy/sets/handlers/intersection.py, especially the ImageSet/Set intersection handler’s branch for other == S.Reals, which computes real and imaginary parts, handles zero imaginary part, excludes values making the imaginary part zero or denominators zero, and returns imageset(lam, base_set)."
+    }
+  ],
+  "llm_total_latency_seconds": 9.00918254100003,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.015580958000044,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 2266434217626396278,
+  "ratio": 0.05,
+  "source_tokens": 9150,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "b27a94ecda08f0de3f9e4eb59f5705b209af3b6578a8267d99a50e78aeb3cd2b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 739,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:38:20Z"
+}

@@ -1,0 +1,466 @@
+{
+  "status": "ok",
+  "memory": "make incompatible\n    changes.\n\n\nVersion 1.4\n-----------\n\nReleased 2015-07-23\n\n-   Verified Python 3.4 support, no changes needed.\n-   Additional bookkeeping cleanup for non-``ANY`` connections at\n    disconnect time.\n-   Added ``Signal._cleanup_bookeeping()`` to prune stale bookkeeping on\n    demand.\n\n\nVersion 1.3\n-----------\n\nReleased 2013-07-03\n\n-   The global signal stash behind ``signal()`` is now backed by a\n    regular name-to-``Signal`` dictionary. Previously, weak references\n    were held in the mapping and ephermal usage in code like\n    ``signal('foo').connect(...)`` could have surprising program\n    behavior depending on import order of modules.\n-   ``Namespace`` is now built on a regular dict. Use ``WeakNamespace``\n    for the older, weak-referencing behavior.\n-   ``Signal.connect('text-sender')`` uses an alterate hashing strategy\n    to avoid sharp edges in text identity.\n\n\nVersion 1.2\n-----------\n\nReleased 2011-10-26\n\n-   Added ``Signal.receiver_connected`` and\n    ``Signal.receiver_disconnected`` ``go()``?  No receivers have\nconnected to ``complete`` yet, and that's a-ok.  Calling\n:meth:`~Signal.send` on a signal with no receivers will result in no\nnotifications being sent, and these no-op sends are optimized to be as\ninexpensive as possible.\n\n\nSubscribing to Specific Senders\n-------------------------------\n\nThe default connection to a signal invokes the receiver function when\nany sender emits it.  The :meth:`Signal.connect` function accepts an\noptional argument to restrict the subscription to one specific sending\nobject:\n\n.. code-block:: python\n\n  >>> def b_subscriber(sender):\n  ...     print(\"Caught signal from processor_b.\")\n  ...     assert sender.name == 'b'\n  ...\n  >>> processor_b = Processor('b')\n  >>> ready.connect(b_subscriber, sender=processor_b)\n  <function b_subscriber at 0x...>\n\nThis function has been subscribed to ``ready`` but only when sent by\n``processor_b``:\n\n.. code-block:: python\n\n  >>> processor_a.go()\n  Got a signal sent by <Processor a>\n  Processing.\n  >>> processor_b.go()\n  Got a signal sent by <Processor b>\n  Caught signal from :meth:`connect` call.\n\n        The signal sender is the signal instance, and the :meth:`connect`\n        arguments are passed through: ``receiver``, ``sender``, and ``weak``.\n\n        .. versionadded:: 1.2\n        \"\"\"\n        return Signal(doc=\"Emitted after a receiver connects.\")\n\n    @cached_property\n    def receiver_disconnected(self) -> Signal:\n        \"\"\"Emitted at the end of each :meth:`disconnect` call.\n\n        The sender is the signal instance, and the :meth:`disconnect` arguments\n        are passed through: ``receiver`` and ``sender``.\n\n        This signal is emitted **only** when :meth:`disconnect` is called\n        explicitly. This signal cannot be emitted by an automatic disconnect\n        when a weakly referenced receiver or sender goes out of scope, as the\n        instance is no longer be available to be used as the sender for this\n        signal.\n\n        An alternative approach is available by subscribing to\n        :attr:`receiver_connected` and setting up a custom weakref cleanup\n        callback on weak receivers and senders.\n\n        .. versionadded:: 1.2\n        \"\"\"\n        return Signal(doc=\"Emitted after a receiver disconnects.\")\n\n    def ANY_ID)\n\n        return cleanup\n\n    def _make_cleanup_sender(\n        self, sender_id: c.Hashable\n    ) -> c.Callable[[weakref.ref[t.Any]], None]:\n        \"\"\"Create a callback function to disconnect all receivers for a weakly\n        referenced sender when it is garbage collected.\n        \"\"\"\n        assert sender_id != ANY_ID\n\n        def cleanup(ref: weakref.ref[t.Any]) -> None:\n            self._weak_senders.pop(sender_id, None)\n\n            for receiver_id in self._by_sender.pop(sender_id, ()):\n                self._by_receiver[receiver_id].discard(sender_id)\n\n        return cleanup\n\n    def _cleanup_bookkeeping(self) -> None:\n        \"\"\"Prune unused sender/receiver bookkeeping. Not threadsafe.\n\n        Connecting & disconnecting leaves behind a small amount of bookkeeping\n        data. Typical workloads using Blinker, for example in most web apps,\n        Flask, CLI scripts, etc., are not adversely affected by this\n        bookkeeping.\n\n        With a long-running process performing dynamic signal routing with high\n        volume, e.g. connecting to function closures, senders are all unique\n        object instances. Doing all of this over and over may cause memory usage\n        to grow due to extraneous bookkeeping. (An empty ``set`` for each stale\n        sender/receiver pair.)\n\n        This method will prune that bookkeeping away, with the caveat that such\n        pruning is not threadsafe. The risk is that cleanup of a fully\n        disconnected receiver/sender pair occurs while another thread is\n        connecting that same pair. If you are in the highly dynamic, unique\n        receiver/sender situation that has lead you to this method, that failure\n        mode is perhaps not a big deal for you.\n        \"\"\"\n        for mapping in (self._by_sender, self._by_receiver):\n            for ident, bucket in list(mapping.items()):\n                if not bucket:\n                    mapping.pop(ident, None)\n\n    def _clear_state(self) -> None:\n        \"\"\"Disconnect all receivers and senders. Useful for tests.\"\"\"\n        self._weak_senders.clear()\n        self.receivers.clear()\n        self._by_sender.clear()\n        self._by_receiver.clear()\n\n\nclass NamedSignal(Signal):\n    \"\"\"A named generic notification emitter. The name is not used by the signal\n    itself, but matches the key in the :class:`Namespace` that it belongs to.\n\n    :param name: The name of the signal within ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 51
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "affects",
+      "and",
+      "are",
+      "automatic",
+      "blinker",
+      "bookkeeping",
+      "cleanup",
+      "connection",
+      "disconnection",
+      "explicit",
+      "how",
+      "including",
+      "lifecycle",
+      "notifications",
+      "occurs",
+      "receivers",
+      "reference",
+      "s",
+      "senders",
+      "signal",
+      "tracked",
+      "understand",
+      "versus",
+      "weak",
+      "when"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      35,
+      47,
+      23,
+      10,
+      48,
+      22,
+      38,
+      21,
+      30,
+      36,
+      37,
+      27,
+      26,
+      39,
+      28,
+      7,
+      31,
+      29,
+      34,
+      5,
+      6,
+      44,
+      3,
+      8,
+      41,
+      24,
+      33,
+      9,
+      20,
+      45,
+      40,
+      50,
+      46,
+      25,
+      1,
+      42,
+      11,
+      43,
+      49,
+      32,
+      0,
+      2,
+      4
+    ],
+    "scores": [
+      {
+        "chunk_id": 35,
+        "score": 2.1013993043333676,
+        "char_start": 32410,
+        "char_end": 33591
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.8336287759710994,
+        "char_start": 46668,
+        "char_end": 47874
+      },
+      {
+        "chunk_id": 23,
+        "score": 1.7479486847086543,
+        "char_start": 19844,
+        "char_end": 20921
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.4299569911626926,
+        "char_start": 9399,
+        "char_end": 10427
+      },
+      {
+        "chunk_id": 48,
+        "score": 1.3699301351549649,
+        "char_start": 47874,
+        "char_end": 49083
+      },
+      {
+        "chunk_id": 22,
+        "score": 1.2977142453944073,
+        "char_start": 18791,
+        "char_end": 19844
+      },
+      {
+        "chunk_id": 38,
+        "score": 1.272622539779133,
+        "char_start": 35826,
+        "char_end": 37073
+      },
+      {
+        "chunk_id": 21,
+        "score": 1.248482524094764,
+        "char_start": 17552,
+        "char_end": 18791
+      },
+      {
+        "chunk_id": 30,
+        "score": 1.2225609316066945,
+        "char_start": 27464,
+        "char_end": 28382
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.0835395733116864,
+        "char_start": 33591,
+        "char_end": 34603
+      },
+      {
+        "chunk_id": 37,
+        "score": 1.0765316693845481,
+        "char_start": 34603,
+        "char_end": 35826
+      },
+      {
+        "chunk_id": 27,
+        "score": 1.0752629746071505,
+        "char_start": 24095,
+        "char_end": 25241
+      },
+      {
+        "chunk_id": 26,
+        "score": 1.032663540936345,
+        "char_start": 23067,
+        "char_end": 24095
+      },
+      {
+        "chunk_id": 39,
+        "score": 1.0290493672729948,
+        "char_start": 37073,
+        "char_end": 38268
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.8985411261031114,
+        "char_start": 25241,
+        "char_end": 26431
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.8916317618226272,
+        "char_start": 6559,
+        "char_end": 7583
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.7898767333942328,
+        "char_start": 28382,
+        "char_end": 29368
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.7728733743359407,
+        "char_start": 26431,
+        "char_end": 27464
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.7725017493570295,
+        "char_start": 31337,
+        "char_end": 32410
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.7551569811848945,
+        "char_start": 4495,
+        "char_end": 5574
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.6836684810434839,
+        "char_start": 5574,
+        "char_end": 6559
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.6715564020817616,
+        "char_start": 43113,
+        "char_end": 44250
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.669542227780643,
+        "char_start": 2536,
+        "char_end": 3582
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.6115456489347184,
+        "char_start": 7583,
+        "char_end": 8485
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.6067397734630103,
+        "char_start": 39356,
+        "char_end": 40621
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.5731284707500062,
+        "char_start": 20921,
+        "char_end": 21988
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.5253373867761776,
+        "char_start": 30333,
+        "char_end": 31337
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.5226975204999464,
+        "char_start": 8485,
+        "char_end": 9399
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.49259163076607965,
+        "char_start": 16739,
+        "char_end": 17552
+      },
+      {
+        "chunk_id": 45,
+        "score": 0.4594403755083737,
+        "char_start": 44250,
+        "char_end": 45486
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.45381026142979036,
+        "char_start": 38268,
+        "char_end": 39356
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.4312496030068057,
+        "char_start": 50084,
+        "char_end": 50520
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.42986113063844045,
+        "char_start": 45486,
+        "char_end": 46668
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.3874604535676636,
+        "char_start": 21988,
+        "char_end": 23067
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.37804133277965063,
+        "char_start": 884,
+        "char_end": 1761
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.34006387732098087,
+        "char_start": 40621,
+        "char_end": 41841
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.3202685569266906,
+        "char_start": 10427,
+        "char_end": 11368
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.2983935029068667,
+        "char_start": 41841,
+        "char_end": 43113
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.29715729802302976,
+        "char_start": 49083,
+        "char_end": 50084
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.27458278703007677,
+        "char_start": 29368,
+        "char_end": 30333
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.14837470476409398,
+        "char_start": 0,
+        "char_end": 884
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.09402690121034189,
+        "char_start": 1761,
+        "char_end": 2536
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.08605423150049642,
+        "char_start": 3582,
+        "char_end": 4495
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.0,
+        "char_start": 11368,
+        "char_end": 12071
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.0,
+        "char_start": 12071,
+        "char_end": 12658
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.0,
+        "char_start": 12658,
+        "char_end": 13286
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.0,
+        "char_start": 13286,
+        "char_end": 13899
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.0,
+        "char_start": 13899,
+        "char_end": 14518
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.0,
+        "char_start": 14518,
+        "char_end": 15271
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.0,
+        "char_start": 15271,
+        "char_end": 16114
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.0,
+        "char_start": 16114,
+        "char_end": 16739
+      }
+    ],
+    "selected_order": [
+      10,
+      23,
+      35,
+      47,
+      48
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 10,
+      "char_start": 9399,
+      "char_end": 10427,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 23,
+      "char_start": 19844,
+      "char_end": 20921,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 32410,
+      "char_end": 33591,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 47,
+      "char_start": 46668,
+      "char_end": 47874,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 48,
+      "char_start": 47874,
+      "char_end": 49083,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.6879260829999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 14942216672171502557,
+  "ratio": 0.1,
+  "source_tokens": 12770,
+  "limit_tokens": 1277,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1277,
+  "retained_tokens": 1268,
+  "budget_utilization": 0.9929522317932654,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "e914d6b4551134ce3a1682af85686e1fe4aa0ae7c29fbdb673500d0132d66ef4",
+  "memory_sha256": "93e80d31f9da8bc861a7ba812a9aba90208e1ba0a1c5d5d3f78b9b36b46f4297",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "c6c5f16ed7113294cc2b0201e7ed909e55aee17025044a5a22607a6345bbe9ee",
+  "generated_tokens": 1268,
+  "truncated": false,
+  "finished_at": "2026-12-08T12:44:06Z"
+}

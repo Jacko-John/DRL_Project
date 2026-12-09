@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Kin selection explains sibling, maternal, and paternal love; Loving Bob’s love genes spread, Loveless Bob’s indifference genes went extinct.\n- Kin-recognition mechanisms are fallible and detect correlates of kinship, not genes directly.\n- Kimberly Mays’s non-genetic mother bonded; a genetic mother who missed bonding could not love her quite the same.\n- Surrogate birth mothers may bond hormonally; oxytocin/Pitocin promote bonding; breast-feeding releases oxytocin.\n- Familial-love genes spread throughout the species, so non-kin also carry them.\n\nRules:\n- Love depends on a long, complex chain of bonding, not genetic math.\n- Appeals",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 239,
+  "post_rewrite_output_tokens": 231,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 231,
+      "kept_tokens": 145,
+      "removed_token_start": 145,
+      "removed_token_end": 231,
+      "removed_char_start": 663,
+      "removed_char_end": 1135,
+      "removed_text": " to blood ties after voluntarily missing bonding should count for zilch.\n- Genetic relationship and conscious awareness of it are not prerequisites for love.\n\nApplicability conditions:\n- Cross-ethnic adoption may cause taunts and identity crises, but not from ancestral genetic memory.\n\nExceptions:\n- Some genetic mothers are unconscious at birth or do not breast-feed yet still love their children; adoptive parents can create durable bonding through other magic moments."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6bdc44a0-974c-9959-8609-0f7cde79884b",
+      "prompt_sha256": "a4f0d713fec1b07c43ce1f2d0e02e2f519e92af4c274cb9866042fd99137a5e3",
+      "latency_seconds": 2.7384512920000077,
+      "api_usage": {
+        "prompt_tokens": 3140,
+        "completion_tokens": 236,
+        "total_tokens": 3376
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 239,
+      "output_text": "Facts and relationships:\n- Kin selection explains sibling, maternal, and paternal love; Loving Bob’s love genes spread, Loveless Bob’s indifference genes went extinct.\n- Kin-recognition mechanisms are fallible and detect correlates of kinship, not genes directly.\n- Bonding can occur without genetic relation: Kimberly Mays’s non-genetic mother bonded; a genetic mother who missed bonding could not love her quite the same.\n- Surrogate birth mothers may bond hormonally; oxytocin/Pitocin promote bonding; breast-feeding releases oxytocin.\n- Genes for familial love spread throughout the species, so non-kin also carry them.\n\nRules:\n- Love depends on a long, complex chain of bonding, not genetic math.\n- Appeals to blood ties after voluntarily missing bonding should count for zilch.\n- Genetic relationship and conscious awareness of it are not prerequisites for love.\n\nApplicability conditions:\n- Cross-ethnic adoption may cause taunts and identity crises, but not from ancestral genetic memory.\n\nExceptions:\n- Some genetic mothers are unconscious at birth or do not breast-feed yet still love their children; adoptive parents can create durable bonding through other magic moments."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-08c70dd7-1a0b-9fbf-a895-4cac0d0818fe",
+      "prompt_sha256": "c6e3e9649e9e6ea5743f631897bb619e217785328f30df9390871d40542582f3",
+      "latency_seconds": 2.4828857919999905,
+      "api_usage": {
+        "prompt_tokens": 3406,
+        "completion_tokens": 229,
+        "total_tokens": 3635
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 231,
+      "output_text": "Facts and relationships:\n- Kin selection explains sibling, maternal, and paternal love; Loving Bob’s love genes spread, Loveless Bob’s indifference genes went extinct.\n- Kin-recognition mechanisms are fallible and detect correlates of kinship, not genes directly.\n- Kimberly Mays’s non-genetic mother bonded; a genetic mother who missed bonding could not love her quite the same.\n- Surrogate birth mothers may bond hormonally; oxytocin/Pitocin promote bonding; breast-feeding releases oxytocin.\n- Familial-love genes spread throughout the species, so non-kin also carry them.\n\nRules:\n- Love depends on a long, complex chain of bonding, not genetic math.\n- Appeals to blood ties after voluntarily missing bonding should count for zilch.\n- Genetic relationship and conscious awareness of it are not prerequisites for love.\n\nApplicability conditions:\n- Cross-ethnic adoption may cause taunts and identity crises, but not from ancestral genetic memory.\n\nExceptions:\n- Some genetic mothers are unconscious at birth or do not breast-feed yet still love their children; adoptive parents can create durable bonding through other magic moments."
+    }
+  ],
+  "llm_total_latency_seconds": 5.221337083999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.751759458999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7655bedcfae2230f",
+  "goal_id": "LEval_7655bedcfae2230f_g08",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1551301189895122533,
+  "ratio": 0.05,
+  "source_tokens": 2902,
+  "limit_tokens": 145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 145,
+  "retained_tokens": 145,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7655bedcfae2230f35cacf33d0f18d9d6529461db21e12195246bf9a8a529c92",
+  "memory_sha256": "52790cf546c6341746b19c2a3426fd407c05b1add75c0425e24e2a56b7fd8274",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 239,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:52Z"
+}

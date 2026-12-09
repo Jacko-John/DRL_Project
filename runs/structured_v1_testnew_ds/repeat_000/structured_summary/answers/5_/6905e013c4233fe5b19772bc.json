@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a4eeba309d49efc8_q138",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "The first source’s SFT evaluation conclusion: supervised fine-tuning enables **zero-shot** evaluation for the chat model, whereas the base model is evaluated **few-shot**.\n\nThe second source’s reported reference values: **window size W = 4096 tokens** and **theoretical attention span ≈ 131K tokens** (with layer depth k such that k × W ≈ 131K).\n\nWith W lowered to **2048** and raised to **8192**, keeping the same layer depth, the theoretical attention span scales linearly with W. Since 4096 → ~131K, the range is:\n\n- W = 2048: ~65.5K tokens\n- W = 8192: ~262K tokens\n\nSo the applicable range is approximately **65.5K to 262K tokens**.",
+  "finished_at": "2026-12-09T08:43:00Z"
+}

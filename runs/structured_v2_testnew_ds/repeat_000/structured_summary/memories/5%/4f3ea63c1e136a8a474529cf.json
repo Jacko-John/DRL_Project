@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Kin recognition/bonding: genes induce love via fallible kin-recognition mechanisms keyed to kinship correlates, not conscious identification; genetic relationship per se not required.\n\nApplicability conditions:\n[R1] Bonding: birth hormones and breastfeeding (oxytocin) aid but are not prerequisites.\n\nExceptions:\n[R1] Kimberly Mays swapped at hospital -> non-genetic mother bonded and loved her; genetic mother, missing years of bonding, could never love her quite like her own child.\n\nFacts and relationships:\n[F1] Loving Bob rescue: risk=10%; full sibling shares gene=1-in-2.\n[F2] Pitocin=synthetic oxytocin, used to induce",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 207,
+  "post_rewrite_output_tokens": 188,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 188,
+      "kept_tokens": 145,
+      "removed_token_start": 145,
+      "removed_token_end": 188,
+      "removed_char_start": 637,
+      "removed_char_end": 828,
+      "removed_text": " labor.\n[F3] Full siblings share half of newly minted genes; virtually all genes shared with any random human.\n[F4] Blood-tie appeals by genetic parents after adoption should count for zilch."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-bb2e46ef-a330-993b-9baf-7d4a4f8cad22",
+      "prompt_sha256": "e1dbdf62c1b9430d78e430d5f664c1078035e5afa369c00c5d700a2f89c6c32f",
+      "latency_seconds": 2.4975812079999997,
+      "api_usage": {
+        "prompt_tokens": 3469,
+        "completion_tokens": 206,
+        "total_tokens": 3675
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 207,
+      "output_text": "Rules:\n[R1] Kin recognition/bonding: genes induce love via fallible kin-recognition mechanisms (bonding processes) keyed to correlates of kinship, not conscious identification; genetic relationship per se is not required.\n\nApplicability conditions:\n[R1] Bonding: applies to mothers, adoptive/surrogate parents; birth hormones and breastfeeding (oxytocin) aid bonding but are not prerequisites.\n\nExceptions:\n[R1] Kimberly Mays swapped at hospital -> non-genetic mother bonded and loved her; genetic mother, missing years of bonding, could never love her quite like her own child.\n\nFacts and relationships:\n[F1] Loving Bob rescue: risk=10%; full sibling shares gene=1-in-2.\n[F2] Pitocin=synthetic oxytocin, used to induce labor.\n[F3] Full siblings share half of newly minted genes; virtually all genes shared with any random human.\n[F4] Blood-tie appeals by genetic parents after adoption should count for zilch."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6cb90ea5-fb67-9a35-ab5c-72302a1cbb0a",
+      "prompt_sha256": "dbd3a261a28d1abcd71e07d3b14ca1d8c9d7944269a30b87b4a62fd0f8526f17",
+      "latency_seconds": 2.4269683339999943,
+      "api_usage": {
+        "prompt_tokens": 3705,
+        "completion_tokens": 188,
+        "total_tokens": 3893
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 188,
+      "output_text": "Rules:\n[R1] Kin recognition/bonding: genes induce love via fallible kin-recognition mechanisms keyed to kinship correlates, not conscious identification; genetic relationship per se not required.\n\nApplicability conditions:\n[R1] Bonding: birth hormones and breastfeeding (oxytocin) aid but are not prerequisites.\n\nExceptions:\n[R1] Kimberly Mays swapped at hospital -> non-genetic mother bonded and loved her; genetic mother, missing years of bonding, could never love her quite like her own child.\n\nFacts and relationships:\n[F1] Loving Bob rescue: risk=10%; full sibling shares gene=1-in-2.\n[F2] Pitocin=synthetic oxytocin, used to induce labor.\n[F3] Full siblings share half of newly minted genes; virtually all genes shared with any random human.\n[F4] Blood-tie appeals by genetic parents after adoption should count for zilch."
+    }
+  ],
+  "llm_total_latency_seconds": 4.924549541999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.1248096249999975,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7655bedcfae2230f",
+  "goal_id": "LEval_7655bedcfae2230f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 948079561837377491,
+  "ratio": 0.05,
+  "source_tokens": 2902,
+  "limit_tokens": 145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 145,
+  "retained_tokens": 145,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7655bedcfae2230f35cacf33d0f18d9d6529461db21e12195246bf9a8a529c92",
+  "memory_sha256": "b0a67a47dcde219d3f1ca2c65acfe38b3c4b8067592975407257d1baf4d73e66",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 207,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:32Z"
+}

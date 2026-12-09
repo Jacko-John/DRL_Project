@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q093",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "`test_failed` requires the captured paste to contain `\"def test_fail\"` (asserted via `s.find(\"def test_fail\") != -1`), and also asserts `reprec.countoutcomes() == [1, 1, 1]`.\n\n`test_all` requires the captured paste (decoded as UTF-8) to match these lines: `*test_pass PASSED*`, `*test_fail FAILED*`, `*test_skip SKIPPED*`, and `*== 1 failed, 1 passed, 1 skipped in *`, and also asserts `reprec.countoutcomes() == [1, 1, 1]`.\n\nDerived difference: `test_failed` only checks for the presence of the failing test's source text (`def test_fail`), while `test_all` checks for the verbose per-test outcome lines for all three tests (pass, fail, skip) plus the summary line. So `test_all`'s required content set is a superset in scope—covering all test outcomes and the summary—whereas `test_failed` requires only the failure-related source snippet.",
+  "finished_at": "2026-12-09T05:48:25Z"
+}

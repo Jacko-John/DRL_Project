@@ -1,0 +1,523 @@
+{
+  "status": "ok",
+  "memory": "        $ git push --set-upstream fork your-branch-name\n\n.. _committing as you go: https://dont-be-afraid-to-commit.readthedocs.io/en/latest/git/commandlinegit.html#commit-your-changes\n.. _create a pull request: https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request\n\n\nRunning the tests\n~~~~~~~~~~~~~~~~~\n\nRun the basic test suite with pytest.\n\n.. code-block:: text\n\n    $ pytest\n\nThis runs the tests for the current environment, which is usually\nsufficient. CI will run the full suite when you submit your pull\nrequest. You can run the full test suite with tox if you don't want to\nwait.\n\n.. code-block:: text\n\n    $ tox\n\n\nRunning test coverage\n~~~~~~~~~~~~~~~~~~~~~\n\nGenerating a report of lines that do not have test coverage can indicate\nwhere to start contributing. Run ``pytest`` using ``coverage`` and\ngenerate a report.\n\n.. code-block:: text\n\n    $ pip install coverage\n    $ coverage run -m pytest\n    $ coverage html\n\nOpen ``htmlcov/index.html`` in your browser to explore the report.\n\nRead more about `coverage 74)\n\n\nsupports_speedups = platform.python_implementation() not in {\n    \"PyPy\",\n    \"Jython\",\n    \"GraalVM\",\n}\n\nif os.environ.get(\"CIBUILDWHEEL\", \"0\") == \"1\" and supports_speedups:\n    run_setup(True)\nelif supports_speedups:\n    try:\n        run_setup(True)\n    except BuildFailed:\n        show_message(\n            \"WARNING: The C extension could not be compiled, speedups\"\n            \" are not enabled.\",\n            \"Failure information, if any, is above.\",\n            \"Retrying the build without the C extension now.\",\n        )\n        run_setup(False)\n        show_message(\n            \"WARNING: The C extension could not be compiled, speedups\"\n            \" are not enabled.\",\n            \"Plain-Python build succeeded.\",\n        )\nelse:\n    run_setup(False)\n    show_message(\n        \"WARNING: C extensions are not supported on this Python\"\n        \" platform, speedups are not enabled.\",\n        \"Plain-Python build succeeded.\",\n    )\n\n[end of setup.py]\n[start of tox.ini]\n[tox]\nenvlist =\n    py3{13,12,11,10,9}\n    pypy310\n    style\n    typing\n    HTML.\n\n    :param s: An object to be converted to a string and escaped.\n    :return: A :class:`Markup` string with the escaped text.\n    \"\"\"\n    # If the object is already a plain string, skip __html__ check and string\n    # conversion. This is the most common use case.\n    # Use type(s) instead of s.__class__ because a proxy object may be reporting\n    # the __class__ of the proxied value.\n    if type(s) is str:\n        return Markup(_escape_inner(s))\n\n    if hasattr(s, \"__html__\"):\n        return Markup(s.__html__())\n\n    return Markup(_escape_inner(str(s)))\n\n\ndef escape_silent(s: t.Any | None, /) -> Markup:\n    \"\"\"Like :func:`escape` but treats ``None`` as the empty string.\n    Useful with optional values, as otherwise you get the string\n    ``'None'`` when the value is ``None``.\n\n    >>> escape(None)\n    Markup('None')\n    >>> escape_silent(None)\n    Markup('')\n    \"\"\"\n    if s is None:\n        return Markup()\n\n    return escape(s)\n\n\ndef soft_str(s: t.Any, /) -> str:\n    \"\"\"Convert ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 61
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "align",
+      "and",
+      "build",
+      "built",
+      "c",
+      "conditionally",
+      "configuration",
+      "dependency",
+      "especially",
+      "extension",
+      "files",
+      "how",
+      "is",
+      "it",
+      "manifest",
+      "markupsafe",
+      "optional",
+      "or",
+      "packaging",
+      "repository",
+      "s",
+      "skipped",
+      "speedups",
+      "test",
+      "the",
+      "understand",
+      "with"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      13,
+      47,
+      48,
+      0,
+      15,
+      31,
+      1,
+      20,
+      10,
+      5,
+      28,
+      37,
+      59,
+      46,
+      16,
+      45,
+      12,
+      2,
+      33,
+      36,
+      4,
+      17,
+      9,
+      34,
+      11,
+      27,
+      21,
+      49,
+      60,
+      8,
+      53,
+      32,
+      14,
+      7,
+      39,
+      38,
+      3,
+      40,
+      6,
+      22,
+      50,
+      29,
+      35,
+      18,
+      51,
+      19,
+      52,
+      58,
+      24,
+      30,
+      23,
+      54
+    ],
+    "scores": [
+      {
+        "chunk_id": 13,
+        "score": 3.0515899207225456,
+        "char_start": 13316,
+        "char_end": 14376
+      },
+      {
+        "chunk_id": 47,
+        "score": 2.750995443274154,
+        "char_start": 42369,
+        "char_end": 43370
+      },
+      {
+        "chunk_id": 48,
+        "score": 2.117918718760608,
+        "char_start": 43370,
+        "char_end": 44334
+      },
+      {
+        "chunk_id": 0,
+        "score": 2.004307944076576,
+        "char_start": 0,
+        "char_end": 1191
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.8845459186472824,
+        "char_start": 15316,
+        "char_end": 16535
+      },
+      {
+        "chunk_id": 31,
+        "score": 1.821644885339866,
+        "char_start": 28025,
+        "char_end": 29063
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.796379299335964,
+        "char_start": 1191,
+        "char_end": 2311
+      },
+      {
+        "chunk_id": 20,
+        "score": 1.7533308346960508,
+        "char_start": 20147,
+        "char_end": 21022
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.730914222310436,
+        "char_start": 9918,
+        "char_end": 11094
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.6479099144512976,
+        "char_start": 5299,
+        "char_end": 6368
+      },
+      {
+        "chunk_id": 28,
+        "score": 1.511247880191231,
+        "char_start": 25741,
+        "char_end": 26584
+      },
+      {
+        "chunk_id": 37,
+        "score": 1.473981328724659,
+        "char_start": 33921,
+        "char_end": 34968
+      },
+      {
+        "chunk_id": 59,
+        "score": 1.3768751289564662,
+        "char_start": 54227,
+        "char_end": 55226
+      },
+      {
+        "chunk_id": 46,
+        "score": 1.3612005388258412,
+        "char_start": 41422,
+        "char_end": 42369
+      },
+      {
+        "chunk_id": 16,
+        "score": 1.2891432041374804,
+        "char_start": 16535,
+        "char_end": 17484
+      },
+      {
+        "chunk_id": 45,
+        "score": 1.240811402068341,
+        "char_start": 40487,
+        "char_end": 41422
+      },
+      {
+        "chunk_id": 12,
+        "score": 1.2093426167881862,
+        "char_start": 12195,
+        "char_end": 13316
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.1761869479254665,
+        "char_start": 2311,
+        "char_end": 3305
+      },
+      {
+        "chunk_id": 33,
+        "score": 1.0899620971831951,
+        "char_start": 30084,
+        "char_end": 31042
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.080889969070775,
+        "char_start": 32921,
+        "char_end": 33921
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.021571446976993,
+        "char_start": 4274,
+        "char_end": 5299
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.0058440725129676,
+        "char_start": 17484,
+        "char_end": 18471
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.9825510295361374,
+        "char_start": 9049,
+        "char_end": 9918
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.9649740355355411,
+        "char_start": 31042,
+        "char_end": 31969
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.8936911789984731,
+        "char_start": 11094,
+        "char_end": 12195
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.8536030752594974,
+        "char_start": 24988,
+        "char_end": 25741
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.7868864034480115,
+        "char_start": 21022,
+        "char_end": 21849
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.7514543211538524,
+        "char_start": 44334,
+        "char_end": 45236
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.6663419496605334,
+        "char_start": 55226,
+        "char_end": 55325
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.622877168139095,
+        "char_start": 8262,
+        "char_end": 9049
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.5984468172129721,
+        "char_start": 48199,
+        "char_end": 49272
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.5957933751481072,
+        "char_start": 29063,
+        "char_end": 30084
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.5714328327908341,
+        "char_start": 14376,
+        "char_end": 15316
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.5550177230138675,
+        "char_start": 7257,
+        "char_end": 8262
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.49867836227228224,
+        "char_start": 35839,
+        "char_end": 36666
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.4945561866746293,
+        "char_start": 34968,
+        "char_end": 35839
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.465373638490214,
+        "char_start": 3305,
+        "char_end": 4274
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.43083890046419104,
+        "char_start": 36666,
+        "char_end": 37611
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.4041480328824164,
+        "char_start": 6368,
+        "char_end": 7257
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.38989120697290436,
+        "char_start": 21849,
+        "char_end": 22537
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.38838387237007777,
+        "char_start": 45236,
+        "char_end": 46221
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.3361650957214135,
+        "char_start": 26584,
+        "char_end": 27209
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.335547969070222,
+        "char_start": 31969,
+        "char_end": 32921
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.30788324997888533,
+        "char_start": 18471,
+        "char_end": 19295
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.28710186376721186,
+        "char_start": 46221,
+        "char_end": 47247
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.2861824079386651,
+        "char_start": 19295,
+        "char_end": 20147
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.27523020454787794,
+        "char_start": 47247,
+        "char_end": 48199
+      },
+      {
+        "chunk_id": 58,
+        "score": 0.26505388271399366,
+        "char_start": 53186,
+        "char_end": 54227
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.2567724334931532,
+        "char_start": 23136,
+        "char_end": 23764
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.23479041078878138,
+        "char_start": 27209,
+        "char_end": 28025
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.09417614053326268,
+        "char_start": 22537,
+        "char_end": 23136
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.0715498484389066,
+        "char_start": 49272,
+        "char_end": 50218
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.0,
+        "char_start": 23764,
+        "char_end": 24369
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.0,
+        "char_start": 24369,
+        "char_end": 24988
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.0,
+        "char_start": 37611,
+        "char_end": 38250
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.0,
+        "char_start": 38250,
+        "char_end": 38863
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.0,
+        "char_start": 38863,
+        "char_end": 39659
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.0,
+        "char_start": 39659,
+        "char_end": 40487
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.0,
+        "char_start": 50218,
+        "char_end": 51155
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.0,
+        "char_start": 51155,
+        "char_end": 52078
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.0,
+        "char_start": 52078,
+        "char_end": 53186
+      }
+    ],
+    "selected_order": [
+      5,
+      13,
+      47
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 5,
+      "char_start": 5299,
+      "char_end": 6368,
+      "token_count": 249
+    },
+    {
+      "chunk_id": 13,
+      "char_start": 13316,
+      "char_end": 14376,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 47,
+      "char_start": 42369,
+      "char_end": 43370,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.6982824580000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 9136380646425318067,
+  "ratio": 0.05,
+  "source_tokens": 15219,
+  "limit_tokens": 760,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 760,
+  "retained_tokens": 759,
+  "budget_utilization": 0.9986842105263158,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "effa829cd8b5590c64fec1cc33806ef24888dcd87470b588883e0ecbde7dd25d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 759,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:56Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The exclusion set in `supports_speedups` is `{\"PyPy\", \"Jython\", \"GraalVM\"}`. The SOURCE_CONTEXT does not include the tox environment list, so no specific tox environments can be identified from it. For any environment whose implementation is PyPy, Jython, or GraalVM, the C extension is not built, and the runtime import logic falls back to `_native._escape_inner` (the pure-Python escaping function) because `from ._speedups import _escape_inner` raises `ImportError`.",
+  "finished_at": "2026-12-09T08:14:06Z"
+}

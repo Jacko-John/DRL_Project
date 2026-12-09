@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Urgency ordinance adoption: Item 23 moved up; read ordinance amending Long Beach Municipal Code on just-cause termination of tenancy and declaring urgency; take public comment; separate votes on urgency (five votes) and substance; if urgency passes, no second reading and effective immediately.\n\nApplicability conditions:\n[R1] Urgency ordinance adoption: two ordinances attached—clean ordinance and redline contrasting it with AB 1482 (Tenant Protection Act); if passed, all pending notices as of tonight null and void retroactive to January 1.\n\nExceptions:\n[R1] Extending permit period from 90 days to 120/180 days -> requires separate Municipal Code amendment, not agendaized tonight; direction instead for staff TFF memo on online permit extensions.\n\nFacts and relationships:\n[F1] AB 1482 sunset: Civil Code Section 1940.6.2(j) sunsets January 1, 2030; ordinance expiration 2030.\n[F2] Permit practice: code states 90 days; staff generally assumes six months before action; extensions freely granted; enforcement reactive to complaints, not proactive until six months.\n[F3] \"Reasonably\" determinations: ultimately decided by superior court judge in unlawful detainer.\n[F4",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 293,
+  "post_rewrite_output_tokens": 293,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 293,
+      "kept_tokens": 258,
+      "removed_token_start": 258,
+      "removed_token_end": 293,
+      "removed_char_start": 1185,
+      "removed_char_end": 1307,
+      "removed_text": "] Speakers: 10, 90 seconds each; CAA cited 72 hours agenda notice, no stakeholder input; 40 cases of 60-day notices cited."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a8e9b5d7-6de9-91d3-98d3-0c8dff8c83a7",
+      "prompt_sha256": "ef5331a02be501c88318234090b00dc410cd75ac954e1443609755e876ba540b",
+      "latency_seconds": 3.142097750000005,
+      "api_usage": {
+        "prompt_tokens": 5761,
+        "completion_tokens": 295,
+        "total_tokens": 6056
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 293,
+      "output_text": "Rules:\n[R1] Urgency ordinance adoption: move up Item 23; read ordinance amending Long Beach Municipal Code on just-cause termination of tenancy and declaring urgency; take public comment; vote separately on urgency (five votes) then on substance; if urgency passes, no second reading and effective immediately.\n\nApplicability conditions:\n[R1] Urgency ordinance adoption: two ordinances attached—clean ordinance and redline showing differences from AB 1482 (Tenant Protection Act); if passed, all pending notices as of tonight null and void retroactive to January 1.\n\nExceptions:\n[R1] Permit extension from 90 days to 120/180 days -> requires separate Municipal Code amendment, not agendaized tonight; direction instead for staff TFF memo on online permit extensions.\n\nFacts and relationships:\n[F1] AB 1482 sunset: Civil Code Section 1940.6.2(j) sunsets January 1, 2030; ordinance expiration date 2030.\n[F2] Permit practice: code states 90 days; staff generally assumes six months before action; extensions freely granted; enforcement reactive to complaints, not proactive until six months.\n[F3] \"Reasonably\" determinations: ultimately decided by superior court judge in unlawful detainer.\n[F4] Speakers: 10, 90 seconds each; CAA cited 72 hours agenda notice, no stakeholder input; 40 cases of 60-day notices cited."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6ca8a847-c7d5-991a-b7d4-fcb0eebe1230",
+      "prompt_sha256": "888ddeebb504383eb4aafca2a7c8a6a3a4b8d986ce0bb6cbc0fdff6af70b8ffd",
+      "latency_seconds": 1.8812360419999834,
+      "api_usage": {
+        "prompt_tokens": 6086,
+        "completion_tokens": 295,
+        "total_tokens": 6381
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 293,
+      "output_text": "Rules:\n[R1] Urgency ordinance adoption: Item 23 moved up; read ordinance amending Long Beach Municipal Code on just-cause termination of tenancy and declaring urgency; take public comment; separate votes on urgency (five votes) and substance; if urgency passes, no second reading and effective immediately.\n\nApplicability conditions:\n[R1] Urgency ordinance adoption: two ordinances attached—clean ordinance and redline contrasting it with AB 1482 (Tenant Protection Act); if passed, all pending notices as of tonight null and void retroactive to January 1.\n\nExceptions:\n[R1] Extending permit period from 90 days to 120/180 days -> requires separate Municipal Code amendment, not agendaized tonight; direction instead for staff TFF memo on online permit extensions.\n\nFacts and relationships:\n[F1] AB 1482 sunset: Civil Code Section 1940.6.2(j) sunsets January 1, 2030; ordinance expiration 2030.\n[F2] Permit practice: code states 90 days; staff generally assumes six months before action; extensions freely granted; enforcement reactive to complaints, not proactive until six months.\n[F3] \"Reasonably\" determinations: ultimately decided by superior court judge in unlawful detainer.\n[F4] Speakers: 10, 90 seconds each; CAA cited 72 hours agenda notice, no stakeholder input; 40 cases of 60-day notices cited."
+    }
+  ],
+  "llm_total_latency_seconds": 5.023333791999988,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.8279456669999945,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f99f3369382b3bd3",
+  "goal_id": "MeetingBank_f99f3369382b3bd3_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 8565498979086668433,
+  "ratio": 0.05,
+  "source_tokens": 5169,
+  "limit_tokens": 258,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 258,
+  "retained_tokens": 258,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f99f3369382b3bd31b9c4160e6c10de8bf19725534b962924495bf5635361404",
+  "memory_sha256": "7f239ff3a44bdacef696376a4a51a4445ee5a0c9f7a615ee8aac8b553bee6850",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 293,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:34Z"
+}

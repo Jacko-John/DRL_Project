@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Polished concrete pricing: general range $3.00-$12.00/sq ft; quick look gives general idea but thorough floor examination needed to determine price; overlays with exotic aggregates add £10-£50/m²; Skim Coat overlays or micro-toppings are cost-saving alternatives if polishing exceeds budget.\n\nApplicability conditions:\n[R1] Polished concrete pricing: applies to polished concrete floors; not considered polished before 400 grit (honed); normally finished to 800, 1500, or 3000 grit.\n\nExceptions:\n[R1] Stained concrete with saw cut patterns and/or different colors -> $5-$11/sq ft instead of $2-$5.\n\nFacts and relationships:\n[F1] metric($/sq ft; polished|stained): polished_general=3.00-12.00|2-5; polished_residential=5.00-12.00|; polished_decorative_scoring_staining=up to 8.00|; polished_large_commercial=3.00-7.00|; basic_stained_single_color=2-4; basic_pour_finish=2.50-3",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 721,
+  "post_rewrite_output_tokens": 720,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 720,
+      "kept_tokens": 243,
+      "removed_token_start": 243,
+      "removed_token_end": 720,
+      "removed_char_start": 887,
+      "removed_char_end": 2248,
+      "removed_text": ".00; plain_gray_polish=2-6; concrete_floors_complexity=2-6 to 15-30; basic_slab_6in=4.00; lay_concrete_avg=4 (prior 1.5-2.5, now 4.5-5); plain_driveway=6-9; basic_concrete_patio=6; stamped_colored=~20; stamped_patio_basic=8-12; epoxy_over_patched=3-12.\n[F2] metric(£/m²; polished): polished=20-150; overlay_exotic_aggregates_add=10-50.\n[F3] metric($/m²; polished): polished_quote=~65 (200m²≈$13,000).\n[F4] metric($/yd; concrete): 3000psi=$92.00; 4000psi=$100.00; 10yd≈$1000 (Maine); 120yd slab=$11,040.\n[F5] metric(patio total $): range=800-4,000+.\n[F6] metric(epoxy garage $): one-car=750-3,000; two-car=1,200-6,000.\n[F7] metric(concrete tile $): premium=930-1,180; luxury/designer=1,030-1,310.\n[F8] metric(coverage): 1yd covers 81 sq ft at 4in; 1.5yd at 6in.\n[F9] metric(overlay products add $/sq ft): 2-3.\n[F10] concrete leveling≈half cost of replacement; components=fixed+variable.\n[F11] Economies of scale: larger floor lowers $/sq ft; small residential costs more than 50,000-sq-ft commercial.\n[F12] Interior stained jobs slightly more than exterior ($2-5).\n[F13] Concrete lowest-cost patio option; stone most expensive; sandstone<bluestone/travertine.\n[F14] Color added to concrete: extra $80-90/m³; layer 25-40mm≈¼ slab cost plus color/aggregate.\n[F15] Basic stained/polished costs competitive with linoleum, vinyl, ceramic tile, high-quality carpeting."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3e96cbc7-22e5-9429-a273-13c049804d44",
+      "prompt_sha256": "f8dfa2f348f3c3cbb35cc72067ce144ef58be6aae25ebc7a3467121adf33d940",
+      "latency_seconds": 5.8412414589999955,
+      "api_usage": {
+        "prompt_tokens": 5473,
+        "completion_tokens": 752,
+        "total_tokens": 6225
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 721,
+      "output_text": "Rules:\n[R1] Polished concrete pricing: general range $3.00-$12.00/sq ft; quick visual look gives general idea but thorough floor examination needed to determine price; overlays with exotic aggregates add £10-£50/m²; Skim Coat overlays or micro-toppings are cost-saving alternatives if polishing exceeds budget.\n\nApplicability conditions:\n[R1] Polished concrete pricing: applies to polished concrete floors; not considered polished before 400 grit (honed); normally finished to 800, 1500, or 3000 grit.\n\nExceptions:\n[R1] Stained concrete with saw cut patterns and/or different colors -> $5-$11/sq ft instead of $2-$5.\n\nFacts and relationships:\n[F1] metric($/sq ft; polished|stained): polished_general=3.00-12.00|2-5; polished_residential=5.00-12.00|; polished_decorative_scoring_staining=up to 8.00|; polished_large_commercial=3.00-7.00|; basic_stained_single_color=2-4; basic_pour_finish=2.50-3.00; plain_gray_polish=2-6; concrete_floors_complexity=2-6 to 15-30; basic_slab_6in=4.00; lay_concrete_avg=4 (prior 1.5-2.5, now 4.5-5); plain_driveway=6-9; basic_concrete_patio=6; stamped_colored=~20; stamped_patio_basic=8-12; epoxy_over_patched=3-12.\n[F2] metric(£/m²; polished): polished=20-150; overlay_exotic_aggregates_add=10-50.\n[F3] metric($/m²; polished): polished_quote=~65 (200m²≈$13,000).\n[F4] metric($/yd; concrete): 3000psi=$92.00; 4000psi=$100.00; 10yd≈$1000 (Maine); 120yd slab=$11,040.\n[F5] metric(patio total $): range=800-4,000+.\n[F6] metric(epoxy garage $): one-car=750-3,000; two-car=1,200-6,000.\n[F7] metric(concrete tile $): premium=930-1,180; luxury/designer=1,030-1,310.\n[F8] metric(coverage): 1yd covers 81 sq ft at 4in; 1.5yd at 6in.\n[F9] metric(overlay products add $/sq ft): 2-3.\n[F10] concrete leveling≈half cost of replacement; components=fixed+variable.\n[F11] Economies of scale: larger floor lowers $/sq ft; small residential costs more than 50,000-sq-ft commercial.\n[F12] Interior stained jobs slightly more than exterior ($2-5).\n[F13] Concrete lowest-cost patio option; stone most expensive; sandstone<bluestone/travertine.\n[F14] Color added to concrete: extra $80-90/m³; layer 25-40mm≈¼ slab cost plus color/aggregate.\n[F15] Basic stained/polished costs competitive with linoleum, vinyl, ceramic tile, high-quality carpeting."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8361bc60-8da0-98c3-b468-68e72b3fb2df",
+      "prompt_sha256": "1167d40eb8954a88bfdf7a42c2267e67c9d502063272622556d641bc828c317b",
+      "latency_seconds": 3.9840573330000026,
+      "api_usage": {
+        "prompt_tokens": 6255,
+        "completion_tokens": 751,
+        "total_tokens": 7006
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 720,
+      "output_text": "Rules:\n[R1] Polished concrete pricing: general range $3.00-$12.00/sq ft; quick look gives general idea but thorough floor examination needed to determine price; overlays with exotic aggregates add £10-£50/m²; Skim Coat overlays or micro-toppings are cost-saving alternatives if polishing exceeds budget.\n\nApplicability conditions:\n[R1] Polished concrete pricing: applies to polished concrete floors; not considered polished before 400 grit (honed); normally finished to 800, 1500, or 3000 grit.\n\nExceptions:\n[R1] Stained concrete with saw cut patterns and/or different colors -> $5-$11/sq ft instead of $2-$5.\n\nFacts and relationships:\n[F1] metric($/sq ft; polished|stained): polished_general=3.00-12.00|2-5; polished_residential=5.00-12.00|; polished_decorative_scoring_staining=up to 8.00|; polished_large_commercial=3.00-7.00|; basic_stained_single_color=2-4; basic_pour_finish=2.50-3.00; plain_gray_polish=2-6; concrete_floors_complexity=2-6 to 15-30; basic_slab_6in=4.00; lay_concrete_avg=4 (prior 1.5-2.5, now 4.5-5); plain_driveway=6-9; basic_concrete_patio=6; stamped_colored=~20; stamped_patio_basic=8-12; epoxy_over_patched=3-12.\n[F2] metric(£/m²; polished): polished=20-150; overlay_exotic_aggregates_add=10-50.\n[F3] metric($/m²; polished): polished_quote=~65 (200m²≈$13,000).\n[F4] metric($/yd; concrete): 3000psi=$92.00; 4000psi=$100.00; 10yd≈$1000 (Maine); 120yd slab=$11,040.\n[F5] metric(patio total $): range=800-4,000+.\n[F6] metric(epoxy garage $): one-car=750-3,000; two-car=1,200-6,000.\n[F7] metric(concrete tile $): premium=930-1,180; luxury/designer=1,030-1,310.\n[F8] metric(coverage): 1yd covers 81 sq ft at 4in; 1.5yd at 6in.\n[F9] metric(overlay products add $/sq ft): 2-3.\n[F10] concrete leveling≈half cost of replacement; components=fixed+variable.\n[F11] Economies of scale: larger floor lowers $/sq ft; small residential costs more than 50,000-sq-ft commercial.\n[F12] Interior stained jobs slightly more than exterior ($2-5).\n[F13] Concrete lowest-cost patio option; stone most expensive; sandstone<bluestone/travertine.\n[F14] Color added to concrete: extra $80-90/m³; layer 25-40mm≈¼ slab cost plus color/aggregate.\n[F15] Basic stained/polished costs competitive with linoleum, vinyl, ceramic tile, high-quality carpeting."
+    }
+  ],
+  "llm_total_latency_seconds": 9.825298791999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.319023207999997,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_65da72a53f6da1fa",
+  "goal_id": "HELMET_65da72a53f6da1fa_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16507994485106812079,
+  "ratio": 0.05,
+  "source_tokens": 4862,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 243,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "65da72a53f6da1fa43f919c2671ed738580409b8c2a8afe771da421fcf66e0ca",
+  "memory_sha256": "a3d6e140aee4aeb45e54042e56bd30f624d26fd3d7bc5d1377f3b22de6728769",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 721,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:07:41Z"
+}

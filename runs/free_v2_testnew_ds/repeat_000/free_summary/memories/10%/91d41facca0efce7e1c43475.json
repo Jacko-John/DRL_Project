@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "SymPy’s README chronology: Ondřej Čertík started SymPy in 2005, wrote code that summer and more in summer 2006. Fabian Pedregosa joined in February 2007, fixed many things, contributed documentation, and “made it alive again.” Five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy during summer 2007. Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it “from 10x to 100x faster.” Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011, Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remained active but was too busy with work and family for a lead role. More people joined and some left; the full list is in doc/src/aboutus.rst or the online development-team page. Git history begins in 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old. `git shortlog -ns` lists developers by commits; `git shortlog -ns --since=\"1 year\"` shows top developers from the last year.\n\nCitation: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python,” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103. BibTeX: year 2017, month Jan, volume 3, pages e103, journal PeerJ Computer Science, ISSN 2376-5992, same DOI URL. Abstract: SymPy is an open-source computer algebra system in pure Python, focused on extensibility and ease of use for interactive and programmatic applications, popular in the scientific Python ecosystem; the paper presents architecture, features, and select submodules, with supplementary material providing examples and further architectural/feature details. Keywords: Python, Computer algebra system, Symbolics. SymPy is BSD licensed; citation is requested but not required by the license.\n\nIssue: a bug in `is_subset(Reals)` arose from solving issue #19513. With `S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers)`, displayed as `{n + ⅈ⋅(n - 1)⋅(n + 1) │ n ∊ ℤ}`, current behavior gives `2 in S1` as False but `2 in S1.intersect(Reals)` as True, which is incorrect. Correct behavior: `2 in S1` is False; `2 in S1.intersect(Reals)` is False; and with `S2 = Reals`, `S1.intersect(S2)` is `{-1, 1}`.\n\nRelevant code is in sympy/sets/handlers/intersection.py. The `@dispatch(ImageSet, Set)` handler handles only the straightforward univariate case, returning None if the lambda has more than one variable or its signature differs from its variables. For base set `S.Integers`, it solves Diophantine equations for ImageSet–ImageSet or ImageSet–Integers intersections: empty solutions return EmptySet; one parametric solution returns an imageset; multiple parametric solutions return None; finite solution couples return a FiniteSet. For `other == S.Reals`, it substitutes a real Dummy into the lambda expression, computes real and imaginary parts via `as_real_imag()` and `expand_complex`, and",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1116,
+  "post_rewrite_output_tokens": 1097,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1097,
+      "kept_tokens": 915,
+      "removed_token_start": 915,
+      "removed_token_end": 1097,
+      "removed_char_start": 3377,
+      "removed_char_end": 4114,
+      "removed_text": " builds `lam = Lambda(n, re)`. If the imaginary part is zero, it allows re-evaluation; if definitely nonzero, it returns `S.EmptySet`; if its free symbols are not exactly `{n}`, it returns None; otherwise it removes values where the imaginary part vanishes from the base set, using `solve_linear` or a ConditionSet, then excludes denominator zeros and returns `imageset(lam, base_set)`. The Interval branch uses `invert_real` or `invert_complex` depending on whether the lambda expression is real, and handles finite inverse sets, boundary ordering, and real/complex cases. Other dispatch rules: Integers∩Reals = Integers; Rationals∩Reals = Rationals; Integers∩Rationals = Integers; Naturals∩Rationals = Naturals; generic Set∩Set = None."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0478cc87-ea61-9e0e-8d60-37cc6d98f308",
+      "prompt_sha256": "436912cc3a4f032e1a9029242a278c01c98f611ecbbc64a358c4b8cfa86f4ac0",
+      "latency_seconds": 15.275711000000001,
+      "api_usage": {
+        "prompt_tokens": 9753,
+        "completion_tokens": 1105,
+        "total_tokens": 10858
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1116,
+      "output_text": "SymPy’s README gives the development chronology and attributions: Ondřej Čertík started SymPy in 2005, wrote code during that summer and more during summer 2006. Fabian Pedregosa joined in February 2007, fixed many things, contributed documentation, and “made it alive again.” Five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy during summer 2007. Pearu Peterson also joined in summer 2007 and rewrote the core from scratch, making it “from 10x to 100x faster.” Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011, Čertík stepped down as lead developer and Aaron Meurer, also a former GSoC student, took his place; Čertík remained active but too busy with work and family for a lead role. The README says more people joined and some left, with the full list in doc/src/aboutus.rst or the online development-team page. Git history begins in 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old. `git shortlog -ns` lists developers by commits, and `git shortlog -ns --since=\"1 year\"` shows top developers from the last year.\n\nThe cited publication is Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python,” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103. The BibTeX entry gives year 2017, month Jan, volume 3, pages e103, journal PeerJ Computer Science, ISSN 2376-5992, and the same DOI URL. Its abstract describes SymPy as an open-source computer algebra system in pure Python focused on extensibility and ease of use for interactive and programmatic applications, popular in the scientific Python ecosystem; the paper presents architecture, features, and select submodules, with supplementary material providing examples and further architectural/feature details. Keywords: Python, Computer algebra system, Symbolics. SymPy is BSD licensed; citation is requested but not required by the license.\n\nThe issue concerns a bug in `is_subset(Reals)` arising from solving issue #19513. With `S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers)`, displayed as `{n + ⅈ⋅(n - 1)⋅(n + 1) │ n ∊ ℤ}`, current behavior gives `2 in S1` as False but `2 in S1.intersect(Reals)` as True, which is incorrect. Correct behavior: `2 in S1` is False, `2 in S1.intersect(Reals)` is False, and with `S2 = Reals`, `S1.intersect(S2)` is `{-1, 1}`.\n\nRelevant code is in sympy/sets/handlers/intersection.py. The `@dispatch(ImageSet, Set)` handler handles only the straightforward univariate case, returning None if the lambda has more than one variable or its signature differs from its variables. For base set `S.Integers`, it solves Diophantine equations for ImageSet–ImageSet or ImageSet–Integers intersections; empty solutions return EmptySet, one parametric solution returns an imageset, multiple parametric solutions return None, and finite solution couples return a FiniteSet. For `other == S.Reals`, it substitutes a real Dummy into the lambda expression, computes real and imaginary parts via `as_real_imag()` and `expand_complex`, and builds `lam = Lambda(n, re)`. If the imaginary part is zero, it allows re-evaluation; if definitely nonzero, it returns `S.EmptySet`; if its free symbols are not exactly `{n}`, it returns None; otherwise it removes values where the imaginary part vanishes from the base set, using `solve_linear` or a ConditionSet, then excludes denominator zeros and returns `imageset(lam, base_set)`. The Interval branch uses `invert_real` or `invert_complex` depending on whether the lambda expression is real, and handles finite inverse sets, boundary ordering, and real/complex cases. Other dispatch rules include Integers∩Reals = Integers, Rationals∩Reals = Rationals, Integers∩Rationals = Integers, Naturals∩Rationals = Naturals, and generic Set∩Set = None."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-08cffb00-7270-9ef0-922a-9fd3880c5b4e",
+      "prompt_sha256": "d471d964504799d3d54b2b5fe477742005b93215ae780038de85ebbcdcf86ab6",
+      "latency_seconds": 8.591214082999954,
+      "api_usage": {
+        "prompt_tokens": 10897,
+        "completion_tokens": 1084,
+        "total_tokens": 11981
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1097,
+      "output_text": "SymPy’s README chronology: Ondřej Čertík started SymPy in 2005, wrote code that summer and more in summer 2006. Fabian Pedregosa joined in February 2007, fixed many things, contributed documentation, and “made it alive again.” Five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy during summer 2007. Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it “from 10x to 100x faster.” Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches. SymPy has participated in every Google Summer of Code since 2007, and most development has come from GSoC students. In 2011, Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remained active but was too busy with work and family for a lead role. More people joined and some left; the full list is in doc/src/aboutus.rst or the online development-team page. Git history begins in 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old. `git shortlog -ns` lists developers by commits; `git shortlog -ns --since=\"1 year\"` shows top developers from the last year.\n\nCitation: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python,” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103. BibTeX: year 2017, month Jan, volume 3, pages e103, journal PeerJ Computer Science, ISSN 2376-5992, same DOI URL. Abstract: SymPy is an open-source computer algebra system in pure Python, focused on extensibility and ease of use for interactive and programmatic applications, popular in the scientific Python ecosystem; the paper presents architecture, features, and select submodules, with supplementary material providing examples and further architectural/feature details. Keywords: Python, Computer algebra system, Symbolics. SymPy is BSD licensed; citation is requested but not required by the license.\n\nIssue: a bug in `is_subset(Reals)` arose from solving issue #19513. With `S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers)`, displayed as `{n + ⅈ⋅(n - 1)⋅(n + 1) │ n ∊ ℤ}`, current behavior gives `2 in S1` as False but `2 in S1.intersect(Reals)` as True, which is incorrect. Correct behavior: `2 in S1` is False; `2 in S1.intersect(Reals)` is False; and with `S2 = Reals`, `S1.intersect(S2)` is `{-1, 1}`.\n\nRelevant code is in sympy/sets/handlers/intersection.py. The `@dispatch(ImageSet, Set)` handler handles only the straightforward univariate case, returning None if the lambda has more than one variable or its signature differs from its variables. For base set `S.Integers`, it solves Diophantine equations for ImageSet–ImageSet or ImageSet–Integers intersections: empty solutions return EmptySet; one parametric solution returns an imageset; multiple parametric solutions return None; finite solution couples return a FiniteSet. For `other == S.Reals`, it substitutes a real Dummy into the lambda expression, computes real and imaginary parts via `as_real_imag()` and `expand_complex`, and builds `lam = Lambda(n, re)`. If the imaginary part is zero, it allows re-evaluation; if definitely nonzero, it returns `S.EmptySet`; if its free symbols are not exactly `{n}`, it returns None; otherwise it removes values where the imaginary part vanishes from the base set, using `solve_linear` or a ConditionSet, then excludes denominator zeros and returns `imageset(lam, base_set)`. The Interval branch uses `invert_real` or `invert_complex` depending on whether the lambda expression is real, and handles finite inverse sets, boundary ordering, and real/complex cases. Other dispatch rules: Integers∩Reals = Integers; Rationals∩Reals = Rationals; Integers∩Rationals = Integers; Naturals∩Rationals = Naturals; generic Set∩Set = None."
+    }
+  ],
+  "llm_total_latency_seconds": 23.866925082999956,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 24.829029917000014,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7297913477163004248,
+  "ratio": 0.1,
+  "source_tokens": 9150,
+  "limit_tokens": 915,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 915,
+  "retained_tokens": 915,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "15ddf03971e520e3e56c78717db0d57fef78d6ceb1cf03d480ea38a012ffb195",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 1116,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:10:21Z"
+}

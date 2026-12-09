@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- SymPy was started by Ondřej Čertík in 2005; he wrote code during summer 2005 and more during summer 2006.\n- In February 2007, Fabian Pedregosa joined, helped fix many things, contributed documentation, and made the project alive again.\n- During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy incredibly.\n- Pearu Peterson joined during summer 2007 and rewrote the core from scratch, making SymPy 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most development has come from Google Summer of Code students.\n- In 2011, Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former Google Summer of Code student, took his place. Čertík remains active but is too busy with work and family for a lead development role.\n- Since then, more people have joined and some have left; the full list is in doc/src/aboutus.rst and the online SymPy development team page.\n- Git history goes back to 2007, when development moved from svn to hg; earlier history is at https://github.com/sympy/sympy-old.\n- Cited publication: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python.” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103.\n- BibTeX: year 2017, month Jan, volume 3, pages e103, journal PeerJ Computer Science, issn 2376-5992.\n- Issue: for S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), `2 in S1` is False, but `2 in S1.intersect(Reals)` incorrectly returns True. Correct: `2 in S1.intersect(Reals)` is False, and S1.intersect(Reals) is {-1, 1}.\n- Relevant code: sympy/sets/handlers/intersection.py, especially the ImageSet/Set handler for `other == S.Reals`.\n\nRules:\n- SymPy uses the New BSD License for all repository files unless stated otherwise; redistribution requires copying the BSD statement.\n- Citing SymPy is not required by the license but is requested when convenient; contributing changes back is encouraged.\n- SymPy has a hard dependency on mpmath >= 0.19.\n- Recommended installation is Anaconda; alternatives include PyPI and GitHub source.\n- All participants are expected to follow the Code of Conduct.\n- Master is automatically tested by Travis CI; pull requests can be tested with sympy-bot.\n- For ImageSet intersection with S.Reals, the handler computes real and imaginary parts. If the imaginary part is identically zero, it allows re-evaluation of self for a canonical result; if known nonzero, it returns EmptySet.\n- Otherwise it removes values where the imaginary part is zero from the base set and excludes values making denominators zero, then returns imageset(lam, base_set).\n\nApplicability conditions:\n- The historical narrative applies to SymPy’s development chronology and leadership transition as stated in the README.\n- ImageSet/Reals logic applies when intersecting an ImageSet with S.Reals.\n- ImageSet/Integers diophantine logic applies when the ImageSet base set is S.Integers and the other set is an ImageSet with base_sets == (S.Integers,) or is S.Integers.\n-",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1182,
+  "post_rewrite_output_tokens": 1089,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1089,
+      "kept_tokens": 915,
+      "removed_token_start": 915,
+      "removed_token_end": 1089,
+      "removed_char_start": 3480,
+      "removed_char_end": 4355,
+      "removed_text": " Interval logic applies when intersecting an ImageSet with an Interval.\n- ComplexRegion logic applies when the other set is a ComplexRegion or is_subset(S.Reals).\n\nExceptions:\n- ImageSet/Reals returns None when the imaginary part’s free symbols are not exactly {n}.\n- ImageSet/Integers returns None for multiple parametric solutions and on TypeError or NotImplementedError from diophantine.\n- ImageSet/Interval returns None when boundary values cannot be determined or inverse results are not FiniteSet.\n- Interval intersection returns None when intervals are not comparable.\n- FiniteSet/Set intersection returns None if evaluating `el in b` raises TypeError due to symbolic ranges.\n- Generic Set/Set intersection returns None.\n- README warns that git clean/reset commands can permanently clear changes; check with git status, git diff, git clean -Xn, and git clean -n first."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-509a8a6c-1e25-9c3f-b1c6-7962bbce7f51",
+      "prompt_sha256": "ec1eec55564267e97245dcd580ba49dffe3587e56e33150def32b3a653ff778e",
+      "latency_seconds": 12.40682233299998,
+      "api_usage": {
+        "prompt_tokens": 9697,
+        "completion_tokens": 1179,
+        "total_tokens": 10876
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1182,
+      "output_text": "Facts and relationships:\n- SymPy was started by Ondřej Čertík in 2005; he wrote code during the summer and more during summer 2006.\n- In February 2007, Fabian Pedregosa joined, helped fix many things, contributed documentation, and made the project alive again.\n- During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy incredibly.\n- Pearu Peterson joined development during summer 2007 and rewrote the core from scratch, making SymPy from 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches.\n- Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most of SymPy's development has come from Google Summer of Code students.\n- In 2011, Ondřej Čertík stepped down as lead developer; Aaron Meurer, who also started as a Google Summer of Code student, took his place.\n- Ondřej Čertík remains active in the community but is too busy with work and family to play a lead development role.\n- Since 2011, more people have joined and some have left; the full list is in doc/src/aboutus.rst and online at the SymPy development team page.\n- Git history goes back to 2007, when development moved from svn to hg; history before that is at https://github.com/sympy/sympy-old.\n- The cited publication is: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python.” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103.\n- The BibTeX entry has year 2017, month Jan, volume 3, pages e103, journal PeerJ Computer Science, issn 2376-5992.\n- The issue concerns a bug in is_subset(Reals): for S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), `2 in S1` is False, but `2 in S1.intersect(Reals)` incorrectly returns True.\n- Correct behavior: `2 in S1.intersect(Reals)` should be False, and S1.intersect(Reals) should be {-1, 1}.\n- The relevant code is sympy/sets/handlers/intersection.py, especially the ImageSet/Set intersection handler for `other == S.Reals`.\n\nRules:\n- SymPy is licensed under the New BSD License, covering all files in the repository unless stated otherwise; redistribution requires copying the BSD statement.\n- Citing SymPy is not required by the license but is requested when convenient; contributing changes back is also encouraged.\n- SymPy has a hard dependency on mpmath version >= 0.19.\n- Recommended installation is through Anaconda; alternatives include PyPI and GitHub source.\n- All participants are expected to follow the Code of Conduct.\n- The master branch is automatically tested by Travis CI; pull requests can be tested with sympy-bot.\n- For ImageSet intersection with S.Reals, the handler computes real and imaginary parts, and if the imaginary part is identically zero it allows re-evaluation of self for canonical result; if the imaginary part is known nonzero it returns EmptySet.\n- If the imaginary part’s free symbols differ from {n}, the handler returns None.\n- Otherwise it removes values where the imaginary part is zero from the base set, and excludes values making denominators zero.\n- The handler then returns imageset(lam, base_set).\n\nApplicability conditions:\n- The historical narrative applies to SymPy’s development chronology and leadership transition as stated in the README.\n- The ImageSet/Reals intersection logic applies when intersecting an ImageSet with S.Reals.\n- The ImageSet/Integers diophantine logic applies when the ImageSet base set is S.Integers and the other set is an ImageSet with base_sets == (S.Integers,) or is S.Integers.\n- The Interval intersection logic applies when intersecting an ImageSet with an Interval.\n- The ComplexRegion intersection logic applies when the other set is a ComplexRegion or is_subset(S.Reals).\n\nExceptions:\n- The ImageSet/Reals handler returns None when the imaginary part’s free symbols are not exactly {n}.\n- The ImageSet/Integers handler returns None for multiple parametric solutions, and returns None on TypeError or NotImplementedError from diophantine.\n- The ImageSet/Interval handler returns None when boundary values cannot be determined or when inverse results are not FiniteSet.\n- Interval intersection returns None when the intervals are not comparable.\n- FiniteSet/Set intersection returns None if evaluating `el in b` raises TypeError due to symbolic ranges.\n- The generic Set/Set intersection returns None.\n- The README warns that git clean/reset commands can permanently clear changes; check with git status, git diff, git clean -Xn, and git clean -n first."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-96bf7dc6-4f8b-98b2-a3f9-c5bc81531a37",
+      "prompt_sha256": "d2535e493004a6c7f2fef33448e05157811a631f0b5b01c13752b7bcf5b092f1",
+      "latency_seconds": 5.0656803749999995,
+      "api_usage": {
+        "prompt_tokens": 10906,
+        "completion_tokens": 1085,
+        "total_tokens": 11991
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1089,
+      "output_text": "Facts and relationships:\n- SymPy was started by Ondřej Čertík in 2005; he wrote code during summer 2005 and more during summer 2006.\n- In February 2007, Fabian Pedregosa joined, helped fix many things, contributed documentation, and made the project alive again.\n- During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy incredibly.\n- Pearu Peterson joined during summer 2007 and rewrote the core from scratch, making SymPy 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most development has come from Google Summer of Code students.\n- In 2011, Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former Google Summer of Code student, took his place. Čertík remains active but is too busy with work and family for a lead development role.\n- Since then, more people have joined and some have left; the full list is in doc/src/aboutus.rst and the online SymPy development team page.\n- Git history goes back to 2007, when development moved from svn to hg; earlier history is at https://github.com/sympy/sympy-old.\n- Cited publication: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python.” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103.\n- BibTeX: year 2017, month Jan, volume 3, pages e103, journal PeerJ Computer Science, issn 2376-5992.\n- Issue: for S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), `2 in S1` is False, but `2 in S1.intersect(Reals)` incorrectly returns True. Correct: `2 in S1.intersect(Reals)` is False, and S1.intersect(Reals) is {-1, 1}.\n- Relevant code: sympy/sets/handlers/intersection.py, especially the ImageSet/Set handler for `other == S.Reals`.\n\nRules:\n- SymPy uses the New BSD License for all repository files unless stated otherwise; redistribution requires copying the BSD statement.\n- Citing SymPy is not required by the license but is requested when convenient; contributing changes back is encouraged.\n- SymPy has a hard dependency on mpmath >= 0.19.\n- Recommended installation is Anaconda; alternatives include PyPI and GitHub source.\n- All participants are expected to follow the Code of Conduct.\n- Master is automatically tested by Travis CI; pull requests can be tested with sympy-bot.\n- For ImageSet intersection with S.Reals, the handler computes real and imaginary parts. If the imaginary part is identically zero, it allows re-evaluation of self for a canonical result; if known nonzero, it returns EmptySet.\n- Otherwise it removes values where the imaginary part is zero from the base set and excludes values making denominators zero, then returns imageset(lam, base_set).\n\nApplicability conditions:\n- The historical narrative applies to SymPy’s development chronology and leadership transition as stated in the README.\n- ImageSet/Reals logic applies when intersecting an ImageSet with S.Reals.\n- ImageSet/Integers diophantine logic applies when the ImageSet base set is S.Integers and the other set is an ImageSet with base_sets == (S.Integers,) or is S.Integers.\n- Interval logic applies when intersecting an ImageSet with an Interval.\n- ComplexRegion logic applies when the other set is a ComplexRegion or is_subset(S.Reals).\n\nExceptions:\n- ImageSet/Reals returns None when the imaginary part’s free symbols are not exactly {n}.\n- ImageSet/Integers returns None for multiple parametric solutions and on TypeError or NotImplementedError from diophantine.\n- ImageSet/Interval returns None when boundary values cannot be determined or inverse results are not FiniteSet.\n- Interval intersection returns None when intervals are not comparable.\n- FiniteSet/Set intersection returns None if evaluating `el in b` raises TypeError due to symbolic ranges.\n- Generic Set/Set intersection returns None.\n- README warns that git clean/reset commands can permanently clear changes; check with git status, git diff, git clean -Xn, and git clean -n first."
+    }
+  ],
+  "llm_total_latency_seconds": 17.47250270799998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 17.828373375000012,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1845246178571870437,
+  "ratio": 0.1,
+  "source_tokens": 9150,
+  "limit_tokens": 915,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 915,
+  "retained_tokens": 915,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "eb4462e279b4ddb6cf87a692710d7eb146388c5f0d58d7c8ac771f16f452cc6a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1182,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:39Z"
+}

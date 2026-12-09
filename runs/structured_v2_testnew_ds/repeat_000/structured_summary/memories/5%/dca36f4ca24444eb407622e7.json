@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Arctic shrub growth: winter/spring warming -> active soil microbes in water-retaining active layer under insulating snow -> more nitrogen -> summer shrub growth/spread; snow caught by shrubs forms drifts, extra warmth boosts microbes, forming a loop possibly turning tundra to shrubland.\n\nApplicability conditions:\n[R1] Arctic shrub growth: arctic Alaska tundra; shrubs low-growing, shallow-rooted, avoid permafrost; arctic shrubs exploit added nutrients better than other arctic plants.\n\nExceptions:\n[R1] Arctic shrub growth: shrub expansion in semiarid grassland/tall grass prairies persists, almost causing a shift -> arctic shrubs may instead revert to tundra after a few years.\n\nFacts and relationships:\n[F1] Alaska arctic temperature=+0.5 C/decade over ~30 years,",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 311,
+  "post_rewrite_output_tokens": 308,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 308,
+      "kept_tokens": 185,
+      "removed_token_start": 185,
+      "removed_token_end": 308,
+      "removed_char_start": 781,
+      "removed_char_end": 1229,
+      "removed_text": " winter/spring not summer.\n[F2] Empty Quarter lake periods=~37,000 and ~1,000 years ago; older lakes up to 1 km long, few m wide; study examined 19 of ~1,000 formations.\n[F3] Older lake sites: hippopotamus, water buffalo, cattle fossils; newer: only cattle; clams/snail shells but no fish.\n[F4] Loutherbourg arrived England 1771, Drury Lane set designer; Eidophusikon box a few m wide, couple m tall/deep; audience in dark ~100 years before common."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-28ac2ddb-e70c-9baa-b9a3-127119dad7c8",
+      "prompt_sha256": "952667aab7c4a38fb1d369acd42e12a260aea556888ee4b315acecce96be5941",
+      "latency_seconds": 3.6516429580000107,
+      "api_usage": {
+        "prompt_tokens": 4258,
+        "completion_tokens": 305,
+        "total_tokens": 4563
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 311,
+      "output_text": "Rules:\n[R1] Arctic shrub growth: winter/spring warming -> active winter soil microbes in water-retaining active layer under insulating snow -> more nitrogen -> summer shrub growth/spread; snow caught by shrubs forms drifts, extra warmth boosts microbes, forming a loop possibly turning tundra to shrubland.\n\nApplicability conditions:\n[R1] Arctic shrub growth: applies to arctic Alaska tundra; shrubs low-growing, shallow-rooted, avoid permafrost; arctic shrubs exploit added nutrients better than other arctic plants.\n\nExceptions:\n[R1] Arctic shrub growth: shrub expansion in semiarid grassland/tall grass prairies persists, almost causing a shift -> arctic shrubs may instead revert to tundra after a few years.\n\nFacts and relationships:\n[F1] Alaska arctic temperature=+0.5 C/decade over ~30 years, winter/spring not summer.\n[F2] Empty Quarter lake periods=~37,000 and ~1,000 years ago; older lakes up to 1 km long, few m wide; study examined 19 of ~1,000 formations.\n[F3] Older lake sites: hippopotamus, water buffalo, cattle fossils; newer: only cattle; clams/snail shells but no fish.\n[F4] Loutherbourg arrived England 1771, Drury Lane set designer; Eidophusikon box a few m wide, couple m tall/deep; audience in dark ~100 years before common."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c04fdb5d-87b4-95f7-baa2-1023a9afd93d",
+      "prompt_sha256": "a109eeae092d170b833a2111c92f77a75119197cbb10752f8a0509c1a5d50ff3",
+      "latency_seconds": 2.4776208749999995,
+      "api_usage": {
+        "prompt_tokens": 4593,
+        "completion_tokens": 302,
+        "total_tokens": 4895
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 308,
+      "output_text": "Rules:\n[R1] Arctic shrub growth: winter/spring warming -> active soil microbes in water-retaining active layer under insulating snow -> more nitrogen -> summer shrub growth/spread; snow caught by shrubs forms drifts, extra warmth boosts microbes, forming a loop possibly turning tundra to shrubland.\n\nApplicability conditions:\n[R1] Arctic shrub growth: arctic Alaska tundra; shrubs low-growing, shallow-rooted, avoid permafrost; arctic shrubs exploit added nutrients better than other arctic plants.\n\nExceptions:\n[R1] Arctic shrub growth: shrub expansion in semiarid grassland/tall grass prairies persists, almost causing a shift -> arctic shrubs may instead revert to tundra after a few years.\n\nFacts and relationships:\n[F1] Alaska arctic temperature=+0.5 C/decade over ~30 years, winter/spring not summer.\n[F2] Empty Quarter lake periods=~37,000 and ~1,000 years ago; older lakes up to 1 km long, few m wide; study examined 19 of ~1,000 formations.\n[F3] Older lake sites: hippopotamus, water buffalo, cattle fossils; newer: only cattle; clams/snail shells but no fish.\n[F4] Loutherbourg arrived England 1771, Drury Lane set designer; Eidophusikon box a few m wide, couple m tall/deep; audience in dark ~100 years before common."
+    }
+  ],
+  "llm_total_latency_seconds": 6.12926383300001,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.880696667000009,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4408565157291151801,
+  "ratio": 0.05,
+  "source_tokens": 3706,
+  "limit_tokens": 185,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 185,
+  "retained_tokens": 185,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "8c68da18ca81db3d6cc4714db9fda4d36944ed27d9669ad01e13c7360a22781f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 311,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:14Z"
+}

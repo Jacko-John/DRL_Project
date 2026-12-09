@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: Sphinx autodoc docs build fails with TypeError for generically-typed classes.\n- Cause: `sphinx.ext.autodoc.mock._make_subclass` concatenates a `str` to a `TypeVar`.\n- `_make_subclass(name, module, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}` and returns `type(name, (superclass,), attrs)`.\n- `_MockObject.__getitem__(key)` and `__getattr__(key)` call `_make_subclass(key, self.__display_name__, self.__class__)()`.\n- `_MockObject.__new__` handles subclassing when `len(args) == 3` and `args[1]` is a tuple, using `args[1][-1].__class__` as superclass and `args[2]` as attributes.\n- `_MockObject.__mro_entries__` returns `(self.__class__,)`.\n- `_MockObject.__call__` passes through decorators when first arg type is `type`, `FunctionType`, or `MethodType`; otherwise returns self.\n- `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`.\n- `MockFinder.find_spec` matches `fullname == modname` or `fullname.startswith(modname + '.')`.\n- `mock(modnames)` inserts `MockFinder` at `sys.meta_path[0]`, removes it in `finally`, and calls `invalidate_caches()`.\n- `MockLoader.create_module` appends `spec.name` to `finder.mocked_modules` and returns `_MockModule(spec.name)`; `exec_module` does nothing.\n- `MockFinder.invalidate_caches` pops mocked modules from `sys.modules`.\n- Reproduction: clone `https://github.com/perrygoy/screenpy.git`, cd `screenpy/docs`, create venv, `pip install sphinx pyhamcrest selenium typing_extensions`, run `make html`.\n- Environment: Mac 10.15.5 (19F101), Python 3.7.7, Sphinx 3.1.1.\n- Extensions: `sphinx.ext.autodoc`, `sphinx.ext.intersphinx`, `sphinx.ext.coverage`, `sphinx.ext.ifconfig`, `sphinx.ext.napoleon`.\n- Expected: docs can still be built when generics are involved.\n- README: Sphinx is a documentation tool for Python projects (and other reStructuredText documents), created by Georg Brandl; supports C/C++ and plans more languages; uses reStructuredText/Docutils.\n- README features: HTML (and HTML Help, Epub, Qt Help), plain text, man pages, LaTeX/PDF via rst2pdf; cross-references; hierarchical structure; indices; Pygments highlighting; Jinja2 HTML output; extensions; Setuptools integration.\n- README install: `pip install -U sphinx`; beta: `pip install -U --pre sphinx`.\n- README testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- README release signature keys: `498D6B9E`, `5E",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1155,
+  "post_rewrite_output_tokens": 1142,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1142,
+      "kept_tokens": 675,
+      "removed_token_start": 675,
+      "removed_token_end": 1142,
+      "removed_char_start": 2542,
+      "removed_char_end": 4382,
+      "removed_text": "BA0E07`.\n- `linkcode.doctree_read` raises `LinkcodeError` if `linkcode_resolve` is not callable; domain keys: py `['module','fullname']`, c `['names']`, cpp `['names']`, js `['object','fullname']`; adds `[source]` link once per URI under `only` html.\n- `fileutil.copy_asset_file` returns if source missing; if destination is a directory, appends source basename; templates ending `_t` with context are rendered (destination `_t` suffix stripped); otherwise copied.\n- `fileutil.copy_asset` recursively copies, honoring `excluded` matcher, follows symlinks.\n- `math.get_node_equation_number` uses `math_numfig` and `numfig`; singlehtml key is `docnames[-1]/displaymath`, else `displaymath`.\n- `math.wrap_displaymath`: label sets numbering; splits on blank lines; single part uses `equation`/`equation*` with `split`; multiple parts use `align`/`align*` with `aligned`.\n- `template.BaseRenderer` uses `SandboxedEnvironment` with `jinja2.ext.i18n`, `repr` filter, gettext translations.\n- `LaTeXRenderer` uses `<%=`/`%>` and `<%`/`%>` delimiters and escape filters `e`, `escape`, `eabbr`.\n- `SphinxTemplateLoader.get_source` searches system loaders when template starts with `!`.\n\nRules:\n- Mock modules are enabled only within the `mock(...)` context.\n- `_make_subclass` concatenates `module + '.' + name`, requiring both to be strings.\n- `MockFinder` matches exact module names and descendants.\n\nApplicability conditions:\n- Failure occurs when building docs for generically-typed classes with autodoc mocking.\n- Mocking applies to modules listed in `autodoc_mock_imports` / passed to `mock`.\n\nExceptions:\n- `_MockObject.__call__` returns the arg unchanged for decorator-like first args instead of self.\n- `copy_asset_file` silently returns when source does not exist.\n- `linkcode` raises `LinkcodeError` when `linkcode_resolve` is not callable."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f35c872b-44cd-9efc-8638-bebd3fa51a63",
+      "prompt_sha256": "8ab7615b31c739575479d517e5d3a4feb5117353cf4d47694ee643f0e528bb0b",
+      "latency_seconds": 9.863079707999987,
+      "api_usage": {
+        "prompt_tokens": 7383,
+        "completion_tokens": 1234,
+        "total_tokens": 8617
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1155,
+      "output_text": "Facts and relationships:\n- Issue: Sphinx autodoc documentation build fails with TypeError for generically-typed classes.\n- Cause: `sphinx.ext.autodoc.mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`.\n- `_make_subclass(name, module, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}` and returns `type(name, (superclass,), attrs)`.\n- `_MockObject.__getitem__(key)` and `__getattr__(key)` call `_make_subclass(key, self.__display_name__, self.__class__)()`.\n- `_MockObject.__new__` handles subclassing when `len(args) == 3` and `args[1]` is a tuple, using `args[1][-1].__class__` as superclass and `args[2]` as attributes.\n- `_MockObject.__mro_entries__` returns `(self.__class__,)`.\n- `_MockObject.__call__` passes through decorators when first arg type is `type`, `FunctionType`, or `MethodType`; otherwise returns self.\n- `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`.\n- `MockFinder.find_spec` matches `fullname == modname` or `fullname.startswith(modname + '.')`.\n- `mock(modnames)` context manager inserts `MockFinder` at `sys.meta_path[0]`, removes it in `finally`, and calls `invalidate_caches()`.\n- `MockLoader.create_module` appends `spec.name` to `finder.mocked_modules` and returns `_MockModule(spec.name)`; `exec_module` does nothing.\n- `MockFinder.invalidate_caches` pops mocked modules from `sys.modules`.\n- Reproduction: clone `https://github.com/perrygoy/screenpy.git`, cd `screenpy/docs`, create venv, `pip install sphinx pyhamcrest selenium typing_extensions`, run `make html`.\n- Environment: Mac 10.15.5 (19F101), Python 3.7.7, Sphinx 3.1.1.\n- Extensions in use: `sphinx.ext.autodoc`, `sphinx.ext.intersphinx`, `sphinx.ext.coverage`, `sphinx.ext.ifconfig`, `sphinx.ext.napoleon`.\n- Expected behavior: docs can still be built when generics are involved.\n- README: Sphinx is a documentation tool for Python projects (and other reStructuredText documents), created by Georg Brandl; supports C/C++ and plans more languages; uses reStructuredText/Docutils.\n- README features: HTML (and HTML Help, Epub, Qt Help), plain text, man pages, LaTeX/PDF via rst2pdf; cross-references; hierarchical structure; indices; Pygments highlighting; Jinja2 HTML output; extensions; Setuptools integration.\n- README install: `pip install -U sphinx`; beta: `pip install -U --pre sphinx`.\n- README testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- README release signatures keys: `498D6B9E`, `5EBA0E07`.\n- `linkcode` extension: `doctree_read` raises `LinkcodeError` if `linkcode_resolve` is not callable; domain keys: py `['module','fullname']`, c `['names']`, cpp `['names']`, js `['object','fullname']`; adds `[source]` link once per URI under `only` html.\n- `fileutil.copy_asset_file` returns if source missing; if destination is a directory, appends source basename; templates ending `_t` with context are rendered (destination `_t` suffix stripped); otherwise copied.\n- `fileutil.copy_asset` recursively copies, honoring `excluded` matcher, follows symlinks.\n- `math.get_node_equation_number` uses `math_numfig` and `numfig`; singlehtml key is `docnames[-1]/displaymath`, else `displaymath`.\n- `math.wrap_displaymath`: label sets numbering; splits on blank lines; single part uses `equation`/`equation*` with `split`; multiple parts use `align`/`align*` with `aligned`.\n- `template.BaseRenderer` uses `SandboxedEnvironment` with `jinja2.ext.i18n`, `repr` filter, gettext translations.\n- `LaTeXRenderer` uses `<%=`/`%>` and `<%`/`%>` delimiters and escape filters `e`, `escape`, `eabbr`.\n- `SphinxTemplateLoader.get_source` searches system loaders when template starts with `!`.\n\nRules:\n- Mock modules are enabled only within the `mock(...)` context.\n- `_make_subclass` concatenates `module + '.' + name`, requiring both to be strings.\n- `MockFinder` matches exact module names and descendants.\n\nApplicability conditions:\n- Failure occurs when building docs for generically-typed classes with autodoc mocking.\n- Mocking applies to modules listed in `autodoc_mock_imports` / passed to `mock`.\n\nExceptions:\n- `_MockObject.__call__` does not return self for decorator-like first args; it returns the arg unchanged.\n- `copy_asset_file` silently returns when source does not exist.\n- `linkcode` raises `LinkcodeError` when `linkcode_resolve` is not callable."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-dcf22ba5-c43e-9ca8-8e6e-3d8f26d51229",
+      "prompt_sha256": "ec9bca787533d010338ac66a17df60c9e8607ccac0272188fe468399209dcaf8",
+      "latency_seconds": 5.202318540999954,
+      "api_usage": {
+        "prompt_tokens": 8647,
+        "completion_tokens": 1220,
+        "total_tokens": 9867
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1142,
+      "output_text": "Facts and relationships:\n- Issue: Sphinx autodoc docs build fails with TypeError for generically-typed classes.\n- Cause: `sphinx.ext.autodoc.mock._make_subclass` concatenates a `str` to a `TypeVar`.\n- `_make_subclass(name, module, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}` and returns `type(name, (superclass,), attrs)`.\n- `_MockObject.__getitem__(key)` and `__getattr__(key)` call `_make_subclass(key, self.__display_name__, self.__class__)()`.\n- `_MockObject.__new__` handles subclassing when `len(args) == 3` and `args[1]` is a tuple, using `args[1][-1].__class__` as superclass and `args[2]` as attributes.\n- `_MockObject.__mro_entries__` returns `(self.__class__,)`.\n- `_MockObject.__call__` passes through decorators when first arg type is `type`, `FunctionType`, or `MethodType`; otherwise returns self.\n- `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`.\n- `MockFinder.find_spec` matches `fullname == modname` or `fullname.startswith(modname + '.')`.\n- `mock(modnames)` inserts `MockFinder` at `sys.meta_path[0]`, removes it in `finally`, and calls `invalidate_caches()`.\n- `MockLoader.create_module` appends `spec.name` to `finder.mocked_modules` and returns `_MockModule(spec.name)`; `exec_module` does nothing.\n- `MockFinder.invalidate_caches` pops mocked modules from `sys.modules`.\n- Reproduction: clone `https://github.com/perrygoy/screenpy.git`, cd `screenpy/docs`, create venv, `pip install sphinx pyhamcrest selenium typing_extensions`, run `make html`.\n- Environment: Mac 10.15.5 (19F101), Python 3.7.7, Sphinx 3.1.1.\n- Extensions: `sphinx.ext.autodoc`, `sphinx.ext.intersphinx`, `sphinx.ext.coverage`, `sphinx.ext.ifconfig`, `sphinx.ext.napoleon`.\n- Expected: docs can still be built when generics are involved.\n- README: Sphinx is a documentation tool for Python projects (and other reStructuredText documents), created by Georg Brandl; supports C/C++ and plans more languages; uses reStructuredText/Docutils.\n- README features: HTML (and HTML Help, Epub, Qt Help), plain text, man pages, LaTeX/PDF via rst2pdf; cross-references; hierarchical structure; indices; Pygments highlighting; Jinja2 HTML output; extensions; Setuptools integration.\n- README install: `pip install -U sphinx`; beta: `pip install -U --pre sphinx`.\n- README testing: Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- README release signature keys: `498D6B9E`, `5EBA0E07`.\n- `linkcode.doctree_read` raises `LinkcodeError` if `linkcode_resolve` is not callable; domain keys: py `['module','fullname']`, c `['names']`, cpp `['names']`, js `['object','fullname']`; adds `[source]` link once per URI under `only` html.\n- `fileutil.copy_asset_file` returns if source missing; if destination is a directory, appends source basename; templates ending `_t` with context are rendered (destination `_t` suffix stripped); otherwise copied.\n- `fileutil.copy_asset` recursively copies, honoring `excluded` matcher, follows symlinks.\n- `math.get_node_equation_number` uses `math_numfig` and `numfig`; singlehtml key is `docnames[-1]/displaymath`, else `displaymath`.\n- `math.wrap_displaymath`: label sets numbering; splits on blank lines; single part uses `equation`/`equation*` with `split`; multiple parts use `align`/`align*` with `aligned`.\n- `template.BaseRenderer` uses `SandboxedEnvironment` with `jinja2.ext.i18n`, `repr` filter, gettext translations.\n- `LaTeXRenderer` uses `<%=`/`%>` and `<%`/`%>` delimiters and escape filters `e`, `escape`, `eabbr`.\n- `SphinxTemplateLoader.get_source` searches system loaders when template starts with `!`.\n\nRules:\n- Mock modules are enabled only within the `mock(...)` context.\n- `_make_subclass` concatenates `module + '.' + name`, requiring both to be strings.\n- `MockFinder` matches exact module names and descendants.\n\nApplicability conditions:\n- Failure occurs when building docs for generically-typed classes with autodoc mocking.\n- Mocking applies to modules listed in `autodoc_mock_imports` / passed to `mock`.\n\nExceptions:\n- `_MockObject.__call__` returns the arg unchanged for decorator-like first args instead of self.\n- `copy_asset_file` silently returns when source does not exist.\n- `linkcode` raises `LinkcodeError` when `linkcode_resolve` is not callable."
+    }
+  ],
+  "llm_total_latency_seconds": 15.06539824899994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 15.069059541000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3726688796617182609,
+  "ratio": 0.1,
+  "source_tokens": 6751,
+  "limit_tokens": 675,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 675,
+  "retained_tokens": 675,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "c21d108b2b6d13d93031b6d3fe6bd1a90e19802c0be4cd8bec475dae014798f7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1155,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:21Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "POSIX fcntl defect in django/core/files/locks.py: original lock/unlock did `ret = fcntl.flock(_fd(f), flags); return ret == 0`, always False because fcntl.flock returns None on success and raises OSError on failure. Correction (applied, per agent): try fcntl.flock(_fd(f), flags) / fcntl.flock(_fd(f), fcntl.LOCK_UN); except OSError: return False; else: return True. Manual tests: lock EX True; non-blocking lock on already-locked file False; unlock True. pytest unavailable. Windows branch uses LockFileEx/UnlockFileEx returning bool(ret); no-fcntl fallback lock returns False, unlock True.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 147,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f154874e-54ec-971d-b3f3-a8160ceb1670",
+      "prompt_sha256": "8156d0f9bcd59d53b89eff185b29c444d884d6cc141293ed468b9ad880dc5ede",
+      "latency_seconds": 2.9273153329999673,
+      "api_usage": {
+        "prompt_tokens": 4660,
+        "completion_tokens": 162,
+        "total_tokens": 4822
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 147,
+      "output_text": "POSIX fcntl defect in django/core/files/locks.py: original lock/unlock did `ret = fcntl.flock(_fd(f), flags); return ret == 0`, always False because fcntl.flock returns None on success and raises OSError on failure. Correction (applied, per agent): try fcntl.flock(_fd(f), flags) / fcntl.flock(_fd(f), fcntl.LOCK_UN); except OSError: return False; else: return True. Manual tests: lock EX True; non-blocking lock on already-locked file False; unlock True. pytest unavailable. Windows branch uses LockFileEx/UnlockFileEx returning bool(ret); no-fcntl fallback lock returns False, unlock True."
+    }
+  ],
+  "llm_total_latency_seconds": 2.9273153329999673,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.4840423750000014,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4125790200974059913,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 147,
+  "budget_utilization": 0.7067307692307693,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "a2f095d5a5f4732c0a9b16238c53542f0a0a5430d4c7388358582e3f92b71b70",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 147,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:08Z"
+}

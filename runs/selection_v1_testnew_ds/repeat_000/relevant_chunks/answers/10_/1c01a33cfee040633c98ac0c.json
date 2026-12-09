@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "The provided SOURCE_CONTEXT does not contain the `migration_progress_callback` source code or details about the applying, unapplying, and rendering-model-states progress phases. It only mentions that the callback does `self.stdout.write(\"  Applying ...\", ending=\"\")` followed by `self.stdout.flush()`, and that the final write is `write(... \" OK\")`.\n\nTherefore, based solely on SOURCE_CONTEXT, I can report only:\n- Applying phase: start call uses `ending=\"\"` and `self.stdout.flush()`; completion suffix is `\" OK\"`.\n- Unapplying phase: not described in SOURCE_CONTEXT.\n- Rendering-model-states phase: not described in SOURCE_CONTEXT.\n- Style wrapper invoked on completion calls: not described in SOURCE_CONTEXT.\n\nThe remaining requested details are unavailable in the provided context.",
+  "finished_at": "2026-12-09T06:19:24Z"
+}

@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "memory": "Download\n30 \n31 The recommended installation method is through Anaconda,\n32 <https://www.anaconda.com/download/>\n33 \n34 You can also get the latest version of SymPy from\n35 <https://pypi.python.org/pypi/sympy/>\n36 \n37 To get the git version do\n38 \n39     $ git clone git://github.com/sympy/sympy.git\n40 \n41 For other options (tarballs, debs, etc.), see\n42 <https://docs.sympy.org/dev/install.html>.\n43 \n44 ## Documentation and Usage\n45 \n46 For in-depth instructions on installation and building the\n47 documentation, see the [SymPy Documentation Style Guide](https://docs.sympy.org/dev/documentation-style-guide.html).\n48 \n49 Everything is at:\n50 \n51 <https://docs.sympy.org/>\n52 \n53 You can generate everything at the above site in your local copy of\n54 SymPy by:\n55 \n56     $ cd doc\n57     $ make html\n58 \n59 Then the docs will be in <span class=\"title-ref\">\\_build/html</span>. If\n60 you don't want to read that, here is a short Saboo, Ashutosh and Fernando, Isuru and Kulal, Sumith and Cimrman, Robert and Scopatz, Anthony},\n257  year = 2017,\n258  month = Jan,\n259  keywords = {Python, Computer algebra system, Symbolics},\n260  abstract = {\n261             SymPy is an open-source computer algebra system written in pure Python. It is built with a focus on extensibility and ease of use, through both interactive and programmatic applications. These characteristics have led SymPy to become a popular symbolic library for the scientific Python ecosystem. This paper presents the architecture of SymPy, a description of its features, and a discussion of select submodules. The supplementary material provides additional examples and further outlines details of the architecture and features of SymPy.\n262          },\n263  volume = 3,\n264  pages = {e103},\n265  journal = {PeerJ Computer Science},\n266  issn = {2376-5992},\n267  url = {https://doi.org/10.7717/peerj-cs.103},\n268  doi = {10.7717/peerj-cs.103}\n269 }\n270 ```\n271 \n272 SymPy is BSD licensed, self.polar:\n59             for element in self.psets:\n60                 if S.Zero in element.args[1]:\n61                     new_interval.append(element.args[0])\n62             new_interval = Union(*new_interval)\n63             return Intersection(new_interval, other)\n64 \n65         # self in polar form\n66         elif self.polar:\n67             for element in self.psets:\n68                 if S.Zero in element.args[1]:\n69                     new_interval.append(element.args[0])\n70                 if S.Pi in element.args[1]:\n71                     new_interval.append(ImageSet(Lambda(x, -x), element.args[0]))\n72                 if S.Zero in element.args[0]:\n73                     new_interval.append(FiniteSet(0))\n74             new_interval = Union(*new_interval)\n75             return Intersection(new_interval, other)\n76 \n77 @dispatch(Integers, Reals)  # type: ignore # noqa:F811\n78 def intersection_sets(a, b): # noqa:F811\n79     return a\n80 \n81 @dispatch(Range, Interval)  # type: ignore # noqa:F811\n82 def intersection_sets(a, b): # noqa:F811\n83     from sympy.functions.elementary.integers import ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 36
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 822229097119964593,
+    "candidate_order": [
+      3,
+      17,
+      13,
+      0,
+      28,
+      30,
+      11,
+      23,
+      12,
+      24,
+      1,
+      35,
+      33,
+      21,
+      6,
+      25,
+      26,
+      16,
+      29,
+      7,
+      14,
+      5,
+      19,
+      15,
+      10,
+      34,
+      8,
+      18,
+      32,
+      9,
+      2,
+      22,
+      4,
+      20,
+      31,
+      27
+    ],
+    "selected_order": [
+      3,
+      13,
+      17
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 2192,
+      "char_end": 3124,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 13,
+      "char_start": 11190,
+      "char_end": 12213,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 17,
+      "char_start": 15144,
+      "char_end": 16257,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.4321501670000032,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 822229097119964593,
+  "ratio": 0.1,
+  "source_tokens": 9150,
+  "limit_tokens": 915,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 915,
+  "retained_tokens": 765,
+  "budget_utilization": 0.8360655737704918,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "f3f1d5d70986df9ba04abb29815c5420795babce86a38bca5dc59a82f1e7fb6a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 765,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:41Z"
+}

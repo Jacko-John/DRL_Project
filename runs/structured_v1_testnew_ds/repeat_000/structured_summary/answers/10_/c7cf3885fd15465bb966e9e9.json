@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The setup.py support predicate is `supports_speedups = platform.python_implementation() not in {\"PyPy\", \"Jython\", \"GraalVM\"}`, so the exclusion set is PyPy, Jython, and GraalVM.\n\nFrom the tox envlist (`py3{13,12,11,10,9}`, `pypy310`, `style`, `typing`, `docs`), the only environment whose interpreter implementation is in that exclusion set is **pypy310** (PyPy).\n\nFor pypy310, the C extension is not built (`run_setup(False)`), so the runtime import `from ._speedups import _escape_inner` fails with `ImportError` and the package falls back to `from ._native import _escape_inner` — i.e., the pure-Python `_native` implementation of the escaping function.",
+  "finished_at": "2026-12-09T08:50:49Z"
+}

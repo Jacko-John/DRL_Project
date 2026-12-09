@@ -1,0 +1,379 @@
+{
+  "status": "ok",
+  "memory": "Agenda Item 19 Resolution 31 917 Identifying proposed comprehensive plan amendments to be considered for possible adoption in 2021, and requesting that the Office of Planning and Community Development and Societal Planning Commission review and to make recommendations about proposed amendments. The Committee recommends that resolution be adopted. Thank you so much, Madam Park. And if you go back and look at the tape from the committee meeting, there's frustration that this name change has been recommended as well by the Planning Commission and has been called on from housing advocates.",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 29
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "llm_rerank_bm25_shortlist_partial_fit_v3",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "llm",
+    "fallback_reason": null,
+    "goal_terms": [
+      "adoption",
+      "amendments",
+      "comprehensive",
+      "concerning",
+      "conditions",
+      "council",
+      "developer",
+      "discussion",
+      "family",
+      "fees",
+      "history",
+      "impact",
+      "plan",
+      "possible",
+      "procedural",
+      "proposed",
+      "single",
+      "terminology",
+      "timeline",
+      "uses",
+      "zoning"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 29,
+      "prompt_tokens": 2461,
+      "chunk_ids": [
+        0,
+        14,
+        22,
+        15,
+        5,
+        1,
+        2,
+        3,
+        4,
+        7,
+        6,
+        10,
+        19,
+        26,
+        25,
+        16,
+        28,
+        27,
+        21,
+        20,
+        24,
+        9,
+        23,
+        13,
+        11,
+        8,
+        12,
+        18,
+        17
+      ],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "miss",
+      "new_call_count": 1,
+      "ranking": {
+        "returned_count": 29,
+        "valid_count": 29,
+        "invalid_or_unknown_count": 0,
+        "duplicated_count": 0,
+        "missing_count": 0,
+        "repaired": false
+      }
+    },
+    "candidate_order": [
+      0,
+      17,
+      18,
+      19,
+      16,
+      4,
+      5,
+      11,
+      25,
+      26,
+      22,
+      14,
+      15,
+      2,
+      1,
+      10,
+      24,
+      20,
+      23,
+      21,
+      3,
+      6,
+      8,
+      7,
+      28,
+      27,
+      13,
+      9,
+      12
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 13.183680937316579,
+        "char_start": 0,
+        "char_end": 379
+      },
+      {
+        "chunk_id": 14,
+        "score": 8.54070339198529,
+        "char_start": 5380,
+        "char_end": 5798
+      },
+      {
+        "chunk_id": 22,
+        "score": 8.333235885416272,
+        "char_start": 8793,
+        "char_end": 9177
+      },
+      {
+        "chunk_id": 15,
+        "score": 7.876060619613785,
+        "char_start": 5798,
+        "char_end": 6370
+      },
+      {
+        "chunk_id": 5,
+        "score": 7.535684089814272,
+        "char_start": 1995,
+        "char_end": 2426
+      },
+      {
+        "chunk_id": 1,
+        "score": 6.686207827311483,
+        "char_start": 379,
+        "char_end": 706
+      },
+      {
+        "chunk_id": 2,
+        "score": 6.008241786736728,
+        "char_start": 706,
+        "char_end": 1088
+      },
+      {
+        "chunk_id": 3,
+        "score": 5.93323686046101,
+        "char_start": 1088,
+        "char_end": 1458
+      },
+      {
+        "chunk_id": 4,
+        "score": 5.631578073526681,
+        "char_start": 1458,
+        "char_end": 1995
+      },
+      {
+        "chunk_id": 7,
+        "score": 5.566641996534571,
+        "char_start": 2599,
+        "char_end": 3104
+      },
+      {
+        "chunk_id": 6,
+        "score": 5.152731480745086,
+        "char_start": 2426,
+        "char_end": 2599
+      },
+      {
+        "chunk_id": 10,
+        "score": 4.592957172843789,
+        "char_start": 3909,
+        "char_end": 4302
+      },
+      {
+        "chunk_id": 19,
+        "score": 4.558183648957457,
+        "char_start": 7572,
+        "char_end": 8039
+      },
+      {
+        "chunk_id": 26,
+        "score": 3.9420488920420396,
+        "char_start": 10350,
+        "char_end": 10696
+      },
+      {
+        "chunk_id": 25,
+        "score": 3.558529642614976,
+        "char_start": 9825,
+        "char_end": 10350
+      },
+      {
+        "chunk_id": 16,
+        "score": 2.9182859455166277,
+        "char_start": 6370,
+        "char_end": 6689
+      },
+      {
+        "chunk_id": 28,
+        "score": 2.410566479194946,
+        "char_start": 10940,
+        "char_end": 11158
+      },
+      {
+        "chunk_id": 27,
+        "score": 2.3769252723149394,
+        "char_start": 10696,
+        "char_end": 10940
+      },
+      {
+        "chunk_id": 21,
+        "score": 1.5232687614203186,
+        "char_start": 8347,
+        "char_end": 8793
+      },
+      {
+        "chunk_id": 20,
+        "score": 1.4655536800496451,
+        "char_start": 8039,
+        "char_end": 8347
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.4655536800496451,
+        "char_start": 9497,
+        "char_end": 9825
+      },
+      {
+        "chunk_id": 9,
+        "score": 1.3913376322240811,
+        "char_start": 3497,
+        "char_end": 3909
+      },
+      {
+        "chunk_id": 23,
+        "score": 1.1789651860167816,
+        "char_start": 9177,
+        "char_end": 9497
+      },
+      {
+        "chunk_id": 8,
+        "score": 0,
+        "char_start": 3104,
+        "char_end": 3497
+      },
+      {
+        "chunk_id": 11,
+        "score": 0,
+        "char_start": 4302,
+        "char_end": 4625
+      },
+      {
+        "chunk_id": 12,
+        "score": 0,
+        "char_start": 4625,
+        "char_end": 5031
+      },
+      {
+        "chunk_id": 13,
+        "score": 0,
+        "char_start": 5031,
+        "char_end": 5380
+      },
+      {
+        "chunk_id": 17,
+        "score": 0,
+        "char_start": 6689,
+        "char_end": 7121
+      },
+      {
+        "chunk_id": 18,
+        "score": 0,
+        "char_start": 7121,
+        "char_end": 7572
+      }
+    ],
+    "selected_order": [
+      0,
+      17
+    ],
+    "partial_fill_count": 1
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 379,
+      "token_count": 68
+    },
+    {
+      "chunk_id": 17,
+      "char_start": 6689,
+      "char_end": 6902,
+      "token_count": 40,
+      "partial": true,
+      "retained_char_end": 6902,
+      "partial_boundary": "sentence"
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [
+    {
+      "stage": "selection",
+      "model": "hy4-flash",
+      "response_id": "33062e56-92c8-4b0d-b147-bd169885abb4",
+      "prompt_sha256": "e0cc6097ee4c563c92133393e4bda074abb00270aaf4284527e3eea6c56195d9",
+      "latency_seconds": 45.71625424999999,
+      "api_usage": {
+        "prompt_tokens": 2616,
+        "completion_tokens": 8229,
+        "total_tokens": 10845
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 61,
+      "output_text": "{\"ranking\":[0,17,18,19,16,4,5,11,25,26,22,14,15,2,1,10,24,20,23,21,3,6,8,7,28,27,13,9,12]}"
+    }
+  ],
+  "llm_calls_shared": false,
+  "llm_total_latency_seconds": 45.71625424999999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 45.741146208,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 17954273254173152661,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 108,
+  "budget_utilization": 0.9908256880733946,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "05ab27727eba011eb223e3bb8c11d21631307d4b220d35117c05a7f1c3d3ff54",
+  "type": "memory",
+  "model": "hy4-flash",
+  "run_fingerprint": "3cd4a93e0fe98aa3f1d65349798fdea42b303308d202a2c7370c34284722ff67",
+  "generated_tokens": 108,
+  "truncated": false,
+  "finished_at": "2026-12-07T14:56:09Z"
+}

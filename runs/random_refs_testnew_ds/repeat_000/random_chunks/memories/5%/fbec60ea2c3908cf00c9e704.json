@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "memory": "serialization.\n160 \n161         Experimental method.\n162         \"\"\"\n163 \n164         def disassembled_report(rep):\n165             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n166             reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n167 \n168             new_entries = []\n169             for entry in reprtraceback[\"reprentries\"]:\n170                 entry_data = {\n171                     \"type\": type(entry).__name__,\n172                     \"data\": entry.__dict__.copy(),\n173                 }\n174                 for key, value in entry_data[\"data\"].items():\n175                     if hasattr(value, \"__dict__\"):\n176                         entry_data[\"data\"][key] = value.__dict__.copy()\n177                 new_entries.append(entry_data)\n178 \n179             reprtraceback[\"reprentries\"] = new_entries\n180 \n181             return {\n182                 \"reprcrash\": reprcrash,\n183                 \"reprtraceback\": reprtraceback,\n184                 \"sections\": rep.longrepr.sections,\n185             }\n186 \n187         d = self.__dict__.copy()\n188         if hasattr(self.longrepr, \"toterminal\"):\n189             if hasattr(self.longrepr, \"reprtraceback\") and apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4655513309391500655,
+    "candidate_order": [
+      13,
+      8,
+      4,
+      9,
+      7,
+      12,
+      16,
+      21,
+      3,
+      23,
+      18,
+      22,
+      10,
+      24,
+      14,
+      20,
+      19,
+      6,
+      15,
+      2,
+      11,
+      5,
+      1,
+      17,
+      0
+    ],
+    "selected_order": [
+      13,
+      24
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 13976,
+      "char_end": 15166,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 24,
+      "char_start": 26060,
+      "char_end": 26194,
+      "token_count": 25
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.2875580830000075,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4655513309391500655,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 279,
+  "budget_utilization": 0.9147540983606557,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "f2f8a2ee38e24db1a94d8dfe46f33893ab082d798cf1627e8beb93d0c37a33c7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 279,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:39Z"
+}

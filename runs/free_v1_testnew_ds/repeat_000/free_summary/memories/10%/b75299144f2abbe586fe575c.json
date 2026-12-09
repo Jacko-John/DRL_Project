@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The bug report (user claim) said the POSIX/fcntl branch of django/core/files/locks.py always returned False: fcntl.flock returns None on success and raises OSError on failure, so `ret == 0` was always False. This matters for non-blocking locks (locks.LOCK_NB), which need a valid return value. The proposed diff wrapped flock in try/except OSError, returning True on success and False on OSError, for both lock and unlock.\n\nThe agent viewed the file: the fcntl branch (else after the ImportError/AttributeError fallback) had `ret = fcntl.flock(_fd(f), flags); return ret == 0` and the analogous unlock with fcntl.LOCK_UN. The agent edited both functions to try/except OSError returning False, with else returning True (slightly different structure from the proposed diff but same semantics). The resulting git diff showed this change.\n\nThe agent attempted `python -m pytest tests/core_tests/test_files -q`, but pytest was not installed (\"No module named pytest\"), so the test suite was not run.\n\nManual checks (tool observations): locking a TemporaryFile with LOCK_EX returned True; LOCK_EX|LOCK_NB on a new file returned True; unlock returned True. With two file descriptors on the same file, f1 LOCK_EX returned True, f2 LOCK_EX|LOCK_NB returned False (as expected), and f1 unlock returned True.\n\nThe agent concluded the fix was complete and verified, noting pytest was unavailable but the code path was verified directly.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 308,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cf224588-9008-9116-9d9c-392cd2a9375d",
+      "prompt_sha256": "7eff751145484947eef3a3c7fdc04410c2b1830020f4a91582075f7d70a87052",
+      "latency_seconds": 2.811955040999976,
+      "api_usage": {
+        "prompt_tokens": 4581,
+        "completion_tokens": 335,
+        "total_tokens": 4916
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 308,
+      "output_text": "The bug report (user claim) said the POSIX/fcntl branch of django/core/files/locks.py always returned False: fcntl.flock returns None on success and raises OSError on failure, so `ret == 0` was always False. This matters for non-blocking locks (locks.LOCK_NB), which need a valid return value. The proposed diff wrapped flock in try/except OSError, returning True on success and False on OSError, for both lock and unlock.\n\nThe agent viewed the file: the fcntl branch (else after the ImportError/AttributeError fallback) had `ret = fcntl.flock(_fd(f), flags); return ret == 0` and the analogous unlock with fcntl.LOCK_UN. The agent edited both functions to try/except OSError returning False, with else returning True (slightly different structure from the proposed diff but same semantics). The resulting git diff showed this change.\n\nThe agent attempted `python -m pytest tests/core_tests/test_files -q`, but pytest was not installed (\"No module named pytest\"), so the test suite was not run.\n\nManual checks (tool observations): locking a TemporaryFile with LOCK_EX returned True; LOCK_EX|LOCK_NB on a new file returned True; unlock returned True. With two file descriptors on the same file, f1 LOCK_EX returned True, f2 LOCK_EX|LOCK_NB returned False (as expected), and f1 unlock returned True.\n\nThe agent concluded the fix was complete and verified, noting pytest was unavailable but the code path was verified directly."
+    }
+  ],
+  "llm_total_latency_seconds": 2.811955040999976,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.814823208000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14847896973857346327,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 308,
+  "budget_utilization": 0.7386091127098321,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "894715480ccf757c048d74540be9b16f3526e673d0ab5a8f5e65a65088f41965",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 308,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:36:33Z"
+}

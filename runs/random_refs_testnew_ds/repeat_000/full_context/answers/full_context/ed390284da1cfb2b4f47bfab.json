@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_56e8aa266f9a3a76_q190",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "status": "ok",
+  "answer": "The test is `test_sigint_handler` in `tests/dbshell/test_postgresql.py`. It saves the original handler, asserts it isn't `SIG_IGN`, patches `subprocess.run` with `_mock_subprocess_run` (which asserts the handler is `SIG_IGN` during the call), invokes `connection.client.runshell([])`, then asserts the original handler was restored.\n\nIf the restore step (the `finally` block resetting `signal.signal(signal.SIGINT, sigint_handler)`) is removed, then:\n\n- The assertion inside the patched `subprocess.run` would still pass, because `runshell` sets `SIGINT` to `SIG_IGN` before calling `super().runshell()`.\n- The assertion after the call (`self.assertEqual(sigint_handler, signal.getsignal(signal.SIGINT))`) would fail, because the handler would remain `SIG_IGN` instead of the original handler.\n\nSo the in-call assertion observes `SIG_IGN` (passes), the post-call assertion observes `SIG_IGN` rather than the saved original handler (fails).",
+  "finished_at": "2026-12-09T05:48:31Z"
+}

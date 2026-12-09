@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The Sphinx README’s Testing section states that continuous testing is provided by three providers: Travis for unit tests and style checks on Linux, AppVeyor for unit tests on Windows, and CircleCI for large processes such as TeX compilation. It also directs readers to the contributors guide for information on running tests locally.\n\nThese providers correspond to status badges near the top of the README: Travis CI is linked to the Travis project page and labeled “Build Status (Travis CI)”; AppVeyor is linked to the AppVeyor project page and labeled “Build Status (AppVeyor)”; CircleCI is linked to the CircleCI project page and labeled “Build Status (CircleCI).” The README also has badges for PyPI package status, Read the Docs documentation status, Codecov code coverage, and a BSD 3-Clause license badge. The Testing section’s reference links point to the same Travis, AppVeyor, and CircleCI targets used by the badges, plus the contributors guide.\n\nThe issue concerns Sphinx autodoc’s mock file: when building docs for a generically typed class, a TypeError occurs because `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. The expected behavior is that docs can still be built when generics are involved. The reported environment is macOS 10.15.5, Python 3.7.7, Sphinx 3.1.1, with autodoc, intersphinx, coverage, ifconfig, and napoleon extensions.\n\nIn `sphinx/ext/autodoc/mock.py`, `_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs` with `'__module__': module` and `'__display_name__': module + '.' + name`, then calls `type(name, (superclass,), attrs)`. `_MockObject.__getitem__` and `__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)()`, and `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`. `_MockObject.__new__` handles subclassing by calling `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`. The mock context manager inserts a `MockFinder` at the front of `sys.meta_path`, removes it afterward, and invalidates mocked modules.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 497,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6a662643-9213-9bcd-afb6-2b4d8ff03124",
+      "prompt_sha256": "367093e4fb774e38c845a15ee4d18b91e9057987be7c63cc75d7d15574a3872b",
+      "latency_seconds": 3.503724707999993,
+      "api_usage": {
+        "prompt_tokens": 7347,
+        "completion_tokens": 533,
+        "total_tokens": 7880
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 497,
+      "output_text": "The Sphinx README’s Testing section states that continuous testing is provided by three providers: Travis for unit tests and style checks on Linux, AppVeyor for unit tests on Windows, and CircleCI for large processes such as TeX compilation. It also directs readers to the contributors guide for information on running tests locally.\n\nThese providers correspond to status badges near the top of the README: Travis CI is linked to the Travis project page and labeled “Build Status (Travis CI)”; AppVeyor is linked to the AppVeyor project page and labeled “Build Status (AppVeyor)”; CircleCI is linked to the CircleCI project page and labeled “Build Status (CircleCI).” The README also has badges for PyPI package status, Read the Docs documentation status, Codecov code coverage, and a BSD 3-Clause license badge. The Testing section’s reference links point to the same Travis, AppVeyor, and CircleCI targets used by the badges, plus the contributors guide.\n\nThe issue concerns Sphinx autodoc’s mock file: when building docs for a generically typed class, a TypeError occurs because `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. The expected behavior is that docs can still be built when generics are involved. The reported environment is macOS 10.15.5, Python 3.7.7, Sphinx 3.1.1, with autodoc, intersphinx, coverage, ifconfig, and napoleon extensions.\n\nIn `sphinx/ext/autodoc/mock.py`, `_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs` with `'__module__': module` and `'__display_name__': module + '.' + name`, then calls `type(name, (superclass,), attrs)`. `_MockObject.__getitem__` and `__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)()`, and `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`. `_MockObject.__new__` handles subclassing by calling `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`. The mock context manager inserts a `MockFinder` at the front of `sys.meta_path`, removes it afterward, and invalidates mocked modules."
+    }
+  ],
+  "llm_total_latency_seconds": 3.503724707999993,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.5063932499999737,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 278378800246822358,
+  "ratio": 0.1,
+  "source_tokens": 6751,
+  "limit_tokens": 675,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 675,
+  "retained_tokens": 497,
+  "budget_utilization": 0.7362962962962963,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "89af32130da02db4fd520333876aa620374586ae1caebdad8d5b192baec4b6f9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 497,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:37:47Z"
+}

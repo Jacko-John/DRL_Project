@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "**Applying phase:** start call writes `\"  Applying %s...\" % migration` with `ending=\"\"` and then calls `self.stdout.flush()`; completion writes `\" OK\"` or `\" FAKED\"` (with optional `\" (%.3fs)\"` elapsed when verbosity > 1).\n\n**Unapplying phase:** start call writes `\"  Unapplying %s...\"` with `ending=\"\"` and then calls `self.stdout.flush()`; completion status suffix is `\" OK\"` / `\" FAKED\"` (same completion pattern as applying).\n\n**Rendering model states phase:** start call writes `\"  Rendering model states...\"` with `ending=\"\"` and then calls `self.stdout.flush()`; completion status suffix is `\" OK\"` / `\" FAKED\"` (same completion pattern).\n\n**Style wrapper on completion calls:** the completion writes invoke the wrapper's `write()` with the default style handling (no explicit style function specified in the callback), so the `style_func` set on the `OutputWrapper` is applied.",
+  "finished_at": "2026-12-09T08:13:39Z"
+}

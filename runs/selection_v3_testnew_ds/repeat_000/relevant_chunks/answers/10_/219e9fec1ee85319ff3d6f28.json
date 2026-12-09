@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q145",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g08",
+  "status": "ok",
+  "answer": "The patch header shown is `@@ -395,7 +403,9 @@` (from the context lines `395 #`, `403 #`, `404 #`), so the original hunk length is 7 and the replacement hunk length is 9. Thus \\(r = 9 - 7 = 2\\).\n\nThe source expression that counts qualifying mock-patch arguments is:\n\n```python\nsum(\n    1\n    for p in patchings\n    if not p.attribute_name and p.new is DEFAULT\n)\n```\n\nWith exactly two entries, each having no `attribute_name` and `p.new` being `DEFAULT`, \\(k = 2\\).\n\nApplying \\(k = 2\\) changes, each with net change \\(r = 2\\), to an initial hunk length of 7:\n\n\\[\n7 + 2 \\cdot 2 = 11\n\\]\n\nFinal hunk length: **11 lines**.",
+  "finished_at": "2026-12-09T07:16:52Z"
+}

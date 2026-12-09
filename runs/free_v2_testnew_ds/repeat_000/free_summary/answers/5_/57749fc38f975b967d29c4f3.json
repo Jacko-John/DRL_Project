@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After the patch, the status text that appears before the success suffix is `\"  Applying %s...\"` (the `apply_start` write, e.g. \"Applying myapp.0002_auto_20200817_1030...\"). The flushing step is made effective by the added explicit `def flush(self): self._out.flush()` in `OutputWrapper` (placed after `isatty`, before `write`). Pre-fix, the flush call failed to show the text because `OutputWrapper` subclasses `io.TextIOBase`, whose inherited no-op `flush()` was found via the MRO before `__getattr__` could delegate to `self._out`, so the partial line stayed buffered in the underlying stream until a later write pushed it out.",
+  "finished_at": "2026-12-09T08:13:40Z"
+}

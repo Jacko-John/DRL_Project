@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Determinants of health are personal, social, economic, and environmental factors determining individual or population health status; factors are multiple and interactive, and may be biological, socioeconomic, psychosocial, behavioral, or social. Scientists generally recognize five population determinants: biology/genetics (e.g., sex, age), individual behavior (e.g., alcohol, injection drug use, unprotected sex, smoking), social environment (e.g., discrimination, income, gender), physical environment, and health services. Social determinants of health (SDOH) lack a single definition but share commonalities. SDOH are circumstances of being born, growing, living, learning, playing, worshiping, working, and aging, plus systems for dealing with illness, shaped by money, power, resources, economics, social policies, and politics. SDOH include social and physical environments, health",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 275,
+  "post_rewrite_output_tokens": 275,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 275,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 275,
+      "removed_char_start": 889,
+      "removed_char_end": 1425,
+      "removed_text": " services, and structural/societal factors; they affect health outcomes and interact with individual behaviors. Chronic stress is hypothesized to influence SDOH via direct and indirect effects. The health triangle comprises physical, mental, and social health, all needing attention for optimal wellness. Wellness covers mental, emotional, physical, spiritual, social, and relationship health. WHO defines health as complete physical, mental, and social well-being, not merely absence of disease or infirmity; The Lancet questions this."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-088d678d-956d-95cc-af7b-7382326e96a5",
+      "prompt_sha256": "691e9919235a84df8d6c83839fba144061dddb555687f81ed6656c1c71f7424a",
+      "latency_seconds": 3.079919750000016,
+      "api_usage": {
+        "prompt_tokens": 3674,
+        "completion_tokens": 266,
+        "total_tokens": 3940
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 275,
+      "output_text": "Determinants of health are personal, social, economic, and environmental factors determining individual or population health status; factors are multiple and interactive, and may be biological, socioeconomic, psychosocial, behavioral, or social. Scientists generally recognize five population determinants: biology/genetics (e.g., sex, age), individual behavior (e.g., alcohol, injection drug use, unprotected sex, smoking), social environment (e.g., discrimination, income, gender), physical environment, and health services. Social determinants of health (SDOH) lack a single definition but share commonalities. SDOH are circumstances of being born, growing, living, learning, playing, worshiping, working, and aging, plus systems for dealing with illness, shaped by money, power, resources, economics, social policies, and politics. SDOH include social and physical environments, health services, and structural/societal factors; they affect health outcomes and interact with individual behaviors. Chronic stress is hypothesized to influence SDOH via direct and indirect effects. The health triangle comprises physical, mental, and social health, all needing attention for optimal wellness. Wellness covers mental, emotional, physical, spiritual, social, and relationship health. WHO defines health as complete physical, mental, and social well-being, not merely absence of disease or infirmity; The Lancet questions this."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1bf1ef0d-121b-93b2-9146-931c0cea5bbf",
+      "prompt_sha256": "7b1ac80249aaad2033142209820b63fe933ab8458918120c81033ba522b370a0",
+      "latency_seconds": 2.7635154590000184,
+      "api_usage": {
+        "prompt_tokens": 3970,
+        "completion_tokens": 266,
+        "total_tokens": 4236
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 275,
+      "output_text": "Determinants of health are personal, social, economic, and environmental factors determining individual or population health status; factors are multiple and interactive, and may be biological, socioeconomic, psychosocial, behavioral, or social. Scientists generally recognize five population determinants: biology/genetics (e.g., sex, age), individual behavior (e.g., alcohol, injection drug use, unprotected sex, smoking), social environment (e.g., discrimination, income, gender), physical environment, and health services. Social determinants of health (SDOH) lack a single definition but share commonalities. SDOH are circumstances of being born, growing, living, learning, playing, worshiping, working, and aging, plus systems for dealing with illness, shaped by money, power, resources, economics, social policies, and politics. SDOH include social and physical environments, health services, and structural/societal factors; they affect health outcomes and interact with individual behaviors. Chronic stress is hypothesized to influence SDOH via direct and indirect effects. The health triangle comprises physical, mental, and social health, all needing attention for optimal wellness. Wellness covers mental, emotional, physical, spiritual, social, and relationship health. WHO defines health as complete physical, mental, and social well-being, not merely absence of disease or infirmity; The Lancet questions this."
+    }
+  ],
+  "llm_total_latency_seconds": 5.8434352090000345,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.563563999999985,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 15235247000596874801,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "6053c3c90cf2451f87f5be6a74f6c60439f6931428b865b20805984e7cda2018",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 275,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:46Z"
+}

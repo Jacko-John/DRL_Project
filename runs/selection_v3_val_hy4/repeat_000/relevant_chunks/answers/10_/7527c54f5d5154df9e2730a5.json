@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q158",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "With no `ending` argument, `write()` uses `self.ending`; since the message does not already end with it, the wrapper appends it before writing. So the wrapped output receives:\n\n```python\nstyle_func(\"  Applying <migration>...\\n\")\n```\n\ni.e. the visible start line is `  Applying <migration>...` followed by a newline. The following `flush()` only calls `_out.flush()`; it adds no content.\n\nTherefore the later success marker appears on the next line, e.g. ` OK` starts a new line. In the original callback, `ending=\"\"` suppressed the newline, so the flushed start text was just `  Applying <migration>...`, and the success marker was appended on the same line: `  Applying <migration>... OK`.",
+  "finished_at": "2026-12-07T15:05:20Z"
+}

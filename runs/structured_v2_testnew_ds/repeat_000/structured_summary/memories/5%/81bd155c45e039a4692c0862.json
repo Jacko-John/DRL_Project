@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Senior housing report: motion requests City Manager work with Development Services to report back to City Council within 60 days on status of senior housing in Long Beach; amendments open it to all departments incl. economic development and housing authority, include people with disabilities, senior commission input, and senior housing navigation.\n\nApplicability conditions:\n[R1] Senior housing report: citywide; based on housing element plan; include mobile home parks and surplus city/school district lands.\n\nExceptions:\n[R1] Density bonuses -> available for affordable housing under state law, not restricted to seniors.\n\nFacts and relationships:\n[F1] Vote: motion carries 9-0.\n[F2] Homeless count: people over age 54 living on streets more than 50%.\n[F3",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 203,
+  "post_rewrite_output_tokens": 203,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 203,
+      "kept_tokens": 158,
+      "removed_token_start": 158,
+      "removed_token_end": 203,
+      "removed_char_start": 771,
+      "removed_char_end": 951,
+      "removed_text": "] Ramona Senior Housing: 61 units affordable; converted old bank.\n[F4] Terry Quinlan: 2000 mobile home parks in Long Beach.\n[F5] Sixth District: proportionally houses most seniors."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-47287b18-238b-93cf-adbf-1afabdbea39b",
+      "prompt_sha256": "714dac23b004989714483d461b01c49b2c0384b455a50ab837d123ebb362ac91",
+      "latency_seconds": 2.647699249999988,
+      "api_usage": {
+        "prompt_tokens": 3744,
+        "completion_tokens": 205,
+        "total_tokens": 3949
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 203,
+      "output_text": "Rules:\n[R1] Senior housing report: motion requests City Manager work with Development Services to report back to City Council within 60 days on status of senior housing in Long Beach; amendments open it to all departments incl. economic development and housing authority, include people with disabilities, senior commission input, and senior housing navigation.\n\nApplicability conditions:\n[R1] Senior housing report: citywide; based on housing element plan; include mobile home parks and surplus city/school district lands.\n\nExceptions:\n[R1] Density bonuses -> available for affordable housing under state law, not restricted to seniors.\n\nFacts and relationships:\n[F1] Vote: motion carries 9-0.\n[F2] Homeless count: people over age 54 living on streets more than 50%.\n[F3] Ramona Senior Housing: 61 units affordable; converted old bank.\n[F4] Terry Quinlan: 2000 mobile home parks in Long Beach.\n[F5] Sixth District: proportionally houses most seniors."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a76f715b-ff6e-9beb-8312-d4df27afd36f",
+      "prompt_sha256": "4d497cde478abb8edd5425fac0cdedf405408141828141cd6f625ad62852269a",
+      "latency_seconds": 1.713171917000011,
+      "api_usage": {
+        "prompt_tokens": 3979,
+        "completion_tokens": 205,
+        "total_tokens": 4184
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 203,
+      "output_text": "Rules:\n[R1] Senior housing report: motion requests City Manager work with Development Services to report back to City Council within 60 days on status of senior housing in Long Beach; amendments open it to all departments incl. economic development and housing authority, include people with disabilities, senior commission input, and senior housing navigation.\n\nApplicability conditions:\n[R1] Senior housing report: citywide; based on housing element plan; include mobile home parks and surplus city/school district lands.\n\nExceptions:\n[R1] Density bonuses -> available for affordable housing under state law, not restricted to seniors.\n\nFacts and relationships:\n[F1] Vote: motion carries 9-0.\n[F2] Homeless count: people over age 54 living on streets more than 50%.\n[F3] Ramona Senior Housing: 61 units affordable; converted old bank.\n[F4] Terry Quinlan: 2000 mobile home parks in Long Beach.\n[F5] Sixth District: proportionally houses most seniors."
+    }
+  ],
+  "llm_total_latency_seconds": 4.360871166999999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.680171375000015,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_b6041326c27d3027",
+  "goal_id": "MeetingBank_b6041326c27d3027_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6087603042884635559,
+  "ratio": 0.05,
+  "source_tokens": 3164,
+  "limit_tokens": 158,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 158,
+  "retained_tokens": 158,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b6041326c27d30277c9d4448b2e680bcf6e7c5d65132f140630f2e6783622f07",
+  "memory_sha256": "36fb32a29f2dd35250b5f371aa4a151ad4178d94bd1634f11aa8b23471cb59f9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 203,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:30Z"
+}

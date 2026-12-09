@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "Based on the source: NS samples one edge at random, then repeatedly samples one more edge from the neighborhood until the sample has the same number of vertices as the pattern. For a 4-clique (4 vertices), each sample therefore contains 3 edges. The source states each NS sample contains at most one match (fine-grain sampling). The cost model for NS execution time is not given explicitly in the provided context (only that a cost model exists and uses \\(N_s\\)); the source does not supply a concrete NS time formula.\n\n- Total sampled edges across \\(N_s\\) samples: \\(3N_s\\)\n- Maximum total matches: \\(N_s\\) (at most one match per sample)\n- Difference (edges − matches): \\(3N_s - N_s = 2N_s\\)\n- Execution-time expression: not specified in the source (NS cost model uses \\(N_s\\), but no explicit formula is provided).",
+  "finished_at": "2026-12-09T06:41:58Z"
+}

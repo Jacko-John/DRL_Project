@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Facts and relationships:**\n- Money judgment: winner = judgment creditor; loser = judgment debtor.\n- Declaratory judgment declares rights/duties/obligations; orders no action, awards no damages, is binding, and is not enforced.\n- Collection: wage garnishment, bank levy, real-estate lien; judgment mortgage after failed execution order.\n- Judgment-proof debtor: judgment obtainable but uncollectible.\n- Satisfaction: notarized EJ-100; record certified copy to remove lien.\n- FCRA: judgment may appear at least 7 years, longer per state law.\n- NC: 10 years, extendable once for 10. Connecticut: 20 years, renewable for 20. Arizona: 5 years. Restitution-converted civil judgment: 10 years, renewable.\n- Certification permits registration in",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 280,
+  "post_rewrite_output_tokens": 267,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 267,
+      "kept_tokens": 172,
+      "removed_token_start": 172,
+      "removed_token_end": 267,
+      "removed_char_start": 739,
+      "removed_char_end": 1226,
+      "removed_text": " another district.\n\n**Rules:**\n- Default judgment: execute immediately. Non-default: wait 30-day appeal deadline; if appealed, cannot execute hearing judgment.\n- Post-judgment interest calculator covers all states, DC, Canadian provinces, federal judgments.\n\n**Applicability conditions:**\n- Declaratory judgment only in actual, justiciable controversies within jurisdiction.\n\n**Exceptions:**\n- If creditor refuses/cannot be located, payment evidence may substitute for satisfaction form."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7f1a4a29-d523-9eea-ac20-b660812778b3",
+      "prompt_sha256": "5b95a094f3e28687f6ee61bd3af54a703551318191396f473abd159c46f889d1",
+      "latency_seconds": 2.5128144589999977,
+      "api_usage": {
+        "prompt_tokens": 3713,
+        "completion_tokens": 276,
+        "total_tokens": 3989
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 280,
+      "output_text": "**Facts and relationships:**\n- Money judgment: winner = judgment creditor; loser = judgment debtor.\n- Declaratory judgment declares parties’ rights/duties/obligations; no action ordered, no damages; binding on present/future rights; no enforcement.\n- Collection tools: wage garnishment, bank levy, real-estate lien; judgment mortgage after execution order fails.\n- Judgment-proof debtor: judgment obtainable but uncollectible.\n- Satisfaction: notarized Acknowledgment of Satisfaction (EJ-100); record certified copy to remove lien.\n- FCRA: judgment may appear at least 7 years, longer per state law.\n- NC: enforceable 10 years, extendable once for 10 more. Connecticut: 20 years, renewable for 20. Arizona: 5 years. Restitution-converted civil judgment: 10 years, renewable.\n- Certification allows registration in another district.\n\n**Rules:**\n- Default judgment: execute immediately. Non-default: wait 30-day appeal deadline; if appealed, cannot execute hearing judgment.\n- Post-judgment interest calculator covers all states, DC, Canadian provinces, federal judgments.\n\n**Applicability conditions:**\n- Declaratory judgment only in actual, justiciable controversies within jurisdiction.\n\n**Exceptions:**\n- If creditor refuses/cannot be located, payment evidence may substitute for satisfaction form."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cdbbf909-c2a3-96e9-a9ed-43ec5ecfb1d1",
+      "prompt_sha256": "faafaca1eca19a670eac8e52ffe6ec8f933fe0892c8f3256c964c17464fd4cf8",
+      "latency_seconds": 3.6841552080000213,
+      "api_usage": {
+        "prompt_tokens": 4019,
+        "completion_tokens": 264,
+        "total_tokens": 4283
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 267,
+      "output_text": "**Facts and relationships:**\n- Money judgment: winner = judgment creditor; loser = judgment debtor.\n- Declaratory judgment declares rights/duties/obligations; orders no action, awards no damages, is binding, and is not enforced.\n- Collection: wage garnishment, bank levy, real-estate lien; judgment mortgage after failed execution order.\n- Judgment-proof debtor: judgment obtainable but uncollectible.\n- Satisfaction: notarized EJ-100; record certified copy to remove lien.\n- FCRA: judgment may appear at least 7 years, longer per state law.\n- NC: 10 years, extendable once for 10. Connecticut: 20 years, renewable for 20. Arizona: 5 years. Restitution-converted civil judgment: 10 years, renewable.\n- Certification permits registration in another district.\n\n**Rules:**\n- Default judgment: execute immediately. Non-default: wait 30-day appeal deadline; if appealed, cannot execute hearing judgment.\n- Post-judgment interest calculator covers all states, DC, Canadian provinces, federal judgments.\n\n**Applicability conditions:**\n- Declaratory judgment only in actual, justiciable controversies within jurisdiction.\n\n**Exceptions:**\n- If creditor refuses/cannot be located, payment evidence may substitute for satisfaction form."
+    }
+  ],
+  "llm_total_latency_seconds": 6.196969667000019,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.200722208000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_16b65f49e4ac32b9",
+  "goal_id": "HELMET_16b65f49e4ac32b9_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1063470410057976096,
+  "ratio": 0.05,
+  "source_tokens": 3441,
+  "limit_tokens": 172,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 172,
+  "retained_tokens": 172,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "16b65f49e4ac32b951147f88385385c8db4ecf7f8f50b31632664e1069720e28",
+  "memory_sha256": "28c366a9787394fa03aff54e879d87245df939d57e27a751283dba12141443b4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 280,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:37:37Z"
+}

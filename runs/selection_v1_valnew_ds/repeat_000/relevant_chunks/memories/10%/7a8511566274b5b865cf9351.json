@@ -1,0 +1,194 @@
+{
+  "status": "ok",
+  "memory": "inches, accumulation varies dramatically across the island.\n\n[Document 20]\nJamaica lies 140 km (90 mi) south of Cuba and 190 km (118 mi) west of Haiti. At its greatest extent, Jamaica is 235 km (146 mi) long, and its width varies between 34 and 84 km (21 and 52 mi). With an area of 10,911 km 2 (4,213 sq mi), Jamaica is the largest island of the Commonwealth Caribbean and the third largest of the Greater Antilles, after Cuba and Hispaniola. Many small islands are located along the south coast of Jamaica, such as the Port Royal Cays. Southwest of mainland Jamaica lies Pedro Bank, an area of shallow seas, with a number of cays (low islands or reefs), extending generally east to west for over 160 km (99 mi).\n\n[Document 21]\nRegardless of when you visit, the tropical climate and warm temperatures of Jamaica essentially guarantee beautiful weather during your vacation. Average temperatures in Jamaica range between 80 degrees Fahrenheit and 90 degrees Fahrenheit, with July and August being the hottest months and February the coolest. Temperatures in Jamaica generally vary approximately 10 degrees from summer to winter. Nevertheless, you should be prepared ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 16
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "about",
+      "across",
+      "and",
+      "claims",
+      "climate",
+      "consistency",
+      "documents",
+      "internal",
+      "jamaica",
+      "monthly",
+      "norms",
+      "of",
+      "provided",
+      "source",
+      "temperature",
+      "the",
+      "understand",
+      "variations"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      6,
+      3,
+      5,
+      15,
+      12,
+      11,
+      10,
+      4,
+      2,
+      13,
+      9,
+      8,
+      0,
+      7,
+      1,
+      14
+    ],
+    "scores": [
+      {
+        "chunk_id": 6,
+        "score": 0.27853560703811253,
+        "char_start": 6925,
+        "char_end": 8091
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.20507420651787342,
+        "char_start": 3364,
+        "char_end": 4611
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.18610538495671372,
+        "char_start": 5750,
+        "char_end": 6925
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.17548751336528573,
+        "char_start": 17241,
+        "char_end": 18149
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.16842383126089508,
+        "char_start": 13900,
+        "char_end": 15058
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.1595451152149013,
+        "char_start": 12668,
+        "char_end": 13900
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.15875332315516438,
+        "char_start": 11462,
+        "char_end": 12668
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.1246155433878925,
+        "char_start": 4611,
+        "char_end": 5750
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.11608612534512648,
+        "char_start": 2188,
+        "char_end": 3364
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.1126276260540499,
+        "char_start": 15058,
+        "char_end": 16140
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.11146024673702104,
+        "char_start": 10303,
+        "char_end": 11462
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.0895729319241755,
+        "char_start": 9210,
+        "char_end": 10303
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.08739984636880382,
+        "char_start": 0,
+        "char_end": 1123
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.08705135010887811,
+        "char_start": 8091,
+        "char_end": 9210
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.08383578495597586,
+        "char_start": 1123,
+        "char_end": 2188
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.07425451983657934,
+        "char_start": 16140,
+        "char_end": 17241
+      }
+    ],
+    "selected_order": [
+      6
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 6,
+      "char_start": 6925,
+      "char_end": 8091,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.199710375,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_93a6b9620b1a3603",
+  "goal_id": "HELMET_93a6b9620b1a3603_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 13614921549799388413,
+  "ratio": 0.1,
+  "source_tokens": 4014,
+  "limit_tokens": 401,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 401,
+  "retained_tokens": 256,
+  "budget_utilization": 0.6384039900249376,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "93a6b9620b1a36031fa21d3cf7c0ae522705d0007d1dc058e5ce0fe08f2dd628",
+  "memory_sha256": "61571958eda9c505a6632a55057ae4e50d9361a15e2d92cae6e80a3e42892185",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "c6c5f16ed7113294cc2b0201e7ed909e55aee17025044a5a22607a6345bbe9ee",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-08T12:44:04Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Health framework comparison: identify components (health triangle: physical, mental, social; wellness: mental, emotional, physical, spiritual, social, relationship; WHO: physical, mental, social well-being) and relate to determinants (biological, socioeconomic, psychosocial, behavioral, social).\n\nApplicability conditions:\n[R1] Health framework comparison: models, definitions and determinants of health/wellness.\n\nExceptions:\n[R1] WHO definition -> The Lancet disputes it; health is a resource for everyday life, not the objective of living.\n\nFacts and relationships:\n[F1] five_population_determinants=biology/genetics; individual_behavior; social_environment; physical_environment; health_services\n[F2] WHO_definition=complete physical, mental and social well-being, not merely absence of disease or infirmity; unchanged since 194",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 232,
+  "post_rewrite_output_tokens": 226,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 226,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 226,
+      "removed_char_start": 845,
+      "removed_char_end": 1024,
+      "removed_text": "8\n[F3] SDOH=conditions born, grow, live, work, age; shaped by money, power, resources, policy\n[F4] chronic_stress=hypothesised major influence on SDOH; direct and indirect effects"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a9e6dc66-f1cb-9b97-a0fd-a7cadb48b025",
+      "prompt_sha256": "0a1a89dd12093a9f70b97371fcbc6614d207883f6ecc6ff482a762b3fe3487b8",
+      "latency_seconds": 2.460267041999998,
+      "api_usage": {
+        "prompt_tokens": 4036,
+        "completion_tokens": 234,
+        "total_tokens": 4270
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 232,
+      "output_text": "Rules:\n[R1] Health framework comparison: identify each framework's components (health triangle: physical, mental, social; wellness: mental, emotional, physical, spiritual, social, relationship; WHO: physical, mental, social well-being) and relate them to determinants (biological, socioeconomic, psychosocial, behavioral, social).\n\nApplicability conditions:\n[R1] Health framework comparison: applies to models, definitions and determinants of health/wellness.\n\nExceptions:\n[R1] WHO definition -> The Lancet disputes it; health is a resource for everyday life, not the objective of living.\n\nFacts and relationships:\n[F1] five_population_determinants=biology/genetics; individual_behavior; social_environment; physical_environment; health_services\n[F2] WHO_definition=complete physical, mental and social well-being, not merely absence of disease or infirmity; unchanged since 1948\n[F3] SDOH=conditions born, grow, live, work, age; shaped by money, power, resources, policy\n[F4] chronic_stress=hypothesised major influence on SDOH; direct and indirect effects"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cc4a1e6d-9fc6-9023-b9be-12abbc97fc39",
+      "prompt_sha256": "3bcbd943539b14b97e257535ffc2750427f8a9c5dc13ee33dac43275de77d21d",
+      "latency_seconds": 1.872336292,
+      "api_usage": {
+        "prompt_tokens": 4301,
+        "completion_tokens": 228,
+        "total_tokens": 4529
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 226,
+      "output_text": "Rules:\n[R1] Health framework comparison: identify components (health triangle: physical, mental, social; wellness: mental, emotional, physical, spiritual, social, relationship; WHO: physical, mental, social well-being) and relate to determinants (biological, socioeconomic, psychosocial, behavioral, social).\n\nApplicability conditions:\n[R1] Health framework comparison: models, definitions and determinants of health/wellness.\n\nExceptions:\n[R1] WHO definition -> The Lancet disputes it; health is a resource for everyday life, not the objective of living.\n\nFacts and relationships:\n[F1] five_population_determinants=biology/genetics; individual_behavior; social_environment; physical_environment; health_services\n[F2] WHO_definition=complete physical, mental and social well-being, not merely absence of disease or infirmity; unchanged since 1948\n[F3] SDOH=conditions born, grow, live, work, age; shaped by money, power, resources, policy\n[F4] chronic_stress=hypothesised major influence on SDOH; direct and indirect effects"
+    }
+  ],
+  "llm_total_latency_seconds": 4.332603333999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.037622208000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4330300673516891184,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "5d2d1bb999eee0fde5fdcde15ef0ff28830b9078befd2fa9aa19be576e422562",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 232,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:00Z"
+}

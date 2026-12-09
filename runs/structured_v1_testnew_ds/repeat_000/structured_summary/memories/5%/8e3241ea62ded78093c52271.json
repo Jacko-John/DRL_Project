@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- ET-RR: two-stage essential-term-aware Retriever-Reader—ET-Net selector, then attention-enhanced reader.\n- ET-Net selects E⊂Q; query E+Cn; retriever returns top K sentences concatenated as Pn; reader scores triples (Q,Cn,Pn); highest-scoring Cn* chosen.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction module.\n- Input embeddings: GloVe dw=300; POS/NER dim 16; ConceptNet relation dim 10; features: word match, log word frequency, essential term.\n- Attention: question-aware passage WQP, question-aware choice WQC, passage-aware choice WPC.\n- BiLSTM hidden states Hq∈Rq×l, Hc∈Rc×l, Hp∈Rp×l.\n- Fusion: q,c∈Rl; essential-term vector we concatenated with Hq.\n- Choice interaction: cinter=Maxpool(Hcn−mean of other choices' Hci); cfinal=[c",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 439,
+  "post_rewrite_output_tokens": 421,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 421,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 421,
+      "removed_char_start": 806,
+      "removed_char_end": 1487,
+      "removed_text": ";cinter].\n- Output: bilinear passage-choice and question-choice scores; softmax over N choices; cross-entropy loss.\n- ET-Net shares input/attention/sequence-modeling design; Hq=BiLSTM[WQ;WCQ]; y=[Hq;WfQ]·ws; binary cross-entropy.\n- Experiments: 96-dim hidden states, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n- ARC test accuracy 36.61%; K=10 best.\n\nRules:\n- Essential terms concatenated with each answer choice form the retrieval query.\n- ET-Net evaluation: words with yi>0.5 are essential terms.\n\nApplicability conditions:\n- ET-RR evaluated on ARC, RACE-Open, MCScript-Open.\n\nExceptions:\n- If multiple relations exist, one is selected uniformly at random."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e8b95470-e54a-9ad7-9e09-f244f92538a3",
+      "prompt_sha256": "0c4bc0c9c6550127d738994f4f6b21b2712e7e544f737cd05f349be87bc853ed",
+      "latency_seconds": 4.362326708000012,
+      "api_usage": {
+        "prompt_tokens": 4882,
+        "completion_tokens": 441,
+        "total_tokens": 5323
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 439,
+      "output_text": "Facts and relationships:\n- ET-RR is a two-stage essential-term-aware Retriever-Reader: ET-Net essential term selector, then attention-enhanced reader.\n- ET-Net selects essential terms E ⊂ Q; E+Cn is the query; retriever returns top K sentences concatenated as Pn.\n- Reader input triples (Q, Cn, Pn); highest-scoring choice Cn* selected.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction module.\n- Input embeddings: GloVe dw=300; POS/NER dim 16; ConceptNet relation dim 10; features: word match, log word frequency, essential term.\n- Attention types: question-aware passage WQP, question-aware choice WQC, passage-aware choice WPC.\n- BiLSTM hidden states Hq∈Rq×l, Hc∈Rc×l, Hp∈Rp×l.\n- Fusion: q∈Rl, c∈Rl; essential-term vector we concatenated with Hq.\n- Choice interaction: cinter = Maxpool(Hcn − mean of other choices' Hci); cfinal=[c;cinter].\n- Output: bilinear passage-choice and question-choice scores; softmax over N choices; cross-entropy loss.\n- ET-Net shares input/attention/sequence-modeling design; Hq=BiLSTM[WQ;WCQ]; y=[Hq;WfQ]·ws; binary cross-entropy.\n- Experiments: 96-dim hidden states, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n- ARC test accuracy 36.61%; K=10 best.\n\nRules:\n- Essential terms are concatenated with each answer choice to form retrieval query.\n- During ET-Net evaluation, words with yi>0.5 are essential terms.\n\nApplicability conditions:\n- ET-RR evaluated on ARC, RACE-Open, MCScript-Open.\n\nExceptions:\n- If multiple relations exist, one is selected uniformly at random."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a5427840-2690-9198-87bc-b78bca8a650f",
+      "prompt_sha256": "818770d92c5ffd4fecf12ebda339d977b8aa9a5d9993ba9e9ae33c57aca50c48",
+      "latency_seconds": 2.7515637910000237,
+      "api_usage": {
+        "prompt_tokens": 5353,
+        "completion_tokens": 424,
+        "total_tokens": 5777
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 421,
+      "output_text": "Facts and relationships:\n- ET-RR: two-stage essential-term-aware Retriever-Reader—ET-Net selector, then attention-enhanced reader.\n- ET-Net selects E⊂Q; query E+Cn; retriever returns top K sentences concatenated as Pn; reader scores triples (Q,Cn,Pn); highest-scoring Cn* chosen.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction module.\n- Input embeddings: GloVe dw=300; POS/NER dim 16; ConceptNet relation dim 10; features: word match, log word frequency, essential term.\n- Attention: question-aware passage WQP, question-aware choice WQC, passage-aware choice WPC.\n- BiLSTM hidden states Hq∈Rq×l, Hc∈Rc×l, Hp∈Rp×l.\n- Fusion: q,c∈Rl; essential-term vector we concatenated with Hq.\n- Choice interaction: cinter=Maxpool(Hcn−mean of other choices' Hci); cfinal=[c;cinter].\n- Output: bilinear passage-choice and question-choice scores; softmax over N choices; cross-entropy loss.\n- ET-Net shares input/attention/sequence-modeling design; Hq=BiLSTM[WQ;WCQ]; y=[Hq;WfQ]·ws; binary cross-entropy.\n- Experiments: 96-dim hidden states, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n- ARC test accuracy 36.61%; K=10 best.\n\nRules:\n- Essential terms concatenated with each answer choice form the retrieval query.\n- ET-Net evaluation: words with yi>0.5 are essential terms.\n\nApplicability conditions:\n- ET-RR evaluated on ARC, RACE-Open, MCScript-Open.\n\nExceptions:\n- If multiple relations exist, one is selected uniformly at random."
+    }
+  ],
+  "llm_total_latency_seconds": 7.113890499000036,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.5492339159999915,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11213573613325524364,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "877d1bec983287a54ae10315da91af16f600633158dc556672ee6b271f995d16",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 439,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:00Z"
+}

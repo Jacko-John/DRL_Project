@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q143",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "status": "ok",
+  "answer": "The pre-patch `create_new_paste` body dictionary contains the fields: `api_option`, `api_dev_key`, `api_paste_code`, `api_paste_private`, `api_paste_name`, `api_paste_expire_date`, and `api_paste_format`.\n\nThe single field whose value differs is `api_paste_format`. Its pre-patch value rule was `python3` if `sys.version_info[0] >= 3` else `python`; the replacement value is `text`.\n\nFields with unchanged values: `api_option`, `api_dev_key`, `api_paste_code`, `api_paste_private`, `api_paste_name`, and `api_paste_expire_date`.\n\nThe updated test assertion now requires the exact substring `api_paste_format=text` in the URL-encoded data.",
+  "finished_at": "2026-12-08T17:24:09Z"
+}

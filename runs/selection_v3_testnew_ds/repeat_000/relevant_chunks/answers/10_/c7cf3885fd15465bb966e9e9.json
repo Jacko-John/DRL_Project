@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The setup.py predicate excludes `PyPy`, `Jython`, and `GraalVM` from building the C speedups extension (`markupsafe._speedups`). Among the tox environments (`py313`, `py312`, `py311`, `py310`, `py39`, `pypy310`, `style`, `typing`, `docs`), the only one whose interpreter implementation is in that exclusion set is **pypy310** (PyPy).\n\nFor **pypy310**, since the C acceleration module is not built, the package import logic will fall back to the pure-Python implementation of the escaping function (the plain-Python `markupsafe` module) rather than the `_speedups` C extension.",
+  "finished_at": "2026-12-09T07:16:10Z"
+}

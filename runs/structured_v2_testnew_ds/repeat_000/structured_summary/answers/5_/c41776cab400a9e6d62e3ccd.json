@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q106",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "9999 regularization-strength settings are evaluated (alphas = arange(0.1, 1000, 0.1)). The reported cv_values_ shape (100, 3, 9999) is consistent: the last dimension equals len(alphas) = 9999 (per F4/F8). This is cheap because with cv=None the fit uses Generalized Cross-Validation via _RidgeGCV (F3), which computes cv_values for all alphas in one eigendecomposition/SVD-based pass rather than refitting a model per alpha.",
+  "finished_at": "2026-12-09T09:13:57Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- User report: `--pastebin` submits pytest output to bpaste.net with `lexer=python3`; some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` succeeds. Uploaded console output is arbitrary text, not Python code.\n- Observed `pastebin.py`: `--pastebin` choices `failed`/`all`.\n- `pytest_configure` (trylast): for `all`, gets `terminalreporter`; if present, creates `config._pastebinfile` via `tempfile.TemporaryFile(\"w+b\")` and replaces `tr._tw.write` with `tee_write`, which writes to the old writer and UTF-8-encodes text before writing to the file.\n- `pytest_unconfigure`: if `_pastebinfile` exists, seeks 0, reads sessionlog, closes/deletes file, removes patched `write` from `tr._tw.__dict__`, writes separator \"Sending information to Paste Service\", calls `create_new_paste(sessionlog)`, writes \"pastebin session-log: %s\\n\".\n- `create_new_paste(contents)`: params `code=contents`, `lexer`, `expiry=1week`; URL `https://bpaste.net`; urlencodes and ASCII-encodes; parses `href=\"/raw/(\\w+)\"`, returns `https://bpaste.net/show/<id>`, else \"bad response:",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 660,
+  "post_rewrite_output_tokens": 649,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 649,
+      "kept_tokens": 295,
+      "removed_token_start": 295,
+      "removed_token_end": 649,
+      "removed_char_start": 1098,
+      "removed_char_end": 2466,
+      "removed_text": " \" + response.\n- `pytest_terminal_summary`: only for `failed`; if failures exist, writes separator, builds each failure's terminal text, asserts nonempty, calls `create_new_paste`, writes \"<msg> --> <url>\".\n- Tests: `pastebinlist` monkeypatches plugin `create_new_paste` to append. `test_failed` uses `--paste=failed`, expects one paste containing \"def test_fail\" and outcomes [1,1,1]. `test_all` uses `--pastebin=all -v`, expects one paste matching PASSED/FAILED/SKIPPED and summary. `test_non_ascii_paste_text` checks non-ASCII output and \"Sending information to Paste Service\". `mocked_urlopen` records calls and returns dummy HTML with `/raw/3c0c6750bd`. `test_create_new_paste` expects URL `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, URL, lexer, `code=full-paste-contents`, `expiry=1week`.\n- Agent changed lexer to `\"text\"` and test assertion to `lexer=text`; observed 4 tests passed.\n\nRules:\n- Lexer selection was version-dependent (`python3` on Python 3, `python` otherwise); agent changed it to fixed `text`.\n\nApplicability conditions:\n- `all` capture requires a terminalreporter plugin; may be absent in xdist slave nodes.\n- `failed` summary only runs when option is `failed` and `\"failed\"` is in stats.\n\nExceptions:\n- If no terminalreporter, `all` capture does nothing.\n- If raw-link regex does not match, returns \"bad response: \" + response."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c0174177-80ea-99e0-b6d7-b4ac9c39c902",
+      "prompt_sha256": "645e1a1132a532002214ae265b11d6dae97be2eb1e35dd6b59d37c805f72206e",
+      "latency_seconds": 4.331863042000009,
+      "api_usage": {
+        "prompt_tokens": 6256,
+        "completion_tokens": 699,
+        "total_tokens": 6955
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 660,
+      "output_text": "Facts and relationships:\n- User report: `--pastebin` submits pytest output to bpaste.net with `lexer=python3`; some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` succeeds. Report says uploaded console output is arbitrary text, not Python code.\n- Observed `src/_pytest/pastebin.py`: `--pastebin` choices are `failed` and `all`.\n- `pytest_configure` (trylast): for `all`, gets `terminalreporter`; if present, creates `config._pastebinfile` via `tempfile.TemporaryFile(\"w+b\")` and replaces `tr._tw.write` with `tee_write`, which writes to the old writer and encodes text as UTF-8 before writing to the file.\n- `pytest_unconfigure`: if `_pastebinfile` exists, seeks to 0, reads sessionlog, closes/deletes file, removes patched `write` from `tr._tw.__dict__`, writes separator \"Sending information to Paste Service\", calls `create_new_paste(sessionlog)`, and writes \"pastebin session-log: %s\\n\".\n- `create_new_paste(contents)`: params `code=contents`, `lexer`, `expiry=1week`; URL `https://bpaste.net`; urlencodes and encodes ASCII; parses `href=\"/raw/(\\w+)\"` and returns `https://bpaste.net/show/<id>`, else \"bad response: \" + response.\n- `pytest_terminal_summary`: only for `failed`; if failures exist, writes separator, builds each failure's terminal text, asserts nonempty, calls `create_new_paste`, writes \"<msg> --> <url>\".\n- Tests: `pastebinlist` fixture monkeypatches plugin `create_new_paste` to append. `test_failed` uses `--paste=failed`, expects one paste containing \"def test_fail\" and outcomes [1,1,1]. `test_all` uses `--pastebin=all -v`, expects one paste matching PASSED/FAILED/SKIPPED and summary. `test_non_ascii_paste_text` checks non-ASCII output and \"Sending information to Paste Service\". `mocked_urlopen` records calls and returns dummy HTML with `/raw/3c0c6750bd`. `test_create_new_paste` expects URL `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, URL, lexer, `code=full-paste-contents`, `expiry=1week`.\n- Agent changed lexer to `\"text\"` and test assertion to `lexer=text`; observed 4 tests passed.\n\nRules:\n- Paste lexer selection was version-dependent (`python3` on Python 3, `python` otherwise); agent changed it to fixed `text`.\n\nApplicability conditions:\n- `all` capture requires a terminalreporter plugin; may be absent in xdist slave nodes.\n- `failed` summary only runs when option is `failed` and `\"failed\"` is in stats.\n\nExceptions:\n- If no terminalreporter, `all` capture does nothing.\n- If raw-link regex does not match, returns \"bad response: \" + response."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-be213390-9539-93cf-8ddf-fcd093366368",
+      "prompt_sha256": "a0ea19a36a57036a78a02306da3a2837e0c4d01f05dd7b0632746ed3d7ceec9a",
+      "latency_seconds": 3.412108917000012,
+      "api_usage": {
+        "prompt_tokens": 6985,
+        "completion_tokens": 690,
+        "total_tokens": 7675
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 649,
+      "output_text": "Facts and relationships:\n- User report: `--pastebin` submits pytest output to bpaste.net with `lexer=python3`; some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` succeeds. Uploaded console output is arbitrary text, not Python code.\n- Observed `pastebin.py`: `--pastebin` choices `failed`/`all`.\n- `pytest_configure` (trylast): for `all`, gets `terminalreporter`; if present, creates `config._pastebinfile` via `tempfile.TemporaryFile(\"w+b\")` and replaces `tr._tw.write` with `tee_write`, which writes to the old writer and UTF-8-encodes text before writing to the file.\n- `pytest_unconfigure`: if `_pastebinfile` exists, seeks 0, reads sessionlog, closes/deletes file, removes patched `write` from `tr._tw.__dict__`, writes separator \"Sending information to Paste Service\", calls `create_new_paste(sessionlog)`, writes \"pastebin session-log: %s\\n\".\n- `create_new_paste(contents)`: params `code=contents`, `lexer`, `expiry=1week`; URL `https://bpaste.net`; urlencodes and ASCII-encodes; parses `href=\"/raw/(\\w+)\"`, returns `https://bpaste.net/show/<id>`, else \"bad response: \" + response.\n- `pytest_terminal_summary`: only for `failed`; if failures exist, writes separator, builds each failure's terminal text, asserts nonempty, calls `create_new_paste`, writes \"<msg> --> <url>\".\n- Tests: `pastebinlist` monkeypatches plugin `create_new_paste` to append. `test_failed` uses `--paste=failed`, expects one paste containing \"def test_fail\" and outcomes [1,1,1]. `test_all` uses `--pastebin=all -v`, expects one paste matching PASSED/FAILED/SKIPPED and summary. `test_non_ascii_paste_text` checks non-ASCII output and \"Sending information to Paste Service\". `mocked_urlopen` records calls and returns dummy HTML with `/raw/3c0c6750bd`. `test_create_new_paste` expects URL `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, URL, lexer, `code=full-paste-contents`, `expiry=1week`.\n- Agent changed lexer to `\"text\"` and test assertion to `lexer=text`; observed 4 tests passed.\n\nRules:\n- Lexer selection was version-dependent (`python3` on Python 3, `python` otherwise); agent changed it to fixed `text`.\n\nApplicability conditions:\n- `all` capture requires a terminalreporter plugin; may be absent in xdist slave nodes.\n- `failed` summary only runs when option is `failed` and `\"failed\"` is in stats.\n\nExceptions:\n- If no terminalreporter, `all` capture does nothing.\n- If raw-link regex does not match, returns \"bad response: \" + response."
+    }
+  ],
+  "llm_total_latency_seconds": 7.743971959000021,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.02960437500002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1203865235231847410,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 295,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "3ee46aeb8763ac7c7bf2d8991119a54a4f310dca82faf88ff27ff9e071194536",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 660,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:12Z"
+}

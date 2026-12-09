@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, pytest shows the full chained traceback, separated by \"The above exception was the direct cause of the following exception:\" (explicit `raise ... from`) or \"During handling of the above exception, another exception occurred:\" (implicit chaining).\n- With xdist (`-n auto`), only the last exception is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n- `src/_pytest/reports.py` defines `BaseReport`, `TestReport`, `CollectReport`, `CollectErrorRepr`.\n- `BaseReport._to_json` (originally xdist `serialize_report()`, ca03269) serializes a report to a dict of builtin entries.\n- `BaseReport._from_json` is a factory returning `TestReport` or `CollectReport` depending on calling class; caller must know which class to pass.\n- `disassembled_report` copies `rep.longrepr.reprtraceback.__dict__` and `rep.longrepr.reprcrash.__dict__`; each `reprentries` entry becomes `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`; nested objects with `__dict__` are replaced by their `__dict__.copy()`.\n- Serialized longrepr contains `reprcrash`, `reprtraceback`, `sections`.\n- `_from_json` reconstructs `ReprEntry` (with `reprfuncargs`, `reprfileloc`, `reprlocals`, `lines`, `style`), `ReprEntryNative`, then `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, and re-adds sections.\n- `pytest_report_to_serializable` calls `report._to_json()` for `TestReport`/`CollectReport` and adds `_report_type` = class name.\n- `pytest_report_from_serializable` dispatches on `_report_type` to `TestReport._from_json` or `CollectReport._from_json`.\n- `TestReport.from_item_and_call`: no excinfo → passed/None; non-`ExceptionInfo` excinfo → failed with excinfo as longrepr; skip exception → skipped with `(str(r.path), r.lineno, r.message)`; otherwise failed, using `item.repr_failure(excinfo)` for call phase or `item._repr_failure_py(excinfo, style=item.config.getoption(\"tbstyle\", \"auto\"))` for setup/teardown.\n- `BaseReport.toterminal` prints slave info line if `node` exists, then `longrepr.toterminal(out)` if available, else `out.line(longrepr)` with UnicodeEncodeError fallback to \"<unprintable longrepr>\".\n- `longreprtext` renders via `",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 943,
+  "post_rewrite_output_tokens": 907,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 907,
+      "kept_tokens": 611,
+      "removed_token_start": 611,
+      "removed_token_end": 907,
+      "removed_char_start": 2322,
+      "removed_char_end": 3512,
+      "removed_text": "py.io.TerminalWriter(stringio=True)` with `hasmarkup = False`.\n- `getslaveinfoline` caches `node._slaveinfocache` formatted as `[id] sysplatform -- Python version executable`.\n\nRules:\n- `_to_json` serializes longrepr as a disassembled report only if longrepr has `toterminal`, `reprtraceback`, and `reprcrash`; otherwise as `str(longrepr)`; non-`toterminal` longrepr is kept as-is.\n- In `_to_json`, `py.path.local`/`Path` values become `str`, and `result` is set to `None`.\n- Unknown entry types during `_from_json` call `_report_unserialization_failure`, raising `RuntimeError` with an INTERNALERROR message and the pytest issues URL.\n- Unknown `_report_type` in `pytest_report_from_serializable` triggers an assertion failure.\n\nApplicability conditions:\n- Chained-exception display difference applies when running under xdist versus without xdist.\n- `_from_json` reconstructs `ReprEntry` fields `reprfuncargs`, `reprfileloc`, `reprlocals` only if truthy in data.\n\nExceptions:\n- `_to_json` and `_from_json` are marked experimental.\n- `count_towards_summary` and `head_line` are marked experimental and subject to change even in patch releases.\n- `result` is serialized as `None` \"for now\"."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5323ea22-5930-90f0-a8d6-11566160f3e2",
+      "prompt_sha256": "b06ed0665865c5ee8b2ebf493f5f956ee82ef8e7b3ea71d7293b1085baeb20cf",
+      "latency_seconds": 8.334876000000008,
+      "api_usage": {
+        "prompt_tokens": 6899,
+        "completion_tokens": 1002,
+        "total_tokens": 7901
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 943,
+      "output_text": "Facts and relationships:\n- The issue concerns pytest report serialization: exception serialization should include chained exceptions.\n- Without xdist, pytest displays the full chained exception traceback: each chained exception is shown with its own traceback, separated by \"The above exception was the direct cause of the following exception:\" (for `raise ... from`) or \"During handling of the above exception, another exception occurred:\" (for implicit chaining).\n- With xdist (`-n auto`), only the last exception in the chain is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n- `src/_pytest/reports.py` defines `BaseReport`, `TestReport`, `CollectReport`, and `CollectErrorRepr`.\n- `BaseReport._to_json` (originally xdist's `serialize_report()`, ca03269) serializes a report to a dict of builtin entries.\n- `BaseReport._from_json` is a factory returning `TestReport` or `CollectReport` depending on the calling class; the caller must know which class to pass.\n- `disassembled_report` copies `rep.longrepr.reprtraceback.__dict__` and `rep.longrepr.reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and replaces nested objects having `__dict__` with their `__dict__.copy()`.\n- Serialized longrepr contains `reprcrash`, `reprtraceback`, and `sections`.\n- `_from_json` reconstructs `ReprEntry` (with `reprfuncargs`, `reprfileloc`, `reprlocals`, `lines`, `style`), `ReprEntryNative`, then `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, and re-adds sections.\n- `pytest_report_to_serializable` calls `report._to_json()` for `TestReport`/`CollectReport` and adds `_report_type` = class name.\n- `pytest_report_from_serializable` dispatches on `_report_type` to `TestReport._from_json` or `CollectReport._from_json`.\n- `TestReport.from_item_and_call` builds reports: no excinfo → passed/None; non-`ExceptionInfo` excinfo → failed with excinfo as longrepr; skip exception → skipped with `(str(r.path), r.lineno, r.message)`; otherwise failed, using `item.repr_failure(excinfo)` for call phase or `item._repr_failure_py(excinfo, style=item.config.getoption(\"tbstyle\", \"auto\"))` for setup/teardown.\n- `BaseReport.toterminal` prints slave info line if `node` exists, then uses `longrepr.toterminal(out)` if available, else `out.line(longrepr)` with UnicodeEncodeError fallback to \"<unprintable longrepr>\".\n- `longreprtext` renders via `py.io.TerminalWriter(stringio=True)` with `hasmarkup = False`.\n- `getslaveinfoline` caches `node._slaveinfocache` formatted as `[id] sysplatform -- Python version executable`.\n\nRules:\n- `_to_json` serializes longrepr as a disassembled report only if longrepr has `toterminal`, `reprtraceback`, and `reprcrash`; otherwise as `str(longrepr)`; non-`toterminal` longrepr is kept as-is.\n- In `_to_json`, `py.path.local`/`Path` values are converted to `str`, and `result` is set to `None`.\n- Unknown entry types during `_from_json` call `_report_unserialization_failure`, which raises `RuntimeError` with an INTERNALERROR message and the pytest issues URL.\n- Unknown `_report_type` in `pytest_report_from_serializable` triggers an assertion failure.\n\nApplicability conditions:\n- Chained-exception display difference applies when running under xdist versus without xdist.\n- `_from_json` reconstruction of `ReprEntry` fields is conditional: `reprfuncargs`, `reprfileloc`, `reprlocals` only reconstructed if truthy in data.\n\nExceptions:\n- `_to_json` and `_from_json` are marked experimental.\n- `count_towards_summary` and `head_line` are marked experimental and subject to change even in patch releases.\n- `result` is serialized as `None` \"for now\"."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d16001f7-1cc6-9779-91b7-d24459a026b5",
+      "prompt_sha256": "7ff47ffd96b3a10253935e479848473f9077975417579ff1bc2333acb1ea0d39",
+      "latency_seconds": 6.026435042000003,
+      "api_usage": {
+        "prompt_tokens": 7931,
+        "completion_tokens": 966,
+        "total_tokens": 8897
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 907,
+      "output_text": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, pytest shows the full chained traceback, separated by \"The above exception was the direct cause of the following exception:\" (explicit `raise ... from`) or \"During handling of the above exception, another exception occurred:\" (implicit chaining).\n- With xdist (`-n auto`), only the last exception is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n- `src/_pytest/reports.py` defines `BaseReport`, `TestReport`, `CollectReport`, `CollectErrorRepr`.\n- `BaseReport._to_json` (originally xdist `serialize_report()`, ca03269) serializes a report to a dict of builtin entries.\n- `BaseReport._from_json` is a factory returning `TestReport` or `CollectReport` depending on calling class; caller must know which class to pass.\n- `disassembled_report` copies `rep.longrepr.reprtraceback.__dict__` and `rep.longrepr.reprcrash.__dict__`; each `reprentries` entry becomes `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`; nested objects with `__dict__` are replaced by their `__dict__.copy()`.\n- Serialized longrepr contains `reprcrash`, `reprtraceback`, `sections`.\n- `_from_json` reconstructs `ReprEntry` (with `reprfuncargs`, `reprfileloc`, `reprlocals`, `lines`, `style`), `ReprEntryNative`, then `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, and re-adds sections.\n- `pytest_report_to_serializable` calls `report._to_json()` for `TestReport`/`CollectReport` and adds `_report_type` = class name.\n- `pytest_report_from_serializable` dispatches on `_report_type` to `TestReport._from_json` or `CollectReport._from_json`.\n- `TestReport.from_item_and_call`: no excinfo → passed/None; non-`ExceptionInfo` excinfo → failed with excinfo as longrepr; skip exception → skipped with `(str(r.path), r.lineno, r.message)`; otherwise failed, using `item.repr_failure(excinfo)` for call phase or `item._repr_failure_py(excinfo, style=item.config.getoption(\"tbstyle\", \"auto\"))` for setup/teardown.\n- `BaseReport.toterminal` prints slave info line if `node` exists, then `longrepr.toterminal(out)` if available, else `out.line(longrepr)` with UnicodeEncodeError fallback to \"<unprintable longrepr>\".\n- `longreprtext` renders via `py.io.TerminalWriter(stringio=True)` with `hasmarkup = False`.\n- `getslaveinfoline` caches `node._slaveinfocache` formatted as `[id] sysplatform -- Python version executable`.\n\nRules:\n- `_to_json` serializes longrepr as a disassembled report only if longrepr has `toterminal`, `reprtraceback`, and `reprcrash`; otherwise as `str(longrepr)`; non-`toterminal` longrepr is kept as-is.\n- In `_to_json`, `py.path.local`/`Path` values become `str`, and `result` is set to `None`.\n- Unknown entry types during `_from_json` call `_report_unserialization_failure`, raising `RuntimeError` with an INTERNALERROR message and the pytest issues URL.\n- Unknown `_report_type` in `pytest_report_from_serializable` triggers an assertion failure.\n\nApplicability conditions:\n- Chained-exception display difference applies when running under xdist versus without xdist.\n- `_from_json` reconstructs `ReprEntry` fields `reprfuncargs`, `reprfileloc`, `reprlocals` only if truthy in data.\n\nExceptions:\n- `_to_json` and `_from_json` are marked experimental.\n- `count_towards_summary` and `head_line` are marked experimental and subject to change even in patch releases.\n- `result` is serialized as `None` \"for now\"."
+    }
+  ],
+  "llm_total_latency_seconds": 14.361311042000011,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.363531500000022,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6834492729535266442,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 611,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "25d1df2d93c3190d19f4161278498a3a595b2665dc7fdba75d9d9e38bf48e0f9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 943,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:06Z"
+}

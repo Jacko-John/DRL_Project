@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "Based on the source context, the relevant facts are:\n\n- The CPU baseline used for GPM comparisons is a multicore CPU (the source reports experiments \"on a multicore CPU\").\n- The source states that GPUs \"require more fine-grain data parallelism to be fully utilized\" and that a GPU \"requires more fine-grain data parallelism\" than a CPU — i.e., a GPU must have more active threads than the CPU's active threads.\n\nTreating the CPU baseline as having one active thread per physical core, the GPU must have strictly more active threads than the CPU's core count. The smallest integer number of active threads satisfying \"more than the CPU\" is:\n\n**CPU cores + 1**\n\n(Without a specific core count given in the source, the answer is expressed as one more than the number of physical cores in the CPU baseline.)",
+  "finished_at": "2026-12-09T06:46:20Z"
+}

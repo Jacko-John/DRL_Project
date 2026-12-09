@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- README badges: PyPI, Read the Docs, AppVeyor, CircleCI, Codecov, BSD 3-Clause, CodeTriage; each has target and alt text.\n- Testing: Travis (unit tests/style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- Releases signed with keys 498D6B9E and 5EBA0E07.\n- needs_extensions compares reqversion > extension.version as strings; '0.6' > '0.10', so 0.10.0 is rejected when 0.6.0 is minimum.\n\nRules:\n- verify",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 208,
+  "post_rewrite_output_tokens": 200,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 200,
+      "kept_tokens": 142,
+      "removed_token_start": 142,
+      "removed_token_end": 200,
+      "removed_char_start": 484,
+      "removed_char_end": 777,
+      "removed_text": "_needs_extensions returns if config.needs_extensions is None.\n- Missing extension: warning, continue.\n- extension.version == 'unknown version' or reqversion > extension.version raises VersionRequirementError.\n\nApplicability conditions:\n- Check runs on config-inited, priority 800.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3ab3af23-53d9-9bde-b99a-b60afb978426",
+      "prompt_sha256": "c97feef0223507b817e1f7626bab78194d63102d793a1f3ff8b35452523b5bde",
+      "latency_seconds": 1.8855482079999888,
+      "api_usage": {
+        "prompt_tokens": 3311,
+        "completion_tokens": 214,
+        "total_tokens": 3525
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 208,
+      "output_text": "Facts and relationships:\n- README badge images each have a target link and alt text: PyPI, Read the Docs, AppVeyor, CircleCI, Codecov, BSD 3-Clause license, CodeTriage.\n- Continuous testing: Travis (unit tests/style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- Releases are signed with keys 498D6B9E and 5EBA0E07.\n- needs_extensions compares reqversion > extension.version as strings; '0.6' > '0.10' is true, so 0.10.0 is rejected when 0.6.0 is minimum.\n\nRules:\n- verify_needs_extensions returns if config.needs_extensions is None.\n- Missing extension: warning, continue.\n- extension.version == 'unknown version' or reqversion > extension.version raises VersionRequirementError.\n\nApplicability conditions:\n- Check runs on config-inited, priority 800.\n\nExceptions:"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-87a1b79a-cb92-9d17-bb3b-da12dc61b8d2",
+      "prompt_sha256": "aa413ea811fac9d20d1b409db97386e3b468837d411e9122d82bbfe972b28555",
+      "latency_seconds": 2.56774604200001,
+      "api_usage": {
+        "prompt_tokens": 3555,
+        "completion_tokens": 206,
+        "total_tokens": 3761
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 200,
+      "output_text": "Facts and relationships:\n- README badges: PyPI, Read the Docs, AppVeyor, CircleCI, Codecov, BSD 3-Clause, CodeTriage; each has target and alt text.\n- Testing: Travis (unit tests/style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- Releases signed with keys 498D6B9E and 5EBA0E07.\n- needs_extensions compares reqversion > extension.version as strings; '0.6' > '0.10', so 0.10.0 is rejected when 0.6.0 is minimum.\n\nRules:\n- verify_needs_extensions returns if config.needs_extensions is None.\n- Missing extension: warning, continue.\n- extension.version == 'unknown version' or reqversion > extension.version raises VersionRequirementError.\n\nApplicability conditions:\n- Check runs on config-inited, priority 800.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 4.453294249999999,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.4548784589999855,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7312354922179324426,
+  "ratio": 0.05,
+  "source_tokens": 2843,
+  "limit_tokens": 142,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 142,
+  "retained_tokens": 142,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "9d913acfd9da6d631a24a0ba3657b9f7fd531923fb8eee8bb990f8ee72d176c2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 208,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:47Z"
+}

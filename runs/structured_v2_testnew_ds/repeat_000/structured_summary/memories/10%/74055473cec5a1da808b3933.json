@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] srepr dict/set printing: ReprPrinter lacks _print_dict and _print_set handlers, so srepr({x, y}) yields {x, y} and srepr({x: y}) yields {x: y} instead of repr-form elements; list and tuple print correctly via _print_list and _print_tuple.\n\nApplicability conditions:\n[R1] srepr dict/set printing: applies to ReprPrinter in sympy/printing/repr.py; srepr(expr, **settings) calls ReprPrinter(settings).doprint(expr).\n\nExceptions:\n[R1] list/tuple elements -> printed correctly (e.g. [Symbol('x'), Symbol('y')], (Symbol('x'), Symbol('y')))\n\nFacts and relationships:\n[F1] project=SymPy; description=Python library for symbolic mathematics; url=https://sympy.org/; license=New BSD License (LICENSE file, all files unless stated otherwise)\n[F2] start=Ondřej Čertík, 2005 (summer 2005 and summer 2006); Fabian Pedregosa joined February 2007 (fixes, documentation, revived project)\n[F3] GSoC 2007 students=Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu; Pearu Peterson joined summer 2007, rewrote core from scratch, 10x to 100x faster\n[F4] contributors=Jurjen N.E. Bos (pretty-printing, other patches); Fredrik Johansson (wrote mpmath, many patches)\n[F5] GSoC participation=every Google Summer of Code since 2007; most development from GSoC students\n[F6] leadership=2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer (also started as GSoC student) took his place; Čertík still active but too busy with work and family for lead role\n[F7] git history=goes back to 2007 when development moved from svn to hg; earlier history at https://github.com/sympy/sympy-old\n[F8] citation=Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) SymPy: symbolic computing in Python. PeerJ Computer Science 3:e103; doi=10.7717/peerj-cs.103; volume=3; pages=e103; issn=2376-5992\n[F9] dependency=mpmath version >= 0.19 (hard dependency); install via pip install sympy or conda install -c anaconda sympy\n[F10] tests=./setup.py test; bin/test, bin/doctest; master tested by Travis CI; PRs tested with sympy-bot\n[F11] ReprPrinter defaults: order=None, perm_cyclic=True; printmethod=_sympyrepr; srepr docstring: eval(srepr(expr))=expr holds in appropriate environment\n[F12] _print_tuple: single-element tuple printed",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1332,
+  "post_rewrite_output_tokens": 1330,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1330,
+      "kept_tokens": 743,
+      "removed_token_start": 743,
+      "removed_token_end": 1330,
+      "removed_char_start": 2470,
+      "removed_char_end": 4510,
+      "removed_text": " as \"(%s,)\" with trailing comma; _print_list: \"[%s]\" joined by \", \"\n[F13] _print_Add/_print_Mul: if nargs > 255 (Issue #10259, Python < 3.7) use clsname + \"(*[%s])\"\n[F14] _print_Permutation: Permutation.print_cyclic deprecation (issue=15201, deprecated_since_version=1.6), use init_printing(perm_cyclic=...)\n[F15] _print_Float: \"%s('%s', precision=%i)\" using mlib_to_str(expr._mpf_, repr_dps(expr._prec))\n[F16] _print_Symbol: prints assumptions from _assumptions.generator; Dummy adds dummy_index; empty dict -> \"Class(name)\"\n[F17] _print_MatrixBase: empty matrix special case when (rows==0) ^ (cols==0) -> \"Class(rows, cols, [])\"\n[F18] _print_MonogenicFiniteExtension: \"FiniteExtension(%s)\" % str(ext.modulus) (expanded tree impractical)\n[F19] _print_PolynomialRingBase: order appended as \", order=\" + order only if order != ring.default_order\n[F20] _print_DMP: ring appended as \", ring=\" + repr only if p.ring is not None\n[F21] emptyPrinter fallback order: str -> __srepr__ -> args iteration (Class(args)) -> module/name \"<'module.name'>\" -> str(expr)\n[F22] LaTeX parser/lexer: ANTLR4 toolchain, files in sympy/parsing/latex/_antlr checked into repo; regenerate via ./setup.py antlr after editing LaTeX.g4; antlr=4.7 via conda-forge\n[F23] clean: ./setup.py clean; git clean -Xdf (ignored), git clean -df (untracked), git reset --hard; warning: these clear changes permanently; check with git status, git diff, git clean -Xn, git clean -n\n[F24] docs: cd doc; make html -> _build/html; docs at https://docs.sympy.org/; console bin/isympy or isympy\n[F25] git shortlog -ns shows developers sorted by commits; --since=\"1 year\" shows top developers from last year\n[F26] community: mailing list https://groups.google.com/forum/?fromgroups#!forum/sympy; Gitter chat https://gitter.im/sympy/sympy; issue tracker https://github.com/sympy/sympy/issues; Code of Conduct (CODE_OF_CONDUCT.md); AUTHORS file lists authors\n[F27] other participation=Google Highly Open Participation Contest, Google Code-In; Zenodo badge (18918/sympy/sympy); codecov badge"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3ee12263-0f5a-94db-bf6b-8b15aa3b678e",
+      "prompt_sha256": "a7fd0b7c8602fe6a09ffd649cf95bd7aa844ddd02cffc1c19649c8ed22af3a7f",
+      "latency_seconds": 7.657676166999977,
+      "api_usage": {
+        "prompt_tokens": 8268,
+        "completion_tokens": 1385,
+        "total_tokens": 9653
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1332,
+      "output_text": "Rules:\n[R1] srepr dict/set printing: ReprPrinter lacks _print_dict and _print_set handlers, so srepr({x, y}) yields {x, y} and srepr({x: y}) yields {x: y} instead of repr-form elements; list and tuple print correctly via _print_list and _print_tuple.\n\nApplicability conditions:\n[R1] srepr dict/set printing: applies to ReprPrinter in sympy/printing/repr.py; srepr(expr, **settings) calls ReprPrinter(settings).doprint(expr).\n\nExceptions:\n[R1] list/tuple elements -> printed correctly (e.g. [Symbol('x'), Symbol('y')], (Symbol('x'), Symbol('y')))\n\nFacts and relationships:\n[F1] project=SymPy; description=Python library for symbolic mathematics; url=https://sympy.org/; license=New BSD License (LICENSE file, all files unless stated otherwise)\n[F2] start=Ondřej Čertík, 2005 (code in summer 2005 and summer 2006); Fabian Pedregosa joined February 2007 (fixes, documentation, revived project)\n[F3] GSoC 2007 students=Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu; Pearu Peterson joined summer 2007, rewrote core from scratch, 10x to 100x faster\n[F4] contributors=Jurjen N.E. Bos (pretty-printing, other patches); Fredrik Johansson (wrote mpmath, many patches)\n[F5] GSoC participation=every Google Summer of Code since 2007; most development from GSoC students\n[F6] leadership=2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer (also started as GSoC student) took his place; Čertík still active but too busy with work and family for lead role\n[F7] git history=goes back to 2007 when development moved from svn to hg; earlier history at https://github.com/sympy/sympy-old\n[F8] citation=Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) SymPy: symbolic computing in Python. PeerJ Computer Science 3:e103; doi=10.7717/peerj-cs.103; volume=3; pages=e103; issn=2376-5992\n[F9] dependency=mpmath version >= 0.19 (hard dependency); install via pip install sympy or conda install -c anaconda sympy\n[F10] tests=./setup.py test; bin/test, bin/doctest; master tested by Travis CI; PRs tested with sympy-bot\n[F11] ReprPrinter defaults: order=None, perm_cyclic=True; printmethod=_sympyrepr; srepr docstring: eval(srepr(expr))=expr holds in appropriate environment\n[F12] _print_tuple: single-element tuple printed as \"(%s,)\" with trailing comma; _print_list: \"[%s]\" joined by \", \"\n[F13] _print_Add/_print_Mul: if nargs > 255 (Issue #10259, Python < 3.7) use clsname + \"(*[%s])\"\n[F14] _print_Permutation: Permutation.print_cyclic deprecation (issue=15201, deprecated_since_version=1.6), use init_printing(perm_cyclic=...)\n[F15] _print_Float: \"%s('%s', precision=%i)\" using mlib_to_str(expr._mpf_, repr_dps(expr._prec))\n[F16] _print_Symbol: prints assumptions from _assumptions.generator; Dummy adds dummy_index; empty dict -> \"Class(name)\"\n[F17] _print_MatrixBase: empty matrix special case when (rows==0) ^ (cols==0) -> \"Class(rows, cols, [])\"\n[F18] _print_MonogenicFiniteExtension: \"FiniteExtension(%s)\" % str(ext.modulus) (expanded tree impractical)\n[F19] _print_PolynomialRingBase: order appended as \", order=\" + order only if order != ring.default_order\n[F20] _print_DMP: ring appended as \", ring=\" + repr only if p.ring is not None\n[F21] emptyPrinter fallback order: str -> __srepr__ -> args iteration (Class(args)) -> module/name \"<'module.name'>\" -> str(expr)\n[F22] LaTeX parser/lexer: ANTLR4 toolchain, files in sympy/parsing/latex/_antlr checked into repo; regenerate via ./setup.py antlr after editing LaTeX.g4; antlr=4.7 via conda-forge\n[F23] clean: ./setup.py clean; git clean -Xdf (ignored), git clean -df (untracked), git reset --hard; warning: these clear changes permanently; check with git status, git diff, git clean -Xn, git clean -n\n[F24] docs: cd doc; make html -> _build/html; docs at https://docs.sympy.org/; console bin/isympy or isympy\n[F25] git shortlog -ns shows developers sorted by commits; --since=\"1 year\" shows top developers from last year\n[F26] community: mailing list https://groups.google.com/forum/?fromgroups#!forum/sympy; Gitter chat https://gitter.im/sympy/sympy; issue tracker https://github.com/sympy/sympy/issues; Code of Conduct (CODE_OF_CONDUCT.md); AUTHORS file lists authors\n[F27] other participation=Google Highly Open Participation Contest, Google Code-In; Zenodo badge (18918/sympy/sympy); codecov badge"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e272a7d8-af56-9023-93e3-5d895e02361d",
+      "prompt_sha256": "f4ea4365e37aa636ced07cbc18a869b0aff20c2f46ca708175bba60b0552a332",
+      "latency_seconds": 5.880941958000022,
+      "api_usage": {
+        "prompt_tokens": 9684,
+        "completion_tokens": 1384,
+        "total_tokens": 11068
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1330,
+      "output_text": "Rules:\n[R1] srepr dict/set printing: ReprPrinter lacks _print_dict and _print_set handlers, so srepr({x, y}) yields {x, y} and srepr({x: y}) yields {x: y} instead of repr-form elements; list and tuple print correctly via _print_list and _print_tuple.\n\nApplicability conditions:\n[R1] srepr dict/set printing: applies to ReprPrinter in sympy/printing/repr.py; srepr(expr, **settings) calls ReprPrinter(settings).doprint(expr).\n\nExceptions:\n[R1] list/tuple elements -> printed correctly (e.g. [Symbol('x'), Symbol('y')], (Symbol('x'), Symbol('y')))\n\nFacts and relationships:\n[F1] project=SymPy; description=Python library for symbolic mathematics; url=https://sympy.org/; license=New BSD License (LICENSE file, all files unless stated otherwise)\n[F2] start=Ondřej Čertík, 2005 (summer 2005 and summer 2006); Fabian Pedregosa joined February 2007 (fixes, documentation, revived project)\n[F3] GSoC 2007 students=Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu; Pearu Peterson joined summer 2007, rewrote core from scratch, 10x to 100x faster\n[F4] contributors=Jurjen N.E. Bos (pretty-printing, other patches); Fredrik Johansson (wrote mpmath, many patches)\n[F5] GSoC participation=every Google Summer of Code since 2007; most development from GSoC students\n[F6] leadership=2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer (also started as GSoC student) took his place; Čertík still active but too busy with work and family for lead role\n[F7] git history=goes back to 2007 when development moved from svn to hg; earlier history at https://github.com/sympy/sympy-old\n[F8] citation=Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) SymPy: symbolic computing in Python. PeerJ Computer Science 3:e103; doi=10.7717/peerj-cs.103; volume=3; pages=e103; issn=2376-5992\n[F9] dependency=mpmath version >= 0.19 (hard dependency); install via pip install sympy or conda install -c anaconda sympy\n[F10] tests=./setup.py test; bin/test, bin/doctest; master tested by Travis CI; PRs tested with sympy-bot\n[F11] ReprPrinter defaults: order=None, perm_cyclic=True; printmethod=_sympyrepr; srepr docstring: eval(srepr(expr))=expr holds in appropriate environment\n[F12] _print_tuple: single-element tuple printed as \"(%s,)\" with trailing comma; _print_list: \"[%s]\" joined by \", \"\n[F13] _print_Add/_print_Mul: if nargs > 255 (Issue #10259, Python < 3.7) use clsname + \"(*[%s])\"\n[F14] _print_Permutation: Permutation.print_cyclic deprecation (issue=15201, deprecated_since_version=1.6), use init_printing(perm_cyclic=...)\n[F15] _print_Float: \"%s('%s', precision=%i)\" using mlib_to_str(expr._mpf_, repr_dps(expr._prec))\n[F16] _print_Symbol: prints assumptions from _assumptions.generator; Dummy adds dummy_index; empty dict -> \"Class(name)\"\n[F17] _print_MatrixBase: empty matrix special case when (rows==0) ^ (cols==0) -> \"Class(rows, cols, [])\"\n[F18] _print_MonogenicFiniteExtension: \"FiniteExtension(%s)\" % str(ext.modulus) (expanded tree impractical)\n[F19] _print_PolynomialRingBase: order appended as \", order=\" + order only if order != ring.default_order\n[F20] _print_DMP: ring appended as \", ring=\" + repr only if p.ring is not None\n[F21] emptyPrinter fallback order: str -> __srepr__ -> args iteration (Class(args)) -> module/name \"<'module.name'>\" -> str(expr)\n[F22] LaTeX parser/lexer: ANTLR4 toolchain, files in sympy/parsing/latex/_antlr checked into repo; regenerate via ./setup.py antlr after editing LaTeX.g4; antlr=4.7 via conda-forge\n[F23] clean: ./setup.py clean; git clean -Xdf (ignored), git clean -df (untracked), git reset --hard; warning: these clear changes permanently; check with git status, git diff, git clean -Xn, git clean -n\n[F24] docs: cd doc; make html -> _build/html; docs at https://docs.sympy.org/; console bin/isympy or isympy\n[F25] git shortlog -ns shows developers sorted by commits; --since=\"1 year\" shows top developers from last year\n[F26] community: mailing list https://groups.google.com/forum/?fromgroups#!forum/sympy; Gitter chat https://gitter.im/sympy/sympy; issue tracker https://github.com/sympy/sympy/issues; Code of Conduct (CODE_OF_CONDUCT.md); AUTHORS file lists authors\n[F27] other participation=Google Highly Open Participation Contest, Google Code-In; Zenodo badge (18918/sympy/sympy); codecov badge"
+    }
+  ],
+  "llm_total_latency_seconds": 13.538618125,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.596781875000005,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g08",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11856543396889892263,
+  "ratio": 0.1,
+  "source_tokens": 7431,
+  "limit_tokens": 743,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 743,
+  "retained_tokens": 743,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "4ad869c94482c8f7c384b65f8354f449bf5603f67fa98dcdcffbe9ce8d402b5b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 1332,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:30Z"
+}

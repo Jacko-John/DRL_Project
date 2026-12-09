@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "Based on the source:\n\n- **Sample-construction rule:** each NS sample has as many vertices as the pattern. For a 4-clique (4 vertices), each sample contains 4 edges (a path of 4 vertices has 3 edges, plus the closure edge = 4 edges per sample).\n- **Total sampled edges across the run:** \\(4N_s\\).\n- **Maximum total matches:** each sample can contain at most 1 match (one 4-clique), so the maximum total is \\(N_s\\).\n- **Difference (edges − matches):** \\(4N_s - N_s = 3N_s\\).\n- **Execution-time expression (NS cost model):** \\(t_{tot} = c \\cdot W_{avg} \\cdot N_s\\).\n\nSo: edges = \\(4N_s\\); max matches = \\(N_s\\); difference = \\(3N_s\\); time = \\(c \\cdot W_{avg} \\cdot N_s\\).",
+  "finished_at": "2026-12-09T08:10:40Z"
+}

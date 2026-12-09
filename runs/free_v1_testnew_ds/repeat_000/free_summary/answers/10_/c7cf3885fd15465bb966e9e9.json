@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The exclusion set is `{\"PyPy\", \"Jython\", \"GraalVM\"}`. Among the tox environments (Python 3.13–3.9 and pypy310), only **pypy310** uses an excluded implementation (PyPy). For pypy310, setup builds without the C extension, and at runtime the import logic falls back to `from ._native import _escape_inner` on `ImportError`, so the **native (plain-Python) implementation** of `_escape_inner` is used.",
+  "finished_at": "2026-12-09T07:46:40Z"
+}

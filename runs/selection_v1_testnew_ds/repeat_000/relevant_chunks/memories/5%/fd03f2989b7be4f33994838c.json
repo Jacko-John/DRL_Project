@@ -1,0 +1,338 @@
+{
+  "status": "ok",
+  "memory": "You will be provided with a partial code base and an issue statement explaining a problem to resolve.\n<issue>\nLexer \"python3\" in --pastebin feature causes HTTP errors\nThe `--pastebin` option currently submits the output of `pytest` to `bpaste.net` using `lexer=python3`: https://github.com/pytest-dev/pytest/blob/d47b9d04d4cf824150caef46c9c888779c1b3f58/src/_pytest/pastebin.py#L68-L73\r\n\r\nFor some `contents`, this will raise a \"HTTP Error 400: Bad Request\".\r\n\r\nAs an example:\r\n~~~\r\n>>> from urllib.request import urlopen\r\n>>> with open(\"data.txt\", \"rb\") as in_fh:\r\n...     data = in_fh.read()\r\n>>> url = \"https://bpaste.net\"\r\n>>> urlopen(url, data=data)\r\nHTTPError: Bad Request\r\n~~~\r\nwith the attached [data.txt](https://github.com/pytest-dev/pytest/files/3561212/data.txt).\r\n\r\nThis is the underlying cause for the problems mentioned in #5764.\r\n\r\nThe call goes through fine if `lexer` is changed from `python3` to `text`. This +                y += sy\n+                err += dx\n+            x += sx\n+    else:\n+        err = dy / 2.0\n+        while y != y1:\n+            points.append((x, y))\n+            err -= dx\n+            if err < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 36
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "caching",
+      "control",
+      "directory",
+      "evaluation",
+      "expression",
+      "failure",
+      "fallbacks",
+      "flow",
+      "handling",
+      "how",
+      "implements",
+      "including",
+      "mark",
+      "memoization",
+      "pastebin",
+      "provided",
+      "pytest",
+      "source",
+      "submission",
+      "temporary",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      33,
+      21,
+      5,
+      2,
+      1,
+      32,
+      30,
+      29,
+      6,
+      4,
+      23,
+      22,
+      28,
+      27,
+      35,
+      31,
+      24,
+      17,
+      26,
+      20,
+      3,
+      18,
+      7,
+      25,
+      34,
+      16,
+      15
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 1.4689684083771566,
+        "char_start": 0,
+        "char_end": 928
+      },
+      {
+        "chunk_id": 33,
+        "score": 1.2527481855434262,
+        "char_start": 32595,
+        "char_end": 33543
+      },
+      {
+        "chunk_id": 21,
+        "score": 1.216384938975971,
+        "char_start": 19554,
+        "char_end": 20964
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.196607256685557,
+        "char_start": 4706,
+        "char_end": 5788
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.0683157120190265,
+        "char_start": 1786,
+        "char_end": 2698
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.0576749837872952,
+        "char_start": 928,
+        "char_end": 1786
+      },
+      {
+        "chunk_id": 32,
+        "score": 1.0483777062099415,
+        "char_start": 31576,
+        "char_end": 32595
+      },
+      {
+        "chunk_id": 30,
+        "score": 1.0410775284343505,
+        "char_start": 29388,
+        "char_end": 30505
+      },
+      {
+        "chunk_id": 29,
+        "score": 1.0213435826284407,
+        "char_start": 28377,
+        "char_end": 29388
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.9851988336997409,
+        "char_start": 5788,
+        "char_end": 6673
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.976949418142879,
+        "char_start": 3788,
+        "char_end": 4706
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.936325666923725,
+        "char_start": 22126,
+        "char_end": 23203
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.8781347212364279,
+        "char_start": 20964,
+        "char_end": 22126
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.7367511899234698,
+        "char_start": 27303,
+        "char_end": 28377
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.7187081877683249,
+        "char_start": 26285,
+        "char_end": 27303
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.4712242301503821,
+        "char_start": 34185,
+        "char_end": 34749
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.46254388503054567,
+        "char_start": 30505,
+        "char_end": 31576
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.3664856338311515,
+        "char_start": 23203,
+        "char_end": 24254
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.3125033590644394,
+        "char_start": 15546,
+        "char_end": 16572
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.28704234175707544,
+        "char_start": 25181,
+        "char_end": 26285
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.2855644324773237,
+        "char_start": 18495,
+        "char_end": 19554
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.2780139441355057,
+        "char_start": 2698,
+        "char_end": 3788
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.27371429586185997,
+        "char_start": 16572,
+        "char_end": 17557
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.2586110078572478,
+        "char_start": 6673,
+        "char_end": 7533
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.1555512402344035,
+        "char_start": 24254,
+        "char_end": 25181
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.11018427620490841,
+        "char_start": 33543,
+        "char_end": 34185
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.06079302932701574,
+        "char_start": 14498,
+        "char_end": 15546
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.05921956016361716,
+        "char_start": 13476,
+        "char_end": 14498
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.0,
+        "char_start": 7533,
+        "char_end": 8172
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.0,
+        "char_start": 8172,
+        "char_end": 8897
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.0,
+        "char_start": 8897,
+        "char_end": 9780
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.0,
+        "char_start": 9780,
+        "char_end": 10705
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.0,
+        "char_start": 10705,
+        "char_end": 11588
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.0,
+        "char_start": 11588,
+        "char_end": 12548
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.0,
+        "char_start": 12548,
+        "char_end": 13476
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.0,
+        "char_start": 17557,
+        "char_end": 18495
+      }
+    ],
+    "selected_order": [
+      0,
+      35
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 928,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 34185,
+      "char_end": 34749,
+      "token_count": 140
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.31149379099999663,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 15759666059676040775,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 395,
+  "budget_utilization": 0.8758314855875832,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "8e3da465c478e1c38c111816dbaa6a1229562697fa8d825ca1270c3eca827e48",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 395,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:58Z"
+}

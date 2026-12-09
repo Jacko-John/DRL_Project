@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Hearing on an entertainment-with-dancing permit for Naples Restaurant Group, LLC, DBA The Boathouse on the Bay, 190 Marina Drive, District 3. Jason McDonald presented; departments reviewed; one complaint noted. Liveaboard residents Mike Leshner and Paul Franks (203 N. Marina Drive) objected to amplified outdoor music until 10 p.m. and sought no amplification. Partner Eric Johnson said entertainment is important and owners will be good neighbors. Councilwoman Price moved approval with modified conditions: indoor entertainment Sunday–Wednesday until 9 p.m.; Thursday–Saturday and Sundays before holiday Mondays until 1 a.m.;",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 243,
+  "post_rewrite_output_tokens": 217,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 217,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 217,
+      "removed_char_start": 628,
+      "removed_char_end": 961,
+      "removed_text": " outdoor limited to three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Fridays/Saturdays, with 10 p.m. exceptions on New Year's Eve, New Year's Day, St. Patrick's Day, Cinco de Mayo, Memorial Day, July 4, Labor Day, Halloween, or the associated Sunday when the holiday falls Monday. Staff confirmed; motion carried 7–0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-23b240ff-e22d-93a3-99ec-b196795a3cfd",
+      "prompt_sha256": "0031e52c442e07e7484dbaba6fe4492dffef61ff52bb96e55cdd30f203c5fa40",
+      "latency_seconds": 3.128309541999954,
+      "api_usage": {
+        "prompt_tokens": 2822,
+        "completion_tokens": 243,
+        "total_tokens": 3065
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 243,
+      "output_text": "Hearing on entertainment-with-dancing permit for Naples Restaurant Group, LLC, DBA The Boathouse on the Bay, 190 Marina Drive, District 3. Jason McDonald (Purchasing/Business Services) presented; departments reviewed; one complaint noted. Oath administered. Public comment: Mike Leshner and Paul Franks, liveaboards at 203 N. Marina Drive, complained of loud amplified outdoor music until 10 p.m.; sought no amplification. Larry Good and partner Eric Johnson spoke; Johnson said entertainment is important and owners will be good neighbors. Councilwoman Price moved approval with modified conditions: indoor entertainment Sunday–Wednesday until 9 p.m., Thursday–Saturday until 1 a.m., Sundays before holiday Mondays until 1 a.m.; outdoor no more than three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Fridays/Saturdays, with 10 p.m. exceptions on New Year's Eve, New Year's Day, St. Patrick's Day, Cinco de Mayo, Memorial Day, July 4, Labor Day, Halloween, or associated Sunday when holiday falls Monday. Staff confirmed changes. Motion carried 7–0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8880630c-452c-9d62-b41a-f1a739fc36e0",
+      "prompt_sha256": "049afb30d17e3a4b8f91838637dfb0fd30d4be2c401c6212d1142d6bf50ae685",
+      "latency_seconds": 2.4605489170000396,
+      "api_usage": {
+        "prompt_tokens": 3095,
+        "completion_tokens": 218,
+        "total_tokens": 3313
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 217,
+      "output_text": "Hearing on an entertainment-with-dancing permit for Naples Restaurant Group, LLC, DBA The Boathouse on the Bay, 190 Marina Drive, District 3. Jason McDonald presented; departments reviewed; one complaint noted. Liveaboard residents Mike Leshner and Paul Franks (203 N. Marina Drive) objected to amplified outdoor music until 10 p.m. and sought no amplification. Partner Eric Johnson said entertainment is important and owners will be good neighbors. Councilwoman Price moved approval with modified conditions: indoor entertainment Sunday–Wednesday until 9 p.m.; Thursday–Saturday and Sundays before holiday Mondays until 1 a.m.; outdoor limited to three live performers, ending 9 p.m. Sunday–Thursday and 10 p.m. Fridays/Saturdays, with 10 p.m. exceptions on New Year's Eve, New Year's Day, St. Patrick's Day, Cinco de Mayo, Memorial Day, July 4, Labor Day, Halloween, or the associated Sunday when the holiday falls Monday. Staff confirmed; motion carried 7–0."
+    }
+  ],
+  "llm_total_latency_seconds": 5.588858458999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.184195125000031,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 2002494194131365207,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "400d0eef0fa9e3cedd8dd3acfff15deb50e3d1d3a0a558b72bc5b438345755a2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 243,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:10Z"
+}

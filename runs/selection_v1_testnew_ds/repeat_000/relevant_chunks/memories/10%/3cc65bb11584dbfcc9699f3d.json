@@ -1,0 +1,163 @@
+{
+  "status": "ok",
+  "memory": "along with the police department regarding the application or those conditions. Our office was made aware of at least one complaint regarding this application. That concludes my presentation where available for questions. Thank you. Thank you. And now, as part of the hearing, we open it up for public comment before we take it behind to the council. See? No public comment. Councilwoman Price. Sorry, sir. I didn't see you back there. Please come forward. Good evening. My name is Mike Leshner. My address is 203 North Marina Drive, Long Beach. I am a yacht owner in the row of boats that are directly opposite the open patio for the Boathouse restaurant. Dating back to the middle of 2014. We've had some serious noise issues. We addressed those through the proper channels, through noise. The noise department. Noise department sent a letter to the restaurant asking them to perhaps make some revisions to their noise policies and nothing happened. So then we received another letter from the noise department saying, Well, you have to send a petition with six names. So we did. And I can tell you that it's not easy gathering names from six millionaire boat owners on the same petition. But we sent it in and of course, we ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 11
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "boathouse",
+      "complaints",
+      "conditions",
+      "entertainment",
+      "for",
+      "hearing",
+      "how",
+      "license",
+      "noise",
+      "of",
+      "permit",
+      "proposed",
+      "public",
+      "residents",
+      "restaurant",
+      "restrictions",
+      "s",
+      "shaped",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      1,
+      9,
+      0,
+      3,
+      6,
+      7,
+      2,
+      8,
+      4,
+      5,
+      10
+    ],
+    "scores": [
+      {
+        "chunk_id": 1,
+        "score": 1.3041896308075367,
+        "char_start": 1339,
+        "char_end": 2566
+      },
+      {
+        "chunk_id": 9,
+        "score": 1.088825551148644,
+        "char_start": 10532,
+        "char_end": 11798
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.8215685765744122,
+        "char_start": 0,
+        "char_end": 1339
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8120915417026104,
+        "char_start": 3689,
+        "char_end": 4755
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.7285700243086388,
+        "char_start": 6879,
+        "char_end": 8077
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.5061141516864667,
+        "char_start": 8077,
+        "char_end": 9291
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.4885016515356454,
+        "char_start": 2566,
+        "char_end": 3689
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.4399668029410503,
+        "char_start": 9291,
+        "char_end": 10532
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.3526881655842763,
+        "char_start": 4755,
+        "char_end": 5813
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.2283476614607487,
+        "char_start": 5813,
+        "char_end": 6879
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.14493418607015038,
+        "char_start": 11798,
+        "char_end": 12048
+      }
+    ],
+    "selected_order": [
+      1
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 1,
+      "char_start": 1339,
+      "char_end": 2566,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.0350341249999957,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 2329003077146050938,
+  "ratio": 0.1,
+  "source_tokens": 2600,
+  "limit_tokens": 260,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 260,
+  "retained_tokens": 256,
+  "budget_utilization": 0.9846153846153847,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "be81e87d03d2ab3277d51793fe94e145e4739846e4621f1caa9028039d250c16",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:46Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q118",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "status": "ok",
+  "answer": "File path: failure_demo.py (per [F5]/[F6]/[F7]).\n\nGlobal function defined immediately before the exception-testing class (TestRaises): `globf(x)` returns `x+1` ([F5]).\n\nComparison assertion using it: in TestMoreErrors, `global_func` compares `globf(10)` (per [F6] \"global_func\" under TestMoreErrors; implementation [F5] gives 10+1=11).\n\nStated inequality: the assertion compares `globf(10)` against an expected value (the demo asserts equality, e.g. `assert globf(10) == ...`); the actual call result is 11.\n\nWhich determines runtime truth: the actual call result (11) — the assertion's truth is determined by evaluating the implementation's return value against the stated expectation, not by the stated inequality alone.",
+  "finished_at": "2026-12-09T09:19:09Z"
+}

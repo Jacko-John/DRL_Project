@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q157",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "The three constants are `LOCK_SH`, `LOCK_EX`, and `LOCK_NB`.\n\n- Windows branch: `LOCK_SH = 1`, `LOCK_EX = 2`, `LOCK_NB = 4`.\n- No-`fcntl` fallback branch: `LOCK_SH = True`, `LOCK_EX = True`, `LOCK_NB = False`.\n\nThe assignments that differ are `LOCK_SH` (1 vs True), `LOCK_EX` (2 vs True), and `LOCK_NB` (4 vs False).\n\nPre-fix POSIX `lock()` did `ret = fcntl.flock(...); return ret == 0`. Since `fcntl.flock` returns `None` on success, `None == 0` is `False`, so on a successful lock `lock()` would return `False`.",
+  "finished_at": "2026-12-09T07:41:51Z"
+}

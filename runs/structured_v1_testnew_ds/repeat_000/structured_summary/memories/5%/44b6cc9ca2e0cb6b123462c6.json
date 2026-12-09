@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- AIRMET: notice of potentially hazardous weather (turbulence, icing, low visibility) along a planned flight route, given to pilot before takeoff; compare SIGMET.\n- SIGMET: notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in a large area, given before takeoff; compare AIRMET.\n- SIGMET types: convective and non-convective.\n- Convective SIGMET: convective weather significant to all aircraft safety.\n- AIRMETs/SIGMETs issued by authorities for significant weather potentially hazardous to flights in the issued area; refreshed every 30 min.\n- Recorded lightning strikes on map updated every 15 min.\n- SPC issues daily convective outlooks for organized severe thunderstorms over U.S.; if favorable conditions develop",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 330,
+  "post_rewrite_output_tokens": 326,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 326,
+      "kept_tokens": 168,
+      "removed_token_start": 168,
+      "removed_token_end": 326,
+      "removed_char_start": 776,
+      "removed_char_end": 1455,
+      "removed_text": ", issues severe thunderstorm or tornado watch, typically lasting four to six hours.\n- Watches may be issued hours before any severe storm hits.\n\nRules:\n- Non-convective SIGMET criteria: severe or greater turbulence over 3,000 sq mi (7,800 km²), severe or greater icing over same area, or IMC over same area due to dust, sand, or volcanic ash.\n- Convective SIGMETs issued for tornadoes, lines of thunderstorms, embedded thunderstorms of any intensity, areas of thunderstorms ≥ VIP level 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch.\n\nApplicability conditions:\n- Forecasted high-level significant weather areas available up to 24-hour period in six-hour increments.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9af82c70-7960-9c75-a212-27173fb7cbc1",
+      "prompt_sha256": "96277dfd5c0bd380d9de1a8bb095d93dd1663241b9baf53bd08e549219fd00a2",
+      "latency_seconds": 3.8625469159999852,
+      "api_usage": {
+        "prompt_tokens": 3609,
+        "completion_tokens": 324,
+        "total_tokens": 3933
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 330,
+      "output_text": "Facts and relationships:\n- AIRMET: notice of potentially hazardous weather (turbulence, icing, low visibility) along a planned flight route, provided to pilot before takeoff; compare SIGMET.\n- SIGMET: notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in a large area, provided before takeoff; compare AIRMET.\n- SIGMET types: convective and non-convective.\n- Convective SIGMET: convective weather significant to all aircraft safety.\n- AIRMETs/SIGMETs are issued by authorities forecasting significant weather events potentially hazardous to flights in the issued area; refreshed every 30 minutes.\n- Recorded lightning strikes shown on map, updated every 15 minutes.\n- SPC issues daily convective outlooks for organized severe thunderstorms over U.S.; if favorable conditions develop, issues severe thunderstorm or tornado watch, typically lasting four to six hours.\n- Watches may be issued hours before any severe storm hits.\n\nRules:\n- Non-convective SIGMET criteria: severe or greater turbulence over 3,000 sq mi (7,800 km²), severe or greater icing over same area, or IMC over same area due to dust, sand, or volcanic ash.\n- Convective SIGMETs issued for tornadoes, lines of thunderstorms, embedded thunderstorms of any intensity, areas of thunderstorms ≥ VIP level 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch.\n\nApplicability conditions:\n- Forecasted high-level significant weather areas available up to 24-hour period in six-hour increments.\n\nExceptions:"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fcd76905-7867-956c-b02d-42c4af2d5b55",
+      "prompt_sha256": "0949160827c8b23636be8a562c350a3b046a9cb7e5536f7d2902a4e04ef67e58",
+      "latency_seconds": 2.9447239589999867,
+      "api_usage": {
+        "prompt_tokens": 3963,
+        "completion_tokens": 320,
+        "total_tokens": 4283
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 326,
+      "output_text": "Facts and relationships:\n- AIRMET: notice of potentially hazardous weather (turbulence, icing, low visibility) along a planned flight route, given to pilot before takeoff; compare SIGMET.\n- SIGMET: notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in a large area, given before takeoff; compare AIRMET.\n- SIGMET types: convective and non-convective.\n- Convective SIGMET: convective weather significant to all aircraft safety.\n- AIRMETs/SIGMETs issued by authorities for significant weather potentially hazardous to flights in the issued area; refreshed every 30 min.\n- Recorded lightning strikes on map updated every 15 min.\n- SPC issues daily convective outlooks for organized severe thunderstorms over U.S.; if favorable conditions develop, issues severe thunderstorm or tornado watch, typically lasting four to six hours.\n- Watches may be issued hours before any severe storm hits.\n\nRules:\n- Non-convective SIGMET criteria: severe or greater turbulence over 3,000 sq mi (7,800 km²), severe or greater icing over same area, or IMC over same area due to dust, sand, or volcanic ash.\n- Convective SIGMETs issued for tornadoes, lines of thunderstorms, embedded thunderstorms of any intensity, areas of thunderstorms ≥ VIP level 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch.\n\nApplicability conditions:\n- Forecasted high-level significant weather areas available up to 24-hour period in six-hour increments.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 6.807270874999972,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.809891541000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1780298136857088477,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 168,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "a61f970cb19a291145881150c08fa9e9ef909b0896dde1a399ac4ecc8de03234",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 330,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:37:58Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "Based on the source:\n\n- **Sample-construction rule:** Each NS sample starts with one edge and adds one neighboring edge per step until the sample size equals the pattern size. For a 4-clique (k = 4), each sample contains 4 edges.\n- **Match bound:** Each NS sample contains at most one match.\n- **Cost model:** The source states each sample task is lightweight but many samples are needed; the execution-time expression is proportional to \\(N_s\\) (number of samples), i.e., total work scales with \\(N_s\\) samples.\n\nComputations for \\(N_s\\) samples:\n\n1. **Total sampled edges across the run:** \\(4 \\times N_s\\) (4 edges per sample).\n2. **Maximum total number of matches:** \\(1 \\times N_s = N_s\\) (at most one match per sample).\n3. **Difference (edge total − match total):** \\(4N_s - N_s = 3N_s\\).\n4. **Execution-time expression:** proportional to \\(N_s\\) (i.e., \\(O(N_s)\\) sample tasks, each of size k = 4).",
+  "finished_at": "2026-12-09T06:12:06Z"
+}

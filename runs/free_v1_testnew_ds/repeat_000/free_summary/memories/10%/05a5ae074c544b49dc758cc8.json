@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The reported bug in `django/core/files/locks.py` is in the POSIX branch (the `else` after `if os.name == 'nt'`, used when `fcntl` imports successfully). Original `lock(f, flags)` and `unlock(f)` did `ret = fcntl.flock(_fd(f), flags)` (or `fcntl.LOCK_UN`) and `return ret == 0`. Since CPython's `fcntl.flock` returns `None` on success and raises `OSError` on failure, `ret == 0` was always `False`, so callers—especially users of non-blocking `locks.LOCK_NB`—could not tell whether a lock was acquired. The user's proposed correction: call `fcntl.flock` in a `try`, return `True` on success and `False` on `OSError`, for both lock and unlock.\n\nThe agent edited POSIX `lock`/`unlock` to `try: fcntl.flock(...) except OSError: return False else: return True` (unlock uses `fcntl.LOCK_UN`); the diff was shown. `pytest` was not installed (`No module named pytest`), so the suite could not run. Manual checks on the actual fcntl path reportedly gave: exclusive lock `True`; non-blocking lock on a new file `True`; unlock `True`; with two descriptors on the same file, first exclusive lock `True`, second non-blocking exclusive lock `False`, first unlock `True`. The agent claimed the fix complete and verified.\n\nOther details: `_fd(f)` returns `f.fileno()` if available, else `f`. On Windows (`os.name == 'nt'`), `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`; `lock`/`unlock` use `msvcrt.get_osfhandle`, `LockFileEx`/`UnlockFileEx`, returning `bool(ret)`. If `fcntl` import fails (`ImportError`/`AttributeError`), `",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 483,
+  "post_rewrite_output_tokens": 466,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 466,
+      "kept_tokens": 417,
+      "removed_token_start": 417,
+      "removed_token_end": 466,
+      "removed_char_start": 1512,
+      "removed_char_end": 1666,
+      "removed_text": "LOCK_EX = LOCK_SH = LOCK_NB = 0`, dummy `lock` returns `False`, dummy `unlock` returns `True`. Exports: `LOCK_EX`, `LOCK_SH`, `LOCK_NB`, `lock`, `unlock`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1ede8c01-df09-9b20-bb98-db2bf2079585",
+      "prompt_sha256": "4dd8f56571a9b4f6132b47bfaedf4b6087feca5d3c6a0a3cab35b36053f9d305",
+      "latency_seconds": 5.142589915999963,
+      "api_usage": {
+        "prompt_tokens": 4577,
+        "completion_tokens": 532,
+        "total_tokens": 5109
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 483,
+      "output_text": "The reported bug in `django/core/files/locks.py` concerns the POSIX branch (the `else` branch after `if os.name == 'nt'`, used when `fcntl` imports successfully). The original `lock(f, flags)` and `unlock(f)` did `ret = fcntl.flock(_fd(f), flags)` (or `fcntl.LOCK_UN` for unlock) and `return ret == 0`. Because CPython's `fcntl.flock` returns `None` on success and raises `OSError` on failure, `ret == 0` was always `False`, so callers—especially users of non-blocking `locks.LOCK_NB`—could not tell whether a lock was acquired. The user's proposed correction was to call `fcntl.flock` in a `try`, return `True` on success, and return `False` on `OSError`, for both lock and unlock.\n\nThe agent edited the POSIX `lock`/`unlock` to use `try: fcntl.flock(...) except OSError: return False else: return True` (unlock uses `fcntl.LOCK_UN`). The resulting diff was shown. `pytest` was not installed (`No module named pytest`), so the test suite could not be run. Manual checks on the actual fcntl path reportedly gave: exclusive lock `True`; non-blocking lock on a new file `True`; unlock `True`; and, with two descriptors on the same file, first exclusive lock `True`, second non-blocking exclusive lock `False`, first unlock `True`. The agent claimed the fix complete and verified.\n\nOther file details: `_fd(f)` returns `f.fileno()` if available, else `f`. On Windows (`os.name == 'nt'`), `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`; `lock`/`unlock` use `msvcrt.get_osfhandle`, `LockFileEx`/`UnlockFileEx`, and return `bool(ret)`. If `fcntl` import fails (`ImportError`/`AttributeError`), `LOCK_EX = LOCK_SH = LOCK_NB = 0` and dummy `lock` returns `False` while dummy `unlock` returns `True`. Exports: `LOCK_EX`, `LOCK_SH`, `LOCK_NB`, `lock`, `unlock`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c89eb97f-e5f4-9281-a626-4662bc86cc61",
+      "prompt_sha256": "f37e39148da8314d0019ecc20526e1b3b20905366640f2ea964f84679a73fa77",
+      "latency_seconds": 3.9499338749999993,
+      "api_usage": {
+        "prompt_tokens": 5139,
+        "completion_tokens": 514,
+        "total_tokens": 5653
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 466,
+      "output_text": "The reported bug in `django/core/files/locks.py` is in the POSIX branch (the `else` after `if os.name == 'nt'`, used when `fcntl` imports successfully). Original `lock(f, flags)` and `unlock(f)` did `ret = fcntl.flock(_fd(f), flags)` (or `fcntl.LOCK_UN`) and `return ret == 0`. Since CPython's `fcntl.flock` returns `None` on success and raises `OSError` on failure, `ret == 0` was always `False`, so callers—especially users of non-blocking `locks.LOCK_NB`—could not tell whether a lock was acquired. The user's proposed correction: call `fcntl.flock` in a `try`, return `True` on success and `False` on `OSError`, for both lock and unlock.\n\nThe agent edited POSIX `lock`/`unlock` to `try: fcntl.flock(...) except OSError: return False else: return True` (unlock uses `fcntl.LOCK_UN`); the diff was shown. `pytest` was not installed (`No module named pytest`), so the suite could not run. Manual checks on the actual fcntl path reportedly gave: exclusive lock `True`; non-blocking lock on a new file `True`; unlock `True`; with two descriptors on the same file, first exclusive lock `True`, second non-blocking exclusive lock `False`, first unlock `True`. The agent claimed the fix complete and verified.\n\nOther details: `_fd(f)` returns `f.fileno()` if available, else `f`. On Windows (`os.name == 'nt'`), `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`; `lock`/`unlock` use `msvcrt.get_osfhandle`, `LockFileEx`/`UnlockFileEx`, returning `bool(ret)`. If `fcntl` import fails (`ImportError`/`AttributeError`), `LOCK_EX = LOCK_SH = LOCK_NB = 0`, dummy `lock` returns `False`, dummy `unlock` returns `True`. Exports: `LOCK_EX`, `LOCK_SH`, `LOCK_NB`, `lock`, `unlock`."
+    }
+  ],
+  "llm_total_latency_seconds": 9.092523790999962,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.097654875000046,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7747803147080989942,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 417,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "bf582b7a69d8218f88d53fa63fea803ed5a2cec8672f40b0ff62338baf0c9c92",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 483,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:33Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q191",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "According to the source, the automatic weakref cleanup path does **not** emit the dedicated disconnection notification signal; the documentation notes that an alternative approach is to subscribe to `receiver_connected` and set up a custom weakref cleanup callback on weak receivers and senders. In the explicit `disconnect` path, the disconnection notification signal is sent only when the receiver was actually connected (i.e., the disconnect succeeds for that sender/receiver pair).",
+  "finished_at": "2026-12-08T12:50:30Z"
+}

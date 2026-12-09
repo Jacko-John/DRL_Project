@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q159",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "status": "ok",
+  "answer": "Let me work through this step by step using the source context.\n\n1. **Find the directive documented as creating a centered bold line.**  \n   That is the `centered` directive: `directives.register_directive('centered', Centered)` at line 389. The class is `Centered`.\n\n2. **Find the end of the run-method body for `Centered`.**  \n   The source context only shows the registration lines (385–405), not the class definitions themselves. However, the question asks to use the line numbers shown. The `Centered` class is registered at line 389. The next class declaration after the end of `Centered`'s run method would be the next class in the file.\n\n3. **Locate the first class declaration after the end of `Centered`'s run-method body.**  \n   Looking at the registrations in order: `Centered` (389), then `Acks` (390), `HList` (391), `Only` (392), `Include` (393). The first class declaration after `Centered` is `Acks`.\n\n4. **Take the two directive class declarations immediately preceding that located class (`Acks`).**  \n   Preceding `Acks` are `Centered` (389) and before that `TabularColumns` (388). So the two preceding declarations are `TabularColumns` (388) and `Centered` (389).\n\n5. **Gap between those two preceding declarations:**  \n   389 − 388 = **1 line**.\n\n6. **If the next class declaration after the located class (`Acks`, line 390) were placed with the same line-number gap (1), what line number would that next declaration have?**  \n   Next after `Acks` is `HList` at line 391. But the question asks: if the next declaration after the located class were placed with the same gap as between the two preceding declarations (gap = 1), what line number would it have?  \n   Located class = `Acks` at 390. Next declaration = 390 + 1 = **391**.\n\n**Answer: 391**",
+  "finished_at": "2026-12-09T06:15:48Z"
+}

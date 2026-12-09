@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Facts and relationships:**\n- Determinants of health: personal, social, economic, environmental factors determining health status; may be biological, socioeconomic, psychosocial, behavioral, or social.\n- Five population determinants: biology/genetics (sex, age); individual behavior (alcohol, injection drugs, unprotected sex, smoking); social environment (discrimination, income, gender); physical environment; health services.\n- SDOH: conditions of birth, growth, living, work, age, and illness systems, shaped by money, power, resources, economics, social policies, politics.\n- SDOH include social/physical environments, health services, structural/societal factors; affect early childhood development, education, employment; interact with individual behavior.\n- No single SDOH definition, but commonalities exist.\n- Health triangle: physical, mental",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 271,
+  "post_rewrite_output_tokens": 267,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 267,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 267,
+      "removed_char_start": 854,
+      "removed_char_end": 1321,
+      "removed_text": ", social health.\n- Wellness covers mental, emotional, physical, spiritual, social, relationship health.\n- Chronic stress is hypothesized to influence SDOH via direct and indirect effects.\n\n**Rules:**\n- Health triangle holds all three components need attention for optimal wellness.\n\n**Applicability conditions:**\n- Health triangle users should see a provider; yearly physical exam required.\n\n**Exceptions:**\n- The Lancet disputes WHO's complete-well-being definition."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-05c73e17-3c68-91d6-943b-44785037b972",
+      "prompt_sha256": "20a242c3277a52c7f235ad0387b58f276f91194df8728935b062b8a2043d3991",
+      "latency_seconds": 2.3080432090000045,
+      "api_usage": {
+        "prompt_tokens": 3701,
+        "completion_tokens": 260,
+        "total_tokens": 3961
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 271,
+      "output_text": "**Facts and relationships:**\n- Determinants of health: personal, social, economic, environmental factors determining health status of individuals/populations; may be biological, socioeconomic, psychosocial, behavioral, or social.\n- Five population determinants: biology/genetics (sex, age); individual behavior (alcohol, injection drugs, unprotected sex, smoking); social environment (discrimination, income, gender); physical environment; health services.\n- SDOH: conditions of birth, growth, living, work, age, and illness systems, shaped by money, power, resources, economics, social policies, politics.\n- SDOH include social/physical environments, health services, structural/societal factors; affect early childhood development, education, employment; interact with individual behavior.\n- No single SDOH definition, but commonalities exist.\n- Health triangle: physical, mental, social health.\n- Wellness covers mental, emotional, physical, spiritual, social, relationship health.\n- Chronic stress is hypothesized to influence SDOH via direct and indirect effects.\n\n**Rules:**\n- Health triangle holds all three components need attention for optimal wellness.\n\n**Applicability conditions:**\n- Health triangle users should see a provider; yearly physical exam required.\n\n**Exceptions:**\n- The Lancet disputes WHO's complete-well-being definition."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-14023292-a96a-9df1-91ad-2414b1e94a73",
+      "prompt_sha256": "af3301b2fb559de66e73afe8d53f52b664e9cf7996eae8e9ae5597424b587f7e",
+      "latency_seconds": 2.784697042000005,
+      "api_usage": {
+        "prompt_tokens": 3991,
+        "completion_tokens": 255,
+        "total_tokens": 4246
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 267,
+      "output_text": "**Facts and relationships:**\n- Determinants of health: personal, social, economic, environmental factors determining health status; may be biological, socioeconomic, psychosocial, behavioral, or social.\n- Five population determinants: biology/genetics (sex, age); individual behavior (alcohol, injection drugs, unprotected sex, smoking); social environment (discrimination, income, gender); physical environment; health services.\n- SDOH: conditions of birth, growth, living, work, age, and illness systems, shaped by money, power, resources, economics, social policies, politics.\n- SDOH include social/physical environments, health services, structural/societal factors; affect early childhood development, education, employment; interact with individual behavior.\n- No single SDOH definition, but commonalities exist.\n- Health triangle: physical, mental, social health.\n- Wellness covers mental, emotional, physical, spiritual, social, relationship health.\n- Chronic stress is hypothesized to influence SDOH via direct and indirect effects.\n\n**Rules:**\n- Health triangle holds all three components need attention for optimal wellness.\n\n**Applicability conditions:**\n- Health triangle users should see a provider; yearly physical exam required.\n\n**Exceptions:**\n- The Lancet disputes WHO's complete-well-being definition."
+    }
+  ],
+  "llm_total_latency_seconds": 5.092740251000009,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.978345416000025,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2808343697430647327,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "7778eff8299912f7b9bf357e2d8355cb4cf5472fbc273f39848721919eb0633f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 271,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:04Z"
+}

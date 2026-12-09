@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "MarkupSafe's `CHANGES.rst` lists releases newest-first. The current development version is **3.1.0**, marked **Unreleased** with no entries; `pyproject.toml` sets `version = \"3.1.0.dev\"`, and the deprecated `__version__` attribute warns it will be removed in MarkupSafe 3.1. The latest released version is **3.0.2 (2024-10-18)**: fixes compatibility when `__str__` returns a `str` subclass (issue 472) and requires setuptools >= 70.1 (issue 475). Before it: **3.0.1 (2024-10-08)** addressed GCC 14 compiler warnings and proxy-object compatibility (issues 466, 467); **3.0.0 (2024-10-07)** added Python 3.13 and its experimental free-threaded build, dropped Python 3.7/3.8, moved to `pyproject.toml` metadata, switched distutils to setuptools, used deferred annotation evaluation, updated `Markup` signatures to match `str` with positional-only arguments, stopped escaping arguments in `strip`/`lstrip`/`rstrip`/`removeprefix`/`removesuffix`/`partition`/`rpartition` (and `replace` escapes only `new`), deprecated `__version__`, sped up plain-string escaping 40%, and simplified speedups.\n\nThe 2.1 series: **2.1.5 (2024-02-02)** fixed `striptags` not collapsing spaces; **2.1.4 (2024-01-19)** removed regex from `striptags` for performance; **2.1.3 (2023-06-02)** added `format_map`, `casefold`, `removeprefix`, `removesuffix`, fixed typing for basic `str` methods, and used `Self`; **2.1.2 (2023-01-17)** fixed `striptags` with newlines in tags; **2.1.1 (2022-03-14)** avoided ambiguous regex matches in `striptags`; **2.1.0 (2022-02-17)** dropped Python 3.6, removed deprecated `soft_unicode` (use `soft_str`), raised an error on missing single placeholder during interpolation, and disabled speedups for GraalPython.\n\nThe 2.0 series: **2.0.1 (2021-05-18)** marked top-level names exported and fixed types unavailable in Python 3.6.0; **2.0.0 (2021-05-11)** dropped Python 2.7/3.4/3.5, made `Markup.unescape` use `html.unescape` for HTML5 character references, and added type annotations. **1.1.1 (2019-02-23)** fixed a C-speedups segfault when `__html__` raises, propagating the exception. **1.1.0 (2018-11-05)** dropped Python 2.6/3.3, built Linux/Mac/Windows wheels, used a newer CPython API for a 1.5x speedup, and made `escape` wrap `__html__` results in `Markup`. **1.0 (2017-03-07)** fixed `__unicode__` with `format()`, added `__version__`, and left lone ampersands alone in unescape. **0.18 (2013-05-22)** fixed `__mul__` and string splitting",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1176,
+  "post_rewrite_output_tokens": 1172,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1172,
+      "kept_tokens": 760,
+      "removed_token_start": 760,
+      "removed_token_end": 1172,
+      "removed_char_start": 2452,
+      "removed_char_end": 3839,
+      "removed_text": " on Python 3; **0.17 (2013-05-21)** fixed tuple interpolation; **0.16 (2013-05-20)** improved Python 3 support, removed 2to3, and dropped Python 3.2/2.5. **0.15, 0.14, and 0.13 were all released 2011-07-20**: 0.15 fixed an install typo on pypy/jython, 0.14 was a release fix for 0.13, and 0.13 avoided compiling the extension for PyPy/Jython and worked around 64-bit Windows issues. **0.12 (2011-02-17)** improved PyPy compatibility.\n\nBranching conventions from `CONTRIBUTING.rst`: bug or documentation fixes branch off the latest \".x\" branch (example: `git checkout -b your-branch-name origin/2.0.x`); feature additions or changes branch off `main` (`origin/main`). Patches must use Black formatting, include tests that fail without the patch, update docs/docstrings wrapped at 72 characters, and add a `CHANGES.rst` entry in the existing style plus `.. versionchanged::` inline changelogs. The docs \"Changes\" page includes `CHANGES.rst` directly, and `pyproject.toml` links Changes to `https://markupsafe.palletsprojects.com/changes/`.\n\nMetadata alignment: `requires-python = \">=3.9\"`; mypy and pyright target Python 3.9; tox tests py3.13–3.9 plus pypy310; Read the Docs builds on ubuntu-24.04 with Python 3.12 and `fail_on_warning: true`. The docs requirements pin `markupsafe==3.0.2` (via Jinja2), matching the latest release. Pre-commit uses ruff v0.7.1 and pre-commit-hooks v5.0.0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9c2dc126-c971-9601-8a82-76a89d3c0bf1",
+      "prompt_sha256": "b1119fbefeecbda4e3dd354cc05f5296ad0f005a2ac6aca31b2ff1b771d31185",
+      "latency_seconds": 13.433334207999962,
+      "api_usage": {
+        "prompt_tokens": 16529,
+        "completion_tokens": 1209,
+        "total_tokens": 17738
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1176,
+      "output_text": "MarkupSafe's documented release history in `CHANGES.rst` runs newest-first. The current development version is **3.1.0**, listed as **Unreleased** with no entries; `pyproject.toml` sets `version = \"3.1.0.dev\"`, and the deprecated `__version__` attribute warns it will be removed in MarkupSafe 3.1. The latest released version is **3.0.2 (2024-10-18)**: fixes compatibility when `__str__` returns a `str` subclass (issue 472) and requires setuptools >= 70.1 (issue 475). Before it: **3.0.1 (2024-10-08)** addressed GCC 14 compiler warnings and proxy-object compatibility (issues 466, 467); **3.0.0 (2024-10-07)** added Python 3.13 and its experimental free-threaded build, dropped Python 3.7/3.8, moved to `pyproject.toml` metadata, switched distutils to setuptools, used deferred annotation evaluation, updated `Markup` signatures to match `str` with positional-only arguments, stopped escaping arguments in `strip`/`lstrip`/`rstrip`/`removeprefix`/`removesuffix`/`partition`/`rpartition` (and `replace` escapes only `new`), deprecated `__version__`, sped up plain-string escaping 40%, and simplified speedups.\n\nThe 2.1 series: **2.1.5 (2024-02-02)** fixed `striptags` not collapsing spaces; **2.1.4 (2024-01-19)** removed regex from `striptags` for performance; **2.1.3 (2023-06-02)** added `format_map`, `casefold`, `removeprefix`, `removesuffix`, fixed typing for basic `str` methods, and used `Self`; **2.1.2 (2023-01-17)** fixed `striptags` with newlines in tags; **2.1.1 (2022-03-14)** avoided ambiguous regex matches in `striptags`; **2.1.0 (2022-02-17)** dropped Python 3.6, removed deprecated `soft_unicode` (use `soft_str`), raised an error on missing single placeholder during interpolation, and disabled speedups for GraalPython.\n\nThe 2.0 series: **2.0.1 (2021-05-18)** marked top-level names exported and fixed types unavailable in Python 3.6.0; **2.0.0 (2021-05-11)** dropped Python 2.7/3.4/3.5, made `Markup.unescape` use `html.unescape` for HTML5 character references, and added type annotations. **1.1.1 (2019-02-23)** fixed a C-speedups segfault when `__html__` raises, propagating the exception. **1.1.0 (2018-11-05)** dropped Python 2.6/3.3, built Linux/Mac/Windows wheels, used a newer CPython API for a 1.5x speedup, and made `escape` wrap `__html__` results in `Markup`. **1.0 (2017-03-07)** fixed `__unicode__` with `format()`, added `__version__`, and left lone ampersands alone in unescape. **0.18 (2013-05-22)** fixed `__mul__` and string splitting on Python 3; **0.17 (2013-05-21)** fixed tuple interpolation; **0.16 (2013-05-20)** improved Python 3 support, removed 2to3, and dropped Python 3.2/2.5. **0.15, 0.14, and 0.13 were all released 2011-07-20**: 0.15 fixed an install typo on pypy/jython, 0.14 was a release fix for 0.13, and 0.13 avoided compiling the extension for PyPy/Jython and worked around 64-bit Windows issues. **0.12 (2011-02-17)** improved PyPy compatibility.\n\nBranching conventions from `CONTRIBUTING.rst`: bug or documentation fixes branch off the latest \".x\" branch (example: `git checkout -b your-branch-name origin/2.0.x`); feature additions or changes branch off `main` (`origin/main`). Patches must use Black formatting, include tests that fail without the patch, update docs/docstrings wrapped at 72 characters, and add a `CHANGES.rst` entry in the existing style plus `.. versionchanged::` inline changelogs. The docs \"Changes\" page includes `CHANGES.rst` directly, and `pyproject.toml` links Changes to `https://markupsafe.palletsprojects.com/changes/`.\n\nMetadata alignment: `requires-python = \">=3.9\"`; mypy and pyright target Python 3.9; tox tests py3.13–3.9 plus pypy310; Read the Docs builds on ubuntu-24.04 with Python 3.12 and `fail_on_warning: true`. The docs requirements pin `markupsafe==3.0.2` (via Jinja2), matching the latest release. Pre-commit uses ruff v0.7.1 and pre-commit-hooks v5.0.0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b7489546-9316-9503-9de2-9297c042519d",
+      "prompt_sha256": "1ce29d92885181df72a739c9dc6146719e18c55f7be2a7e5f3a35575e6240bd4",
+      "latency_seconds": 6.180707625000025,
+      "api_usage": {
+        "prompt_tokens": 17777,
+        "completion_tokens": 1205,
+        "total_tokens": 18982
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1172,
+      "output_text": "MarkupSafe's `CHANGES.rst` lists releases newest-first. The current development version is **3.1.0**, marked **Unreleased** with no entries; `pyproject.toml` sets `version = \"3.1.0.dev\"`, and the deprecated `__version__` attribute warns it will be removed in MarkupSafe 3.1. The latest released version is **3.0.2 (2024-10-18)**: fixes compatibility when `__str__` returns a `str` subclass (issue 472) and requires setuptools >= 70.1 (issue 475). Before it: **3.0.1 (2024-10-08)** addressed GCC 14 compiler warnings and proxy-object compatibility (issues 466, 467); **3.0.0 (2024-10-07)** added Python 3.13 and its experimental free-threaded build, dropped Python 3.7/3.8, moved to `pyproject.toml` metadata, switched distutils to setuptools, used deferred annotation evaluation, updated `Markup` signatures to match `str` with positional-only arguments, stopped escaping arguments in `strip`/`lstrip`/`rstrip`/`removeprefix`/`removesuffix`/`partition`/`rpartition` (and `replace` escapes only `new`), deprecated `__version__`, sped up plain-string escaping 40%, and simplified speedups.\n\nThe 2.1 series: **2.1.5 (2024-02-02)** fixed `striptags` not collapsing spaces; **2.1.4 (2024-01-19)** removed regex from `striptags` for performance; **2.1.3 (2023-06-02)** added `format_map`, `casefold`, `removeprefix`, `removesuffix`, fixed typing for basic `str` methods, and used `Self`; **2.1.2 (2023-01-17)** fixed `striptags` with newlines in tags; **2.1.1 (2022-03-14)** avoided ambiguous regex matches in `striptags`; **2.1.0 (2022-02-17)** dropped Python 3.6, removed deprecated `soft_unicode` (use `soft_str`), raised an error on missing single placeholder during interpolation, and disabled speedups for GraalPython.\n\nThe 2.0 series: **2.0.1 (2021-05-18)** marked top-level names exported and fixed types unavailable in Python 3.6.0; **2.0.0 (2021-05-11)** dropped Python 2.7/3.4/3.5, made `Markup.unescape` use `html.unescape` for HTML5 character references, and added type annotations. **1.1.1 (2019-02-23)** fixed a C-speedups segfault when `__html__` raises, propagating the exception. **1.1.0 (2018-11-05)** dropped Python 2.6/3.3, built Linux/Mac/Windows wheels, used a newer CPython API for a 1.5x speedup, and made `escape` wrap `__html__` results in `Markup`. **1.0 (2017-03-07)** fixed `__unicode__` with `format()`, added `__version__`, and left lone ampersands alone in unescape. **0.18 (2013-05-22)** fixed `__mul__` and string splitting on Python 3; **0.17 (2013-05-21)** fixed tuple interpolation; **0.16 (2013-05-20)** improved Python 3 support, removed 2to3, and dropped Python 3.2/2.5. **0.15, 0.14, and 0.13 were all released 2011-07-20**: 0.15 fixed an install typo on pypy/jython, 0.14 was a release fix for 0.13, and 0.13 avoided compiling the extension for PyPy/Jython and worked around 64-bit Windows issues. **0.12 (2011-02-17)** improved PyPy compatibility.\n\nBranching conventions from `CONTRIBUTING.rst`: bug or documentation fixes branch off the latest \".x\" branch (example: `git checkout -b your-branch-name origin/2.0.x`); feature additions or changes branch off `main` (`origin/main`). Patches must use Black formatting, include tests that fail without the patch, update docs/docstrings wrapped at 72 characters, and add a `CHANGES.rst` entry in the existing style plus `.. versionchanged::` inline changelogs. The docs \"Changes\" page includes `CHANGES.rst` directly, and `pyproject.toml` links Changes to `https://markupsafe.palletsprojects.com/changes/`.\n\nMetadata alignment: `requires-python = \">=3.9\"`; mypy and pyright target Python 3.9; tox tests py3.13–3.9 plus pypy310; Read the Docs builds on ubuntu-24.04 with Python 3.12 and `fail_on_warning: true`. The docs requirements pin `markupsafe==3.0.2` (via Jinja2), matching the latest release. Pre-commit uses ruff v0.7.1 and pre-commit-hooks v5.0.0."
+    }
+  ],
+  "llm_total_latency_seconds": 19.614041832999987,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 20.041273250000017,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5444762292108384609,
+  "ratio": 0.05,
+  "source_tokens": 15219,
+  "limit_tokens": 760,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 760,
+  "retained_tokens": 760,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "ad5865b03ef6e97039f99ece558c8e614acab0fadd8c4d1365adbfa90aac682a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 1176,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:01Z"
+}

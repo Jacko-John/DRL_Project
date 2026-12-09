@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q005",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The first fit uses the same sample and feature counts as the existing dense, unweighted `test_ridgecv_store_cv_values` test. That test uses 8 samples and 3 features (alphas length 3). With `gcv_mode='auto'`, the implementation chooses `'eigen'` when `n_features > n_samples`; otherwise it uses `'svd'`.\n\nStarting at 3 features with 8 samples, increasing features by 1 each fit: 3, 4, 5, 6, 7, 8, 9. The first count where features exceed samples is **9 features** (9 > 8), so that is when the eigendecomposition-based functions are first assigned.",
+  "finished_at": "2026-12-09T08:46:11Z"
+}

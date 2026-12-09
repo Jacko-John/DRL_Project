@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q011",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The build does **not** include the optional compiled extension. Under the build script's platform-classification rule, GraalVM is not a supported CPython platform, so it falls into the `else` branch that calls `run_setup(False)`. The script emits: \"WARNING: C extensions are not supported on this Python platform, speedups are not enabled.\" followed by \"Plain-Python build succeeded.\"",
+  "finished_at": "2026-12-09T06:49:44Z"
+}

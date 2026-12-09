@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Core-based DSD: To find the CDS for graph G and h-clique Ψ, perform (k,Ψ)-core decomposition (Algorithm 3) computing clique-core numbers; locate the CDS in the (k'',Ψ)-core using pruning criteria (Pruning1: k'=⌈ρ'⌉ where ρ' is highest density of residual graphs; Pruning2: raise k' to k''=⌈ρ''⌉ from densest connected component; Pruning3: change stopping criterion to u−l<1/(|V_C|(|V_C|−1))); then for each connected component build a flow network and binary-search the minimum st-cut, shrinking the network as the lower bound l grows (CoreExact).\n\nApplicability conditions:\n[R1] CoreExact: applies to exact CDS for edge- and h-clique-density (h≥2); CDS is contained in the (k,Ψ)-core with k=⌈ρ_opt⌉ (Lemma 7); (k_max,Ψ)-core is a 1/|V_Ψ|-approximation (Lemma 8); CoreApp computes (k_max,Ψ)-core directly from subgraphs induced by highest-γ vertices, γ(v,Ψ)=C(x,h−1) for v in x-core.\n\nExceptions:\n[R1] k_max-core may not contain CDS or share vertices (e.g., Figure 5: S_2 is k_max-core but EDS is S_1) -> CoreApp/IncApp return approximation, not exact; ER graph k_max-core holds 96.8% of vertices -> reduced CoreApp pruning gain.\n\nFacts and relationships:\n[F1] DSD paper: Fang, Yu, Cheng, Lakshmanan, Lin; PVLDB 12(11):1719-1732, 2019; DOI 10.14778/3342263.3342645.\n[F2] Edge-density τ(G)=|E|/|V|; h-clique-density ρ(G,Ψ)=μ(G,Ψ)/|V|; edge is 2-clique so edge-density is 2-clique-density.\n[F3] Theorem 1 bounds: k/|V_Ψ| ≤ ρ(R_k,Ψ) ≤ k_max; ρ_opt ≤ k_max (Lemma 5).\n[F4] Exact complexity O(n·C(d−1,h−1)+(n|Λ|+min(n,|Λ|)^3)log n) time, O(n+|Λ|) space; PeelApp O(n·C(d−1,h−1)) time, O(m) space; PeelApp ratio 1/|V_Ψ|.\n[F5] Exact limitations: on n≈26K,m≈100K graph takes >5 days for 6-clique; PeelApp on n≈19M,m≈298M takes >2 days for 6-clique.\n[F6] Speedups: CoreExact up to 4 orders of magnitude faster than Exact (≥4.5×); CoreApp up to 2 orders faster than PeelApp; CoreApp up to 3 orders faster than Nucleus.\n[F7] Datasets real small: Yeast 1,116/2,148; Netscience 1,589/2,742; As-733 1,486/3,172; Ca-HepTh 9,877/25,998; As-Caida 26,475/106,762.\n[F8] Datasets real large: DBLP 425,957/1,049,866; Cit-Patents 3,774,768/16,518,948; Friendster 20,145,325/106,570,765; Enwiki-2017 5,409,498/122,008,994; UK-2002 18,520,486/298,113,762.\n[F9] Synthetic: SSCA 100,000/3,405,676; ER 100,000/4,837,534 (edge prob 0.0005); R-MAT 100,000/2,571,986.\n[F10] EMcore vs CoreApp seconds: DBLP 0.091|0.077; CitPatents 1.132|1.021; FriendSter 3.143|2.986; Enwiki-2017 8.543|8.139; UK-2002 7.543|5.825.\n[F11] Core decomposition % time in CoreExact: As-733 edge 57.14%, triangle 8.28%, 4-clique 0.31%, 5-clique 0.09%, 6-clique 0.04%; Ca-HepTh 69.74%, 6.01%, 2.32%, 0.87%, 0.65%.\n[F12] CITRON (Lonkar, Beamer): accelerates kClist by parallel degree ordering (vs sequential core ordering) and compact sorted neighbor lists; triangle speedups ordering 18.16-208.27× (geo 102.436×), counting 1.1-2.6× (geo 1.798×), total 14.37-39.37× (geo 18.517×); ArbCount often outperforms.\n[F13] CITRON graphs (|V|M/|E|M): As-Skitter 1.70/22.19; Wiki-Talk 2.39/9.320; Orkut 3.07/234.37; Cit-Patents 3.77/16.52; LiveJournal 4.00/69.36; Friendster 65.61/3,612.13.\n[F14] CITRON baseline memory-bound 49.52% (Cit-Patents triangles), DRAM stalls 47.6%; after optimizations 32.92% and 30.6%.\n[F15] GPU k-clique (Almasri et al., ICS'22): best GPU vs best CPU geo speedup 12.39× (k=4), 6.21× (k=7), 18.99× (k=10); binary encoding 2.17×/1.38×; sub-warp partitioning 1.98×/1.73× (orientation/pivoting).\n[F16] GPU k-clique guidance: graph orientation for k<7, pivoting for k≥7; degree orientation for k<7 else degeneracy; vertex-centric for k<6, edge-centric for k≥6; partition size 1-2 if max degree<200, 8 if ≥200.\n[F17] G2Miner (Chen, Arvind, OSDI'22): first multi-GPU GPM framework; V100 5.4× vs Pangolin, 7.2× vs PBE; 48.3× vs Peregrine, 15.2× vs GraphZero (56-core CPU); linear speedup 1-8 GPUs.\n[F18] G2Miner optimizations: two-level parallelism 3.1×, SIMD-aware primitives 1.7×, counting-only pruning 6.2× avg (up to 79.7×), LGS 1.2-3.7× (2.1× avg).\n[F19] ScaleGPM (Arpaci-Dusseau et al., 2024): online convergence detection (Theorem 1, confidence 1−δ), eager-verify (NS-prune unbiased, Lemma 2), hybrid NS/GS; geomean 565× (up to 610169×) vs Arya; hybrid +61× on sparse cases.\n[F20] ScaleGPM graphs (|V|/|E|): lj 4.8M/43M; tw 42M/2.4B; fr 66M/3.6B; uk 106M/6.6B; gsh 988M/51B; cw 978M/75B.\n[F21] Arya ELP instability: three runs predicted N_s 5,260/26,510/121,210 (25× perf difference); hit rates 4-clique: Twitter 7×10^-5, Friendster 5×10^-8.\n[F22] ScaleGPM k-clique times (10% error, sec): 3-clique Lj 0.001/Tw 0.046/Fr 0.026; 4-clique 0.003/0.068/0.090; 6-clique 0.059/0.707/1.132; Arya 4-clique 94.2/9656.9/2057.7.\n[F23] ScaleGPM hybrid GS-selected times (sec): 8-clique lj 0.7/fr 43.4; 9-clique lj 2.1/fr 134.9; 5-house tw 200.1 (vs NS 3.0/1663.6/17.4/8358.0/944.6).\n[F24] Hardware: DSD on Intel Xeon 3.40GHz, 16 cores, 125GB; CITRON dual-socket Xeon Platinum 8260, 24 cores/socket 2.40GHz, 768GB; GPU k-clique Volta V100 32GB, Xeon Gold 6230; G2Miner V100 32GB, Xeon Gold 5120 56 cores 190GB; ScaleGPM 3.0GHz 48-core, 1TB.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 2077,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-eab82163-5eb6-9710-9487-fb49a858c3b9",
+      "prompt_sha256": "a386dc0354a02d69aa4c38b4c5349d5a19fb096d0aeee0bbc77f9000be29c286",
+      "latency_seconds": 11.485373042,
+      "api_usage": {
+        "prompt_tokens": 142897,
+        "completion_tokens": 2082,
+        "total_tokens": 144979
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 2077,
+      "output_text": "Rules:\n[R1] Core-based DSD: To find the CDS for graph G and h-clique Ψ, perform (k,Ψ)-core decomposition (Algorithm 3) computing clique-core numbers; locate the CDS in the (k'',Ψ)-core using pruning criteria (Pruning1: k'=⌈ρ'⌉ where ρ' is highest density of residual graphs; Pruning2: raise k' to k''=⌈ρ''⌉ from densest connected component; Pruning3: change stopping criterion to u−l<1/(|V_C|(|V_C|−1))); then for each connected component build a flow network and binary-search the minimum st-cut, shrinking the network as the lower bound l grows (CoreExact).\n\nApplicability conditions:\n[R1] CoreExact: applies to exact CDS for edge- and h-clique-density (h≥2); CDS is contained in the (k,Ψ)-core with k=⌈ρ_opt⌉ (Lemma 7); (k_max,Ψ)-core is a 1/|V_Ψ|-approximation (Lemma 8); CoreApp computes (k_max,Ψ)-core directly from subgraphs induced by highest-γ vertices, γ(v,Ψ)=C(x,h−1) for v in x-core.\n\nExceptions:\n[R1] k_max-core may not contain CDS or share vertices (e.g., Figure 5: S_2 is k_max-core but EDS is S_1) -> CoreApp/IncApp return approximation, not exact; ER graph k_max-core holds 96.8% of vertices -> reduced CoreApp pruning gain.\n\nFacts and relationships:\n[F1] DSD paper: Fang, Yu, Cheng, Lakshmanan, Lin; PVLDB 12(11):1719-1732, 2019; DOI 10.14778/3342263.3342645.\n[F2] Edge-density τ(G)=|E|/|V|; h-clique-density ρ(G,Ψ)=μ(G,Ψ)/|V|; edge is 2-clique so edge-density is 2-clique-density.\n[F3] Theorem 1 bounds: k/|V_Ψ| ≤ ρ(R_k,Ψ) ≤ k_max; ρ_opt ≤ k_max (Lemma 5).\n[F4] Exact complexity O(n·C(d−1,h−1)+(n|Λ|+min(n,|Λ|)^3)log n) time, O(n+|Λ|) space; PeelApp O(n·C(d−1,h−1)) time, O(m) space; PeelApp ratio 1/|V_Ψ|.\n[F5] Exact limitations: on n≈26K,m≈100K graph takes >5 days for 6-clique; PeelApp on n≈19M,m≈298M takes >2 days for 6-clique.\n[F6] Speedups: CoreExact up to 4 orders of magnitude faster than Exact (≥4.5×); CoreApp up to 2 orders faster than PeelApp; CoreApp up to 3 orders faster than Nucleus.\n[F7] Datasets real small: Yeast 1,116/2,148; Netscience 1,589/2,742; As-733 1,486/3,172; Ca-HepTh 9,877/25,998; As-Caida 26,475/106,762.\n[F8] Datasets real large: DBLP 425,957/1,049,866; Cit-Patents 3,774,768/16,518,948; Friendster 20,145,325/106,570,765; Enwiki-2017 5,409,498/122,008,994; UK-2002 18,520,486/298,113,762.\n[F9] Synthetic: SSCA 100,000/3,405,676; ER 100,000/4,837,534 (edge prob 0.0005); R-MAT 100,000/2,571,986.\n[F10] EMcore vs CoreApp seconds: DBLP 0.091|0.077; CitPatents 1.132|1.021; FriendSter 3.143|2.986; Enwiki-2017 8.543|8.139; UK-2002 7.543|5.825.\n[F11] Core decomposition % time in CoreExact: As-733 edge 57.14%, triangle 8.28%, 4-clique 0.31%, 5-clique 0.09%, 6-clique 0.04%; Ca-HepTh 69.74%, 6.01%, 2.32%, 0.87%, 0.65%.\n[F12] CITRON (Lonkar, Beamer): accelerates kClist by parallel degree ordering (vs sequential core ordering) and compact sorted neighbor lists; triangle speedups ordering 18.16-208.27× (geo 102.436×), counting 1.1-2.6× (geo 1.798×), total 14.37-39.37× (geo 18.517×); ArbCount often outperforms.\n[F13] CITRON graphs (|V|M/|E|M): As-Skitter 1.70/22.19; Wiki-Talk 2.39/9.320; Orkut 3.07/234.37; Cit-Patents 3.77/16.52; LiveJournal 4.00/69.36; Friendster 65.61/3,612.13.\n[F14] CITRON baseline memory-bound 49.52% (Cit-Patents triangles), DRAM stalls 47.6%; after optimizations 32.92% and 30.6%.\n[F15] GPU k-clique (Almasri et al., ICS'22): best GPU vs best CPU geo speedup 12.39× (k=4), 6.21× (k=7), 18.99× (k=10); binary encoding 2.17×/1.38×; sub-warp partitioning 1.98×/1.73× (orientation/pivoting).\n[F16] GPU k-clique guidance: graph orientation for k<7, pivoting for k≥7; degree orientation for k<7 else degeneracy; vertex-centric for k<6, edge-centric for k≥6; partition size 1-2 if max degree<200, 8 if ≥200.\n[F17] G2Miner (Chen, Arvind, OSDI'22): first multi-GPU GPM framework; V100 5.4× vs Pangolin, 7.2× vs PBE; 48.3× vs Peregrine, 15.2× vs GraphZero (56-core CPU); linear speedup 1-8 GPUs.\n[F18] G2Miner optimizations: two-level parallelism 3.1×, SIMD-aware primitives 1.7×, counting-only pruning 6.2× avg (up to 79.7×), LGS 1.2-3.7× (2.1× avg).\n[F19] ScaleGPM (Arpaci-Dusseau et al., 2024): online convergence detection (Theorem 1, confidence 1−δ), eager-verify (NS-prune unbiased, Lemma 2), hybrid NS/GS; geomean 565× (up to 610169×) vs Arya; hybrid +61× on sparse cases.\n[F20] ScaleGPM graphs (|V|/|E|): lj 4.8M/43M; tw 42M/2.4B; fr 66M/3.6B; uk 106M/6.6B; gsh 988M/51B; cw 978M/75B.\n[F21] Arya ELP instability: three runs predicted N_s 5,260/26,510/121,210 (25× perf difference); hit rates 4-clique: Twitter 7×10^-5, Friendster 5×10^-8.\n[F22] ScaleGPM k-clique times (10% error, sec): 3-clique Lj 0.001/Tw 0.046/Fr 0.026; 4-clique 0.003/0.068/0.090; 6-clique 0.059/0.707/1.132; Arya 4-clique 94.2/9656.9/2057.7.\n[F23] ScaleGPM hybrid GS-selected times (sec): 8-clique lj 0.7/fr 43.4; 9-clique lj 2.1/fr 134.9; 5-house tw 200.1 (vs NS 3.0/1663.6/17.4/8358.0/944.6).\n[F24] Hardware: DSD on Intel Xeon 3.40GHz, 16 cores, 125GB; CITRON dual-socket Xeon Platinum 8260, 24 cores/socket 2.40GHz, 768GB; GPU k-clique Volta V100 32GB, Xeon Gold 6230; G2Miner V100 32GB, Xeon Gold 5120 56 cores 190GB; ScaleGPM 3.0GHz 48-core, 1TB."
+    }
+  ],
+  "llm_total_latency_seconds": 11.485373042,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.466188125,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14037114022632516631,
+  "ratio": 0.1,
+  "source_tokens": 146227,
+  "limit_tokens": 14622,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 14622,
+  "retained_tokens": 2077,
+  "budget_utilization": 0.14204623170564903,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "a6b8b83b676566628bbb42bf73bda786f5afe14e1e191c3f8fa913abf33a3363",
+  "memory_sha256": "8acc7169bca8d7e91131f0885e241510128126c01639af52e3e9064483cc6357",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 2077,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:07:00Z"
+}

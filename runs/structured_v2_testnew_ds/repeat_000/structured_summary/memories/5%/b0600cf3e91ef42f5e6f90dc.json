@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Pastebin capture/upload: --pastebin=all -> pytest_configure gets terminalreporter; if present, creates config._pastebinfile=tempfile.TemporaryFile(\"w+b\") and replaces tr._tw.write with tee_write (oldwrite, then encode str to utf-8 and write); pytest_unconfigure seeks 0, reads sessionlog, closes/deletes file, restores tr._tw.write, writes \"Sending information to Paste Service\", calls create_new_paste(sessionlog), writes \"pastebin session-log: %s\\n\"; create_new_paste urlencodes code=contents, lexer, expiry=1week, posts to https://bpaste.net, regex href=\"/raw/(\\w+)\" -> url/show/id else \"bad response: \"+response.\n\nApplicability conditions:\n[R1] Pastebin capture/upload: --pastebin=all requires terminalreporter plugin (may be absent in xdist slave); --pastebin=failed handled in pytest_terminal_summary only when \"failed\" in tr.stats, per failed rep.\n\nExceptions:\n[R1] terminalreporter is None -> no capture setup.\n\nFacts and relationships:\n[F1] Reported bug: lexer=python3 caused HTTP Error 400 Bad Request for some contents; lexer=text works; console output is arbitrary text, not Python.\n[F2] Fix (agent claim): pastebin.py lexer hardcoded \"text\"; test_create_new_paste asserts \"lexer=text\"; 4",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 515,
+  "post_rewrite_output_tokens": 514,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 514,
+      "kept_tokens": 295,
+      "removed_token_start": 295,
+      "removed_token_end": 514,
+      "removed_char_start": 1212,
+      "removed_char_end": 1926,
+      "removed_text": " pastebin tests passed.\n[F3] Original lexer=\"python3\" if sys.version_info[0]>=3 else \"python\"; option choices failed|all, default None.\n[F4] Tests: pastebinlist fixture monkeypatches create_new_paste to append; test_failed uses --paste=failed, expects 1 paste containing \"def test_fail\", outcomes [1,1,1]; test_all uses --pastebin=all -v, expects 1 paste with PASSED/FAILED/SKIPPED and \"== 1 failed, 1 passed, 1 skipped in *\"; test_non_ascii_paste_text checks ☺ (py3) or \\xe2\\x98\\xba (py2); mocked_urlopen returns b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; test_create_new_paste expects result https://bpaste.net/show/3c0c6750bd, 1 call, bytes data, url https://bpaste.net, code=full-paste-contents, expiry=1week."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1315dc7-5af9-9acb-ae31-764aecd789a7",
+      "prompt_sha256": "172dcf134d12951c5a852258dc28af291f619ea7d2d364c312fda6e8092a8e0a",
+      "latency_seconds": 4.456641542,
+      "api_usage": {
+        "prompt_tokens": 6590,
+        "completion_tokens": 550,
+        "total_tokens": 7140
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 515,
+      "output_text": "Rules:\n[R1] Pastebin capture/upload: with --pastebin=all, pytest_configure gets terminalreporter; if present, creates config._pastebinfile=tempfile.TemporaryFile(\"w+b\") and replaces tr._tw.write with tee_write (oldwrite then encode str to utf-8 and write); pytest_unconfigure seeks 0, reads sessionlog, closes/deletes file, restores tr._tw.write, writes \"Sending information to Paste Service\", calls create_new_paste(sessionlog), writes \"pastebin session-log: %s\\n\"; create_new_paste urlencodes params code=contents, lexer, expiry=1week, posts to https://bpaste.net, regex href=\"/raw/(\\w+)\" -> url/show/id else \"bad response: \"+response.\n\nApplicability conditions:\n[R1] Pastebin capture/upload: --pastebin=all requires terminalreporter plugin (may be absent in xdist slave); --pastebin=failed handled in pytest_terminal_summary only when \"failed\" in tr.stats, per failed rep.\n\nExceptions:\n[R1] terminalreporter is None -> no capture setup.\n\nFacts and relationships:\n[F1] Reported bug: lexer=python3 caused HTTP Error 400 Bad Request for some contents; lexer=text works; console output is arbitrary text, not Python.\n[F2] Fix (agent claim): pastebin.py lexer hardcoded \"text\"; test_create_new_paste asserts \"lexer=text\"; 4 pastebin tests passed.\n[F3] Original lexer=\"python3\" if sys.version_info[0]>=3 else \"python\"; option choices failed|all, default None.\n[F4] Tests: pastebinlist fixture monkeypatches create_new_paste to append; test_failed uses --paste=failed, expects 1 paste containing \"def test_fail\", outcomes [1,1,1]; test_all uses --pastebin=all -v, expects 1 paste with PASSED/FAILED/SKIPPED and \"== 1 failed, 1 passed, 1 skipped in *\"; test_non_ascii_paste_text checks ☺ (py3) or \\xe2\\x98\\xba (py2); mocked_urlopen returns b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; test_create_new_paste expects result https://bpaste.net/show/3c0c6750bd, 1 call, bytes data, url https://bpaste.net, code=full-paste-contents, expiry=1week."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a1c4346a-8359-9d7f-a175-0c7803ef333c",
+      "prompt_sha256": "ebc43b66f824e2b416306e5bf3b7a417c3465734233cdc8e5d125bee343159d8",
+      "latency_seconds": 3.5165487090000056,
+      "api_usage": {
+        "prompt_tokens": 7170,
+        "completion_tokens": 549,
+        "total_tokens": 7719
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 514,
+      "output_text": "Rules:\n[R1] Pastebin capture/upload: --pastebin=all -> pytest_configure gets terminalreporter; if present, creates config._pastebinfile=tempfile.TemporaryFile(\"w+b\") and replaces tr._tw.write with tee_write (oldwrite, then encode str to utf-8 and write); pytest_unconfigure seeks 0, reads sessionlog, closes/deletes file, restores tr._tw.write, writes \"Sending information to Paste Service\", calls create_new_paste(sessionlog), writes \"pastebin session-log: %s\\n\"; create_new_paste urlencodes code=contents, lexer, expiry=1week, posts to https://bpaste.net, regex href=\"/raw/(\\w+)\" -> url/show/id else \"bad response: \"+response.\n\nApplicability conditions:\n[R1] Pastebin capture/upload: --pastebin=all requires terminalreporter plugin (may be absent in xdist slave); --pastebin=failed handled in pytest_terminal_summary only when \"failed\" in tr.stats, per failed rep.\n\nExceptions:\n[R1] terminalreporter is None -> no capture setup.\n\nFacts and relationships:\n[F1] Reported bug: lexer=python3 caused HTTP Error 400 Bad Request for some contents; lexer=text works; console output is arbitrary text, not Python.\n[F2] Fix (agent claim): pastebin.py lexer hardcoded \"text\"; test_create_new_paste asserts \"lexer=text\"; 4 pastebin tests passed.\n[F3] Original lexer=\"python3\" if sys.version_info[0]>=3 else \"python\"; option choices failed|all, default None.\n[F4] Tests: pastebinlist fixture monkeypatches create_new_paste to append; test_failed uses --paste=failed, expects 1 paste containing \"def test_fail\", outcomes [1,1,1]; test_all uses --pastebin=all -v, expects 1 paste with PASSED/FAILED/SKIPPED and \"== 1 failed, 1 passed, 1 skipped in *\"; test_non_ascii_paste_text checks ☺ (py3) or \\xe2\\x98\\xba (py2); mocked_urlopen returns b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'; test_create_new_paste expects result https://bpaste.net/show/3c0c6750bd, 1 call, bytes data, url https://bpaste.net, code=full-paste-contents, expiry=1week."
+    }
+  ],
+  "llm_total_latency_seconds": 7.9731902510000054,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.892386500000015,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1203865235231847410,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 295,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "a50aba1d7dc3eedb648b360a33becd130d5ee8c56913a97811143a70d38afe01",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 515,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:53Z"
+}

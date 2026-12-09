@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup method directly assigns these instance attributes: `_explicit_tearDown`, `_testcase`, `_obj`, and (conditionally) `_request`-related fixtures.\n\nCounting direct textual assignments to those attributes in `runtest` and `teardown` combined:\n\n- `_explicit_tearDown`: assigned in `runtest` (saved tearDown) and in `teardown` (cleared to None) → 2\n- `_testcase`: assigned in `teardown` (set to None) → 1\n- `_obj`: assigned in `runtest` (set to `self.obj`) and in `teardown` (set to None) → 2\n\nTotal assignments = 5. The largest count is 2, shared by `_explicit_tearDown` and `_obj`.\n\nFraction for the attribute with the largest count: **2/5**.\n\nAttribute: **`_explicit_tearDown`** (tied with `_obj`; if a single answer is required, `_explicit_tearDown` is the one tied for largest).",
+  "finished_at": "2026-12-09T08:51:33Z"
+}

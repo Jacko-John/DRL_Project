@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; low integrity can range from a lost pixel to an incorrect medical decision, and one missing piece can make all data useless. Integrity can be compromised whenever data is replicated, transferred, or manipulated: replication at different times/places can leave data out of sync; interrupted transfer can yield an incomplete dataset; manipulation errors reduce efficiency; human error, viruses, malware, hacking, and system failures also compromise data. Data warehouses or engineering teams often ensure integrity, but analysts should double-check completeness and validity before analysis.\n\nData must also align with the business objective. Limitations include uncleaned data (wait for thorough cleaning), duplicate data (e.g., one row per subscription type; fix by changing format or the average calculation, else misleading calculations), and insufficient data. With insufficient data, options are: identify trends with available data or wait if time allows; consult stakeholders and adjust the objective (e.g., weekly instead of monthly trends, or estimate month four from three months); or find a new dataset. Other limitations: single-source data, still-updating/incomplete data, outdated data, and geographically limited data. Example: support-ticket forecasting required at least a couple of years of data to account for year-to-year and seasonal changes (January refund spike).\n\nA population is all possible values in a dataset; samples are used when full populations are too costly/time-consuming. Sample size is a representative part of a population; sampling bias occurs when a sample over- or underrepresents groups (e.g., smartphone-only survey).",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 694,
+  "post_rewrite_output_tokens": 691,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 691,
+      "kept_tokens": 323,
+      "removed_token_start": 323,
+      "removed_token_end": 691,
+      "removed_char_start": 1772,
+      "removed_char_end": 3481,
+      "removed_text": " Random sampling gives every possible sample type an equal chance.\n\nStatistical power is the probability of getting meaningful results from a test; larger samples generally increase it. Power is shown out of one (0.6 = 60%); at least 0.8/80% is usually needed for statistical significance, meaning results are real, not random chance. Hypothesis testing checks whether a survey/experiment has meaningful results; confounders (promotions, novelty-seeking customers, construction) must be considered.\n\nSample-size calculators require confidence level, population size, and margin of error. Confidence level is the probability the sample accurately reflects the population; 99% is ideal, most industries want at least 90–95%, pharmaceuticals want as high as possible, while lower is acceptable for e.g. paint-color tests. Example: population 500, 95% confidence, 5% margin gives about 218; changing margin to 3% raises it to about 341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin of error is the maximum expected difference between sample and population results; closer to zero means closer match. It is counted in both directions: 60% support with 10% margin means 50–70%; at 95% confidence there is a 95% chance the population falls in that range. Because the range includes 50%, the result is inconclusive. A 5% margin (55–65%) requires a larger sample. To calculate margin of error, use population size, sample size, and confidence level; e.g., 500 participants, population about 80 million (1% of world), 99% confidence yields roughly ±6%. Increasing sample size makes representation more likely; lowering confidence level has the same effect but reduces accuracy."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9bd53f29-3c1a-933b-95e3-9b7afaac5266",
+      "prompt_sha256": "0a01e35c25d42a77990a3839dfc91790ecfc04381f86e022b55915310d30a0a7",
+      "latency_seconds": 8.284421707999996,
+      "api_usage": {
+        "prompt_tokens": 6684,
+        "completion_tokens": 687,
+        "total_tokens": 7371
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 694,
+      "output_text": "The source frames data integrity as the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; low integrity can range from a lost pixel to an incorrect medical decision, and one missing piece can make all data useless. Integrity can be compromised whenever data is replicated, transferred, or manipulated: replication at different times/places can leave data out of sync; interrupted transfer can yield an incomplete dataset; manipulation errors reduce efficiency; human error, viruses, malware, hacking, and system failures also compromise data. Data warehouses or engineering teams often ensure integrity, but analysts should double-check completeness and validity before analysis.\n\nData must also align with the business objective. Limitations include uncleaned data (wait for thorough cleaning), duplicate data (e.g., one row per subscription type; fix by changing format or the average calculation, else misleading calculations), and insufficient data. With insufficient data, options are: identify trends with available data or wait if time allows; consult stakeholders and adjust the objective (e.g., weekly instead of monthly trends, or estimate month four from three months); or find a new dataset. Other limitations: single-source data, still-updating/incomplete data, outdated data, and geographically limited data. Example: support-ticket forecasting required at least a couple of years of data to account for year-to-year and seasonal changes (January refund spike).\n\nA population is all possible values in a dataset; samples are used when full populations are too costly/time-consuming. Sample size is a representative part of a population; sampling bias occurs when a sample over- or underrepresents groups (e.g., smartphone-only survey). Random sampling gives every possible sample type an equal chance.\n\nStatistical power is the probability of getting meaningful results from a test; larger samples generally increase it. Power is shown out of one (0.6 = 60%); at least 0.8/80% is usually needed for statistical significance, meaning results are real, not random chance. Hypothesis testing checks whether a survey/experiment has meaningful results; confounders (promotions, novelty-seeking customers, construction) must be considered.\n\nSample-size calculators require confidence level, population size, and margin of error. Confidence level is the probability the sample accurately reflects the population; 99% is ideal, most industries want at least 90–95%, pharmaceuticals want as high as possible, while lower is acceptable for e.g. paint-color tests. Example: population 500, 95% confidence, 5% margin gives about 218; changing margin to 3% raises it to about 341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin of error is the maximum expected difference between sample and population results; closer to zero means closer match. It is counted in both directions: 60% support with 10% margin means 50–70%; at 95% confidence there is a 95% chance the population falls in that range. Because the range includes 50%, the result is inconclusive. A 5% margin (55–65%) requires a larger sample. To calculate margin of error, use population size, sample size, and confidence level; e.g., 500 participants, population about 80 million (1% of world), 99% confidence yields roughly ±6%. Increasing sample size makes representation more likely; lowering confidence level has the same effect but reduces accuracy."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-aed68277-ff08-9f51-bc2b-994f4160e373",
+      "prompt_sha256": "046cd9ca4048da3b09534a1875aa71396012c176b02bfecba44dbcb58c29ae7a",
+      "latency_seconds": 3.5241600420000054,
+      "api_usage": {
+        "prompt_tokens": 7401,
+        "completion_tokens": 684,
+        "total_tokens": 8085
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 691,
+      "output_text": "Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; low integrity can range from a lost pixel to an incorrect medical decision, and one missing piece can make all data useless. Integrity can be compromised whenever data is replicated, transferred, or manipulated: replication at different times/places can leave data out of sync; interrupted transfer can yield an incomplete dataset; manipulation errors reduce efficiency; human error, viruses, malware, hacking, and system failures also compromise data. Data warehouses or engineering teams often ensure integrity, but analysts should double-check completeness and validity before analysis.\n\nData must also align with the business objective. Limitations include uncleaned data (wait for thorough cleaning), duplicate data (e.g., one row per subscription type; fix by changing format or the average calculation, else misleading calculations), and insufficient data. With insufficient data, options are: identify trends with available data or wait if time allows; consult stakeholders and adjust the objective (e.g., weekly instead of monthly trends, or estimate month four from three months); or find a new dataset. Other limitations: single-source data, still-updating/incomplete data, outdated data, and geographically limited data. Example: support-ticket forecasting required at least a couple of years of data to account for year-to-year and seasonal changes (January refund spike).\n\nA population is all possible values in a dataset; samples are used when full populations are too costly/time-consuming. Sample size is a representative part of a population; sampling bias occurs when a sample over- or underrepresents groups (e.g., smartphone-only survey). Random sampling gives every possible sample type an equal chance.\n\nStatistical power is the probability of getting meaningful results from a test; larger samples generally increase it. Power is shown out of one (0.6 = 60%); at least 0.8/80% is usually needed for statistical significance, meaning results are real, not random chance. Hypothesis testing checks whether a survey/experiment has meaningful results; confounders (promotions, novelty-seeking customers, construction) must be considered.\n\nSample-size calculators require confidence level, population size, and margin of error. Confidence level is the probability the sample accurately reflects the population; 99% is ideal, most industries want at least 90–95%, pharmaceuticals want as high as possible, while lower is acceptable for e.g. paint-color tests. Example: population 500, 95% confidence, 5% margin gives about 218; changing margin to 3% raises it to about 341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin of error is the maximum expected difference between sample and population results; closer to zero means closer match. It is counted in both directions: 60% support with 10% margin means 50–70%; at 95% confidence there is a 95% chance the population falls in that range. Because the range includes 50%, the result is inconclusive. A 5% margin (55–65%) requires a larger sample. To calculate margin of error, use population size, sample size, and confidence level; e.g., 500 participants, population about 80 million (1% of world), 99% confidence yields roughly ±6%. Increasing sample size makes representation more likely; lowering confidence level has the same effect but reduces accuracy."
+    }
+  ],
+  "llm_total_latency_seconds": 11.808581750000002,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.20685883400003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 12279902650184148023,
+  "ratio": 0.05,
+  "source_tokens": 6461,
+  "limit_tokens": 323,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 323,
+  "retained_tokens": 323,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "be428c6e05d06236b353438a4a5ac57c3626760564abb9df47fdde837354fcb9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 694,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:29Z"
+}

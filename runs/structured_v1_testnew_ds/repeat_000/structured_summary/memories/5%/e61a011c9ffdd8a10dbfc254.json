@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: `source-read` does not modify source of files pulled in via `.. include::`; extension replacement applies to included file's `source[0]` but does not reach final HTML.\n- Repro: `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`, replaced with `REPLACED` in `source[0]`. Output HTML shows included paragraph still `&amp;REPLACE_ME;`, while `index.rst` paragraph shows `REPLACED`.\n- Callback is called for `something-to-include.rst` and its `source[0]` is correctly replaced, yet change absent from output.\n- Reproduced on Sphinx 5.0.2, Python 3.10, Linux.\n- `sphinx/directives/other.py` defines `Include(BaseInclude, SphinxDirective)` overriding `run()`.\n- `Include.run()`: if argument starts with `<` and ends with `>`, treats as docutils \"standard\" include and calls `super().run()` without path processing.\n- Otherwise resolves path via `self.env.relfn2path(self.arguments[0])`, sets `self.arguments[0] = filename`, calls `self.env.note_included(filename)`, then `super().run()`.\n- `setup()` registers `include` to `Include`, plus `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 636,
+  "post_rewrite_output_tokens": 581,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 581,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 581,
+      "removed_char_start": 1179,
+      "removed_char_end": 2244,
+      "removed_text": " `centered`, `acks`, `hlist`, `only`, `cssclass`, `rst-class`.\n- `Only.run()` saves `memo.title_styles` and `memo.section_level`, resets to `[]` and `0`, parses nested content with `match_titles=True`, restores in `finally`.\n- `Only.run()` promotion: if no surrounding/nested title styles or no parent, returns `[node]`; else computes `current_depth` by walking parents (minus 2), `nested_depth` from `surrounding_title_styles`, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up that many parents, appends `node` to ancestor, returns `[]`.\n- `HList.run()` distributes bullet-list items across `columns` (default 2) using `divmod`, creating `hlistcol` nodes.\n- `Acks.run()` and `HList.run()` warn and return `[]` if parsed content is not exactly one `bullet_list`.\n\nRules:\n- `Include` interprets absolute paths relative to source directory.\n- Docutils \"standard\" includes (`<...>`) bypass Sphinx path processing.\n\nApplicability conditions:\n- Include bug applies to files included via Sphinx `Include` directive.\n\nExceptions:\n- None supported by source."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-153c94fc-6582-9430-9ab2-c23cc3115069",
+      "prompt_sha256": "106efb199010e38702970b55c8d48bfe8ccbabc9c0ef1f15fd151641582901ca",
+      "latency_seconds": 4.155217541000013,
+      "api_usage": {
+        "prompt_tokens": 7173,
+        "completion_tokens": 661,
+        "total_tokens": 7834
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 636,
+      "output_text": "Facts and relationships:\n- The issue: the `source-read` event does not modify the source of files pulled in via `.. include::`; the extension's replacement is applied to the included file's `source[0]` but does not reach the final HTML.\n- In the reproduction, `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`. The extension replaces it with `REPLACED` in `source[0]`.\n- Observed HTML: the included section's paragraph still shows `&amp;REPLACE_ME;`, while the paragraph from `index.rst` shows `REPLACED`.\n- The extension's callback is called for `something-to-include.rst`, and its `source[0]` is correctly replaced, yet the change does not appear in output.\n- Reproduced on Sphinx 5.0.2, Python 3.10, Linux.\n- `sphinx/directives/other.py` defines `Include(BaseInclude, SphinxDirective)`, which overrides `run()`.\n- `Include.run()`: if the argument starts with `<` and ends with `>`, it treats it as a docutils \"standard\" include and calls `super().run()` without path processing.\n- Otherwise, `Include.run()` resolves the path via `self.env.relfn2path(self.arguments[0])`, sets `self.arguments[0] = filename`, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- `setup()` registers `include` to `Include`, plus `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `cssclass`, and `rst-class`.\n- `Only.run()` saves `memo.title_styles` and `memo.section_level`, resets them to `[]` and `0`, parses nested content with `match_titles=True`, and restores them in `finally`.\n- `Only.run()` promotes nested sections: if no surrounding/nested title styles or no parent, it returns `[node]`; otherwise it computes `current_depth` by walking parents (minus 2), `nested_depth` from `surrounding_title_styles`, and `n_sects_to_raise = current_depth - nested_depth + 1`, walks up that many parents, appends `node` to the ancestor, and returns `[]`.\n- `HList.run()` distributes bullet-list items across `columns` (default 2) using `divmod`, creating `hlistcol` nodes.\n- `Acks.run()` and `HList.run()` warn and return `[]` if parsed content is not exactly one `bullet_list`.\n\nRules:\n- `Include` interprets absolute paths relative to the source directory.\n- Docutils \"standard\" includes (`<...>`) bypass Sphinx path processing.\n\nApplicability conditions:\n- The include bug applies to files included via the Sphinx `Include` directive.\n\nExceptions:\n- None supported by the source."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-edcc8938-355a-9281-912a-6efcd78cc0de",
+      "prompt_sha256": "14fe58fccba9cd4fcb901fef742dac7e0e12e7855515579590d83cf7ae6d7045",
+      "latency_seconds": 4.966163915999971,
+      "api_usage": {
+        "prompt_tokens": 7864,
+        "completion_tokens": 605,
+        "total_tokens": 8469
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 581,
+      "output_text": "Facts and relationships:\n- Issue: `source-read` does not modify source of files pulled in via `.. include::`; extension replacement applies to included file's `source[0]` but does not reach final HTML.\n- Repro: `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`, replaced with `REPLACED` in `source[0]`. Output HTML shows included paragraph still `&amp;REPLACE_ME;`, while `index.rst` paragraph shows `REPLACED`.\n- Callback is called for `something-to-include.rst` and its `source[0]` is correctly replaced, yet change absent from output.\n- Reproduced on Sphinx 5.0.2, Python 3.10, Linux.\n- `sphinx/directives/other.py` defines `Include(BaseInclude, SphinxDirective)` overriding `run()`.\n- `Include.run()`: if argument starts with `<` and ends with `>`, treats as docutils \"standard\" include and calls `super().run()` without path processing.\n- Otherwise resolves path via `self.env.relfn2path(self.arguments[0])`, sets `self.arguments[0] = filename`, calls `self.env.note_included(filename)`, then `super().run()`.\n- `setup()` registers `include` to `Include`, plus `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `cssclass`, `rst-class`.\n- `Only.run()` saves `memo.title_styles` and `memo.section_level`, resets to `[]` and `0`, parses nested content with `match_titles=True`, restores in `finally`.\n- `Only.run()` promotion: if no surrounding/nested title styles or no parent, returns `[node]`; else computes `current_depth` by walking parents (minus 2), `nested_depth` from `surrounding_title_styles`, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up that many parents, appends `node` to ancestor, returns `[]`.\n- `HList.run()` distributes bullet-list items across `columns` (default 2) using `divmod`, creating `hlistcol` nodes.\n- `Acks.run()` and `HList.run()` warn and return `[]` if parsed content is not exactly one `bullet_list`.\n\nRules:\n- `Include` interprets absolute paths relative to source directory.\n- Docutils \"standard\" includes (`<...>`) bypass Sphinx path processing.\n\nApplicability conditions:\n- Include bug applies to files included via Sphinx `Include` directive.\n\nExceptions:\n- None supported by source."
+    }
+  ],
+  "llm_total_latency_seconds": 9.121381456999984,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.466245334000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4176750425922308456,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "c5ac3b1997e2d81b0263741e9db40ee9013d36280dd4006cd1590222c99ad170",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 636,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:02Z"
+}

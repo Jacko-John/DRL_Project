@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "memory": "reprec.countoutcomes() == [1, 1, 1]\\n    36\\t\\n    37\\t    def test_all(self, testdir, pastebinlist):\\n    38\\t        from _pytest.pytester import LineMatcher\\n    39\\t\\n    40\\t        testpath = testdir.makepyfile(\\n    41\\t            \\\"\\\"\\\"\\n    42\\t            import pytest\\n    43\\t            def test_pass():\\n    44\\t                pass\\n    45\\t            def test_fail():\\n    46\\t                assert 0\\n    47\\t            def test_skip():\\n    48\\t                pytest.skip(\\\"\\\")\\n    49\\t        \\\"\\\"\\\"\\n    50\\t        )\\n    51\\t        reprec = testdir.inline_run(testpath, \\\"--pastebin=all\\\", \\\"-v\\\")\\n    52\\t        assert reprec.countoutcomes() == [1, 1, 1]\\n    53\\t        assert len(pastebinlist) == 1\\n    54\\t        contents = 1\\n    74\\t        \\\"\\\"\\\"\\n    75\\t        )\\n    76\\t        result = testdir.runpytest(\\\"--pastebin=all\\\")\\n    77\\t        if sys.version_info[0] >= 3:\\n    78\\t            expected_msg = \\\"*assert '☺' == 1*\\\"\\n    79\\t        else:\\n    80\\t            expected_msg = \\\"*assert '\\\\\\\\xe2\\\\\\\\x98\\\\\\\\xba' == 1*\\\"\\n    81\\t        result.stdout.fnmatch_lines(\\n    82\\t            [\\n    83\\t                expected_msg,\\n    84\\t                \\\"*== 1 failed in *\\\",\\n    85\\t                \\\"*Sending information to Paste Service*\\\",\\n    86\\t            ]\\n    87\\t        )\\n    88\\t\\n    89\\t\\n    90\\tclass TestPaste(object):\\n    91\\t    @pytest.fixture\\n    92\\t    def pastebin(self, request):\\n    93\\t        return request.config.pluginmanager.getplugin(\\\"pastebin\\\")\\n    94\\t\\n    95\\t    ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 24
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 5723796635672681961,
+    "candidate_order": [
+      14,
+      16,
+      5,
+      15,
+      18,
+      2,
+      10,
+      3,
+      12,
+      13,
+      17,
+      0,
+      21,
+      9,
+      7,
+      11,
+      23,
+      20,
+      19,
+      6,
+      8,
+      1,
+      4,
+      22
+    ],
+    "selected_order": [
+      14,
+      16
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 14,
+      "char_start": 12051,
+      "char_end": 12814,
+      "token_count": 243
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 13648,
+      "char_end": 14454,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.20777158399999962,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 5723796635672681961,
+  "ratio": 0.1,
+  "source_tokens": 5905,
+  "limit_tokens": 590,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 590,
+  "retained_tokens": 498,
+  "budget_utilization": 0.8440677966101695,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "935ef09335aaaccfeec6b19c48dbc0e2abf15938709b07f63adfa221eceaf809",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 498,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:34Z"
+}

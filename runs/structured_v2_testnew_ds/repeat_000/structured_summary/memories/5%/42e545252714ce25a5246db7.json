@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] ET-RR pipeline: ET-Net selects essential terms E⊂Q, concatenates E with each answer choice Cn as query, retrieves top K sentences as passage Pn, reader scores each (Q,Cn,Pn) triple, chooses highest-scoring Cn.\n\nApplicability conditions:\n[R1] ET-RR pipeline: open-domain multiple-choice QA with sentence-level corpus; K=10 in all experiments.\n\nExceptions:\n[R1] ET-RR (TF-IDF) at K=10 -> performs worse than ET-RR (Concat).\n\nFacts and relationships:\n[F1] ET-RR ARC test accuracy=36.61; ablations: –inter-choice=36.36; –passage-choice=35.41; –question-choice=34.47; –passage-question=34.05 (largest drop).\n[F2] Selector precision|recall|F1: ET-Net=0.74|0.90|0.81; ET Classifier=0.91|0.71|0.80; MaxPMI=0.88|",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 456,
+  "post_rewrite_output_tokens": 457,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 457,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 457,
+      "removed_char_start": 715,
+      "removed_char_end": 1210,
+      "removed_text": "0.65|0.75; SumPMI=0.88|0.65|0.75; PropSurf=0.68|0.64|0.66; PropLem=0.76|0.64|0.69.\n[F3] Training: hidden=96, 1-layer BiLSTM, dropout=0.4, adamax lr=0.02, batch=32, 100 epochs; GloVe dw=300, POS/NER=16, relation=10; essential-term threshold yi>0.5.\n[F4] Dataset train|dev|test|corpus: ARC=1,119|299|1,172|1.46M; RACE-Open=9,531|473|528|0.52M; MCScript-Open=1,036|156|319|24.2K.\n[F5] Relative test improvements: ARC 8.1% over BiLSTM Max-out; RACE-Open 24.6% and MCScript-Open 10.5% over IR solver."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0f5c7bd0-aabb-9e5a-81af-589ee1a89b7f",
+      "prompt_sha256": "0a7fd0f3377b24800b15d209d2e846cc442ed7b8728568edd5b70fe3d1892105",
+      "latency_seconds": 3.418067209,
+      "api_usage": {
+        "prompt_tokens": 5223,
+        "completion_tokens": 465,
+        "total_tokens": 5688
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 456,
+      "output_text": "Rules:\n[R1] ET-RR pipeline: select essential terms E⊂Q via ET-Net, concatenate E with each answer choice Cn as query, retrieve top K sentences as passage Pn, reader scores each (Q,Cn,Pn) triple, choose highest-scoring Cn.\n\nApplicability conditions:\n[R1] ET-RR pipeline: open-domain multiple-choice QA with sentence-level corpus; K=10 in all experiments.\n\nExceptions:\n[R1] ET-RR (TF-IDF) at K=10 -> performs worse than ET-RR (Concat).\n\nFacts and relationships:\n[F1] ET-RR ARC test accuracy=36.61; ablations: –inter-choice=36.36; –passage-choice=35.41; –question-choice=34.47; –passage-question=34.05 (largest drop).\n[F2] ET-Net selector: precision=0.74, recall=0.90, F1=0.81; ET Classifier=0.91|0.71|0.80; MaxPMI=0.88|0.65|0.75; SumPMI=0.88|0.65|0.75; PropSurf=0.68|0.64|0.66; PropLem=0.76|0.64|0.69.\n[F3] Training: hidden=96, 1-layer BiLSTM, dropout=0.4, adamax lr=0.02, batch=32, 100 epochs; GloVe dw=300, POS/NER=16, relation=10; essential-term threshold yi>0.5.\n[F4] Dataset sizes train/dev/test/corpus: ARC=1,119|299|1,172|1.46M; RACE-Open=9,531|473|528|0.52M; MCScript-Open=1,036|156|319|24.2K.\n[F5] Relative test improvements: ARC 8.1% over BiLSTM Max-out; RACE-Open 24.6% and MCScript-Open 10.5% over IR solver."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7d693476-1c9a-9579-b3ab-f5fefae8d4ed",
+      "prompt_sha256": "60f371e1f3ed63bbe2c92126c0c42fdc1bba7150b96f4d38e0c4b500f6d63fa7",
+      "latency_seconds": 3.137910708000007,
+      "api_usage": {
+        "prompt_tokens": 5718,
+        "completion_tokens": 468,
+        "total_tokens": 6186
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 457,
+      "output_text": "Rules:\n[R1] ET-RR pipeline: ET-Net selects essential terms E⊂Q, concatenates E with each answer choice Cn as query, retrieves top K sentences as passage Pn, reader scores each (Q,Cn,Pn) triple, chooses highest-scoring Cn.\n\nApplicability conditions:\n[R1] ET-RR pipeline: open-domain multiple-choice QA with sentence-level corpus; K=10 in all experiments.\n\nExceptions:\n[R1] ET-RR (TF-IDF) at K=10 -> performs worse than ET-RR (Concat).\n\nFacts and relationships:\n[F1] ET-RR ARC test accuracy=36.61; ablations: –inter-choice=36.36; –passage-choice=35.41; –question-choice=34.47; –passage-question=34.05 (largest drop).\n[F2] Selector precision|recall|F1: ET-Net=0.74|0.90|0.81; ET Classifier=0.91|0.71|0.80; MaxPMI=0.88|0.65|0.75; SumPMI=0.88|0.65|0.75; PropSurf=0.68|0.64|0.66; PropLem=0.76|0.64|0.69.\n[F3] Training: hidden=96, 1-layer BiLSTM, dropout=0.4, adamax lr=0.02, batch=32, 100 epochs; GloVe dw=300, POS/NER=16, relation=10; essential-term threshold yi>0.5.\n[F4] Dataset train|dev|test|corpus: ARC=1,119|299|1,172|1.46M; RACE-Open=9,531|473|528|0.52M; MCScript-Open=1,036|156|319|24.2K.\n[F5] Relative test improvements: ARC 8.1% over BiLSTM Max-out; RACE-Open 24.6% and MCScript-Open 10.5% over IR solver."
+    }
+  ],
+  "llm_total_latency_seconds": 6.555977917000007,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.979220792000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11983694433245102084,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "fdc95f11190d50e037c1cc3bb0200b0d31a64aaca5123df689893c56f7525c69",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 456,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:42Z"
+}

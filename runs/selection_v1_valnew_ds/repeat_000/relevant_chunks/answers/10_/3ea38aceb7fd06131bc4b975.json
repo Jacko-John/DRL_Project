@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q071",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "(a) The callback checks whether the receiver's weak reference is still alive (i.e., whether the receiver has not already been garbage collected); if the check passes, it invokes the private operation `_cleanup_bookkeeping()`.\n\n(b) `_cleanup_bookkeeping()` prunes stale sender/receiver bookkeeping by iterating over `_by_sender` and `_by_receiver` and removing any entries whose bucket (set) is empty.\n\n(c) If the callback runs during interpreter finalization, the cleanup may not occur reliably because module globals and other objects may already be torn down or set to `None`, so the bookkeeping pruning could fail or be skipped.",
+  "finished_at": "2026-12-08T12:46:11Z"
+}

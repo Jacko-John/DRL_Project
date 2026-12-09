@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Multi-step arithmetic scenario solving: identify each quantity and its proportional/fractional relation, compute parts in order, then combine to the asked total; for reverse problems, undo each operation from the final remainder backward.\n\nApplicability conditions:\n[R1] Multi-step arithmetic scenario solving: applies when quantities are linked by fractions, ratios, doubling/halving, or sequential additions/removals and the answer requires combining or reversing them.\n\nExceptions:\n[R1] Reverse-working problems (final remainder given) -> undo operations in reverse order, multiplying by the reciprocal fraction before adding back removed amounts.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=1/4,3/8,1/2,4; total=40\n[F2] Emily: total=$210; cookies:brownies=3:5; cookie=$2; brownie=$3; brownie_revenue=$150\n[F3] Solo: pages=4,20,7,8; total=39; read=15; remaining=24; days=4; avg=6\n[F4] John_water: weekday=4/day; weekend=3/day; weekdays=5; weekend_days=2; total=26\n[F5] boxes: count=3; outer=5x6x4 in; wall=1 in; inner=3x4x2; each=24 cu in; total=72 cu in\n[F6] bees: left_first6h=30; returned_next6h=15; left_next6h=60; total_left=90; unreturned=75\n[F7] fries: Dave_ate=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] run: field=100 yd; Blake=15 round trips=3000 yd; Kelly=200+34x80=2920 yd; difference=80 yd\n[F9] study: chapters=2x3h=6h; worksheets=4x1.5h=6h; study=12h; breaks=120 min;",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 817,
+  "post_rewrite_output_tokens": 772,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 772,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 772,
+      "removed_char_start": 1456,
+      "removed_char_end": 2292,
+      "removed_text": " snacks=30 min; lunch=30 min; extra=3h; total=15h; max=4h/day; days=4\n[F10] basketball: 2-pointers=25; 3-pointers=8; free throws=10; Mark=84; opponents=117; total=201\n[F11] Bella: marbles=60; frisbees=30; deck cards=10; increase=2/5 each; final=84,42,14; total=140\n[F12] fruit baskets: first three=9 apples,15 oranges,14 bananas each=38; fourth=7,13,12=32; total=146\n[F13] fruit price: 4 apples=1 watermelon; 36 fruits/3=12 each; orange=$0.50; oranges=$6; remaining=$60; apple=$1\n[F14] followers: Susy start=100, gains 40,20,10=170; Sarah start=50, gains 90,30,10=180; max=180\n[F15] highlighters: boxes=12x30=360; cost=$120; 5 boxes repackaged=30 sold for $15; remaining=330=110 groups at $2=$220; revenue=$235; profit=$115\n[F16] school: students=1000; male:female=3:2; males=600; females=400; basketball=400+80=480; not=520; percent=52"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-38cd8a9e-9061-9909-b220-5866992a10c5",
+      "prompt_sha256": "f94e9c33b19fc78012f7f198137e982df51b3fd67046728e35206973dcb8048a",
+      "latency_seconds": 4.8980225829999995,
+      "api_usage": {
+        "prompt_tokens": 5140,
+        "completion_tokens": 832,
+        "total_tokens": 5972
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 817,
+      "output_text": "Rules:\n[R1] Multi-step arithmetic scenario solving: identify each described quantity and its proportional/fractional relation, compute each part in order (fraction of total, ratio shares, or reverse-working from a remainder), then combine parts to the asked total; for reverse problems, undo each operation from the final remainder backward.\n\nApplicability conditions:\n[R1] Multi-step arithmetic scenario solving: applies when the problem links quantities by fractions, ratios, doubling/halving, or sequential additions/removals, and the answer requires combining or reversing those relations.\n\nExceptions:\n[R1] Reverse-working problems (final remainder given) -> undo operations in reverse order, multiplying by the reciprocal fraction before adding back removed amounts.\n\nFacts and relationships:\n[F1] teeth: adults=4; teeth_each=32; removed=1/4,3/8,1/2,4; total_removed=40\n[F2] Emily: total=$210; cookies:brownies=3:5; cookie=$2; brownie=$3; brownie_revenue=$150\n[F3] Solo: pages=4,20,7,8; total=39; read_Monday=15; remaining=24; days=4; avg=6\n[F4] John_water: weekday=4/day; weekend=3/day; weekdays=5; weekend_days=2; total=26\n[F5] boxes: count=3; outer=5x6x4 in; wall=1 in; inner=3x4x2; inner_vol=24 cu in each; total=72 cu in\n[F6] bees: left_first6h=30; returned_next6h=15; left_next6h=60; total_left=90; unreturned=75\n[F7] fries: Dave_ate=14; seagull=7; pigeons=3x3=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] run: field=100 yd; Blake=15 round trips=3000 yd; Kelly=1 round trip=200 yd + 34x80=2720 yd=2920 yd; difference=80 yd\n[F9] study: chapters=2x3h=6h; worksheets=4x1.5h=6h; study=12h; breaks=120 min; snacks=30 min; lunch=30 min; extra=3h; total=15h; max=4h/day; days=4\n[F10] basketball: 2-pointers=25; 3-pointers=8; free throws=10; Mark=84; opponents=117; total=201\n[F11] Bella: marbles=60; frisbees=30; deck cards=10; increase=2/5 each; final=84,42,14; total=140\n[F12] fruit baskets: first three=9 apples,15 oranges,14 bananas each=38; fourth=7,13,12=32; total=146\n[F13] fruit price: 4 apples=1 watermelon; 36 fruits split 3 ways=12 each; orange=$0.50; oranges=$6; remaining=$60; apple=$1\n[F14] followers: Susy start=100, gains 40,20,10=170; Sarah start=50, gains 90,30,10=180; max=180\n[F15] highlighters: boxes=12x30=360; cost=$120; 5 boxes repackaged=30 sold for $15; remaining=330=110 groups at $2=$220; revenue=$235; profit=$115\n[F16] school: students=1000; male:female=3:2; males=600; females=400; basketball=400+80=480; not=520; percent=52"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d1c30e90-bc98-958f-be98-1fa805c8659a",
+      "prompt_sha256": "9e1fbefd6495abeb5e0ecfa7578031001b6a917f5eb82b08ddfdf1cab90da9d3",
+      "latency_seconds": 4.141361041999986,
+      "api_usage": {
+        "prompt_tokens": 6003,
+        "completion_tokens": 785,
+        "total_tokens": 6788
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 772,
+      "output_text": "Rules:\n[R1] Multi-step arithmetic scenario solving: identify each quantity and its proportional/fractional relation, compute parts in order, then combine to the asked total; for reverse problems, undo each operation from the final remainder backward.\n\nApplicability conditions:\n[R1] Multi-step arithmetic scenario solving: applies when quantities are linked by fractions, ratios, doubling/halving, or sequential additions/removals and the answer requires combining or reversing them.\n\nExceptions:\n[R1] Reverse-working problems (final remainder given) -> undo operations in reverse order, multiplying by the reciprocal fraction before adding back removed amounts.\n\nFacts and relationships:\n[F1] teeth: adults=4; each=32; removed=1/4,3/8,1/2,4; total=40\n[F2] Emily: total=$210; cookies:brownies=3:5; cookie=$2; brownie=$3; brownie_revenue=$150\n[F3] Solo: pages=4,20,7,8; total=39; read=15; remaining=24; days=4; avg=6\n[F4] John_water: weekday=4/day; weekend=3/day; weekdays=5; weekend_days=2; total=26\n[F5] boxes: count=3; outer=5x6x4 in; wall=1 in; inner=3x4x2; each=24 cu in; total=72 cu in\n[F6] bees: left_first6h=30; returned_next6h=15; left_next6h=60; total_left=90; unreturned=75\n[F7] fries: Dave_ate=14; seagull=7; pigeons=9; raccoon=2/3 remaining; ants=1; left=5; original=48\n[F8] run: field=100 yd; Blake=15 round trips=3000 yd; Kelly=200+34x80=2920 yd; difference=80 yd\n[F9] study: chapters=2x3h=6h; worksheets=4x1.5h=6h; study=12h; breaks=120 min; snacks=30 min; lunch=30 min; extra=3h; total=15h; max=4h/day; days=4\n[F10] basketball: 2-pointers=25; 3-pointers=8; free throws=10; Mark=84; opponents=117; total=201\n[F11] Bella: marbles=60; frisbees=30; deck cards=10; increase=2/5 each; final=84,42,14; total=140\n[F12] fruit baskets: first three=9 apples,15 oranges,14 bananas each=38; fourth=7,13,12=32; total=146\n[F13] fruit price: 4 apples=1 watermelon; 36 fruits/3=12 each; orange=$0.50; oranges=$6; remaining=$60; apple=$1\n[F14] followers: Susy start=100, gains 40,20,10=170; Sarah start=50, gains 90,30,10=180; max=180\n[F15] highlighters: boxes=12x30=360; cost=$120; 5 boxes repackaged=30 sold for $15; remaining=330=110 groups at $2=$220; revenue=$235; profit=$115\n[F16] school: students=1000; male:female=3:2; males=600; females=400; basketball=400+80=480; not=520; percent=52"
+    }
+  ],
+  "llm_total_latency_seconds": 9.039383624999985,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.364495333999997,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14995019237675447288,
+  "ratio": 0.1,
+  "source_tokens": 4573,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "11dd569dbd4678cc5999467be2afd6a27e5dee7df9b0be40065f09a8d85ccbde",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 817,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:57Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The issue is that pytest's report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`) only serializes the top-level `reprtraceback` and `reprcrash` of a `ReprExceptionInfo`, dropping chained exceptions (the `__cause__`/`__context__` chain). When run under xdist, reports are serialized and deserialized, so only the last exception survives. The fix is to serialize the full chain of `ReprTraceback`/`ReprFileLocation` pairs (via `reprtraceback.chain` / `reprcrash.chain` or equivalent) and reconstruct them on deserialization.\n\nKey facts to preserve:\n- `BaseReport._to_json` disassembles `longrepr` when it has `reprtraceback` and `reprcrash` attributes, converting `reprentries` into `{\"type\": ..., \"data\": ...}` dicts and nested `__dict__`s.\n- `BaseReport._from_json` reconstructs `ReprEntry`/`ReprEntryNative` entries, builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, and re-adds sections.\n- Unknown entry types trigger `_report_unserialization_failure`, raising `RuntimeError` with an INTERNALERROR message pointing to the pytest issue tracker.\n- `TestReport.from_item_and_call` sets outcome based on excinfo: no excinfo → passed/None; non-`ExceptionInfo` → failed with excinfo as longrepr; skip exception → skipped with `(path, lineno, message)`; otherwise failed, using `item.repr_failure(excinfo)` for call phase or `item._repr_failure_py(excinfo, style=...)` for setup/teardown.\n- `CollectReport` has `when = \"collect\"`, `location` property returning `(fspath, None, fspath)`.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json`/`CollectReport._from_json`.\n- Chained exceptions display \"The above exception was the direct cause...\" (with `from`) or \"During handling of the above exception...\" (without `from`); both must be preserved through serialization.\n\nThe patch should extend `disassembled_report` to include the chain (e.g., `reprtraceback.chain` and `reprcrash.chain`), and `_from_json` to rebuild chained `ReprTraceback`/`ReprFileLocation` objects and attach them to the reconstructed `ReprExceptionInfo`.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 554,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f627bbae-591e-9227-a810-f696ccc8a4b3",
+      "prompt_sha256": "b0710f396e3b8190cd5b9fa4e3a456e3bc5abc54333951d58b5127519c105397",
+      "latency_seconds": 5.180031584000005,
+      "api_usage": {
+        "prompt_tokens": 6872,
+        "completion_tokens": 589,
+        "total_tokens": 7461
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 554,
+      "output_text": "The issue is that pytest's report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`) only serializes the top-level `reprtraceback` and `reprcrash` of a `ReprExceptionInfo`, dropping chained exceptions (the `__cause__`/`__context__` chain). When run under xdist, reports are serialized and deserialized, so only the last exception survives. The fix is to serialize the full chain of `ReprTraceback`/`ReprFileLocation` pairs (via `reprtraceback.chain` / `reprcrash.chain` or equivalent) and reconstruct them on deserialization.\n\nKey facts to preserve:\n- `BaseReport._to_json` disassembles `longrepr` when it has `reprtraceback` and `reprcrash` attributes, converting `reprentries` into `{\"type\": ..., \"data\": ...}` dicts and nested `__dict__`s.\n- `BaseReport._from_json` reconstructs `ReprEntry`/`ReprEntryNative` entries, builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, and re-adds sections.\n- Unknown entry types trigger `_report_unserialization_failure`, raising `RuntimeError` with an INTERNALERROR message pointing to the pytest issue tracker.\n- `TestReport.from_item_and_call` sets outcome based on excinfo: no excinfo → passed/None; non-`ExceptionInfo` → failed with excinfo as longrepr; skip exception → skipped with `(path, lineno, message)`; otherwise failed, using `item.repr_failure(excinfo)` for call phase or `item._repr_failure_py(excinfo, style=...)` for setup/teardown.\n- `CollectReport` has `when = \"collect\"`, `location` property returning `(fspath, None, fspath)`.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json`/`CollectReport._from_json`.\n- Chained exceptions display \"The above exception was the direct cause...\" (with `from`) or \"During handling of the above exception...\" (without `from`); both must be preserved through serialization.\n\nThe patch should extend `disassembled_report` to include the chain (e.g., `reprtraceback.chain` and `reprcrash.chain`), and `_from_json` to rebuild chained `ReprTraceback`/`ReprFileLocation` objects and attach them to the reconstructed `ReprExceptionInfo`."
+    }
+  ],
+  "llm_total_latency_seconds": 5.180031584000005,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.422159499999964,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 10278206054922224490,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 554,
+  "budget_utilization": 0.9067103109656302,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "267fbf65c808ac3f2aff7d6541e7986b6279b62616fea748c9a7eceaf7df705d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 554,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:37:38Z"
+}

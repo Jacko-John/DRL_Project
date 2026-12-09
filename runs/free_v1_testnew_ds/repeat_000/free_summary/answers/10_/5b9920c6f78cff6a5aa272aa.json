@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b1ab1e5c05f59eb6_q027",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "status": "ok",
+  "answer": "Expected behavior (from the issue report’s “Expected behavior” section): documentation can still be built when generics are involved. Observed result (from the issue report’s description/reproduction section): building docs for a generically-typed class throws a TypeError because Autodoc’s `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`; the reproduction’s `make html` fails with TypeError. The exact code expression in the mock source said to trigger the failure is `mock._make_subclass` (specifically, its attempt to concatenate a `str` to a `TypeVar`). No controlling statement is present: the source does not explicitly identify either claim as controlling by authority or chronology.",
+  "finished_at": "2026-12-09T07:46:59Z"
+}

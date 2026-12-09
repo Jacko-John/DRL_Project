@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] intersection_sets dispatch: handlers registered by @dispatch(set-type pair); ImageSet-Set handles only univariate lambdas with lamda.signature==lamda.variables, else None; base_set=S.Integers with other ImageSet (base_sets==(S.Integers,)) or other is S.Integers: solve diophantine(fn-gm, syms=(n,m), permute=True); 0 solns->EmptySet; single parametric->imageset(Lambda(n, fn.subs(n, soln.subs(t,n)).expand()), S.Integers); multiple parametric->None; else FiniteSet(fn.subs(n,s[0])); other==S.Reals: re,im=f_.as_real_imag() with real Dummy n_, expand_complex(im); im.is_zero->pass; im.is_zero is False->S.EmptySet; ifree!={n}->None; else subtract FiniteSet(xis) if solve_linear gives x==n for all, else ConditionSet(n,Eq(im,0),S.Integers); also exclude denoms(f) zeros; return imageset(Lambda(n,re),base_set).\n\nApplicability conditions:\n[R1] ImageSet-Set Reals branch: requires len(self.lamda.variables)==1 and lamda.signature==lamda.variables; base_set=self.base_sets[0]; Interval branch uses invert_real if f.is_real else invert_complex, requires h1,h2 FiniteSet and g1==n/g2==n with len 1.\n\nExceptions:\n[R1] diophantine raises TypeError (non-polynomial rational coeff.) or NotImplementedError (no solver) -> return None; Interval branch range_set ImageSet/ConditionSet -> return; range_set EmptySet -> S.EmptySet; Range with size not S.Infinity -> FiniteSet(*list(range_set)).\n\nFacts and relationships:\n[F1] issue: S1=imageset(Lambda(n, n+(n-1)*(n+1)*I), S.Integers); buggy: 2 in S1=False, 2 in S1.intersect(Reals)=True; correct: 2 in S1.intersect(Reals)=False; S1.intersect(Reals)={-1,1}.\n[F2] Range-Range helpers: diop_linear, ilcm, sign; step=abs(ilcm(r1.step,r2.step)); _first_finite_point uses st=sign(r1.start-c)*step, Range(c,r1.start+st,st)[-1], s1-=st if sign(r1.step)!=sign(st), None if s1 not in r1; _updated_range: st=sign(r.step)*step, Range(first,r.stop,st) if r.start.is_finite else Range(r.start,first+st,st); result Range(max(r1.start,r2.start),min(r1.stop,r2.stop),step).\n[F3] Range-Range quick exits: not b or not a or b.sup<a.inf or b.inf>a.sup->S.EmptySet; reversed if start.is_infinite; both infinite->b/a; no_solution (va,vb None)->S.EmptySet; s1 or s2 None->S.EmptySet.\n[F4] other handlers: ConditionSet-ConditionSet->None; ConditionSet-Set->ConditionSet(a.sym,a.condition,Intersection(a.base_set,b)); Naturals-Integers->a; Naturals-Naturals->a if a is S.Naturals else b; Interval-Naturals->intersection_sets(b,a); Integers-Reals->a; Range-Integers->a; Range-Naturals->intersection_sets(a,Interval(b.inf,S.Infinity)); Integers-Rationals/Naturals-Rationals/Rationals-Reals->a; EmptySet-Set->S.EmptySet; UniversalSet-Set->b; Set-Set->None.\n[F5] Range-Interval: None if not all(i.is_number for i in b.args[:2]); a.size==0->S.EmptySet; start=ceiling(max(b.inf,a.inf)), +1 if start not in b; end=floor(min(b.sup,a.sup)), -1 if end not in b; then intersection_sets(a,Range(start,end+1)).\n[F6] _intlike_interval: b infinite both->a; s=Range(max(a.inf,ceiling(b.left)),floor(b.right)+1); intersection_sets(s,b); ValueError->None; used by",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1198,
+  "post_rewrite_output_tokens": 1162,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1162,
+      "kept_tokens": 915,
+      "removed_token_start": 915,
+      "removed_token_end": 1162,
+      "removed_char_start": 3067,
+      "removed_char_end": 3956,
+      "removed_text": " Integers-Interval and Naturals-Interval.\n[F7] Interval-Interval: (-oo,oo) with real/inf bounds->b; not a._is_comparable(b)->None; overlap start/end with left_open/right_open OR-ed on ties; end-start==0 and (left_open or right_open)->EmptySet; no overlap->EmptySet.\n[F8] FiniteSet-FiniteSet->FiniteSet(*(a._elements & b._elements)); FiniteSet-Set->FiniteSet of el in b, TypeError->None; ProductSet-ProductSet: unequal len->S.EmptySet else ProductSet of pairwise intersects.\n[F9] ComplexRegion-Set: both rectangular->ComplexRegion(Intersection(self.sets,other.sets)); both polar->new r/theta intersections, Union with FiniteSet(0) if 2*Pi in one theta and 0 in other; other.is_subset(S.Reals): rectangular collects element.args[0] where 0 in args[1]; polar also adds ImageSet(Lambda(x,-x),args[0]) if Pi in args[1] and FiniteSet(0) if 0 in args[0]; returns Intersection(new_interval,other)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-10634742-616b-9c83-ac38-dbf8f6320bbb",
+      "prompt_sha256": "a54d5b46fcfe249782647b48ae5c28b4cb123c0e8a11108d6f096a90dd599949",
+      "latency_seconds": 8.429497083000001,
+      "api_usage": {
+        "prompt_tokens": 10031,
+        "completion_tokens": 1264,
+        "total_tokens": 11295
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1198,
+      "output_text": "Rules:\n[R1] intersection_sets dispatch: handlers are registered by @dispatch(set-type pair); ImageSet-Set handles only univariate lambdas whose signature equals its variables, else returns None; for base_set S.Integers with other ImageSet (base_sets==(S.Integers,)) or other is S.Integers, solve diophantine(fn-gm, syms=(n,m), permute=True): 0 solns -> EmptySet; single parametric soln -> imageset(Lambda(n, fn.subs(n, soln.subs(t,n)).expand()), S.Integers); multiple parametric -> None; else FiniteSet of fn.subs(n, s[0]); for other==S.Reals compute re,im=f_.as_real_imag() with real Dummy n_, expand_complex(im); im.is_zero -> pass (re-evaluate self); im.is_zero is False -> S.EmptySet; ifree!={n} -> None; else subtract from base_set FiniteSet(xis) if solve_linear gives x==n for all, else ConditionSet(n, Eq(im,0), S.Integers); also exclude denominator zeros via denoms(f); return imageset(Lambda(n,re), base_set).\n\nApplicability conditions:\n[R1] ImageSet-Set Reals branch: requires len(self.lamda.variables)==1 and lamda.signature==lamda.variables; base_set=self.base_sets[0]; Interval branch uses invert_real if f.is_real else invert_complex, requires h1,h2 FiniteSet and g1==n/g2==n with len 1, else returns None.\n\nExceptions:\n[R1] ImageSet-Set diophantine raises TypeError (non-polynomial with rational coeff.) or NotImplementedError (no solver) -> return None; Interval branch range_set is ImageSet/ConditionSet -> return; range_set EmptySet -> S.EmptySet; Range with size not S.Infinity -> FiniteSet(*list(range_set)).\n\nFacts and relationships:\n[F1] issue: S1=imageset(Lambda(n, n+(n-1)*(n+1)*I), S.Integers); buggy: 2 in S1=False, 2 in S1.intersect(Reals)=True; correct: 2 in S1.intersect(Reals)=False; S1.intersect(Reals)={-1,1}.\n[F2] Range-Range helpers: diop_linear, ilcm, sign; step=abs(ilcm(r1.step,r2.step)); _first_finite_point(r1,c) uses st=sign(r1.start-c)*step and Range(c, r1.start+st, st)[-1], adjusts s1-=st if sign(r1.step)!=sign(st), returns None if s1 not in r1; _updated_range uses st=sign(r.step)*step, Range(first,r.stop,st) if r.start.is_finite else Range(r.start,first+st,st); result Range(max(r1.start,r2.start), min(r1.stop,r2.stop), step).\n[F3] Range-Range quick exits: not b or not a or b.sup<a.inf or b.inf>a.sup -> S.EmptySet; reversed if start.is_infinite; if both infinite return b/a; no_solution (va and vb None) -> S.EmptySet; s1 or s2 None -> S.EmptySet.\n[F4] other handlers: ConditionSet-ConditionSet->None; ConditionSet-Set->ConditionSet(a.sym,a.condition,Intersection(a.base_set,b)); Naturals-Integers->a; Naturals-Naturals->a if a is S.Naturals else b; Interval-Naturals->intersection_sets(b,a); Integers-Reals->a; Range-Integers->a; Range-Naturals->intersection_sets(a,Interval(b.inf,S.Infinity)); Integers-Rationals/Naturals-Rationals/Rationals-Reals->a; EmptySet-Set->S.EmptySet; UniversalSet-Set->b; Set-Set->None.\n[F5] Range-Interval: returns None if not all(i.is_number for i in b.args[:2]); a.size==0->S.EmptySet; start=ceiling(max(b.inf,a.inf)), +1 if start not in b; end=floor(min(b.sup,a.sup)), -1 if end not in b; then intersection_sets(a,Range(start,end+1)).\n[F6] _intlike_interval: b infinite both -> a; s=Range(max(a.inf,ceiling(b.left)), floor(b.right)+1); intersection_sets(s,b); ValueError->None; used by Integers-Interval and Naturals-Interval.\n[F7] Interval-Interval: (-oo,oo) with real/inf bounds -> b; not a._is_comparable(b)->None; overlap start/end with left_open/right_open OR-ed on ties; end-start==0 and (left_open or right_open)->EmptySet; no overlap->EmptySet.\n[F8] FiniteSet-FiniteSet->FiniteSet(*(a._elements & b._elements)); FiniteSet-Set->FiniteSet of el in b, TypeError->None; ProductSet-ProductSet: unequal len->S.EmptySet else ProductSet of pairwise intersects.\n[F9] ComplexRegion-Set: both rectangular -> ComplexRegion(Intersection(self.sets,other.sets)); both polar -> new r/theta intersections, Union with FiniteSet(0) if 2*Pi in one theta and 0 in other; other.is_subset(S.Reals): rectangular collects element.args[0] where 0 in args[1]; polar also adds ImageSet(Lambda(x,-x),args[0]) if Pi in args[1] and FiniteSet(0) if 0 in args[0]; returns Intersection(new_interval,other)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2b8de6a9-006b-99da-941f-f2f3a9c35d2d",
+      "prompt_sha256": "89d50a1e7ea0c47aee35d2242224e2e8871d67e2957a285a0fc1d3aa9fac378d",
+      "latency_seconds": 5.776268249999987,
+      "api_usage": {
+        "prompt_tokens": 11325,
+        "completion_tokens": 1234,
+        "total_tokens": 12559
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1162,
+      "output_text": "Rules:\n[R1] intersection_sets dispatch: handlers registered by @dispatch(set-type pair); ImageSet-Set handles only univariate lambdas with lamda.signature==lamda.variables, else None; base_set=S.Integers with other ImageSet (base_sets==(S.Integers,)) or other is S.Integers: solve diophantine(fn-gm, syms=(n,m), permute=True); 0 solns->EmptySet; single parametric->imageset(Lambda(n, fn.subs(n, soln.subs(t,n)).expand()), S.Integers); multiple parametric->None; else FiniteSet(fn.subs(n,s[0])); other==S.Reals: re,im=f_.as_real_imag() with real Dummy n_, expand_complex(im); im.is_zero->pass; im.is_zero is False->S.EmptySet; ifree!={n}->None; else subtract FiniteSet(xis) if solve_linear gives x==n for all, else ConditionSet(n,Eq(im,0),S.Integers); also exclude denoms(f) zeros; return imageset(Lambda(n,re),base_set).\n\nApplicability conditions:\n[R1] ImageSet-Set Reals branch: requires len(self.lamda.variables)==1 and lamda.signature==lamda.variables; base_set=self.base_sets[0]; Interval branch uses invert_real if f.is_real else invert_complex, requires h1,h2 FiniteSet and g1==n/g2==n with len 1.\n\nExceptions:\n[R1] diophantine raises TypeError (non-polynomial rational coeff.) or NotImplementedError (no solver) -> return None; Interval branch range_set ImageSet/ConditionSet -> return; range_set EmptySet -> S.EmptySet; Range with size not S.Infinity -> FiniteSet(*list(range_set)).\n\nFacts and relationships:\n[F1] issue: S1=imageset(Lambda(n, n+(n-1)*(n+1)*I), S.Integers); buggy: 2 in S1=False, 2 in S1.intersect(Reals)=True; correct: 2 in S1.intersect(Reals)=False; S1.intersect(Reals)={-1,1}.\n[F2] Range-Range helpers: diop_linear, ilcm, sign; step=abs(ilcm(r1.step,r2.step)); _first_finite_point uses st=sign(r1.start-c)*step, Range(c,r1.start+st,st)[-1], s1-=st if sign(r1.step)!=sign(st), None if s1 not in r1; _updated_range: st=sign(r.step)*step, Range(first,r.stop,st) if r.start.is_finite else Range(r.start,first+st,st); result Range(max(r1.start,r2.start),min(r1.stop,r2.stop),step).\n[F3] Range-Range quick exits: not b or not a or b.sup<a.inf or b.inf>a.sup->S.EmptySet; reversed if start.is_infinite; both infinite->b/a; no_solution (va,vb None)->S.EmptySet; s1 or s2 None->S.EmptySet.\n[F4] other handlers: ConditionSet-ConditionSet->None; ConditionSet-Set->ConditionSet(a.sym,a.condition,Intersection(a.base_set,b)); Naturals-Integers->a; Naturals-Naturals->a if a is S.Naturals else b; Interval-Naturals->intersection_sets(b,a); Integers-Reals->a; Range-Integers->a; Range-Naturals->intersection_sets(a,Interval(b.inf,S.Infinity)); Integers-Rationals/Naturals-Rationals/Rationals-Reals->a; EmptySet-Set->S.EmptySet; UniversalSet-Set->b; Set-Set->None.\n[F5] Range-Interval: None if not all(i.is_number for i in b.args[:2]); a.size==0->S.EmptySet; start=ceiling(max(b.inf,a.inf)), +1 if start not in b; end=floor(min(b.sup,a.sup)), -1 if end not in b; then intersection_sets(a,Range(start,end+1)).\n[F6] _intlike_interval: b infinite both->a; s=Range(max(a.inf,ceiling(b.left)),floor(b.right)+1); intersection_sets(s,b); ValueError->None; used by Integers-Interval and Naturals-Interval.\n[F7] Interval-Interval: (-oo,oo) with real/inf bounds->b; not a._is_comparable(b)->None; overlap start/end with left_open/right_open OR-ed on ties; end-start==0 and (left_open or right_open)->EmptySet; no overlap->EmptySet.\n[F8] FiniteSet-FiniteSet->FiniteSet(*(a._elements & b._elements)); FiniteSet-Set->FiniteSet of el in b, TypeError->None; ProductSet-ProductSet: unequal len->S.EmptySet else ProductSet of pairwise intersects.\n[F9] ComplexRegion-Set: both rectangular->ComplexRegion(Intersection(self.sets,other.sets)); both polar->new r/theta intersections, Union with FiniteSet(0) if 2*Pi in one theta and 0 in other; other.is_subset(S.Reals): rectangular collects element.args[0] where 0 in args[1]; polar also adds ImageSet(Lambda(x,-x),args[0]) if Pi in args[1] and FiniteSet(0) if 0 in args[0]; returns Intersection(new_interval,other)."
+    }
+  ],
+  "llm_total_latency_seconds": 14.205765332999988,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.887740874999992,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9187155631881541219,
+  "ratio": 0.1,
+  "source_tokens": 9150,
+  "limit_tokens": 915,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 915,
+  "retained_tokens": 915,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "6201d849bf02b541c9b032a10d26f8ad22b03b4a3d4254d99db08d330fbe39e8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 1198,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:40Z"
+}

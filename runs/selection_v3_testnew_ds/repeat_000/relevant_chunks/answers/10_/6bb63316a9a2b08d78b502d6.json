@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a4eeba309d49efc8_q138",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "The first source concludes that supervised fine-tuning (SFT) enables **0-shot** evaluation for the chat model (Mistral 7B – Instruct), i.e., it performs well without few-shot examples. The second source reports a reference window size of **W = 4096** tokens and a theoretical attention span of approximately **131K tokens** (with the stacked layers).\n\nWith the same layer depth, the theoretical span scales linearly with W: at W = 4096 the span is ~131K, so at W = 2048 it is ~65.5K and at W = 8192 it is ~262K. Under the first source's 0-shot SFT evaluation setting, the applicable range is therefore approximately **65.5K to 262K tokens**.",
+  "finished_at": "2026-12-09T07:12:39Z"
+}

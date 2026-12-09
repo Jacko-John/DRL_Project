@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Thailand’s currency is the baht (บาท; sign ฿; code THB), divided into 100 satang/stang and issued by the Bank of Thailand. Like the pound, it originated as a unit of mass, originally valued as silver of corresponding weight, now defined as 15 grams; it was probably used as early as the Sukhothai period as bullet coins called phot duang. Coins include copper 25 and 50 satang and silver 1, 5, and 10 baht. Banknotes remain valid in Thailand and are also accepted in Laos and Cambodia. The baht is also called Bahts or Onshore Baht; symbols include Bht, Bt, and ฿. The government restricts currency trading to limit speculation. SWIFT ranked it tenth most-used world payment currency as of October 2014. Exchange examples: about 29 baht = US$1; 1 RMB ≈ 5.5495 THB. The most popular rate is THB to EUR. Rates were updated September 1, 2017 (IMF) and October ",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 308,
+  "post_rewrite_output_tokens": 301,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 301,
+      "kept_tokens": 234,
+      "removed_token_start": 234,
+      "removed_token_end": 301,
+      "removed_char_start": 857,
+      "removed_char_end": 1112,
+      "removed_text": "18, 2015. Average Thai salary is about US$3,000/year; construction workers average US$4/day, six days weekly, 9–10 hours daily; hotel/apartment general managers rarely earn US$500–750/month; daily minimum wage is about 180 baht, though many work for less."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-15d3e367-5adb-9c12-b516-ca65133126ac",
+      "prompt_sha256": "55de86850a921300899d3c1286b3f6eb58e18fd3e33a33079a32acfcd9091f12",
+      "latency_seconds": 3.7797110409999846,
+      "api_usage": {
+        "prompt_tokens": 4877,
+        "completion_tokens": 304,
+        "total_tokens": 5181
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 308,
+      "output_text": "Thailand’s currency is the baht (Thai: บาท; sign ฿; code THB), subdivided into 100 satang/stang. It is issued by the Bank of Thailand. Like the pound, it originated as a unit of mass, originally valued as silver of corresponding weight, now defined as 15 grams; it was probably used as early as the Sukhothai period as bullet coins called phot duang. Coins include copper 25 and 50 satang and silver 1, 5, and 10 baht. Banknotes remain valid in Thailand and are also accepted in Laos and Cambodia. The baht is also called Bahts or Onshore Baht; symbols include Bht, Bt, and ฿. The government restricts currency trading to limit speculation. SWIFT ranked it tenth most-used world payment currency as of October 2014. Exchange-rate examples: about 29 baht = US$1; 1 RMB ≈ 5.5495 THB. The most popular rate is THB to EUR. Rates were updated September 1, 2017 (IMF) and October 18, 2015. Average Thai salary is about US$3,000/year; construction workers average US$4/day, six days weekly, 9–10 hours daily; hotel/apartment general managers rarely earn US$500–750/month; daily minimum wage is about 180 baht, though many work for less."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2a81489d-698d-9828-9d7d-943efa44caf5",
+      "prompt_sha256": "709288337a9168c6368fab8901570f237a80a3e3513080dff6fc4322024dd254",
+      "latency_seconds": 2.523903333000021,
+      "api_usage": {
+        "prompt_tokens": 5211,
+        "completion_tokens": 298,
+        "total_tokens": 5509
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 301,
+      "output_text": "Thailand’s currency is the baht (บาท; sign ฿; code THB), divided into 100 satang/stang and issued by the Bank of Thailand. Like the pound, it originated as a unit of mass, originally valued as silver of corresponding weight, now defined as 15 grams; it was probably used as early as the Sukhothai period as bullet coins called phot duang. Coins include copper 25 and 50 satang and silver 1, 5, and 10 baht. Banknotes remain valid in Thailand and are also accepted in Laos and Cambodia. The baht is also called Bahts or Onshore Baht; symbols include Bht, Bt, and ฿. The government restricts currency trading to limit speculation. SWIFT ranked it tenth most-used world payment currency as of October 2014. Exchange examples: about 29 baht = US$1; 1 RMB ≈ 5.5495 THB. The most popular rate is THB to EUR. Rates were updated September 1, 2017 (IMF) and October 18, 2015. Average Thai salary is about US$3,000/year; construction workers average US$4/day, six days weekly, 9–10 hours daily; hotel/apartment general managers rarely earn US$500–750/month; daily minimum wage is about 180 baht, though many work for less."
+    }
+  ],
+  "llm_total_latency_seconds": 6.303614374000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.305445999999989,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_2633407ab0db0559",
+  "goal_id": "HELMET_2633407ab0db0559_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7203933307799883783,
+  "ratio": 0.05,
+  "source_tokens": 4690,
+  "limit_tokens": 234,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 234,
+  "retained_tokens": 234,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "2633407ab0db055981def38e9a7b09dbb73252602a7e2772740fc95b279f6410",
+  "memory_sha256": "4902666d8fc6110629b0c994d94af26ebb32b30cbf13c561a346ca18ac394fa0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 308,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:38Z"
+}

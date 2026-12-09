@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "House rules require 72-hour availability before floor consideration: reported bills/resolutions (draft committee report, Rule XIII cl. 4(a)); unreported bills/joint resolutions (Rule XXI cl. 11); conference reports (text plus joint explanatory statement in Congressional Record or at docs.house.gov, Rule XXII cl. 8(a)), with copies available two hours prior. Special rules (Rules Committee) must lie over one legislative day—not necessarily a calendar day—but may be considered same day if they only waive the 72-hour requirements, or in a session's last three days. Conference-report 72-hour rule does not apply in the",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 257,
+  "post_rewrite_output_tokens": 257,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 257,
+      "kept_tokens": 129,
+      "removed_token_start": 129,
+      "removed_token_end": 257,
+      "removed_char_start": 620,
+      "removed_char_end": 1235,
+      "removed_text": " last six days before January 3; one-day layover does not apply in the last three days, though late adjournment resolutions usually make these exceptions inapplicable. Waivers: unanimous consent; two-thirds suspension; two-thirds vote to waive layover. A majority can pass a measure in one calendar day via two special rules: first (must lie over) waives layover for a second, which sets consideration terms and waives availability. Alternatively, two legislative days can occur in one calendar day by brief adjournment. End-of-session \"same day\"/\"martial law\" rules waive availability for subsequent special rules."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-34dbd837-5e75-9c42-bb0a-1d14c0307342",
+      "prompt_sha256": "9a1e45206c1809e567400b25c9af557914e926aa9dbf23698e551d692f7629b9",
+      "latency_seconds": 3.7209199159999855,
+      "api_usage": {
+        "prompt_tokens": 2912,
+        "completion_tokens": 265,
+        "total_tokens": 3177
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 257,
+      "output_text": "House rules require 72-hour availability before floor consideration: reported bills/resolutions (draft committee report, Rule XIII cl. 4(a)); unreported bills/joint resolutions (Rule XXI cl. 11); conference reports (text plus joint explanatory statement in Congressional Record or at docs.house.gov, Rule XXII cl. 8(a)), with copies available two hours prior. Special rules (Rules Committee) must lie over one legislative day—not necessarily a calendar day—but may be considered same day if they only waive the 72-hour requirements, or in a session's last three days. Conference-report 72-hour rule does not apply in the last six days before January 3; one-day layover does not apply in the last three days, though late adjournment resolutions usually make these exceptions inapplicable. Waivers: unanimous consent; two-thirds suspension; two-thirds vote to waive layover. A majority can pass a measure in one calendar day via two special rules: first (must lie over) waives layover for a second, which sets consideration terms and waives availability. Alternatively, two legislative days can occur in one calendar day by brief adjournment. End-of-session \"same day\"/\"martial law\" rules waive availability for subsequent special rules."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e04caa3b-0863-9a10-8ed5-a260a63cc0c0",
+      "prompt_sha256": "2a06d546bfd34254e4d43fc72e69a39c146e7d7b8668c3944def05a77599caef",
+      "latency_seconds": 2.095316624999981,
+      "api_usage": {
+        "prompt_tokens": 3216,
+        "completion_tokens": 265,
+        "total_tokens": 3481
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 257,
+      "output_text": "House rules require 72-hour availability before floor consideration: reported bills/resolutions (draft committee report, Rule XIII cl. 4(a)); unreported bills/joint resolutions (Rule XXI cl. 11); conference reports (text plus joint explanatory statement in Congressional Record or at docs.house.gov, Rule XXII cl. 8(a)), with copies available two hours prior. Special rules (Rules Committee) must lie over one legislative day—not necessarily a calendar day—but may be considered same day if they only waive the 72-hour requirements, or in a session's last three days. Conference-report 72-hour rule does not apply in the last six days before January 3; one-day layover does not apply in the last three days, though late adjournment resolutions usually make these exceptions inapplicable. Waivers: unanimous consent; two-thirds suspension; two-thirds vote to waive layover. A majority can pass a measure in one calendar day via two special rules: first (must lie over) waives layover for a second, which sets consideration terms and waives availability. Alternatively, two legislative days can occur in one calendar day by brief adjournment. End-of-session \"same day\"/\"martial law\" rules waive availability for subsequent special rules."
+    }
+  ],
+  "llm_total_latency_seconds": 5.816236540999967,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.582328290999982,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 15505353294277453344,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 129,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "4804f54ce4d812e8297ed2243e53711445d6bfa00d7bc601547b47f549e7ba4e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 257,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:49Z"
+}

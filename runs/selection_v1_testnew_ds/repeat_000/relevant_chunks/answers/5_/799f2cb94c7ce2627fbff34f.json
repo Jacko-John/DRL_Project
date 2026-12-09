@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_3fd4d8700102081d_q037",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g07",
+  "status": "ok",
+  "answer": "The setup.py predicate excludes C speedups for the implementations `\"PyPy\"`, `\"Jython\"`, and `\"GraalVM\"` (`supports_speedups = platform.python_implementation() not in {...}`).\n\nAmong the tox envlist (`py3{13,12,11,10,9}`, `pypy310`, `style`, `typing`, `HTML`), the only environment whose interpreter implementation appears in that exclusion set is **pypy310** (PyPy).\n\nFor **pypy310**, since `supports_speedups` is false, setup.py runs `run_setup(False)` — the C extension is not built, so the package import logic will use the **pure-Python implementation** of the escaping function (the plain-Python fallback), not the C-accelerated version.",
+  "finished_at": "2026-12-09T06:15:32Z"
+}

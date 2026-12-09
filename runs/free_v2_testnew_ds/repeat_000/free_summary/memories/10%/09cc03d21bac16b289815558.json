@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "FBFans is a privately owned, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Chinese Facebook fan groups, September 2013–August 2014, with posts plus author and liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, and 505,412 unique users. Two annotators labeled post stance from post content only as supportive, neutral, or unsupportive (Sup/Neu/Uns); Sup/Uns meant for or against anti-reconstruction, while Neu meant a neutral standpoint or irrelevance. Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent posts were filtered out; development and test sets were randomly selected from the remainder, each including at least one user from training. About twenty percent of posts were stance-labeled, and Sup far outnumbered Uns, making the data highly skewed. On average 161.1 users were involved per post (maximum 23,297; minimum one, the author); comments averaged 3 per post (maximum 1,092; minimum zero).\n\nCreateDebate is a public, multiple-topic, English, balanced online debate forum covering abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts are annotated for (F) and against (A); replies are also stance-labeled and use the same format as posts. It has 977 unique users and is more balanced than FBFans. To compare with Hasan and Ng, the authors used five-fold cross-validation and reported annotation results as the average across folds. CreateDebate lacks like and comment features, so only content, author, and topic information were used there.\n\nThe like analysis used FBFans’s 32,595 posts and computed like statistics for each distinct author, normalized by the number of users of each stance because author counts across Sup, Neu, and Uns were largely imbalanced. Posts with a stance (not neutral) attracted users of the same stance. Neutral posts attracted supportive and neutral users, as supportive posts did, but neutral posts attracted even more neutral likers. This supported the assumption that users prefer posts of the same stance—or at least posts with no obvious stance—and hence the user modeling.\n\nRationale for social signals: a user’s likes and dislikes give clues for stance labeling; positive users leave positive comments, and positive posts attract positive users. Comments and commenters provide hints about post content. Topics carry different stance tendencies and word usage (e.g., abortion: women’s rights and unwanted babies; marijuana: medicine usage or crime; nuclear power: green energy, radiation, air pollution). Comments were extra information for predicting post stance",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 662,
+  "post_rewrite_output_tokens": 621,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 621,
+      "kept_tokens": 578,
+      "removed_token_start": 578,
+      "removed_token_end": 621,
+      "removed_char_start": 2662,
+      "removed_char_end": 2897,
+      "removed_text": ", not comment stance. Because commenters do not always share the author’s stance, simply merging comments with post text added noise; UTCNN instead max-pooled comment features, treating agreement or disagreement as potentially helpful."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-956bdb99-e2e7-972a-a7fe-fd6bec51dff9",
+      "prompt_sha256": "b25ddb090747c16204d38f74b3f9327c57e8b458349d426aa40ca3902e1372b3",
+      "latency_seconds": 7.685712584000015,
+      "api_usage": {
+        "prompt_tokens": 6222,
+        "completion_tokens": 671,
+        "total_tokens": 6893
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 662,
+      "output_text": "**FBFans and CreateDebate: construction, characterization, and why social signals were treated as informative**\n\nFBFans is a privately owned, single-topic, Chinese, unbalanced social-media dataset drawn from anti-nuclear-power Chinese Facebook fan groups, September 2013–August 2014, with posts plus author and liker IDs. It has 2,496 authors, 505,137 likers, 33,686 commenters, and 505,412 unique users. Two annotators labeled post stance using only post content as supportive, neutral, or unsupportive (Sup/Neu/Uns); Sup/Uns meant for or against anti-reconstruction, while Neu meant a neutral standpoint or irrelevance. Raw annotator agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistently labeled posts were filtered out; development and test sets were randomly selected from the remainder, and each included at least one user appearing in training. About twenty percent of posts were labeled with a stance, and Sup posts far outnumbered Uns, making the data highly skewed. On average 161.1 users were involved per post (maximum 23,297; minimum one, the author); comments averaged 3 per post (maximum 1,092; minimum zero).\n\nCreateDebate is a public, multiple-topic, English, balanced online debate forum covering abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts are annotated for (F) and against (A); replies are also stance-labeled and use the same data format as posts. It has 977 unique users and is more balanced than FBFans. To compare with Hasan and Ng, the authors used five-fold cross-validation and reported annotation results as the average across folds. Unlike FBFans, CreateDebate lacks like and comment features, so only content, author, and topic information were used there.\n\nThe like analysis used FBFans’s 32,595 posts and computed like statistics for each distinct author, normalized by the number of users of each stance because author counts across Sup, Neu, and Uns were largely imbalanced. Posts with a stance (not neutral) attracted users of the same stance. Neutral posts attracted supportive and neutral users, as supportive posts did, but neutral posts attracted even more neutral likers. This supported the assumption that users prefer posts of the same stance—or at least posts with no obvious stance—and hence the user modeling.\n\nThe rationale for social signals: a user’s likes and dislikes give clues for stance labeling; positive users leave positive comments, and positive posts attract positive users. Comments and commenters provide hints about post content. Topics carry different stance tendencies and word usage (e.g., abortion: women’s rights and unwanted babies; marijuana: medicine usage or crime; nuclear power: green energy, radiation, air pollution). Comments were treated as extra information for predicting post stance, not comment stance. Because commenters do not always share the author’s stance, simply merging comments with post text added noise; UTCNN instead max-pooled comment features, treating agreement or disagreement as potentially helpful."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c0823b31-3466-9d90-8f43-1b0ec941450a",
+      "prompt_sha256": "3f86e4cc5c1b534746e08422ee20a693f5c5245e631f3ed3b7bb8a36579fa3bd",
+      "latency_seconds": 7.095619499999998,
+      "api_usage": {
+        "prompt_tokens": 6932,
+        "completion_tokens": 628,
+        "total_tokens": 7560
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 621,
+      "output_text": "FBFans is a privately owned, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Chinese Facebook fan groups, September 2013–August 2014, with posts plus author and liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, and 505,412 unique users. Two annotators labeled post stance from post content only as supportive, neutral, or unsupportive (Sup/Neu/Uns); Sup/Uns meant for or against anti-reconstruction, while Neu meant a neutral standpoint or irrelevance. Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent posts were filtered out; development and test sets were randomly selected from the remainder, each including at least one user from training. About twenty percent of posts were stance-labeled, and Sup far outnumbered Uns, making the data highly skewed. On average 161.1 users were involved per post (maximum 23,297; minimum one, the author); comments averaged 3 per post (maximum 1,092; minimum zero).\n\nCreateDebate is a public, multiple-topic, English, balanced online debate forum covering abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts are annotated for (F) and against (A); replies are also stance-labeled and use the same format as posts. It has 977 unique users and is more balanced than FBFans. To compare with Hasan and Ng, the authors used five-fold cross-validation and reported annotation results as the average across folds. CreateDebate lacks like and comment features, so only content, author, and topic information were used there.\n\nThe like analysis used FBFans’s 32,595 posts and computed like statistics for each distinct author, normalized by the number of users of each stance because author counts across Sup, Neu, and Uns were largely imbalanced. Posts with a stance (not neutral) attracted users of the same stance. Neutral posts attracted supportive and neutral users, as supportive posts did, but neutral posts attracted even more neutral likers. This supported the assumption that users prefer posts of the same stance—or at least posts with no obvious stance—and hence the user modeling.\n\nRationale for social signals: a user’s likes and dislikes give clues for stance labeling; positive users leave positive comments, and positive posts attract positive users. Comments and commenters provide hints about post content. Topics carry different stance tendencies and word usage (e.g., abortion: women’s rights and unwanted babies; marijuana: medicine usage or crime; nuclear power: green energy, radiation, air pollution). Comments were extra information for predicting post stance, not comment stance. Because commenters do not always share the author’s stance, simply merging comments with post text added noise; UTCNN instead max-pooled comment features, treating agreement or disagreement as potentially helpful."
+    }
+  ],
+  "llm_total_latency_seconds": 14.781332084000013,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.956597749999986,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5395518568115813108,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 578,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "79864c1ba7c0eccfdd0021efa676220ba64c053c43a664e39968d43b6c631dd2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 662,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:05Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Green Fleet update: Dan Bernbach and Jackie Dimmock present progress, then a short clean transportation presentation required for the $622,000 emission reduction grant.\n\nApplicability conditions:\n[R1] Grant receipt: participation voluntary; funding reserved; $622,000 from Mobile Source Air Pollution Reduction Review Committee.\n\nExceptions:\n[R1] EV charging service contracts -> cancelled after nationwide provider bankruptcy; power restored; new RFP being prepared.\n\nFacts and relationships:\n[F1] fleet: ~2000 vehicles; ~200 purchased/year; ~2M gallons fuel/year; 50%+ alternative fuel purchases; 98% of purchases alternative fuel.\n[F2] accreditation: NAFA Tier four; only 34 accredited US fleets.\n[F3] renewable CNG: ~32% cheaper; ~half city fuel renewable; CNG since 1970s; renewable CNG since August prior year.\n[F4] renewable diesel: 50-90% GHG reduction; 9% NOx",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 333,
+  "post_rewrite_output_tokens": 331,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 331,
+      "kept_tokens": 205,
+      "removed_token_start": 205,
+      "removed_token_end": 331,
+      "removed_char_start": 880,
+      "removed_char_end": 1288,
+      "removed_text": " reduction.\n[F5] near-zero trucks: 23 today, 5 more; NOx 90% below EPA standard.\n[F6] Ford upfit: CO2 -20%, fuel economy +25%, plug-in +50% mpg.\n[F7] police hybrid: 5 cars from September; 38 mpg; ~$6,000 fuel savings and 28 tons GHG per vehicle.\n[F8] BEV: 84 eligible sedans; task force met May; grants fund charging infrastructure.\n[F9] NOx: must fall 45% within five years; extreme nonattainment for ozone."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8bee0082-65c1-91ab-8f90-cca880b6665d",
+      "prompt_sha256": "2e8553f0b0285c3ef2379d5c38d7de061df4a6a9df1e2a6714c634e792521774",
+      "latency_seconds": 3.7877454169999965,
+      "api_usage": {
+        "prompt_tokens": 4707,
+        "completion_tokens": 344,
+        "total_tokens": 5051
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 333,
+      "output_text": "Rules:\n[R1] Green Fleet update: fleet manager Dan Bernbach and Jackie Dimmock present progress, then a short clean transportation presentation required for the $622,000 emission reduction grant.\n\nApplicability conditions:\n[R1] Grant receipt: participation voluntary; funding reserved; $622,000 from Mobile Source Air Pollution Reduction Review Committee.\n\nExceptions:\n[R1] EV charging service contracts -> cancelled after nationwide provider bankruptcy; power restored; new RFP being prepared.\n\nFacts and relationships:\n[F1] fleet: ~2000 vehicles; ~200 purchased/year; ~2M gallons fuel/year; 50%+ alternative fuel purchases; 98% of purchases alternative fuel.\n[F2] accreditation: NAFA Tier four; only 34 accredited US fleets.\n[F3] renewable CNG: ~32% cheaper; ~half city fuel renewable; CNG since 1970s; renewable CNG since August prior year.\n[F4] renewable diesel: 50-90% GHG reduction; 9% NOx reduction.\n[F5] near-zero trucks: 23 today, 5 more; NOx 90% below EPA standard.\n[F6] Ford upfit: CO2 -20%, fuel economy +25%, plug-in +50% mpg.\n[F7] police hybrid: 5 cars from September; 38 mpg; ~$6,000 fuel savings and 28 tons GHG per vehicle.\n[F8] BEV: 84 eligible sedans; task force met May; grants fund charging infrastructure.\n[F9] NOx: must fall 45% within five years; extreme nonattainment for ozone."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e405cafe-933c-9703-acea-d31b4829b9b6",
+      "prompt_sha256": "1cfac201c26587a80cb4b9fb41e54f1b19f1a1286cfb48f2a5cc6f81eb6e4e8d",
+      "latency_seconds": 2.6823833750000006,
+      "api_usage": {
+        "prompt_tokens": 5081,
+        "completion_tokens": 342,
+        "total_tokens": 5423
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 331,
+      "output_text": "Rules:\n[R1] Green Fleet update: Dan Bernbach and Jackie Dimmock present progress, then a short clean transportation presentation required for the $622,000 emission reduction grant.\n\nApplicability conditions:\n[R1] Grant receipt: participation voluntary; funding reserved; $622,000 from Mobile Source Air Pollution Reduction Review Committee.\n\nExceptions:\n[R1] EV charging service contracts -> cancelled after nationwide provider bankruptcy; power restored; new RFP being prepared.\n\nFacts and relationships:\n[F1] fleet: ~2000 vehicles; ~200 purchased/year; ~2M gallons fuel/year; 50%+ alternative fuel purchases; 98% of purchases alternative fuel.\n[F2] accreditation: NAFA Tier four; only 34 accredited US fleets.\n[F3] renewable CNG: ~32% cheaper; ~half city fuel renewable; CNG since 1970s; renewable CNG since August prior year.\n[F4] renewable diesel: 50-90% GHG reduction; 9% NOx reduction.\n[F5] near-zero trucks: 23 today, 5 more; NOx 90% below EPA standard.\n[F6] Ford upfit: CO2 -20%, fuel economy +25%, plug-in +50% mpg.\n[F7] police hybrid: 5 cars from September; 38 mpg; ~$6,000 fuel savings and 28 tons GHG per vehicle.\n[F8] BEV: 84 eligible sedans; task force met May; grants fund charging infrastructure.\n[F9] NOx: must fall 45% within five years; extreme nonattainment for ozone."
+    }
+  ],
+  "llm_total_latency_seconds": 6.470128791999997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.525915957999985,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_299b835da532e0b2",
+  "goal_id": "MeetingBank_299b835da532e0b2_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11095029904920731467,
+  "ratio": 0.05,
+  "source_tokens": 4114,
+  "limit_tokens": 205,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 205,
+  "retained_tokens": 205,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "299b835da532e0b2c2a41c90433f393a5133667e31ad3b0bcc58402d11d2696a",
+  "memory_sha256": "613ce367d8ff112570426fb8d4fa787d962e77c3fb43379cadcb83858fc24be1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 333,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:13Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net classifies each question word as essential (yi=1) or not, sharing the reader’s input, attention, and sequence-modeling design. It takes question Q and concatenated choices C, computes choice-aware question attention W_CQ, then Hq=BiLSTM[WQ;W_CQ]; predictions y=[Hq;WfQ]·ws, where WfQ concatenates POS, NER, relation, and feature embeddings. Binary cross-entropy trains it; words with yi>0.5 are selected at evaluation. Selected terms E⊂Q are concatenated with each choice Cn as query E+Cn; the retriever returns top K sentences, concatenated into passage Pn (K=10).\n\nThe reader takes triples (Q,Cn,Pn). Input embeddings: GloVe 300-d; POS and NER 16-d each; ConceptNet relation 10-d (random one if multiple); features word match, log term frequency, and essential-term indicator we. Word",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 502,
+  "post_rewrite_output_tokens": 494,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 494,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 494,
+      "removed_char_start": 888,
+      "removed_char_end": 1586,
+      "removed_text": " representations WQ∈R^{q×dQ}, WC∈R^{c×dC}, WP∈R^{p×dP}. Attention yields question-aware passage W_QP∈R^{p×dw}, question-aware choice W_QC∈R^{c×dw}, passage-aware choice W_PC∈R^{c×dW}. BiLSTMs: Hq=BiLSTM[WQ]; Hc=BiLSTM[WC;W_PC;W_QC]; Hp=BiLSTM[WP;W_QP], hidden size l. Fusion self-attends Hq (with we) to q∈Rl and Hc to c∈Rl; bilinear matching with q gives passage p. Choice interaction: cinter=Maxpool(Hcn − average of other choices' Hci); cfinal=[c;cinter]. Output scores spc_n=pn Wpc cfinal_n and sqc_n=q Wqc cfinal_n; s=softmax(spc)+softmax(sqc); highest choice selected; cross-entropy loss. Experiments use 96-d hidden states, 1-layer BiLSTMs, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8ef41a10-71cc-972f-9758-913757e875ad",
+      "prompt_sha256": "c1f88ef0c58593aa614d38029e5d6697f4182ee5c69fdddb93988187b0e73592",
+      "latency_seconds": 3.694623290999999,
+      "api_usage": {
+        "prompt_tokens": 4855,
+        "completion_tokens": 506,
+        "total_tokens": 5361
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 502,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net, a recurrent selector, classifies each question word as essential (yi=1) or not, using the same input, attention, and sequence-modeling design as the reader. It takes question Q and concatenated choices C, computes choice-aware question attention W_CQ, then Hq=BiLSTM[WQ;W_CQ]; predictions y=[Hq;WfQ]·ws, where WfQ concatenates POS, NER, relation, and feature embeddings. Binary cross-entropy trains it; words with yi>0.5 are selected at evaluation. Selected terms E⊂Q are concatenated with each choice Cn as query E+Cn; the retriever returns top K sentences, concatenated into passage Pn (K=10).\n\nThe reader takes triples (Q,Cn,Pn). Input embeddings: GloVe 300-d; POS and NER 16-d each; ConceptNet relation 10-d (random one if multiple); features word match, log term frequency, and essential-term indicator we. Word representations WQ∈R^{q×dQ}, WC∈R^{c×dC}, WP∈R^{p×dP}. Attention yields question-aware passage W_QP∈R^{p×dw}, question-aware choice W_QC∈R^{c×dw}, passage-aware choice W_PC∈R^{c×dW}. BiLSTMs: Hq=BiLSTM[WQ]; Hc=BiLSTM[WC;W_PC;W_QC]; Hp=BiLSTM[WP;W_QP], each hidden size l. Fusion self-attends Hq (with we) to q∈Rl and Hc to c∈Rl; bilinear matching with q gives passage p. Choice interaction: cinter=Maxpool(Hcn − average of other choices' Hci); cfinal=[c;cinter]. Output scores spc_n=pn Wpc cfinal_n and sqc_n=q Wqc cfinal_n; s=softmax(spc)+softmax(sqc); highest choice selected; cross-entropy loss. Experiments use 96-d hidden states, 1-layer BiLSTMs, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fa5fd133-d68e-9b5d-9f9a-01daf9a58175",
+      "prompt_sha256": "b3baaa4395549568e0c86f6a0fd2a6208c51329d02890a481c04b511670df2d9",
+      "latency_seconds": 3.542319833999983,
+      "api_usage": {
+        "prompt_tokens": 5391,
+        "completion_tokens": 499,
+        "total_tokens": 5890
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 494,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net classifies each question word as essential (yi=1) or not, sharing the reader’s input, attention, and sequence-modeling design. It takes question Q and concatenated choices C, computes choice-aware question attention W_CQ, then Hq=BiLSTM[WQ;W_CQ]; predictions y=[Hq;WfQ]·ws, where WfQ concatenates POS, NER, relation, and feature embeddings. Binary cross-entropy trains it; words with yi>0.5 are selected at evaluation. Selected terms E⊂Q are concatenated with each choice Cn as query E+Cn; the retriever returns top K sentences, concatenated into passage Pn (K=10).\n\nThe reader takes triples (Q,Cn,Pn). Input embeddings: GloVe 300-d; POS and NER 16-d each; ConceptNet relation 10-d (random one if multiple); features word match, log term frequency, and essential-term indicator we. Word representations WQ∈R^{q×dQ}, WC∈R^{c×dC}, WP∈R^{p×dP}. Attention yields question-aware passage W_QP∈R^{p×dw}, question-aware choice W_QC∈R^{c×dw}, passage-aware choice W_PC∈R^{c×dW}. BiLSTMs: Hq=BiLSTM[WQ]; Hc=BiLSTM[WC;W_PC;W_QC]; Hp=BiLSTM[WP;W_QP], hidden size l. Fusion self-attends Hq (with we) to q∈Rl and Hc to c∈Rl; bilinear matching with q gives passage p. Choice interaction: cinter=Maxpool(Hcn − average of other choices' Hci); cfinal=[c;cinter]. Output scores spc_n=pn Wpc cfinal_n and sqc_n=q Wqc cfinal_n; s=softmax(spc)+softmax(sqc); highest choice selected; cross-entropy loss. Experiments use 96-d hidden states, 1-layer BiLSTMs, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs."
+    }
+  ],
+  "llm_total_latency_seconds": 7.236943124999982,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.515047917000004,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 754713535449877766,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "adf2f5e4fcb8d77c9a89c79cbb5ba6148672d0769c7f8920b6bdd3447187747e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 502,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:34:54Z"
+}

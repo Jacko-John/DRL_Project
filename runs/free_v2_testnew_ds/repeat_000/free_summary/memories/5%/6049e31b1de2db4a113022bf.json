@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Civil money judgment: winner is judgment creditor, loser judgment debtor. Creditor must first obtain judgment, then execution order (e.g., fi fa); may garnish wages, levy bank accounts, or lien real estate. If debtor lacks attachable income/property, debtor is “judgment proof”—judgment obtainable but uncollectible. Execution: default judgment immediately; non-default after 30-day appeal deadline if no appeal; if appealed, only appeal judgment executable. Duration varies by state: North Carolina 10 years, extendable once for 10 more; Connecticut 20 years, renewable for 20 (40 total); Arizona 5 years. FCRA: judgment appears on credit report at least 7 years, potentially longer per state law (Arizona: 5-year judgment plus 2 years). Post-judgment tools: interest calculator",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 263,
+  "post_rewrite_output_tokens": 248,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 248,
+      "kept_tokens": 172,
+      "removed_token_start": 172,
+      "removed_token_end": 248,
+      "removed_char_start": 779,
+      "removed_char_end": 1157,
+      "removed_text": " covering all 50 states, D.C., Canadian provinces, federal judgments; certification to register in another district; motion to vacate; satisfaction via notarized EJ-100 recorded in county; abstract of judgment. Declaratory judgments declare parties’ rights without ordering action or damages, require justiciable controversy, bind present/future rights, and are not enforceable."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b4f0a619-2b1f-9ee6-8bcf-886e64b4b1df",
+      "prompt_sha256": "f27ac31c7db2390687718b08d880ca6e55c7264fd42ee4e59994e693c210b2cb",
+      "latency_seconds": 2.752390333000008,
+      "api_usage": {
+        "prompt_tokens": 3769,
+        "completion_tokens": 260,
+        "total_tokens": 4029
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 263,
+      "output_text": "Civil money judgments: winner is judgment creditor, loser judgment debtor. Enforcement: creditor must first obtain judgment, then execution order (e.g., fi fa); may garnish wages, levy bank accounts, or lien real estate. If debtor lacks attachable income/property, debtor is “judgment proof”—judgment still obtainable but uncollectible. Execution timing: default judgment immediately; non-default after 30-day appeal deadline if no appeal; if appealed, cannot execute hearing judgment, only appeal judgment. Duration varies by state: North Carolina 10 years, extendable once for 10 more; Connecticut 20 years, renewable for 20 (40 total); Arizona 5 years. FCRA: judgment appears on credit report at least 7 years, potentially longer per state law (Arizona example: 5-year judgment plus 2 years). Post-judgment tools: post-judgment interest calculator covering all 50 states, D.C., Canadian provinces, federal judgments; certification to register judgment in another district; motion to vacate; satisfaction via notarized EJ-100, recorded in county; abstract of judgment. Declaratory judgments declare parties’ rights without ordering action or damages, require justiciable controversy, are binding on present/future rights, and are not enforceable."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-aab82bb9-289b-9c22-b786-62a7f2f3b151",
+      "prompt_sha256": "1799a4b159ec345eeb81931eea44ab180a10fd4614ceff65641b29b5efd46d84",
+      "latency_seconds": 1.9970837909999943,
+      "api_usage": {
+        "prompt_tokens": 4068,
+        "completion_tokens": 245,
+        "total_tokens": 4313
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 248,
+      "output_text": "Civil money judgment: winner is judgment creditor, loser judgment debtor. Creditor must first obtain judgment, then execution order (e.g., fi fa); may garnish wages, levy bank accounts, or lien real estate. If debtor lacks attachable income/property, debtor is “judgment proof”—judgment obtainable but uncollectible. Execution: default judgment immediately; non-default after 30-day appeal deadline if no appeal; if appealed, only appeal judgment executable. Duration varies by state: North Carolina 10 years, extendable once for 10 more; Connecticut 20 years, renewable for 20 (40 total); Arizona 5 years. FCRA: judgment appears on credit report at least 7 years, potentially longer per state law (Arizona: 5-year judgment plus 2 years). Post-judgment tools: interest calculator covering all 50 states, D.C., Canadian provinces, federal judgments; certification to register in another district; motion to vacate; satisfaction via notarized EJ-100 recorded in county; abstract of judgment. Declaratory judgments declare parties’ rights without ordering action or damages, require justiciable controversy, bind present/future rights, and are not enforceable."
+    }
+  ],
+  "llm_total_latency_seconds": 4.7494741240000025,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.18923629199999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_16b65f49e4ac32b9",
+  "goal_id": "HELMET_16b65f49e4ac32b9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14525006965835091188,
+  "ratio": 0.05,
+  "source_tokens": 3441,
+  "limit_tokens": 172,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 172,
+  "retained_tokens": 172,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "16b65f49e4ac32b951147f88385385c8db4ecf7f8f50b31632664e1069720e28",
+  "memory_sha256": "e0e8f697f4cf3790e06bf6e86aa091803c870a35bc43882c144d2c6a9c48c1b1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 263,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:05:17Z"
+}

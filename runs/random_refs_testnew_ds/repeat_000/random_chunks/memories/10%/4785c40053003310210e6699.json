@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "memory": "_i in range(n_sects_to_raise):\n356                 if parent.parent:\n357                     parent = parent.parent\n358             parent.append(node)\n359             return []\n360         finally:\n361             memo.title_styles = surrounding_title_styles\n362             memo.section_level = surrounding_section_level\n363 \n364 \n365 class Include(BaseInclude, SphinxDirective):\n366     \"\"\"\n367     Like the standard \"Include\" directive, but interprets absolute paths\n368     \"correctly\", i.e. relative to source directory.\n369     \"\"\"\n370 \n371     def run(self) -> list[Node]:\n372         if self.arguments[0].startswith('<') and \\\n373            self.arguments[0].endswith('>'):\n374             # docutils \"standard\" includes, do not do path processing\n375             return super().run()\n376         rel_filename, filename = self.env.relfn2path(self.arguments[0])\n377         self.arguments[0] = filename\n378         self.env.note_included(filename)\n379         return super().run()\n380 \n381 \n382 def setup(app: Sphinx) -> dict[str, Any]:\n383     directives.register_directive('toctree', TocTree)\n384     directives.register_directive('sectionauthor', y1:\n-            break\n-        e2 = 2 * err\n-        if e2 > -dy:\n+    if dx > dy:\n+        err = dx / 2.0\n+        while x != x1:\n+            points.append((x, y))\n             err -= dy\n-            x0 += sx\n-        if e2 < dx:\n-            err += dx\n-            y0 += sy\n+            if err < 0:\n+                y += sy\n+                err += dx\n+            x += sx\n+    else:\n+        err = dy / 2.0\n+        while y != y1:\n+            points.append((x, y))\n+            err -= dx\n+            if err < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 2126168251627678031,
+    "candidate_order": [
+      21,
+      24,
+      17,
+      8,
+      4,
+      18,
+      15,
+      20,
+      0,
+      1,
+      12,
+      16,
+      3,
+      23,
+      7,
+      13,
+      22,
+      2,
+      10,
+      19,
+      11,
+      6,
+      9,
+      5,
+      14
+    ],
+    "selected_order": [
+      21,
+      24
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 21,
+      "char_start": 22148,
+      "char_end": 23307,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 24,
+      "char_start": 25126,
+      "char_end": 25993,
+      "token_count": 242
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.258362125000005,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 2126168251627678031,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 496,
+  "budget_utilization": 0.7848101265822784,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "5a5c4c95b2b7944aaf62541928a390ffb0d7c12fc33bc99d6583f98c4652f9a6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 496,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:39Z"
+}

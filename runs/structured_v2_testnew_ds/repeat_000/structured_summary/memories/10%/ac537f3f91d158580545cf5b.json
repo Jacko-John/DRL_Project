@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Investigate Granite City claims: Actuarvac rejects a claim card and types \"Investigate the Ozark village of Granite City\"; Madison researches manual records, forms a working theory, travels to Granite City, questions Marshal Thompson, inspects the quarry and store, and meets Professor Parnell.\n\nApplicability conditions:\n[R1] Investigate Granite City claims: Triggered when the Actuarvac flags a claim for investigation; McCain orders no more settlements with Granite City until Madison returns.\n\nExceptions:\n[R1] No automobile claims from Granite City -> Madison treats this oddity as a clue to an organized false-claim conspiracy.\n\nFacts and relationships:\n[F1] Granite City claims: paid over ~40 years=three quarters of a megabuck; Thompson expected investigator for 41 years; no auto-accident claims ever; most claims paid as genuine with eyewitness reports and authenticated circumstances.\n[F2] Actuarvac: age=two months; reads typewriting; clears claims automatically; detects human error.\n[F3] Quarry: high-level operation; distinctive granite exported worldwide and to Officer's Clubs on Moon and Mars; accident rise out of proportion to production rise; annual portable monorail shipment in ~four months.\n[F4] Parnell: Doctor Arnold Parnell of Duke University; sabbatical left five months ago; stranded five months; traveler's checks uncashable; Thompson has only telephone; Haskel has only motor vehicle, a half-ton pick-up, one trip weekly.\n[F5] Parnell theory: Granite City citizens have no psionic ability (telepathy, precognition, telekinesis); granite's radioactive radiation inhibits psi genes and affects present generation; wants to stop contamination.\n[F6] Granite City prohibitions: no cars (suicide to drive), no gas or oil stoves (coal instead), no bathtubs (showers with nonskid mats and handrails); roads treacherous at night; Thompson says four o'clock.\n[F7] Madison: Manhattan-Universal insurance adjuster; boss Thad McCain; hired Rolls; fifty-mile manual drive; copter impossible due to mountain downdrafts.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 448,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e643461c-2a76-9238-9242-fe9d5862667d",
+      "prompt_sha256": "a545d844677f4a5e291e69fabd1f1d09f97cf0955c6f25cdc8c2254c6914096e",
+      "latency_seconds": 4.7514554580000095,
+      "api_usage": {
+        "prompt_tokens": 7088,
+        "completion_tokens": 463,
+        "total_tokens": 7551
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 448,
+      "output_text": "Rules:\n[R1] Investigate Granite City claims: Actuarvac rejects a claim card and types \"Investigate the Ozark village of Granite City\"; Madison researches manual records, forms a working theory, travels to Granite City, questions Marshal Thompson, inspects the quarry and store, and meets Professor Parnell.\n\nApplicability conditions:\n[R1] Investigate Granite City claims: Triggered when the Actuarvac flags a claim for investigation; McCain orders no more settlements with Granite City until Madison returns.\n\nExceptions:\n[R1] No automobile claims from Granite City -> Madison treats this oddity as a clue to an organized false-claim conspiracy.\n\nFacts and relationships:\n[F1] Granite City claims: paid over ~40 years=three quarters of a megabuck; Thompson expected investigator for 41 years; no auto-accident claims ever; most claims paid as genuine with eyewitness reports and authenticated circumstances.\n[F2] Actuarvac: age=two months; reads typewriting; clears claims automatically; detects human error.\n[F3] Quarry: high-level operation; distinctive granite exported worldwide and to Officer's Clubs on Moon and Mars; accident rise out of proportion to production rise; annual portable monorail shipment in ~four months.\n[F4] Parnell: Doctor Arnold Parnell of Duke University; sabbatical left five months ago; stranded five months; traveler's checks uncashable; Thompson has only telephone; Haskel has only motor vehicle, a half-ton pick-up, one trip weekly.\n[F5] Parnell theory: Granite City citizens have no psionic ability (telepathy, precognition, telekinesis); granite's radioactive radiation inhibits psi genes and affects present generation; wants to stop contamination.\n[F6] Granite City prohibitions: no cars (suicide to drive), no gas or oil stoves (coal instead), no bathtubs (showers with nonskid mats and handrails); roads treacherous at night; Thompson says four o'clock.\n[F7] Madison: Manhattan-Universal insurance adjuster; boss Thad McCain; hired Rolls; fifty-mile manual drive; copter impossible due to mountain downdrafts."
+    }
+  ],
+  "llm_total_latency_seconds": 4.7514554580000095,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.837031207999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_821c5164f023a769",
+  "goal_id": "LEval_821c5164f023a769_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1528221576387615049,
+  "ratio": 0.1,
+  "source_tokens": 6454,
+  "limit_tokens": 645,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 645,
+  "retained_tokens": 448,
+  "budget_utilization": 0.6945736434108527,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "821c5164f023a769a2da78227c25f3c05f0c31714dbde552e6b279724770c73e",
+  "memory_sha256": "2366d3eec1223ed839b50cea161c166788d4c614c4603ddfbb4b14d931d13eaa",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 448,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:08:41Z"
+}

@@ -1,0 +1,1107 @@
+{
+  "status": "ok",
+  "memory": " source=agent;598\\t    assert_equal(r.cv_values_.shape, (n_samples, n_responses, n_alphas))\\n   599\\t\\n   600\\t    # RidgeClassifierCV should also accept store_cv_values\\n   601\\t    r = RidgeClassifierCV(alphas=alphas, store_cv_values=True)\\n   602\\t    y = rng.randint(0, 2, n_samples)\\n   603\\t    r.fit(x, y)\\n   604\\t    assert_equal(r.cv_values_.shape, (n_samples, n_alphas))\\n   RidgeClassifierCV(alphas=alphas, store_cv_values=True)\\n    y = rng.randint(0, 2, n_samples)\\n    r.fit(x, y)\\n    assert_equal(r.cv_values_.shape, (n_samples, n_alphas))\", \"old_str\": \"# with len(y.shape) == 2\\n    n_responses = 3\\n    y = rng.randn(n_samples, n_responses)\\n    r.fit(x, y)\\n    assert_equal(r.cv_values_.shape, (n_samples, n_responses, n_alphas))\", \"path\": r.fit(x, y)\\n        assert_equal(r.cv_values_.shape, (n_samples, n_responses, n_alphas))\\n\\n        # RidgeClassifierCV should also accept store_cv_values\\n        r = RidgeClassifierCV(alphas=alphas, store_cv_values=True)\\n        y = rng.randint(0, 2, n_samples)\\n        r.fit(x, y)\\n>       assert_equal(r.cv_values_.shape, (n_samples, n_alphas))\\n\\nsklearn/linear_model/tests/test_ridge.py:604:\\n_ _ _ _ _ _ _ _ _  Edit the file again if necessary.\", \"source_call_id\": \"call_54dfbc4b77254dac888d30ea\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"str_replace\", \"new_str\": \"# RidgeClassifierCV should also accept store_cv_values\\n    r = RidgeClassifierCV(alphas=alphas, store_cv_values=True)\\n    y = rng.randint(0, 3, n_samples)\\n    r.fit(x, y)\\n    assert_equal(r.cv_values_.shape, (n_samples, 3, n_alphas))\", \"old_str\": \"# RidgeClassifierCV should also accept store_cv_values\\n    r = RidgeClassifierCV(alphas=alphas, store_cv_values=True)\\n    y = rng.randint(0, 2, n_samples)\\n    r.fit(x, y)\\n    assert_equal(r.cv_values_.shape, (n_samples, n_alphas))\", \"path\": \"/testbed/sklearn/linear_model/tests/test_ridge.py\"}, \"function_name\": \"file_editor\", \"tool_call_id\": \"call_54dfbc4b77254dac888d30ea\"}]}\n\n Extended `test_ridgecv_store_cv_values` to verify `RidgeClassifierCV` stores `cv_values_` with the correct shape `(n_samples, n_responses, n_alphas)` for multi-class classification.\\n\\nThe fix also preserves the existing behavior that `store_cv_values=True` is incompatible with `cv != None` (raising `ValueError`), since this validation lives in `_BaseRidgeCV.fit`.\"}",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 139
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_bm25_partial_fit_v2",
+    "goal_terms": [
+      "accept",
+      "across",
+      "alpha",
+      "class",
+      "code",
+      "counts",
+      "cv_values_",
+      "determines",
+      "enabling",
+      "fix",
+      "grids",
+      "path",
+      "ridgeclassifiercv",
+      "shape",
+      "source",
+      "store_cv_values",
+      "target"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "candidate_order": [
+      127,
+      138,
+      108,
+      115,
+      111,
+      126,
+      124,
+      110,
+      3,
+      88,
+      136,
+      11,
+      77,
+      1,
+      132,
+      56,
+      101,
+      10,
+      37,
+      52,
+      0,
+      105,
+      40,
+      99,
+      20,
+      50,
+      79,
+      103,
+      114,
+      24,
+      78,
+      59,
+      19,
+      82,
+      45,
+      80,
+      96,
+      48,
+      38,
+      65,
+      137,
+      18,
+      33,
+      4,
+      68,
+      95,
+      32,
+      14,
+      107,
+      35,
+      2,
+      131,
+      64,
+      94,
+      125,
+      81,
+      39,
+      34,
+      92,
+      51,
+      8,
+      84,
+      130,
+      63,
+      86,
+      27,
+      128,
+      135,
+      66,
+      133,
+      12,
+      112,
+      97,
+      28,
+      106,
+      123,
+      54,
+      90,
+      104,
+      9,
+      13,
+      53,
+      58,
+      55,
+      73,
+      22,
+      49,
+      61,
+      30,
+      74,
+      15,
+      98,
+      17,
+      93,
+      67,
+      69,
+      76,
+      21,
+      57,
+      42,
+      23,
+      113,
+      25,
+      60,
+      41,
+      36,
+      5,
+      6,
+      7,
+      16,
+      26,
+      29,
+      31,
+      43,
+      44,
+      46,
+      47,
+      62,
+      70,
+      71,
+      72,
+      75,
+      83,
+      85,
+      87,
+      89,
+      91,
+      100,
+      102,
+      109,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      129,
+      134
+    ],
+    "scores": [
+      {
+        "chunk_id": 127,
+        "score": 13.812621864913712,
+        "char_start": 47889,
+        "char_end": 48270
+      },
+      {
+        "chunk_id": 138,
+        "score": 12.9124305223587,
+        "char_start": 51224,
+        "char_end": 51593
+      },
+      {
+        "chunk_id": 108,
+        "score": 10.71982849685367,
+        "char_start": 40787,
+        "char_end": 41159
+      },
+      {
+        "chunk_id": 115,
+        "score": 10.457640483607985,
+        "char_start": 43776,
+        "char_end": 44196
+      },
+      {
+        "chunk_id": 111,
+        "score": 10.444852149291538,
+        "char_start": 41737,
+        "char_end": 42112
+      },
+      {
+        "chunk_id": 126,
+        "score": 10.034879354409899,
+        "char_start": 47476,
+        "char_end": 47889
+      },
+      {
+        "chunk_id": 124,
+        "score": 9.258549015628848,
+        "char_start": 46798,
+        "char_end": 47196
+      },
+      {
+        "chunk_id": 110,
+        "score": 9.232129969404118,
+        "char_start": 41327,
+        "char_end": 41737
+      },
+      {
+        "chunk_id": 3,
+        "score": 8.95155281997887,
+        "char_start": 1307,
+        "char_end": 1738
+      },
+      {
+        "chunk_id": 88,
+        "score": 8.722910892849034,
+        "char_start": 34633,
+        "char_end": 35000
+      },
+      {
+        "chunk_id": 136,
+        "score": 8.602494502851044,
+        "char_start": 50495,
+        "char_end": 50981
+      },
+      {
+        "chunk_id": 11,
+        "score": 8.314109916282861,
+        "char_start": 4171,
+        "char_end": 4571
+      },
+      {
+        "chunk_id": 77,
+        "score": 7.700526019499694,
+        "char_start": 30966,
+        "char_end": 31445
+      },
+      {
+        "chunk_id": 1,
+        "score": 7.5061550367018794,
+        "char_start": 337,
+        "char_end": 831
+      },
+      {
+        "chunk_id": 132,
+        "score": 7.490099726320353,
+        "char_start": 49413,
+        "char_end": 49701
+      },
+      {
+        "chunk_id": 56,
+        "score": 7.351034182571668,
+        "char_start": 22559,
+        "char_end": 23065
+      },
+      {
+        "chunk_id": 101,
+        "score": 6.453408024872428,
+        "char_start": 38663,
+        "char_end": 39022
+      },
+      {
+        "chunk_id": 10,
+        "score": 6.413107212824164,
+        "char_start": 3651,
+        "char_end": 4171
+      },
+      {
+        "chunk_id": 37,
+        "score": 6.400187915406374,
+        "char_start": 14207,
+        "char_end": 14619
+      },
+      {
+        "chunk_id": 52,
+        "score": 6.013422080509532,
+        "char_start": 20771,
+        "char_end": 21420
+      },
+      {
+        "chunk_id": 0,
+        "score": 5.497691956693198,
+        "char_start": 0,
+        "char_end": 337
+      },
+      {
+        "chunk_id": 105,
+        "score": 5.39364815608921,
+        "char_start": 39771,
+        "char_end": 40240
+      },
+      {
+        "chunk_id": 40,
+        "score": 5.205301632181836,
+        "char_start": 15423,
+        "char_end": 15613
+      },
+      {
+        "chunk_id": 99,
+        "score": 5.117595917651334,
+        "char_start": 38331,
+        "char_end": 38613
+      },
+      {
+        "chunk_id": 20,
+        "score": 5.065102966329883,
+        "char_start": 7703,
+        "char_end": 7884
+      },
+      {
+        "chunk_id": 50,
+        "score": 5.03208974025181,
+        "char_start": 19847,
+        "char_end": 20090
+      },
+      {
+        "chunk_id": 79,
+        "score": 4.841447279444356,
+        "char_start": 31896,
+        "char_end": 32219
+      },
+      {
+        "chunk_id": 103,
+        "score": 4.787409768752497,
+        "char_start": 39150,
+        "char_end": 39677
+      },
+      {
+        "chunk_id": 114,
+        "score": 4.737023938034547,
+        "char_start": 43394,
+        "char_end": 43776
+      },
+      {
+        "chunk_id": 24,
+        "score": 4.509338701104317,
+        "char_start": 9171,
+        "char_end": 9546
+      },
+      {
+        "chunk_id": 78,
+        "score": 4.454694940644647,
+        "char_start": 31445,
+        "char_end": 31896
+      },
+      {
+        "chunk_id": 59,
+        "score": 4.379859288745735,
+        "char_start": 23999,
+        "char_end": 24418
+      },
+      {
+        "chunk_id": 19,
+        "score": 4.330161517831392,
+        "char_start": 7155,
+        "char_end": 7703
+      },
+      {
+        "chunk_id": 82,
+        "score": 4.304025706511375,
+        "char_start": 32893,
+        "char_end": 33266
+      },
+      {
+        "chunk_id": 45,
+        "score": 4.299242440905845,
+        "char_start": 17599,
+        "char_end": 18034
+      },
+      {
+        "chunk_id": 80,
+        "score": 4.1786665070685896,
+        "char_start": 32219,
+        "char_end": 32531
+      },
+      {
+        "chunk_id": 96,
+        "score": 4.153330924767432,
+        "char_start": 37494,
+        "char_end": 37689
+      },
+      {
+        "chunk_id": 48,
+        "score": 4.061028917528036,
+        "char_start": 18880,
+        "char_end": 19350
+      },
+      {
+        "chunk_id": 38,
+        "score": 3.8978964129501605,
+        "char_start": 14619,
+        "char_end": 15020
+      },
+      {
+        "chunk_id": 65,
+        "score": 3.8448952647952153,
+        "char_start": 26278,
+        "char_end": 26672
+      },
+      {
+        "chunk_id": 137,
+        "score": 3.733006456332898,
+        "char_start": 50981,
+        "char_end": 51224
+      },
+      {
+        "chunk_id": 18,
+        "score": 3.7240465705519457,
+        "char_start": 6554,
+        "char_end": 7155
+      },
+      {
+        "chunk_id": 33,
+        "score": 3.7040471592560413,
+        "char_start": 12723,
+        "char_end": 12976
+      },
+      {
+        "chunk_id": 4,
+        "score": 3.6465899433125157,
+        "char_start": 1738,
+        "char_end": 1940
+      },
+      {
+        "chunk_id": 68,
+        "score": 3.4061361367880747,
+        "char_start": 27235,
+        "char_end": 27685
+      },
+      {
+        "chunk_id": 95,
+        "score": 3.354036336659256,
+        "char_start": 37018,
+        "char_end": 37494
+      },
+      {
+        "chunk_id": 32,
+        "score": 3.2472944289344188,
+        "char_start": 12352,
+        "char_end": 12723
+      },
+      {
+        "chunk_id": 14,
+        "score": 3.1826903468834775,
+        "char_start": 5215,
+        "char_end": 5507
+      },
+      {
+        "chunk_id": 107,
+        "score": 3.1375604589776733,
+        "char_start": 40430,
+        "char_end": 40787
+      },
+      {
+        "chunk_id": 35,
+        "score": 3.118440035175163,
+        "char_start": 13396,
+        "char_end": 13742
+      },
+      {
+        "chunk_id": 2,
+        "score": 3.046855273402409,
+        "char_start": 831,
+        "char_end": 1307
+      },
+      {
+        "chunk_id": 131,
+        "score": 3.0020676265777677,
+        "char_start": 49053,
+        "char_end": 49413
+      },
+      {
+        "chunk_id": 64,
+        "score": 2.993358769984727,
+        "char_start": 25853,
+        "char_end": 26278
+      },
+      {
+        "chunk_id": 94,
+        "score": 2.9833205491352333,
+        "char_start": 36598,
+        "char_end": 37018
+      },
+      {
+        "chunk_id": 125,
+        "score": 2.9518652899491693,
+        "char_start": 47196,
+        "char_end": 47476
+      },
+      {
+        "chunk_id": 81,
+        "score": 2.8775998340391267,
+        "char_start": 32531,
+        "char_end": 32893
+      },
+      {
+        "chunk_id": 39,
+        "score": 2.8598220854193235,
+        "char_start": 15020,
+        "char_end": 15423
+      },
+      {
+        "chunk_id": 34,
+        "score": 2.7634869363154078,
+        "char_start": 12976,
+        "char_end": 13396
+      },
+      {
+        "chunk_id": 92,
+        "score": 2.7482876755038044,
+        "char_start": 35792,
+        "char_end": 36199
+      },
+      {
+        "chunk_id": 51,
+        "score": 2.699128579410242,
+        "char_start": 20090,
+        "char_end": 20771
+      },
+      {
+        "chunk_id": 8,
+        "score": 2.553763526891808,
+        "char_start": 3163,
+        "char_end": 3220
+      },
+      {
+        "chunk_id": 84,
+        "score": 2.553763526891808,
+        "char_start": 33472,
+        "char_end": 33530
+      },
+      {
+        "chunk_id": 130,
+        "score": 2.553763526891808,
+        "char_start": 48995,
+        "char_end": 49053
+      },
+      {
+        "chunk_id": 63,
+        "score": 2.535443593799653,
+        "char_start": 25760,
+        "char_end": 25853
+      },
+      {
+        "chunk_id": 86,
+        "score": 2.535443593799653,
+        "char_start": 33951,
+        "char_end": 34045
+      },
+      {
+        "chunk_id": 27,
+        "score": 2.5173846319813484,
+        "char_start": 10406,
+        "char_end": 10515
+      },
+      {
+        "chunk_id": 128,
+        "score": 2.4820276299087243,
+        "char_start": 48270,
+        "char_end": 48386
+      },
+      {
+        "chunk_id": 135,
+        "score": 2.4820276299087243,
+        "char_start": 50409,
+        "char_end": 50495
+      },
+      {
+        "chunk_id": 66,
+        "score": 2.4647189769383084,
+        "char_start": 26672,
+        "char_end": 26818
+      },
+      {
+        "chunk_id": 133,
+        "score": 2.4647189769383084,
+        "char_start": 49701,
+        "char_end": 49845
+      },
+      {
+        "chunk_id": 12,
+        "score": 2.4142117786656407,
+        "char_start": 4571,
+        "char_end": 4745
+      },
+      {
+        "chunk_id": 112,
+        "score": 2.3816748111563952,
+        "char_start": 42112,
+        "char_end": 42308
+      },
+      {
+        "chunk_id": 97,
+        "score": 2.3500031995659802,
+        "char_start": 37689,
+        "char_end": 37859
+      },
+      {
+        "chunk_id": 28,
+        "score": 2.3336803780012945,
+        "char_start": 10515,
+        "char_end": 10937
+      },
+      {
+        "chunk_id": 106,
+        "score": 2.304044283208217,
+        "char_start": 40240,
+        "char_end": 40430
+      },
+      {
+        "chunk_id": 123,
+        "score": 2.304044283208217,
+        "char_start": 46608,
+        "char_end": 46798
+      },
+      {
+        "chunk_id": 54,
+        "score": 2.2891215311875626,
+        "char_start": 21772,
+        "char_end": 21978
+      },
+      {
+        "chunk_id": 90,
+        "score": 2.2891215311875626,
+        "char_start": 35427,
+        "char_end": 35658
+      },
+      {
+        "chunk_id": 104,
+        "score": 2.2007278211327437,
+        "char_start": 39677,
+        "char_end": 39771
+      },
+      {
+        "chunk_id": 9,
+        "score": 2.179082729737859,
+        "char_start": 3220,
+        "char_end": 3651
+      },
+      {
+        "chunk_id": 13,
+        "score": 2.1622972447045083,
+        "char_start": 4745,
+        "char_end": 5215
+      },
+      {
+        "chunk_id": 53,
+        "score": 2.0813732702865355,
+        "char_start": 21420,
+        "char_end": 21772
+      },
+      {
+        "chunk_id": 58,
+        "score": 2.0702509378887317,
+        "char_start": 23470,
+        "char_end": 23999
+      },
+      {
+        "chunk_id": 55,
+        "score": 2.0381300143745316,
+        "char_start": 21978,
+        "char_end": 22559
+      },
+      {
+        "chunk_id": 73,
+        "score": 2.0219211609069143,
+        "char_start": 29444,
+        "char_end": 29740
+      },
+      {
+        "chunk_id": 22,
+        "score": 1.9789924613270575,
+        "char_start": 8281,
+        "char_end": 8688
+      },
+      {
+        "chunk_id": 49,
+        "score": 1.953907171749411,
+        "char_start": 19350,
+        "char_end": 19847
+      },
+      {
+        "chunk_id": 61,
+        "score": 1.927828756764372,
+        "char_start": 24876,
+        "char_end": 25430
+      },
+      {
+        "chunk_id": 30,
+        "score": 1.9267993668913248,
+        "char_start": 11342,
+        "char_end": 11880
+      },
+      {
+        "chunk_id": 74,
+        "score": 1.83304768792549,
+        "char_start": 29740,
+        "char_end": 30184
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.8119370491921551,
+        "char_start": 5507,
+        "char_end": 5900
+      },
+      {
+        "chunk_id": 98,
+        "score": 1.7890682118567616,
+        "char_start": 37859,
+        "char_end": 38331
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.7390005564267403,
+        "char_start": 5983,
+        "char_end": 6554
+      },
+      {
+        "chunk_id": 93,
+        "score": 1.7089163677706334,
+        "char_start": 36199,
+        "char_end": 36598
+      },
+      {
+        "chunk_id": 67,
+        "score": 1.5883277196184842,
+        "char_start": 26818,
+        "char_end": 27235
+      },
+      {
+        "chunk_id": 69,
+        "score": 1.5739032479191726,
+        "char_start": 27685,
+        "char_end": 28049
+      },
+      {
+        "chunk_id": 76,
+        "score": 1.5739032479191726,
+        "char_start": 30490,
+        "char_end": 30966
+      },
+      {
+        "chunk_id": 21,
+        "score": 1.5587935780381352,
+        "char_start": 7884,
+        "char_end": 8281
+      },
+      {
+        "chunk_id": 57,
+        "score": 1.5587935780381352,
+        "char_start": 23065,
+        "char_end": 23470
+      },
+      {
+        "chunk_id": 42,
+        "score": 1.5472851873642586,
+        "char_start": 16143,
+        "char_end": 16621
+      },
+      {
+        "chunk_id": 23,
+        "score": 1.5087980210036227,
+        "char_start": 8688,
+        "char_end": 9171
+      },
+      {
+        "chunk_id": 113,
+        "score": 1.334905531752402,
+        "char_start": 42308,
+        "char_end": 43394
+      },
+      {
+        "chunk_id": 25,
+        "score": 1.1065442959863767,
+        "char_start": 9546,
+        "char_end": 10004
+      },
+      {
+        "chunk_id": 60,
+        "score": 1.1065442959863767,
+        "char_start": 24418,
+        "char_end": 24876
+      },
+      {
+        "chunk_id": 41,
+        "score": 1.061699106514099,
+        "char_start": 15613,
+        "char_end": 16143
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.030380253400946,
+        "char_start": 13742,
+        "char_end": 14207
+      },
+      {
+        "chunk_id": 5,
+        "score": 0,
+        "char_start": 1940,
+        "char_end": 2293
+      },
+      {
+        "chunk_id": 6,
+        "score": 0,
+        "char_start": 2293,
+        "char_end": 2776
+      },
+      {
+        "chunk_id": 7,
+        "score": 0,
+        "char_start": 2776,
+        "char_end": 3163
+      },
+      {
+        "chunk_id": 16,
+        "score": 0,
+        "char_start": 5900,
+        "char_end": 5983
+      },
+      {
+        "chunk_id": 26,
+        "score": 0,
+        "char_start": 10004,
+        "char_end": 10406
+      },
+      {
+        "chunk_id": 29,
+        "score": 0,
+        "char_start": 10937,
+        "char_end": 11342
+      },
+      {
+        "chunk_id": 31,
+        "score": 0,
+        "char_start": 11880,
+        "char_end": 12352
+      },
+      {
+        "chunk_id": 43,
+        "score": 0,
+        "char_start": 16621,
+        "char_end": 17126
+      },
+      {
+        "chunk_id": 44,
+        "score": 0,
+        "char_start": 17126,
+        "char_end": 17599
+      },
+      {
+        "chunk_id": 46,
+        "score": 0,
+        "char_start": 18034,
+        "char_end": 18341
+      },
+      {
+        "chunk_id": 47,
+        "score": 0,
+        "char_start": 18341,
+        "char_end": 18880
+      },
+      {
+        "chunk_id": 62,
+        "score": 0,
+        "char_start": 25430,
+        "char_end": 25760
+      },
+      {
+        "chunk_id": 70,
+        "score": 0,
+        "char_start": 28049,
+        "char_end": 28496
+      },
+      {
+        "chunk_id": 71,
+        "score": 0,
+        "char_start": 28496,
+        "char_end": 29050
+      },
+      {
+        "chunk_id": 72,
+        "score": 0,
+        "char_start": 29050,
+        "char_end": 29444
+      },
+      {
+        "chunk_id": 75,
+        "score": 0,
+        "char_start": 30184,
+        "char_end": 30490
+      },
+      {
+        "chunk_id": 83,
+        "score": 0,
+        "char_start": 33266,
+        "char_end": 33472
+      },
+      {
+        "chunk_id": 85,
+        "score": 0,
+        "char_start": 33530,
+        "char_end": 33951
+      },
+      {
+        "chunk_id": 87,
+        "score": 0,
+        "char_start": 34045,
+        "char_end": 34633
+      },
+      {
+        "chunk_id": 89,
+        "score": 0,
+        "char_start": 35000,
+        "char_end": 35427
+      },
+      {
+        "chunk_id": 91,
+        "score": 0,
+        "char_start": 35658,
+        "char_end": 35792
+      },
+      {
+        "chunk_id": 100,
+        "score": 0,
+        "char_start": 38613,
+        "char_end": 38663
+      },
+      {
+        "chunk_id": 102,
+        "score": 0,
+        "char_start": 39022,
+        "char_end": 39150
+      },
+      {
+        "chunk_id": 109,
+        "score": 0,
+        "char_start": 41159,
+        "char_end": 41327
+      },
+      {
+        "chunk_id": 116,
+        "score": 0,
+        "char_start": 44196,
+        "char_end": 44432
+      },
+      {
+        "chunk_id": 117,
+        "score": 0,
+        "char_start": 44432,
+        "char_end": 44838
+      },
+      {
+        "chunk_id": 118,
+        "score": 0,
+        "char_start": 44838,
+        "char_end": 45090
+      },
+      {
+        "chunk_id": 119,
+        "score": 0,
+        "char_start": 45090,
+        "char_end": 45335
+      },
+      {
+        "chunk_id": 120,
+        "score": 0,
+        "char_start": 45335,
+        "char_end": 45731
+      },
+      {
+        "chunk_id": 121,
+        "score": 0,
+        "char_start": 45731,
+        "char_end": 46305
+      },
+      {
+        "chunk_id": 122,
+        "score": 0,
+        "char_start": 46305,
+        "char_end": 46608
+      },
+      {
+        "chunk_id": 129,
+        "score": 0,
+        "char_start": 48386,
+        "char_end": 48995
+      },
+      {
+        "chunk_id": 134,
+        "score": 0,
+        "char_start": 49845,
+        "char_end": 50409
+      }
+    ],
+    "selected_order": [
+      97,
+      108,
+      111,
+      115,
+      126,
+      127,
+      138
+    ],
+    "partial_fill_count": 1
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 97,
+      "char_start": 37689,
+      "char_end": 37703,
+      "token_count": 4,
+      "partial": true,
+      "retained_char_end": 37703,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 108,
+      "char_start": 40787,
+      "char_end": 41159,
+      "token_count": 122
+    },
+    {
+      "chunk_id": 111,
+      "char_start": 41737,
+      "char_end": 42112,
+      "token_count": 123
+    },
+    {
+      "chunk_id": 115,
+      "char_start": 43776,
+      "char_end": 44196,
+      "token_count": 128
+    },
+    {
+      "chunk_id": 126,
+      "char_start": 47476,
+      "char_end": 47889,
+      "token_count": 126
+    },
+    {
+      "chunk_id": 127,
+      "char_start": 47889,
+      "char_end": 48270,
+      "token_count": 119
+    },
+    {
+      "chunk_id": 138,
+      "char_start": 51224,
+      "char_end": 51593,
+      "token_count": 89
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.38665462500000003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 11111749459036534467,
+  "ratio": 0.05,
+  "source_tokens": 14158,
+  "limit_tokens": 707,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 707,
+  "retained_tokens": 707,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "d0d94e38b2efc658bb81a2bc34a83c6768478a1073406b200e64fb26634ea7c9",
+  "type": "memory",
+  "model": "hy4-flash",
+  "run_fingerprint": "3cd4a93e0fe98aa3f1d65349798fdea42b303308d202a2c7370c34284722ff67",
+  "generated_tokens": 707,
+  "truncated": false,
+  "finished_at": "2026-12-07T14:25:45Z"
+}

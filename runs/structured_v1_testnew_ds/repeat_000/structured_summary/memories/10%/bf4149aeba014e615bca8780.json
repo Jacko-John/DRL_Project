@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Councilwomen Mongo, Price, and Supernanny recommended that the city manager develop a neighborhood engagement and community communications plan.\n- Public Information Office resources are not all in one department; the Technology and Innovation Department has staff in divisions.\n- Public outreach efforts are inconsistent.\n- An employee left city headquarters for the port; a new public information officer will be recruited and hired.\n- Council priorities were set in 2005 and 2007; the Budget Oversight Committee will review them after fiscal policies and this year's budget are firmed up.\n- Public comment alleged a promised library-services survey report was refused to the Housing and Neighborhood Committee; about 200 people objected.\n- Public comment alleged Pat West directed library outreach to align with Councilwoman Mongo.\n- Public comment alleged density outreach was labeled a business licensing workshop.\n- Nextdoor told Price's office it could not have an account, though the city and PD have accounts.\n- Richardson said North Long Beach has little newspaper circulation; Uptown Gazette no longer circulates there.\n- Gonzalez cited Speak Up Long Beach, podcasts, and smartphones as dissemination avenues.\n\nRules:\n",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 296,
+  "post_rewrite_output_tokens": 293,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 293,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 293,
+      "removed_char_start": 1256,
+      "removed_char_end": 1634,
+      "removed_text": "- The plan should coordinate PIO, council offices, and department heads, with clear lines for collecting information and returning items.\n\nApplicability conditions:\n- Language access and accessibility for all residents should be considered.\n\nExceptions:\n- Durango supported communication but objected to recurring consultant survey spending (police, fire, public works streets)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4f5faf27-1b7f-9702-8977-5e063b9c4091",
+      "prompt_sha256": "064d3e8ea57670d6eac43882d17e39872b450fc4d098e661a637464472362b01",
+      "latency_seconds": 2.9341411249999965,
+      "api_usage": {
+        "prompt_tokens": 2530,
+        "completion_tokens": 299,
+        "total_tokens": 2829
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 296,
+      "output_text": "Facts and relationships:\n- Councilwomen Mongo, Price, and Supernanny brought a recommendation for the city manager to develop a neighborhood engagement and community communications plan.\n- Public Information Office resources are not all in one department; Technology and Innovation Department has staff in divisions.\n- Many public outreach efforts are inconsistent.\n- An employee left city headquarters for the port; a new public information officer will be recruited and hired.\n- Council priorities were set in 2005 and 2007; the Budget Oversight Committee will review them after fiscal policies and this year's budget are firmed up.\n- Public comment alleged a promised library-services survey report was refused to the Housing and Neighborhood Committee; about 200 people objected.\n- Public comment alleged Pat West directed library outreach to align with Councilwoman Mongo.\n- Public comment alleged density outreach was labeled a business licensing workshop.\n- Nextdoor told Price's office it could not have an account, though the city and PD have accounts.\n- Richardson said North Long Beach has little newspaper circulation; Uptown Gazette no longer circulates there.\n- Gonzalez cited Speak Up Long Beach, podcasts, and smartphones as dissemination avenues.\n\nRules:\n- The plan should coordinate PIO, council offices, and department heads, with clear lines for collecting information and returning items.\n\nApplicability conditions:\n- Language access and accessibility for all residents should be considered.\n\nExceptions:\n- Durango supported communication but objected to recurring consultant survey spending (police, fire, public works streets)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-dd76977a-efc1-99e7-aeaf-a83ff74a8153",
+      "prompt_sha256": "ac6c57bb29eacd5f2d6fb8ae825036436ae616804fe3b6cf41dc3c9eb6d2d73d",
+      "latency_seconds": 3.0446755840000037,
+      "api_usage": {
+        "prompt_tokens": 2859,
+        "completion_tokens": 296,
+        "total_tokens": 3155
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 293,
+      "output_text": "Facts and relationships:\n- Councilwomen Mongo, Price, and Supernanny recommended that the city manager develop a neighborhood engagement and community communications plan.\n- Public Information Office resources are not all in one department; the Technology and Innovation Department has staff in divisions.\n- Public outreach efforts are inconsistent.\n- An employee left city headquarters for the port; a new public information officer will be recruited and hired.\n- Council priorities were set in 2005 and 2007; the Budget Oversight Committee will review them after fiscal policies and this year's budget are firmed up.\n- Public comment alleged a promised library-services survey report was refused to the Housing and Neighborhood Committee; about 200 people objected.\n- Public comment alleged Pat West directed library outreach to align with Councilwoman Mongo.\n- Public comment alleged density outreach was labeled a business licensing workshop.\n- Nextdoor told Price's office it could not have an account, though the city and PD have accounts.\n- Richardson said North Long Beach has little newspaper circulation; Uptown Gazette no longer circulates there.\n- Gonzalez cited Speak Up Long Beach, podcasts, and smartphones as dissemination avenues.\n\nRules:\n- The plan should coordinate PIO, council offices, and department heads, with clear lines for collecting information and returning items.\n\nApplicability conditions:\n- Language access and accessibility for all residents should be considered.\n\nExceptions:\n- Durango supported communication but objected to recurring consultant survey spending (police, fire, public works streets)."
+    }
+  ],
+  "llm_total_latency_seconds": 5.978816709,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.801736000000005,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6310794150225036684,
+  "ratio": 0.1,
+  "source_tokens": 2283,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "204f0198480037c287ce33c820d9f504d4324a579b7e6a6f923758c95e7bca4e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 296,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:19Z"
+}

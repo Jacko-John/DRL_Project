@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q094",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "Using the source’s NS rule for a 4-clique: start with edge \\(e_1\\), then extend by sampling neighbor edges for \\(j=2,3\\), so each sample uses \\(k-1=3\\) sampled edges. For \\(N_s\\) samples, total sampled edges \\(=3N_s\\).\n\nThe match bound is \\(\\Pr[\\text{match}]=1/(m\\prod c_j)\\). For a 4-clique, the source’s 4-clique NS hit rates are given, but the requested “maximum total number of matches” from the sample-construction rule is \\(N_s\\) matches total (one possible match per sample).\n\nThus:\n- Total sampled edges: \\(3N_s\\)\n- Maximum total matches: \\(N_s\\)\n- Difference: \\(3N_s-N_s=2N_s\\)\n- Execution-time expression from the NS cost model: \\(t_{\\text{tot}}=c\\,W_{\\text{avg}}\\,N_s\\)",
+  "finished_at": "2026-12-09T09:10:50Z"
+}

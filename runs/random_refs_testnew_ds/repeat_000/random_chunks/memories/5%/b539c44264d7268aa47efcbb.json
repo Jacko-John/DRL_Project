@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "memory": "today. We appreciate your support. We're looking forward to updating you throughout 2019 as we make progress on our core objectives. With that, we will now open the call for questions.\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 19
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 12914304999253216013,
+    "candidate_order": [
+      1,
+      12,
+      10,
+      3,
+      11,
+      8,
+      4,
+      13,
+      16,
+      9,
+      15,
+      0,
+      18,
+      17,
+      2,
+      14,
+      6,
+      7,
+      5
+    ],
+    "selected_order": [
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 18,
+      "char_start": 22637,
+      "char_end": 22822,
+      "token_count": 39
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.10910512499999925,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6c25f52ffa9281bf",
+  "goal_id": "LEval_6c25f52ffa9281bf_g11",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 12914304999253216013,
+  "ratio": 0.05,
+  "source_tokens": 4620,
+  "limit_tokens": 231,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 231,
+  "retained_tokens": 39,
+  "budget_utilization": 0.16883116883116883,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6c25f52ffa9281bf8f1cdfa7690d0fc0be14fbc2e506257b970c5a3af8d87357",
+  "memory_sha256": "56f96e8d9d1970310dc2efaf383887485472334e4b35190b2ec83cbef4048069",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 39,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:26Z"
+}

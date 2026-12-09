@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- SymPy is a Python library for symbolic mathematics, started by Ondřej Čertík in 2005; he wrote more code in summer 2006.\n- Fabian Pedregosa joined February 2007, fixed many things, contributed documentation, and revived the project.\n- Five students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu—improved SymPy in summer 2007 via Google Summer of Code.\n- Pearu Peterson joined summer 2007 and rewrote the core from scratch, making it 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most development has come from GSoC students.\n- In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead role.\n- Git history goes back to 2007 when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n- Citation: Meurer A, Smith CP, Paprocki M, Čertík O, et al. (2017) \"SymPy: symbolic computing in Python,\" PeerJ Computer Science 3:e103, doi 10.7717/peerj-cs.103.\n- SymPy is New BSD licensed; citing is requested but not required, and contributing changes back is encouraged.\n- srepr returns a string such that eval(srepr",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 523,
+  "post_rewrite_output_tokens": 517,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 517,
+      "kept_tokens": 371,
+      "removed_token_start": 371,
+      "removed_token_end": 517,
+      "removed_char_start": 1379,
+      "removed_char_end": 1945,
+      "removed_text": "(expr)) == expr in an appropriate environment.\n- ReprPrinter has _print_list and _print_tuple but no _print_dict or _print_set; srepr({x, y}) gives {x, y} and srepr({x: y}) gives {x: y}, while lists and tuples print elements correctly.\n\nRules:\n- srepr should print container elements in repr form so eval(srepr(expr)) equals expr.\n- _print_list uses \"[%s]\" with reprify(expr, \", \"); _print_tuple uses \"(%s,)\" for length 1 and \"(%s)\" with reprify otherwise.\n\nApplicability conditions:\n- The srepr round-trip guarantee holds in an appropriate environment.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-18e48e31-64a7-9558-a4ad-5913d3bef07b",
+      "prompt_sha256": "dd007f1ce1a869c50725876f284646a334bf132d86cd5fb2348833d41fb33678",
+      "latency_seconds": 4.628511917000026,
+      "api_usage": {
+        "prompt_tokens": 7934,
+        "completion_tokens": 516,
+        "total_tokens": 8450
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 523,
+      "output_text": "Facts and relationships:\n- SymPy is a Python library for symbolic mathematics; started by Ondřej Čertík in 2005, with more code in summer 2006.\n- Fabian Pedregosa joined February 2007, fixed many things, contributed documentation, and revived the project.\n- Five students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy during summer 2007 via Google Summer of Code.\n- Pearu Peterson joined summer 2007 and rewrote the core from scratch, making it 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most development has come from GSoC students.\n- In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead role.\n- Git history goes back to 2007 when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n- Citation: Meurer A, Smith CP, Paprocki M, Čertík O, et al. (2017) \"SymPy: symbolic computing in Python,\" PeerJ Computer Science 3:e103, doi 10.7717/peerj-cs.103.\n- SymPy is New BSD licensed; citing is requested but not required, and contributing changes back is encouraged.\n- srepr returns a string such that eval(srepr(expr)) == expr in an appropriate environment.\n- ReprPrinter has _print_list and _print_tuple, but no _print_dict or _print_set; srepr({x, y}) gives {x, y} and srepr({x: y}) gives {x: y}, while lists and tuples print elements correctly.\n\nRules:\n- srepr should print elements of containers in repr form so eval(srepr(expr)) equals expr.\n- _print_list uses \"[%s]\" with reprify(expr, \", \"); _print_tuple uses \"(%s,)\" for length 1 and \"(%s)\" with reprify otherwise.\n\nApplicability conditions:\n- The srepr round-trip guarantee holds in an appropriate environment.\n\nExceptions:\n- Empty section."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0a05f962-363e-986a-a63a-ddd3e2bdb292",
+      "prompt_sha256": "ea6d148de15f5716bd145e20ac3462cafef66120e122f13dcab62e96217af97d",
+      "latency_seconds": 4.8908188749999795,
+      "api_usage": {
+        "prompt_tokens": 8480,
+        "completion_tokens": 510,
+        "total_tokens": 8990
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 517,
+      "output_text": "Facts and relationships:\n- SymPy is a Python library for symbolic mathematics, started by Ondřej Čertík in 2005; he wrote more code in summer 2006.\n- Fabian Pedregosa joined February 2007, fixed many things, contributed documentation, and revived the project.\n- Five students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu—improved SymPy in summer 2007 via Google Summer of Code.\n- Pearu Peterson joined summer 2007 and rewrote the core from scratch, making it 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most development has come from GSoC students.\n- In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead role.\n- Git history goes back to 2007 when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n- Citation: Meurer A, Smith CP, Paprocki M, Čertík O, et al. (2017) \"SymPy: symbolic computing in Python,\" PeerJ Computer Science 3:e103, doi 10.7717/peerj-cs.103.\n- SymPy is New BSD licensed; citing is requested but not required, and contributing changes back is encouraged.\n- srepr returns a string such that eval(srepr(expr)) == expr in an appropriate environment.\n- ReprPrinter has _print_list and _print_tuple but no _print_dict or _print_set; srepr({x, y}) gives {x, y} and srepr({x: y}) gives {x: y}, while lists and tuples print elements correctly.\n\nRules:\n- srepr should print container elements in repr form so eval(srepr(expr)) equals expr.\n- _print_list uses \"[%s]\" with reprify(expr, \", \"); _print_tuple uses \"(%s,)\" for length 1 and \"(%s)\" with reprify otherwise.\n\nApplicability conditions:\n- The srepr round-trip guarantee holds in an appropriate environment.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 9.519330792000005,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.873220875000015,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g08",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3964582868342434366,
+  "ratio": 0.05,
+  "source_tokens": 7431,
+  "limit_tokens": 371,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 371,
+  "retained_tokens": 371,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "0bdf9c4ff3ae8a0692f42167621d2545d1f241c456841ee29f2f6e86c059cccb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 523,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:19Z"
+}

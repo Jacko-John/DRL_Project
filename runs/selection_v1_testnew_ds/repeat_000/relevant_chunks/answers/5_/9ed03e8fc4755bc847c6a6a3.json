@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q142",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "(i) `get_user()` in `src/_pytest/tmpdir.py` catches `(KeyError, ImportError)` — 2 distinct exception types.  \n(ii) `cached_eval()` in `src/_pytest/mark/evaluate.py` catches `KeyError` — 1 distinct exception type.  \n(iii) the terminal-summary handler in `src/_pytest/pastebin.py` catches `(AttributeError, TypeError)` — 2 distinct exception types.\n\nThe function catching the most distinct exception types is tied between (i) and (iii), each with 2. Compared with (ii), each catches 1 more distinct exception type; compared with each other, the difference is 0.",
+  "finished_at": "2026-12-09T06:16:02Z"
+}

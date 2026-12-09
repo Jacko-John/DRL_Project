@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Bug report (user claim): POSIX `fcntl` implementation in `django/core/files/locks.py` always returns False; `fcntl.flock` returns None on success and raises OSError on failure.\n- Original code: `ret = fcntl.flock(...); return ret == 0` in both `lock` and `unlock`.\n- Agent edited both to try `fcntl.flock(...)`, return False on OSError, else True.\n- Manual checks observed: lock EX True; lock NB on new file True; unlock True; second NB lock on already-locked file False; unlock True.\n- `pytest` not installed, so test suite not run.\n\nRules:\n- POSIX lock/unlock should return True on success, False on OSError.\n\nApplicability conditions:\n- Applies to the `fcntl` branch (non-Windows, fcntl importable).\n\nExceptions:\n- If fcntl unavailable, dummy `lock` returns False and `unlock` returns True.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 199,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cbc9f8dd-4355-9617-ab56-ab00aa81d522",
+      "prompt_sha256": "64b32bd09a424a3dd99a19eab04dc3393ec9ebde41483eb75068e155cff4d060",
+      "latency_seconds": 2.658187166999994,
+      "api_usage": {
+        "prompt_tokens": 4608,
+        "completion_tokens": 224,
+        "total_tokens": 4832
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 199,
+      "output_text": "Facts and relationships:\n- Bug report (user claim): POSIX `fcntl` implementation in `django/core/files/locks.py` always returns False; `fcntl.flock` returns None on success and raises OSError on failure.\n- Original code: `ret = fcntl.flock(...); return ret == 0` in both `lock` and `unlock`.\n- Agent edited both to try `fcntl.flock(...)`, return False on OSError, else True.\n- Manual checks observed: lock EX True; lock NB on new file True; unlock True; second NB lock on already-locked file False; unlock True.\n- `pytest` not installed, so test suite not run.\n\nRules:\n- POSIX lock/unlock should return True on success, False on OSError.\n\nApplicability conditions:\n- Applies to the `fcntl` branch (non-Windows, fcntl importable).\n\nExceptions:\n- If fcntl unavailable, dummy `lock` returns False and `unlock` returns True."
+    }
+  ],
+  "llm_total_latency_seconds": 2.658187166999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.0472131249999848,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 21873453696452613,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 199,
+  "budget_utilization": 0.9567307692307693,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "cb390acfaaaef1bf4b07f5815d6b8ad0b5714e1c90c2ad0e74a575a3cec6b686",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 199,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:40:46Z"
+}

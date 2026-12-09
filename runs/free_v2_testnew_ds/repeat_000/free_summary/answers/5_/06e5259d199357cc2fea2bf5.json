@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q113",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g05",
+  "status": "ok",
+  "answer": "(1) `django` (the wrapper class's file is `django/core/management/base.py`).\n(2) `OutputWrapper` subclasses `io.TextIOBase`, which supplies a default no-op `flush()`; because `flush()` is found on the class via the MRO, lookup never reaches `OutputWrapper.__getattr__`, which would otherwise delegate to `self._out`.",
+  "finished_at": "2026-12-09T08:13:41Z"
+}

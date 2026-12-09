@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "memory": "would seem like the right thing to do in any case: the console output of a `pytest` run that is being uploaded is not Python code, but arbitrary text.\r\n\n\n</issue>\n\n<code>\n[start of README.rst]\n1 .. image:: https://docs.pytest.org/en/latest/_static/pytest1.png\n2    :target: https://docs.pytest.org/en/latest/\n3    :align: center\n4    :alt: pytest\n5 \n6 \n7 ------\n8 \n9 .. image:: https://img.shields.io/pypi/v/pytest.svg\n10     :target: https://pypi.org/project/pytest/\n11 \n12 .. image:: https://img.shields.io/conda/vn/conda-forge/pytest.svg\n13     :target: https://anaconda.org/conda-forge/pytest\n14 \n15 .. image:: https://img.shields.io/pypi/pyversions/pytest.svg\n16     :target: https://pypi.org/project/pytest/\n17 \n18 .. image:: https://codecov.io/gh/pytest-dev/pytest/branch/master/graph/badge.svg\n19     :target: https://codecov.io/gh/pytest-dev/pytest\n175 \n176     def test_tupleerror(self):\n177         a, b = [1]  # NOQA\n178 \n179     def test_reinterpret_fails_with_print_for_the_fun_of_it(self):\n180         items = [1, 2, 3]\n181         print(\"items is %r\" % items)\n182         a, b = items.pop()\n183 \n184     def test_some_error(self):\n185         if namenotexi:  # NOQA\n186             pass\n187 \n188     def func1(self):\n189         assert 41 == 42\n190 \n191 \n192 # thanks to Matthew Scott for this test\n193 def test_dynamic_compile_shows_nicely():\n194     import imp\n195     import sys\n196 \n197     src = \"def foo():\\n assert 1 == 0\\n\"\n198     name = \"abc-123\"\n199     module = imp.new_module(name)\n200     code = _pytest._code.compile(src, name, \"exec\")\n201     exec(code, module.__dict__)\n202     sys.modules[name] = module\n203     module.foo()\n204 \n205 \n206 class TestMoreErrors(object):\n207     def test_complex_error(self):\nfrom_config(cls, config):\n44         \"\"\"\n45         :param config: a pytest configuration\n46         \"\"\"\n47         return cls(\n48             given_basetemp=config.option.basetemp, trace=config.trace.get(\"tmpdir\")\n49         )\n50 \n51     def mktemp(self, basename, numbered=True):\n52         \"\"\"makes a temporary directory managed by the factory\"\"\"\n53         if not numbered:\n54             p = self.getbasetemp().joinpath(basename)\n55             p.mkdir()\n56         else:\n57             p = make_numbered_dir(root=self.getbasetemp(), prefix=basename)\n58             self._trace(\"mktemp\", p)\n59         return p\n60 \n61     def getbasetemp(self):\n62         \"\"\" return base temporary directory. \"\"\"\n63         if self._basetemp is not None:\n64             return self._basetemp\n65 \n66         if self._given_basetemp is not None:\n67             basetemp = self._given_basetemp\n68             ensure_reset_dir(basetemp)\n69             basetemp = basetemp.resolve()\n70         else:\n71             from_env = os.environ.get(\"PYTEST_DEBUG_TEMPROOT\")\n72             temproot ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 36
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 14183528806061223927,
+    "candidate_order": [
+      1,
+      28,
+      12,
+      29,
+      8,
+      9,
+      4,
+      32,
+      15,
+      19,
+      11,
+      13,
+      16,
+      31,
+      23,
+      33,
+      30,
+      3,
+      6,
+      14,
+      20,
+      17,
+      26,
+      35,
+      18,
+      21,
+      2,
+      27,
+      34,
+      25,
+      24,
+      5,
+      10,
+      0,
+      22,
+      7
+    ],
+    "selected_order": [
+      1,
+      12,
+      28
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 1,
+      "char_start": 928,
+      "char_end": 1786,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 12,
+      "char_start": 10705,
+      "char_end": 11588,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 28,
+      "char_start": 27303,
+      "char_end": 28377,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.45629162500000575,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 14183528806061223927,
+  "ratio": 0.1,
+  "source_tokens": 9025,
+  "limit_tokens": 902,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 902,
+  "retained_tokens": 764,
+  "budget_utilization": 0.8470066518847007,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "d7b6b6eeeabc39d70b7ea2cb6de9062f342caaaacfbebd7c6c692a221d47772f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 764,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:40Z"
+}

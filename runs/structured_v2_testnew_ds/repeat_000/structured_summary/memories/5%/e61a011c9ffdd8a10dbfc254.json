@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Include.run: if argument starts with '<' and ends with '>', call super().run() without path processing; else relfn2path, set arguments[0]=filename, env.note_included(filename), then super().run().\n\nApplicability conditions:\n[R1] Include.run: applies to the Sphinx Include directive registered as 'include' in setup().\n\nExceptions:\n[R1] docutils standard includes (argument wrapped in <...>) -> skip relfn2path and note_included.\n\nFacts and relationships:\n[F1] Only.run: saves memo.title_styles/section_level, resets to []/0, nested_parse(match_titles=True); if no nested sections returns [node]; else computes current_depth (parent chain minus 2), nested_depth from title_styles index, n_sects_to_raise=current_depth-nested_depth+1, walks parent up, appends node, returns []; finally restores memo.\n[F2] HList.run: ncolumns=options.get('columns',2); npercol,nmore=divmod(len(fulllist),ncolumns); distributes items into hlistcol nodes.\n[F3] TocTree.run: maxdepth default -1, numbered default 0; 'reversed' reverses entries and includefiles.\n[F4] setup: version='builtin', parallel_read_safe=True, parallel_write_safe=True.\n[F5] Bug: source-read replacement of include'd file content reaches source[0] but not final HTML (Sphinx 5.0.2).",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 313,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3ce7f158-4b7e-99c4-b188-7d7a61dd7233",
+      "prompt_sha256": "bab471e2a62319df1e7d558d71b134e955dc47347b9efd800e677439543dad86",
+      "latency_seconds": 3.0611799579999968,
+      "api_usage": {
+        "prompt_tokens": 7507,
+        "completion_tokens": 334,
+        "total_tokens": 7841
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 313,
+      "output_text": "Rules:\n[R1] Include.run: if argument starts with '<' and ends with '>', call super().run() without path processing; else relfn2path, set arguments[0]=filename, env.note_included(filename), then super().run().\n\nApplicability conditions:\n[R1] Include.run: applies to the Sphinx Include directive registered as 'include' in setup().\n\nExceptions:\n[R1] docutils standard includes (argument wrapped in <...>) -> skip relfn2path and note_included.\n\nFacts and relationships:\n[F1] Only.run: saves memo.title_styles/section_level, resets to []/0, nested_parse(match_titles=True); if no nested sections returns [node]; else computes current_depth (parent chain minus 2), nested_depth from title_styles index, n_sects_to_raise=current_depth-nested_depth+1, walks parent up, appends node, returns []; finally restores memo.\n[F2] HList.run: ncolumns=options.get('columns',2); npercol,nmore=divmod(len(fulllist),ncolumns); distributes items into hlistcol nodes.\n[F3] TocTree.run: maxdepth default -1, numbered default 0; 'reversed' reverses entries and includefiles.\n[F4] setup: version='builtin', parallel_read_safe=True, parallel_write_safe=True.\n[F5] Bug: source-read replacement of include'd file content reaches source[0] but not final HTML (Sphinx 5.0.2)."
+    }
+  ],
+  "llm_total_latency_seconds": 3.0611799579999968,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.876347833000011,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4176750425922308456,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 313,
+  "budget_utilization": 0.990506329113924,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "1b30624b38d9e7cdadc744c0808e8e170fd0f625cbe0e17946003d12556cf0fa",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 313,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:12Z"
+}

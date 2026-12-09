@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "AIRMET (plural AIRMETs/airmets): notice of potentially hazardous weather—turbulence, icing, or low visibility—along a planned flight route, given to pilots before takeoff; compare SIGMET. SIGMET (Significant Meteorological Information) advises on safety for all aircraft; types are convective and non-convective. Non-convective criteria: severe or greater turbulence, severe or greater icing, or IMC due to dust, sand, or volcanic ash, each over 3,000 sq mi (7,800 km²). Convective SIGMETs cover tornadoes, thunderstorm lines, embedded thunderstorms of any intensity, thunderstorm areas ≥VIP 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch. AIRMETs/SIG",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 288,
+  "post_rewrite_output_tokens": 276,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 276,
+      "kept_tokens": 168,
+      "removed_token_start": 168,
+      "removed_token_end": 276,
+      "removed_char_start": 652,
+      "removed_char_end": 1199,
+      "removed_text": "METs refresh every 30 minutes; clicking shows full text. High-level significant weather forecasts extend up to 24 hours in six-hour increments; recorded lightning strikes update every 15 minutes. SPC issues daily convective outlooks; tornado/severe thunderstorm watches typically last four to six hours and may be issued hours before storms. SIGMET messages have a header (type, country/territory, bulletin number, creator, dissemination date/time) and first line (area, identifier and daily sequence number, validity period, originating station)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9c23ca46-beab-921b-bb7f-37ecd2c80894",
+      "prompt_sha256": "b1f62518f9fe0670316d00e8d034954fa07921c4083dd5be2d22a25f8d3c18d5",
+      "latency_seconds": 3.213992042000001,
+      "api_usage": {
+        "prompt_tokens": 3582,
+        "completion_tokens": 284,
+        "total_tokens": 3866
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 288,
+      "output_text": "AIRMET (plural AIRMETs/airmets) is a notice of potentially hazardous weather—turbulence, icing, or low visibility—along a planned flight route, given to the pilot before takeoff; compare SIGMET. SIGMET (Significant Meteorological Information) is a weather advisory for all aircraft, with convective and non-convective types. Non-convective SIGMET criteria: severe or greater turbulence, severe or greater icing, or IMC due to dust, sand, or volcanic ash, each over a 3,000-square-mile (7,800 km²) area. Convective SIGMETs are issued for tornadoes, thunderstorm lines, embedded thunderstorms of any intensity, thunderstorm areas ≥ VIP level 4 covering ≥4/10 (40%), and hail ≥3/4 inch. AIRMETs/SIGMETs are refreshed every 30 minutes; clicking one shows full text. High-level significant weather forecasts cover up to 24 hours in six-hour increments; recorded lightning strikes update every 15 minutes. SPC issues daily convective outlooks; tornado/severe thunderstorm watches typically last four to six hours and may be issued hours before storms. SIGMET messages have a header (type, country/territory, bulletin number, creator, dissemination date/time) and first line (area, identifier and daily sequence number, validity period, originating station)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4c0bfb28-6fe5-95b9-81ec-299f1d1759a3",
+      "prompt_sha256": "6129288399b4c0a078edafc2b6b40f7bddcfcb2134af9cf1262a67f8188ba72f",
+      "latency_seconds": 3.146141417000024,
+      "api_usage": {
+        "prompt_tokens": 3896,
+        "completion_tokens": 272,
+        "total_tokens": 4168
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 276,
+      "output_text": "AIRMET (plural AIRMETs/airmets): notice of potentially hazardous weather—turbulence, icing, or low visibility—along a planned flight route, given to pilots before takeoff; compare SIGMET. SIGMET (Significant Meteorological Information) advises on safety for all aircraft; types are convective and non-convective. Non-convective criteria: severe or greater turbulence, severe or greater icing, or IMC due to dust, sand, or volcanic ash, each over 3,000 sq mi (7,800 km²). Convective SIGMETs cover tornadoes, thunderstorm lines, embedded thunderstorms of any intensity, thunderstorm areas ≥VIP 4 with ≥4/10 (40%) coverage, and hail ≥3/4 inch. AIRMETs/SIGMETs refresh every 30 minutes; clicking shows full text. High-level significant weather forecasts extend up to 24 hours in six-hour increments; recorded lightning strikes update every 15 minutes. SPC issues daily convective outlooks; tornado/severe thunderstorm watches typically last four to six hours and may be issued hours before storms. SIGMET messages have a header (type, country/territory, bulletin number, creator, dissemination date/time) and first line (area, identifier and daily sequence number, validity period, originating station)."
+    }
+  ],
+  "llm_total_latency_seconds": 6.360133459000025,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.3631915830000025,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16737251712948464674,
+  "ratio": 0.05,
+  "source_tokens": 3370,
+  "limit_tokens": 168,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 168,
+  "retained_tokens": 168,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "4b25ac0998fe010fe88ac8386731ae4c56d93bc3ed7e6a76cab4e586efe7aad1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 288,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:40Z"
+}

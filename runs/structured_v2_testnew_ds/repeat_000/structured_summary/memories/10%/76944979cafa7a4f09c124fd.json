@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] OutputWrapper.flush delegation: OutputWrapper (django/core/management/base.py:120) subclasses io.TextIOBase; its __getattr__ (line 140) forwards unknown attributes to self._out, but TextIOBase supplies a default no-op flush() found via MRO before __getattr__, so flush() never reaches the wrapped stream; fix adds explicit flush() (line 146) calling self._out.flush(); migrate's migration_progress_callback (migrate.py) on apply_start/unapply_start/render_start writes text with ending=\"\" then calls self.stdout.flush(), so the fix makes that text reach stdout before the migration completes.\n\nApplicability conditions:\n[R1] OutputWrapper.flush delegation: applies to management command self.stdout/self.stderr created as OutputWrapper(stdout or sys.stdout)/OutputWrapper(stderr or sys.stderr) (base.py:240-241) and OutputWrapper(options['stdout'])/OutputWrapper(options['stderr']) (base.py:383,385); progress writes occur only when self.verbosity >= 1.\n\nExceptions:\n[R1] compute_time (verbosity > 1) -> self.start = time.monotonic() set at apply_start/unapply_start/render_start and elapsed \" (%.3fs)\" appended at success; at verbosity 1 no timing; apply_success writes \" OK\" (or \" FAKED\" if fake) and render_success writes \" DONE\" without flush.\n\nFacts and relationships:\n[F1] OutputWrapper: __init__(out, ending='\\n') sets _out, style_func=None, ending; style_func setter uses style_func only if style_func and self.isatty(), else lambda x: x; isatty() = hasattr(self._out,'isatty') and self._out.isatty(); write(msg='', style_func=None, ending=None) appends ending if ending and not msg.endswith(ending), then self._out.write(style_func(msg)).\n[F2] migrate progress strings: apply_start \"  Applying %s...\" ending=\"\"; unapply_start \"  Unapplying %s...\" ending=\"\"; render_start \"  Rendering model states...\" ending=\"\"; each followed by self.stdout.flush().\n[F3] Observed: io.TextIOBase has flush (True; method 'flush' of '_io._IOBase' objects); custom TextIOBase subclass with __getattr__ writing to StringIO: after flush 'hello' (no-op); BufferedWriter variant: after flush b''.\n[F4] Observed: OutputWrapper(BufferedWriter(BytesIO)) write('hello', ending='') raised TypeError: a bytes-like object is required, not 'str' (base.py line 154); recorder object test: 'hello' ['hello'] (flush reached wrapped object after fix).\n[F5] Test added: CommandTests.test_outputwrapper_flush in tests/user_commands/tests.py writes 'foo', asserts out.getvalue()=='foo\\n', flushes, asserts still 'foo\\n'; import added: from django.core.management.base import OutputWrapper.\n[F6] Verification: runtests.py user_commands.tests.CommandTests.test_outputwrapper_flush -> ok (1 test); full user_commands suite -> Ran 44 tests, OK; pytest unavailable (No module named pytest).\n[F7] User report: migrate prints \"Operations to perform:\"/\"Running migrations:\" then nothing until end, when \" Applying myapp.0002_auto_20200817_1030... OK\" appears; expected \" Applying ...\" before work, then OK.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 701,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2f6abbac-f246-9e65-9b7b-35d96958fb8d",
+      "prompt_sha256": "c6707ec9d14cfc66c5860992d5955d57e89a8c82b33590bb62294524abc9183b",
+      "latency_seconds": 6.278210416999997,
+      "api_usage": {
+        "prompt_tokens": 13689,
+        "completion_tokens": 764,
+        "total_tokens": 14453
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 701,
+      "output_text": "Rules:\n[R1] OutputWrapper.flush delegation: OutputWrapper (django/core/management/base.py:120) subclasses io.TextIOBase; its __getattr__ (line 140) forwards unknown attributes to self._out, but TextIOBase supplies a default no-op flush() found via MRO before __getattr__, so flush() never reaches the wrapped stream; fix adds explicit flush() (line 146) calling self._out.flush(); migrate's migration_progress_callback (migrate.py) on apply_start/unapply_start/render_start writes text with ending=\"\" then calls self.stdout.flush(), so the fix makes that text reach stdout before the migration completes.\n\nApplicability conditions:\n[R1] OutputWrapper.flush delegation: applies to management command self.stdout/self.stderr created as OutputWrapper(stdout or sys.stdout)/OutputWrapper(stderr or sys.stderr) (base.py:240-241) and OutputWrapper(options['stdout'])/OutputWrapper(options['stderr']) (base.py:383,385); progress writes occur only when self.verbosity >= 1.\n\nExceptions:\n[R1] compute_time (verbosity > 1) -> self.start = time.monotonic() set at apply_start/unapply_start/render_start and elapsed \" (%.3fs)\" appended at success; at verbosity 1 no timing; apply_success writes \" OK\" (or \" FAKED\" if fake) and render_success writes \" DONE\" without flush.\n\nFacts and relationships:\n[F1] OutputWrapper: __init__(out, ending='\\n') sets _out, style_func=None, ending; style_func setter uses style_func only if style_func and self.isatty(), else lambda x: x; isatty() = hasattr(self._out,'isatty') and self._out.isatty(); write(msg='', style_func=None, ending=None) appends ending if ending and not msg.endswith(ending), then self._out.write(style_func(msg)).\n[F2] migrate progress strings: apply_start \"  Applying %s...\" ending=\"\"; unapply_start \"  Unapplying %s...\" ending=\"\"; render_start \"  Rendering model states...\" ending=\"\"; each followed by self.stdout.flush().\n[F3] Observed: io.TextIOBase has flush (True; method 'flush' of '_io._IOBase' objects); custom TextIOBase subclass with __getattr__ writing to StringIO: after flush 'hello' (no-op); BufferedWriter variant: after flush b''.\n[F4] Observed: OutputWrapper(BufferedWriter(BytesIO)) write('hello', ending='') raised TypeError: a bytes-like object is required, not 'str' (base.py line 154); recorder object test: 'hello' ['hello'] (flush reached wrapped object after fix).\n[F5] Test added: CommandTests.test_outputwrapper_flush in tests/user_commands/tests.py writes 'foo', asserts out.getvalue()=='foo\\n', flushes, asserts still 'foo\\n'; import added: from django.core.management.base import OutputWrapper.\n[F6] Verification: runtests.py user_commands.tests.CommandTests.test_outputwrapper_flush -> ok (1 test); full user_commands suite -> Ran 44 tests, OK; pytest unavailable (No module named pytest).\n[F7] User report: migrate prints \"Operations to perform:\"/\"Running migrations:\" then nothing until end, when \" Applying myapp.0002_auto_20200817_1030... OK\" appears; expected \" Applying ...\" before work, then OK."
+    }
+  ],
+  "llm_total_latency_seconds": 6.278210416999997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.871938625000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2421366159386044265,
+  "ratio": 0.1,
+  "source_tokens": 12163,
+  "limit_tokens": 1216,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1216,
+  "retained_tokens": 701,
+  "budget_utilization": 0.5764802631578947,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4cde7960bf08540a16f768443e5ff5f288136194f2b23d31f3bb32459254c54c",
+  "memory_sha256": "c4abdbbee6331cfa34f2efae2890ea3e4516afbfaea254e74bd30335b59ce04c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 701,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:44Z"
+}

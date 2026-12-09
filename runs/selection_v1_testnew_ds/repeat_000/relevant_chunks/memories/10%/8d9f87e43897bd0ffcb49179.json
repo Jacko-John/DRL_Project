@@ -1,0 +1,360 @@
+{
+  "status": "ok",
+  "memory": "test_parameters(self):\\n   155\\t        self.assertEqual(\\n   156\\t            self.settings_to_cmd_args_env({\\\"NAME\\\": \\\"dbname\\\"}, [\\\"--help\\\"]),\\n   157\\t            ([\\\"psql\\\", \\\"dbname\\\", \\\"--help\\\"], None),\\n   158\\t        )\\n   159\\t\\n   160\\t    @skipUnless(connection.vendor == \\\"postgresql\\\", \\\"Requires a PostgreSQL connection\\\")\\n   161\\t    def test_sigint_handler(self):\\n   162\\t        \\\"\\\"\\\"SIGINT is ignored in Python and passed to psql to abort queries.\\\"\\\"\\\"\\n   163\\t\\n   164\\t        def _mock_subprocess_run(*args, **kwargs):\\n   165\\t            handler = signal.getsignal(signal.SIGINT)\\n   166\\t            self.assertEqual(handler, signal.SIG_IGN)\\n   167\\t\\n   168\\t        sigint_handler = signal.getsignal(signal.SIGINT)\\n   169\\t        # The default handler isn't SIG_IGN.\\n   170\\t        self.assertNotEqual(sigint_handler, signal.SIG_IGN)\\n   171\\t        with (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok\\ntest_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok\\ntest_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok\\ntest_passfile (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok\\ntest_service (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok\\ntest_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)\\nSIGINT is ignored in Python and passed to psql to abort queries. ... skipped 'Requires a PostgreSQL connection'\\ntest_ssl_certificate (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok\\n\\n----------------------------------------------------------------------\\nRan 10 tests in 0.030s\\n\\nOK (skipped=1)\", \"source_call_id\": \"call_e6399864eac44c73b827aa37\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"cd /testbed && python tests/runtests.py dbshell.test_postgresql --verbosity 2\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_e6399864eac44c73b827aa37\"}]}\n\n[Step 19; source=agent; statements are historical claims]\n{\"message\": \"The fix is complete and tests pass.\\n\\n## Summary\\n\\nThe issue was in `django/db/backends/postgresql/client.py`. `psql` requires all options to come before the database name. The original code appended the database name first, then any user-supplied parameters:\\n\\n```python\\nif dbname:\\n    args += [dbname]\\nargs.extend(parameters)\\n```\\n\\nThis produced `psql dbname -c \\\"select ...\\\"`, causing psql to ignore the options.\\n\\nI reordered it so parameters come before the database name:\\n\\n```python\\nargs.extend(parameters)\\nif dbname:\\n    args += [dbname]\\n```\\n\\nNow `./manage.py dbshell -- -c \\\"select * from some_table;\\\"` generates `psql -c \\\"select ...\\\" dbname`.\\n\\nI also updated the existing `test_parameters` test in `tests/dbshell/test_postgresql.py` to assert the correct ordering (`[\\\"psql\\\", \\\"--help\\\", \\\"dbname\\\"]` instead of `[\\\"psql\\\", \\\"dbname\\\", \\\"--help\\\"]`).\\n\\nAll 10 tests in `dbshell.test_postgresql` pass (1 skipped as it requires a live PostgreSQL connection).\"}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 37
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "basedatabaseclient",
+      "client",
+      "command",
+      "construction",
+      "dbshell",
+      "explaining",
+      "fix",
+      "handling",
+      "interaction",
+      "its",
+      "logic",
+      "patched",
+      "postgresql",
+      "s",
+      "signal",
+      "support",
+      "the",
+      "to",
+      "understand",
+      "validating",
+      "with"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      21,
+      35,
+      34,
+      7,
+      0,
+      13,
+      3,
+      33,
+      6,
+      11,
+      24,
+      22,
+      9,
+      4,
+      23,
+      31,
+      10,
+      2,
+      1,
+      8,
+      36,
+      12,
+      25,
+      5,
+      32,
+      27,
+      17,
+      16,
+      14,
+      20,
+      29
+    ],
+    "scores": [
+      {
+        "chunk_id": 21,
+        "score": 1.7964842251474604,
+        "char_start": 18415,
+        "char_end": 19312
+      },
+      {
+        "chunk_id": 35,
+        "score": 1.669012913547474,
+        "char_start": 33842,
+        "char_end": 34798
+      },
+      {
+        "chunk_id": 34,
+        "score": 1.6326986534298626,
+        "char_start": 32825,
+        "char_end": 33842
+      },
+      {
+        "chunk_id": 7,
+        "score": 1.5895991525955941,
+        "char_start": 6112,
+        "char_end": 6960
+      },
+      {
+        "chunk_id": 0,
+        "score": 1.41018584032751,
+        "char_start": 0,
+        "char_end": 1130
+      },
+      {
+        "chunk_id": 13,
+        "score": 1.3695503404877407,
+        "char_start": 11252,
+        "char_end": 12124
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.3104282820508404,
+        "char_start": 2745,
+        "char_end": 3604
+      },
+      {
+        "chunk_id": 33,
+        "score": 1.2644626062201434,
+        "char_start": 31912,
+        "char_end": 32825
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.2007228118731326,
+        "char_start": 5309,
+        "char_end": 6112
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.1495676581048766,
+        "char_start": 9614,
+        "char_end": 10630
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.9792506319042238,
+        "char_start": 21044,
+        "char_end": 21958
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.9519995529217444,
+        "char_start": 19312,
+        "char_end": 20215
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.8564767200752724,
+        "char_start": 7888,
+        "char_end": 8721
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.8081646426318911,
+        "char_start": 3604,
+        "char_end": 4499
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.761478287863817,
+        "char_start": 20215,
+        "char_end": 21044
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.7541579315069342,
+        "char_start": 29462,
+        "char_end": 30883
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.6627472423951845,
+        "char_start": 8721,
+        "char_end": 9614
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.5723845495661556,
+        "char_start": 1994,
+        "char_end": 2745
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.5069733935308666,
+        "char_start": 1130,
+        "char_end": 1994
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.4225981403168011,
+        "char_start": 6960,
+        "char_end": 7888
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.41882281340689653,
+        "char_start": 34798,
+        "char_end": 34969
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.38355693451441836,
+        "char_start": 10630,
+        "char_end": 11252
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.3462436150547145,
+        "char_start": 21958,
+        "char_end": 22763
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.3252155113483635,
+        "char_start": 4499,
+        "char_end": 5309
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.3101624554070126,
+        "char_start": 30883,
+        "char_end": 31912
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.2538063326916756,
+        "char_start": 23635,
+        "char_end": 24617
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.20697929485640038,
+        "char_start": 14912,
+        "char_end": 15793
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.20494004024910945,
+        "char_start": 13965,
+        "char_end": 14912
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.17208440096726313,
+        "char_start": 12124,
+        "char_end": 13132
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.15835765939021385,
+        "char_start": 17559,
+        "char_end": 18415
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.1235397239353478,
+        "char_start": 25705,
+        "char_end": 27698
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.0,
+        "char_start": 13132,
+        "char_end": 13965
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.0,
+        "char_start": 15793,
+        "char_end": 16712
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.0,
+        "char_start": 16712,
+        "char_end": 17559
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.0,
+        "char_start": 22763,
+        "char_end": 23635
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.0,
+        "char_start": 24617,
+        "char_end": 25705
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.0,
+        "char_start": 27698,
+        "char_end": 29462
+      }
+    ],
+    "selected_order": [
+      21,
+      34,
+      35,
+      36
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 21,
+      "char_start": 18415,
+      "char_end": 19312,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 34,
+      "char_start": 32825,
+      "char_end": 33842,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 33842,
+      "char_end": 34798,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 36,
+      "char_start": 34798,
+      "char_end": 34969,
+      "token_count": 47
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.2910588749999974,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 12380344898638265300,
+  "ratio": 0.1,
+  "source_tokens": 9061,
+  "limit_tokens": 906,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 906,
+  "retained_tokens": 810,
+  "budget_utilization": 0.8940397350993378,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "972284514e64c0052c429c42ffc5177f5b9ad41c3db952d7bf20031fdb1e7c2f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 810,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:53Z"
+}

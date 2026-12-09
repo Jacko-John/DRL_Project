@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "`srepr` in `sympy/printing/repr.py` should return a string such that `eval(srepr(expr)) == expr` in an appropriate environment. `srepr(expr, **settings)` is `ReprPrinter(settings).doprint(expr)`; `ReprPrinter` has `printmethod = \"_sympyrepr\"` and defaults `order=None`, `perm_cyclic=True`.\n\nIssue: `srepr` prints `list` and `tuple` elements correctly—`srepr([x,y])` → `[Symbol('x'), Symbol('y')]`, `srepr((x,y))` → `(Symbol('x'), Symbol('y'))`—but `dict` and `set` wrongly: `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. The issue asks if this is intended and says fixing it would be easy.\n\nExisting helpers: `reprify(args, sep)` joins `self.doprint(item)` for each item; `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`; `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1, else `\"(%s)\" % self.reprify(expr, \", \")`; `_print_str` returns `repr(expr)`. No `_print_dict` or `_print_set` appears in the supplied code, so dict/set fall through to `emptyPrinter`: strings returned as-is; objects with `__srepr__` use it; objects with iterable `args` print as `ClassName(args...)`; objects with `__module__`/`__name__` print as `<'module.name'>`; otherwise `str(expr)`. The fix would",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 407,
+  "post_rewrite_output_tokens": 391,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 391,
+      "kept_tokens": 371,
+      "removed_token_start": 371,
+      "removed_token_end": 391,
+      "removed_char_start": 1215,
+      "removed_char_end": 1308,
+      "removed_text": " add dict/set printing that reprifies elements (and keys/values) instead of relying on `str`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1955d9b-28ad-99f3-a987-41a8bb93688d",
+      "prompt_sha256": "4cd494e22f511fc65ca920deee2babde728a1557251cc73f2539138a9d9270f0",
+      "latency_seconds": 6.869236249999972,
+      "api_usage": {
+        "prompt_tokens": 7976,
+        "completion_tokens": 442,
+        "total_tokens": 8418
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 407,
+      "output_text": "SymPy's `srepr` (in `sympy/printing/repr.py`) is meant to return a string such that `eval(srepr(expr)) == expr` in an appropriate environment. `ReprPrinter` uses `printmethod = \"_sympyrepr\"` and default settings `order=None`, `perm_cyclic=True`; `srepr(expr, **settings)` is `ReprPrinter(settings).doprint(expr)`.\n\nIssue: `srepr` handles `list` and `tuple` correctly—`srepr([x,y])` gives `[Symbol('x'), Symbol('y')]` and `srepr((x,y))` gives `(Symbol('x'), Symbol('y'))`—but prints `dict` and `set` elements wrong: `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`. The issue asks whether this is intended and notes fixing it would be easy.\n\nRelevant existing methods: `reprify(args, sep)` joins `self.doprint(item)` for each item; `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`; `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1, else `\"(%s)\" % self.reprify(expr, \", \")`; `_print_str` returns `repr(expr)`. No `_print_dict` or `_print_set` methods appear in the supplied code, so dict/set fall through to `emptyPrinter`, the fallback: strings returned as-is; objects with `__srepr__` use it; objects with iterable `args` print as `ClassName(args...)`; objects with `__module__`/`__name__` print as `<'module.name'>`; otherwise `str(expr)`. The fix would add dict/set printing that reprifies elements (and keys/values) rather than relying on `str`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-75b64936-011c-9505-97a1-55f118307812",
+      "prompt_sha256": "2c08c5592c7712dd10eca4f29deeb498c729ce1174e32f86bcf099fd90a58cca",
+      "latency_seconds": 3.740152165999973,
+      "api_usage": {
+        "prompt_tokens": 8457,
+        "completion_tokens": 424,
+        "total_tokens": 8881
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 391,
+      "output_text": "`srepr` in `sympy/printing/repr.py` should return a string such that `eval(srepr(expr)) == expr` in an appropriate environment. `srepr(expr, **settings)` is `ReprPrinter(settings).doprint(expr)`; `ReprPrinter` has `printmethod = \"_sympyrepr\"` and defaults `order=None`, `perm_cyclic=True`.\n\nIssue: `srepr` prints `list` and `tuple` elements correctly—`srepr([x,y])` → `[Symbol('x'), Symbol('y')]`, `srepr((x,y))` → `(Symbol('x'), Symbol('y'))`—but `dict` and `set` wrongly: `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. The issue asks if this is intended and says fixing it would be easy.\n\nExisting helpers: `reprify(args, sep)` joins `self.doprint(item)` for each item; `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`; `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1, else `\"(%s)\" % self.reprify(expr, \", \")`; `_print_str` returns `repr(expr)`. No `_print_dict` or `_print_set` appears in the supplied code, so dict/set fall through to `emptyPrinter`: strings returned as-is; objects with `__srepr__` use it; objects with iterable `args` print as `ClassName(args...)`; objects with `__module__`/`__name__` print as `<'module.name'>`; otherwise `str(expr)`. The fix would add dict/set printing that reprifies elements (and keys/values) instead of relying on `str`."
+    }
+  ],
+  "llm_total_latency_seconds": 10.609388415999945,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.145148583999969,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16394969417604634103,
+  "ratio": 0.05,
+  "source_tokens": 7431,
+  "limit_tokens": 371,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 371,
+  "retained_tokens": 371,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "6da0470397ef58be8de8d4faf09a568a6e47796c81af6f269b363021b90e152f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 407,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:44Z"
+}

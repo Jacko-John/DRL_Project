@@ -1,0 +1,199 @@
+{
+  "status": "ok",
+  "memory": "workers or those who worked for mental health facilities.\n\n[Document 14]\nMuch like the effect the race of jurors has on their decisions, most research suggests that both the political alignment of Supreme Court justices and appellate court judges and their race are important determinants in their decisions.\n\n[Document 15]\nDeterminants of Health admin 2017-07-03T08:03:45+00:00 Definition of Determinants of Health Determinants of health include the range of personal, social, economic and environmental factors which determine the health status of individuals or populations. The factors which influence health are multiple and interactive.\n\n[Document 16]\nThe social determinants of health (SDOH) are defined by the idea that health is determined by the social, economic, and physical environments in which people live and work, as well as by individuals’ particular\n\n[Document ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 256,
+      "removed_char_start": 880,
+      "removed_char_end": 1234,
+      "removed_text": "17]\nMore precisely, it gives the percentage change in quantity demanded in response to a one percent change in price (ceteris paribus, i.e. holding constant all the other determinants of demand, such as income).\n\n[Document 18]\n1. I wonder if I'm eligible to register as a Care Home Manager and if so then I would like some suggestions & advice on how to ",
+      "chunk_id": 4
+    }
+  ],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "across",
+      "among",
+      "and",
+      "categorizes",
+      "defines",
+      "determinants",
+      "differences",
+      "factor",
+      "frameworks",
+      "health",
+      "how",
+      "including",
+      "its",
+      "multiple",
+      "of",
+      "overlaps",
+      "passages",
+      "recognized",
+      "source",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      4,
+      7,
+      12,
+      2,
+      3,
+      11,
+      0,
+      6,
+      10,
+      1,
+      5,
+      13,
+      8,
+      9
+    ],
+    "scores": [
+      {
+        "chunk_id": 4,
+        "score": 0.4136764128152945,
+        "char_start": 5051,
+        "char_end": 6285
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.3936464680281736,
+        "char_start": 8816,
+        "char_end": 10158
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.3201147870537303,
+        "char_start": 15418,
+        "char_end": 16667
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.31954876363198464,
+        "char_start": 2542,
+        "char_end": 3867
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.31783385605644066,
+        "char_start": 3867,
+        "char_end": 5051
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.3104256907707356,
+        "char_start": 14044,
+        "char_end": 15418
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.2771963130100623,
+        "char_start": 0,
+        "char_end": 1286
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.1769622984850048,
+        "char_start": 7492,
+        "char_end": 8816
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.16991606602445902,
+        "char_start": 12801,
+        "char_end": 14044
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.13779373684146184,
+        "char_start": 1286,
+        "char_end": 2542
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.10932816354280739,
+        "char_start": 6285,
+        "char_end": 7492
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.0954166033983138,
+        "char_start": 16667,
+        "char_end": 17625
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.0942528291104047,
+        "char_start": 10158,
+        "char_end": 11432
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.07813697352084957,
+        "char_start": 11432,
+        "char_end": 12801
+      }
+    ],
+    "selected_order": [
+      4
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 4,
+      "char_start": 5051,
+      "char_end": 6285,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 5931
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.06984225000000066,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 1443603157881392087,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "9034c823da32b12fa5c17d84ab708aa43ab8af6b119339a03b6fbe8fa0955e0d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 175,
+  "truncated": true,
+  "finished_at": "2026-12-09T06:10:40Z"
+}

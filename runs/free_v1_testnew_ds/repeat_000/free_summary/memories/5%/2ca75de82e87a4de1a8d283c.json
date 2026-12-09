@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "FBFans is a private, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Facebook fan groups (Sept 2013–Aug 2014), with posts and author/liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users. Two annotators labeled post stance from post content only as supportive, neutral, or unsupportive (Sup/Neu/Uns); Sup/Uns meant for/against anti-reconstruction, Neu meant neutral or irrelevant. Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent labels were filtered out; development/test sets were randomly selected from the remainder, and their posts involved at least one user appearing in training. About 20% of posts had a stance, with far more Sup than Uns, making data highly skewed. On average 161.1 users were involved per post (max 23,297, min one, the author); comments averaged 3 per post (max 1,092, min zero).\n\nTo test whether posts attract same-stance likers, likes from authors of different stances were examined across 32,595 posts, normalized by the number of users of each stance. Non-neutral posts attracted",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 690,
+  "post_rewrite_output_tokens": 686,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 686,
+      "kept_tokens": 289,
+      "removed_token_start": 289,
+      "removed_token_end": 686,
+      "removed_char_start": 1155,
+      "removed_char_end": 2955,
+      "removed_text": " same-stance users; neutral posts attracted supportive and neutral users, and even more neutral likers. This supported user modeling.\n\nCreateDebate is a public, multiple-topic, English, balanced online debate forum covering abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts are labeled for (F) or against (A); replies are also stance-labeled and use the same format as posts. It has 977 unique users; five-fold cross-validation was used, reporting averages across folds. Unlike FBFans, like and comment features are unavailable, so the model used content, author, and topic information.\n\nFBFans supports all linguistic and extra-linguistic features. Its single known topic is nuclear power plants, so LDA learned 100 latent topics and assigned each post its top three; CreateDebate’s four topic labels were used directly. Training used cross-entropy loss and AdaGrad; 50-dimensional GloVe embeddings were fixed (learned on all FBFans data; public pretrained English embeddings for CreateDebate); learning rate 0.03; user/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250; vector embeddings length 10. FBFans evaluation used class-based and macro-average F-scores because of severe imbalance and the importance of minor-class content; CreateDebate used accuracy for comparability.\n\nUser information was most important, then topic, then comments. Adding user information improved FBFans by 17.5%; LDA topics by 4.9%; comments by 4.8%. Shared user embeddings for all roles gave only a non-significant 2.5% improvement over the no-comment model, whereas separate author/liker and commenter embeddings gave 4.8%, attributed to users’ different wording by role. On CreateDebate, user information improved accuracy by 21% and topic information by 3.4%."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-948bd5f6-c9f4-943b-a506-b36993896415",
+      "prompt_sha256": "cb5e6a36ac1e4f34ed9c60f830aab93d06ff6c188e6cd05f63ff7461f270249b",
+      "latency_seconds": 6.614223166999977,
+      "api_usage": {
+        "prompt_tokens": 6139,
+        "completion_tokens": 697,
+        "total_tokens": 6836
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 690,
+      "output_text": "FBFans is a privately owned, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Facebook fan groups (Sept 2013–Aug 2014), with posts plus author and liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users. Two annotators labeled post stance using only post content as supportive, neutral, or unsupportive (Sup/Neu/Uns); Sup/Uns meant for/against anti-reconstruction, while Neu meant neutral or irrelevant. Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent labels were filtered out; development/test sets were randomly selected from the remainder, and their posts involved at least one user appearing in training. About 20% of posts had a stance, with far more Sup than Uns, making the data highly skewed. On average 161.1 users were involved per post (max 23,297, min one, the author); comments averaged 3 per post (max 1,092, min zero).\n\nTo test whether posts attract same-stance likers, likes from authors of different stances were examined across 32,595 posts, normalized by the number of users of each stance. Non-neutral posts attracted same-stance users; neutral posts attracted supportive and neutral users, and even more neutral likers. This supported user modeling.\n\nCreateDebate is a public, multiple-topic, English, balanced online debate forum covering abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts are labeled for (F) or against (A); replies are also stance-labeled and use the same format as posts. It has 977 unique users; five-fold cross-validation was used, reporting averages across folds. Unlike FBFans, like and comment features are unavailable, so the model used content, author, and topic information.\n\nFBFans supports all linguistic and extra-linguistic features. Its single known topic is nuclear power plants, so LDA learned 100 latent topics and assigned each post its top three; CreateDebate’s four topic labels were used directly. Training used cross-entropy loss and AdaGrad; 50-dimensional GloVe embeddings were fixed (learned on all FBFans data; public pretrained English embeddings for CreateDebate); learning rate 0.03; user/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250; vector embeddings length 10. FBFans evaluation used class-based and macro-average F-scores because of severe imbalance and the importance of minor-class content; CreateDebate used accuracy for comparability.\n\nUser information was most important, then topic, then comments. Adding user information improved FBFans by 17.5%; LDA topics by 4.9%; comments by 4.8%. Shared user embeddings for all roles gave only a non-significant 2.5% improvement over the no-comment model, whereas separate author/liker and commenter embeddings gave 4.8%, attributed to users’ different wording by role. On CreateDebate, user information improved accuracy by 21% and topic information by 3.4%."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-844b027a-207c-9cac-a486-8e1cd0480436",
+      "prompt_sha256": "2534a2097811e8955c55e9521c381390423297385caf7a74c391d9deeaa4af30",
+      "latency_seconds": 5.6238549169999885,
+      "api_usage": {
+        "prompt_tokens": 6866,
+        "completion_tokens": 693,
+        "total_tokens": 7559
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 686,
+      "output_text": "FBFans is a private, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Facebook fan groups (Sept 2013–Aug 2014), with posts and author/liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users. Two annotators labeled post stance from post content only as supportive, neutral, or unsupportive (Sup/Neu/Uns); Sup/Uns meant for/against anti-reconstruction, Neu meant neutral or irrelevant. Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent labels were filtered out; development/test sets were randomly selected from the remainder, and their posts involved at least one user appearing in training. About 20% of posts had a stance, with far more Sup than Uns, making data highly skewed. On average 161.1 users were involved per post (max 23,297, min one, the author); comments averaged 3 per post (max 1,092, min zero).\n\nTo test whether posts attract same-stance likers, likes from authors of different stances were examined across 32,595 posts, normalized by the number of users of each stance. Non-neutral posts attracted same-stance users; neutral posts attracted supportive and neutral users, and even more neutral likers. This supported user modeling.\n\nCreateDebate is a public, multiple-topic, English, balanced online debate forum covering abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts are labeled for (F) or against (A); replies are also stance-labeled and use the same format as posts. It has 977 unique users; five-fold cross-validation was used, reporting averages across folds. Unlike FBFans, like and comment features are unavailable, so the model used content, author, and topic information.\n\nFBFans supports all linguistic and extra-linguistic features. Its single known topic is nuclear power plants, so LDA learned 100 latent topics and assigned each post its top three; CreateDebate’s four topic labels were used directly. Training used cross-entropy loss and AdaGrad; 50-dimensional GloVe embeddings were fixed (learned on all FBFans data; public pretrained English embeddings for CreateDebate); learning rate 0.03; user/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250; vector embeddings length 10. FBFans evaluation used class-based and macro-average F-scores because of severe imbalance and the importance of minor-class content; CreateDebate used accuracy for comparability.\n\nUser information was most important, then topic, then comments. Adding user information improved FBFans by 17.5%; LDA topics by 4.9%; comments by 4.8%. Shared user embeddings for all roles gave only a non-significant 2.5% improvement over the no-comment model, whereas separate author/liker and commenter embeddings gave 4.8%, attributed to users’ different wording by role. On CreateDebate, user information improved accuracy by 21% and topic information by 3.4%."
+    }
+  ],
+  "llm_total_latency_seconds": 12.238078083999966,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.588581041999987,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 12923326768828935179,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 289,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "d354f7374abef2d5e09311491e71b8d27933688a05618c3494207f090c99680e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 690,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:34:03Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup-assigned instance attributes are `_explicit_tearDown`, `_testcase`, and `_obj`.\n\nDirect assignments in runtest + teardown:\n- `_explicit_tearDown`: 2 (`self._explicit_tearDown=self._testcase.tearDown` in runtest; `self._explicit_tearDown=None` in teardown)\n- `_testcase`: 1 (`self._testcase=None` in teardown)\n- `_obj`: 1 (`self._obj=None` in teardown)\n\nTotal = 4. Largest count = 2 for `_explicit_tearDown`, so the fraction is 2/4 = 1/2.\n\nAttribute: `_explicit_tearDown`.",
+  "finished_at": "2026-12-09T09:14:59Z"
+}

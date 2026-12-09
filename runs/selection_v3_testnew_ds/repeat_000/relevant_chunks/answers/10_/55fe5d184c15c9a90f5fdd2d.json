@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q006",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "Rejection text: “you need to specify reason=STRING when using booleans as conditions.”  \nExpression type that bypasses rejection: non-string expressions (booleans), evaluated via `bool(expr)`.  \nFallback text: `\"condition: \" + str(self.expr)`.\n\nScope separation: the rejection applies only to non-string (boolean) condition expressions lacking `reason`; string expressions are evaluated via `cached_eval` without that `reason` check, and `getexplanation` falls back to `\"condition: ...\"` when no reason/explanation is available.",
+  "finished_at": "2026-12-09T07:16:38Z"
+}

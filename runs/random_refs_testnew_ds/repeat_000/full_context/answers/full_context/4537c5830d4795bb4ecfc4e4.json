@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "Loong_a6b8b83b67656662_q085",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "In ScaleGPM's hybrid (loose) mode, when the predicted GS performance overlaps the NS performance cone (i.e., is not entirely above or entirely below it), the system activates the **NS engine** — it chooses NS \"to guarantee high confidence.\"\n\nThe GS performance shape behind this: GS time has two parts — preprocessing (looping over every edge, work ≈ |E|·(w₁ + p·w₂)) and exact search on the sparsified graph, whose work is a product of nested-loop candidate-set sizes (∏|Z_j|·o_j). As the number of colors c = 1/p increases, the search work decreases exponentially, so GS execution time rapidly becomes dominated by the preprocessing time, producing an exponential-decay curve that flattens into a \"stabilization window\" (as shown for 4-clique/house on Lj and Fr). Because GS speed is insensitive to c within this wide window, the cost model predicts a flat, stabilized GS time; when that flat prediction falls within the NS performance cone (whose two slopes bound NS time between the no-early-exit upper bound and the first-breakpoint lower bound), the schemes are expected to perform similarly, so ScaleGPM defaults to NS.",
+  "finished_at": "2026-12-09T05:45:14Z"
+}

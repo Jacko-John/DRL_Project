@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Kin-selected love: genes induce kin love via fallible kin-recognition mechanisms (bonding) detecting kinship correlates, not genes; bonding starts with birth hormones (oxytocin; Pitocin induces labor), breast-feeding releases oxytocin; recurring care adds durabonding.\n\nApplicability conditions:\n[R1] Kin-selected love: sibling, maternal, paternal, general kin love; genetic relationship and conscious awareness not prerequisites.\n\nExceptions:\n[R1] Genetic mother missing years of bonding -> can never love child quite like her own; adoptive parents lacking birth/breast-feeding -> can still durabond via other magic moments.\n\nFacts and relationships:\n[F1] Loving",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 218,
+  "post_rewrite_output_tokens": 208,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 208,
+      "kept_tokens": 145,
+      "removed_token_start": 145,
+      "removed_token_end": 208,
+      "removed_char_start": 675,
+      "removed_char_end": 943,
+      "removed_text": " Bob rescue: risk=10 percent; sibling shares gene chance=one-in-two.\n[F2] Kimberly Mays: swapped at hospital; non-genetic mother bonded; reared mostly by stepmother.\n[F3] Full siblings share half of newly minted genes; virtually all genes shared with any random human."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e63b96ba-ece8-9e83-85da-478ff12fbd6c",
+      "prompt_sha256": "8b944a27666eefa203b7ae30997c0d9508fc00f0c969486bddd7395035b11c5e",
+      "latency_seconds": 2.589036458999999,
+      "api_usage": {
+        "prompt_tokens": 3474,
+        "completion_tokens": 217,
+        "total_tokens": 3691
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 218,
+      "output_text": "Rules:\n[R1] Kin-selected love: genes induce love of kin via fallible kin-recognition mechanisms (bonding processes) identifying correlates of kinship, not genes themselves; bonding begins with birth hormones (oxytocin; Pitocin induces labor) and breast-feeding releases oxytocin; recurring care practices add to durabonding.\n\nApplicability conditions:\n[R1] Kin-selected love: applies to sibling, maternal, paternal and general kin love; genetic relationship and conscious awareness are not prerequisites.\n\nExceptions:\n[R1] Genetic mother missing years of bonding -> can never love child quite like her own; adoptive parents lacking birth/breast-feeding -> can still durabond via other magic moments.\n\nFacts and relationships:\n[F1] Loving Bob rescue: risk=10 percent; sibling shares gene chance=one-in-two.\n[F2] Kimberly Mays: swapped at hospital; non-genetic mother bonded; reared mostly by stepmother.\n[F3] Full siblings share half of newly minted genes; virtually all genes shared with any random human."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f69ee18a-42bb-9ccd-a79b-b5cc7f989a66",
+      "prompt_sha256": "d5013074794e6879d1d49c4811db991117e7f9ab7a9fb51ff784bf8c52c1c4b2",
+      "latency_seconds": 1.9829991250000063,
+      "api_usage": {
+        "prompt_tokens": 3721,
+        "completion_tokens": 207,
+        "total_tokens": 3928
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 208,
+      "output_text": "Rules:\n[R1] Kin-selected love: genes induce kin love via fallible kin-recognition mechanisms (bonding) detecting kinship correlates, not genes; bonding starts with birth hormones (oxytocin; Pitocin induces labor), breast-feeding releases oxytocin; recurring care adds durabonding.\n\nApplicability conditions:\n[R1] Kin-selected love: sibling, maternal, paternal, general kin love; genetic relationship and conscious awareness not prerequisites.\n\nExceptions:\n[R1] Genetic mother missing years of bonding -> can never love child quite like her own; adoptive parents lacking birth/breast-feeding -> can still durabond via other magic moments.\n\nFacts and relationships:\n[F1] Loving Bob rescue: risk=10 percent; sibling shares gene chance=one-in-two.\n[F2] Kimberly Mays: swapped at hospital; non-genetic mother bonded; reared mostly by stepmother.\n[F3] Full siblings share half of newly minted genes; virtually all genes shared with any random human."
+    }
+  ],
+  "llm_total_latency_seconds": 4.572035584000005,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.026974541000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7655bedcfae2230f",
+  "goal_id": "LEval_7655bedcfae2230f_g08",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1551301189895122533,
+  "ratio": 0.05,
+  "source_tokens": 2902,
+  "limit_tokens": 145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 145,
+  "retained_tokens": 145,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7655bedcfae2230f35cacf33d0f18d9d6529461db21e12195246bf9a8a529c92",
+  "memory_sha256": "c976f9cdd7cb4d5a4876d5887066f0bc1a0127848e6019f95e8083cb2e796ebc",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 218,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:34Z"
+}

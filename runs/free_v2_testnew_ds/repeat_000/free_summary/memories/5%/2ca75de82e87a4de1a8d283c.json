@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "FBFans is private, single-topic, Chinese, unbalanced Facebook data from anti-nuclear-power fan groups (Sept 2013–Aug 2014), with posts and author/liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users. Two annotators used post content only to label Sup/Neu/Uns (supportive/neutral/unsupportive; Sup/Uns = for/against anti-reconstruction; Neu = neutral or irrelevant). Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent labels were filtered out; dev/test sets were randomly selected from the remainder, with dev/test posts involving at least one training-set user. About 20% of posts were labeled, and Sup far outnumbered Uns (highly skewed). Average users per post: 161.1 (max 23,297; min 1, the author); average comments per post: 3 (max 1,092; min 0).\n\nCreateDebate is public, multiple-topic, English, balanced forum data on abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts were labeled for (F)/against (A);",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 445,
+  "post_rewrite_output_tokens": 434,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 434,
+      "kept_tokens": 289,
+      "removed_token_start": 289,
+      "removed_token_end": 434,
+      "removed_char_start": 1044,
+      "removed_char_end": 1767,
+      "removed_text": " replies were also stance-labeled and treated as posts. It has 977 unique users; five-fold cross-validation results were averaged across folds. Like and comment features were unavailable, so content, author, and topic were used.\n\nLike statistics over FBFans’s 32,595 posts, normalized by users per stance, showed non-neutral posts attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers. This supports the assumption that users prefer same-stance posts (or no obvious stance) and justifies user modeling. Comments are extra text whose commenters and arguments hint at post content, but commenters need not share the author’s stance, so comments are not required to agree."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1843896-4bb9-97f0-9e84-2e24c4760b14",
+      "prompt_sha256": "6d1181691ddda558a31481c3f311b30e2a021f2755ee724f208cef224b9eac12",
+      "latency_seconds": 5.8454943750000155,
+      "api_usage": {
+        "prompt_tokens": 6222,
+        "completion_tokens": 447,
+        "total_tokens": 6669
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 445,
+      "output_text": "FBFans: private, single-topic, Chinese, unbalanced Facebook data from anti-nuclear-power fan groups (Sept 2013–Aug 2014), with posts plus author and liker IDs; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users. Two annotators labeled post content only as Sup/Neu/Uns (supportive/neutral/unsupportive; Sup/Uns = for/against anti-reconstruction; Neu = neutral or irrelevant). Raw agreement 0.91; Cohen’s Kappa 0.58 for Neu vs. not Neu (moderate), 0.84 for Sup vs. Uns (almost perfect). Inconsistent labels were filtered out; dev/test sets were randomly selected from the remainder, and dev/test posts involved at least one user appearing in training. About 20% of posts were labeled; Sup far outnumbered Uns (highly skewed). Average 161.1 users per post (max 23,297, min 1, the author); average 3 comments per post (max 1,092, min 0).\n\nCreateDebate: public, multiple-topic, English, balanced forum data on abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); posts labeled for (F)/against (A), and replies also stance-labeled and treated as posts. 977 unique users; five-fold cross-validation, results averaged across folds. Like and comment features unavailable; content, author, and topic used.\n\nWhy social signals were informative: like statistics over FBFans’s 32,595 posts, normalized by number of users per stance, showed non-neutral posts attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers. This supports the assumption that users prefer same-stance posts (or no obvious stance) and justifies user modeling. Users’ likes/dislikes give stance clues; positive posts attract positive users. Comments are extra text: commenters and arguments hint at post content, but commenters need not share the author’s stance, so comments are not required to agree."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7401ed63-cb47-99f1-a690-3cca999b2a74",
+      "prompt_sha256": "5ef06886de5709628e4225ac72a26fc34766e4e95b095c6ad2d588c5b2d319d1",
+      "latency_seconds": 4.382207499999993,
+      "api_usage": {
+        "prompt_tokens": 6708,
+        "completion_tokens": 435,
+        "total_tokens": 7143
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 434,
+      "output_text": "FBFans is private, single-topic, Chinese, unbalanced Facebook data from anti-nuclear-power fan groups (Sept 2013–Aug 2014), with posts and author/liker IDs: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users. Two annotators used post content only to label Sup/Neu/Uns (supportive/neutral/unsupportive; Sup/Uns = for/against anti-reconstruction; Neu = neutral or irrelevant). Raw agreement was 0.91; Cohen’s Kappa was 0.58 for Neu vs. not Neu (moderate) and 0.84 for Sup vs. Uns (almost perfect). Inconsistent labels were filtered out; dev/test sets were randomly selected from the remainder, with dev/test posts involving at least one training-set user. About 20% of posts were labeled, and Sup far outnumbered Uns (highly skewed). Average users per post: 161.1 (max 23,297; min 1, the author); average comments per post: 3 (max 1,092; min 0).\n\nCreateDebate is public, multiple-topic, English, balanced forum data on abortion (ABO), gay rights (GAY), Obama (OBA), and marijuana (MAR). Posts were labeled for (F)/against (A); replies were also stance-labeled and treated as posts. It has 977 unique users; five-fold cross-validation results were averaged across folds. Like and comment features were unavailable, so content, author, and topic were used.\n\nLike statistics over FBFans’s 32,595 posts, normalized by users per stance, showed non-neutral posts attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers. This supports the assumption that users prefer same-stance posts (or no obvious stance) and justifies user modeling. Comments are extra text whose commenters and arguments hint at post content, but commenters need not share the author’s stance, so comments are not required to agree."
+    }
+  ],
+  "llm_total_latency_seconds": 10.227701875000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.530071584000012,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 12923326768828935179,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 289,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "35cb698be63a6056506dc06a05a14a1fbf05467c33f8473c2957be6ad885c8b2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 445,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:00Z"
+}

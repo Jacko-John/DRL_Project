@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), return if config.needs_extensions is None; for each extname/reqversion get app.extensions[extname]; if missing warn and continue; if extension.version=='unknown version' or reqversion > extension.version raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: only when config.needs_extensions is set; comparison is string-based.\n\nExceptions:\n[R1] extension not loaded -> warning, continue; version 'unknown version' -> VersionRequirementError.\n\nFacts and relationships:\n[F1] bug: string '0.6' > '0.10' true but version 0.6 < 0.10; sphinx-gallery 0.10.0 rejected vs minimum 0.6.0; Sphinx 4.1.2, Python 3.9.6, Fedora.\n[F2] Extension defaults: version='unknown version'; parallel_read_safe=None; parallel_write_safe=True.\n[F3] README badges: PyPI target pypi.org/project/Sphinx/; ReadTheDocs target sphinx-doc.org; AppVeyor, CircleCI, Codecov, License BSD 3-Clause, CodeTriage.\n[F4] Continuous testing: Travis=unit tests/style Linux; AppVeyor=unit tests Windows; CircleCI=large processes like",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 316,
+  "post_rewrite_output_tokens": 311,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 311,
+      "kept_tokens": 284,
+      "removed_token_start": 284,
+      "removed_token_end": 311,
+      "removed_char_start": 1092,
+      "removed_char_end": 1156,
+      "removed_text": " TeX compilation.\n[F5] Release signing keys: 498D6B9E, 5EBA0E07."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-beedd5b9-d729-9b78-b3d5-66b20dfacf01",
+      "prompt_sha256": "fde3183de34710999f80c3ebb2dbb48282dcdf5ede9ed4fffee5f681ba70fd02",
+      "latency_seconds": 2.2997487920000026,
+      "api_usage": {
+        "prompt_tokens": 3645,
+        "completion_tokens": 338,
+        "total_tokens": 3983
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 316,
+      "output_text": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), return if config.needs_extensions is None; for each extname/reqversion, get app.extensions[extname]; if missing warn and continue; if extension.version=='unknown version' or reqversion > extension.version raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: applies only when config.needs_extensions is set; comparison currently string-based.\n\nExceptions:\n[R1] extension not loaded -> warning, continue; version 'unknown version' -> VersionRequirementError.\n\nFacts and relationships:\n[F1] bug: string compare '0.6' > '0.10' true, but version compare 0.6 < 0.10; sphinx-gallery 0.10.0 rejected against minimum 0.6.0; Sphinx 4.1.2, Python 3.9.6, Fedora.\n[F2] Extension defaults: version='unknown version'; parallel_read_safe=None; parallel_write_safe=True.\n[F3] README badges: PyPI target pypi.org/project/Sphinx/; ReadTheDocs target sphinx-doc.org; AppVeyor, CircleCI, Codecov, License BSD 3-Clause, CodeTriage.\n[F4] Continuous testing: Travis=unit tests/style Linux; AppVeyor=unit tests Windows; CircleCI=large processes like TeX compilation.\n[F5] Release signing keys: 498D6B9E, 5EBA0E07."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4e72fa94-5e6d-9614-978a-7202bfb4bf62",
+      "prompt_sha256": "77d39dee11691f05ba90ea720967eecba96df3c4ca5dd6f814160d07eb423d79",
+      "latency_seconds": 2.592679541999985,
+      "api_usage": {
+        "prompt_tokens": 4013,
+        "completion_tokens": 333,
+        "total_tokens": 4346
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 311,
+      "output_text": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), return if config.needs_extensions is None; for each extname/reqversion get app.extensions[extname]; if missing warn and continue; if extension.version=='unknown version' or reqversion > extension.version raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: only when config.needs_extensions is set; comparison is string-based.\n\nExceptions:\n[R1] extension not loaded -> warning, continue; version 'unknown version' -> VersionRequirementError.\n\nFacts and relationships:\n[F1] bug: string '0.6' > '0.10' true but version 0.6 < 0.10; sphinx-gallery 0.10.0 rejected vs minimum 0.6.0; Sphinx 4.1.2, Python 3.9.6, Fedora.\n[F2] Extension defaults: version='unknown version'; parallel_read_safe=None; parallel_write_safe=True.\n[F3] README badges: PyPI target pypi.org/project/Sphinx/; ReadTheDocs target sphinx-doc.org; AppVeyor, CircleCI, Codecov, License BSD 3-Clause, CodeTriage.\n[F4] Continuous testing: Travis=unit tests/style Linux; AppVeyor=unit tests Windows; CircleCI=large processes like TeX compilation.\n[F5] Release signing keys: 498D6B9E, 5EBA0E07."
+    }
+  ],
+  "llm_total_latency_seconds": 4.8924283339999874,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.590256417000006,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16214096752764455173,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 284,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "181d4c0c3b94d1c7e56f49cf03f047e058197a2cdecdc3e50fcee08200efa656",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 316,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:09Z"
+}

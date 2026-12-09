@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Commonwealth designation: U.S. states styled commonwealths are Massachusetts, Kentucky, Pennsylvania, and Virginia; functionally no difference from states.\n\nApplicability conditions:\n[R1] Commonwealth designation: applies to those four U.S. states; Pennsylvania also called Keystone State, postal abbreviation PA.\n\nExceptions:\n\nFacts and relationships:\n[F1] Hampton: independent city, Commonwealth of Virginia; 2010 census population=137,436; one of seven major Hampton Roads cities; southeastern Virginia Peninsula.\n[F2] Galax: independent city, Commonwealth of Virginia; 2010 census population=7,042; 2015 estimated population=6,941; BEA combines with Carroll County for statistics.\n[F3] Middlesex County: county, Commonwealth of Massachusetts; 2014 estimated population=1,570,315; 23rd most populous U.S. county; most populous in Massachusetts and New England.\n[F4",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 252,
+  "post_rewrite_output_tokens": 244,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 244,
+      "kept_tokens": 191,
+      "removed_token_start": 191,
+      "removed_token_end": 244,
+      "removed_char_start": 879,
+      "removed_char_end": 1095,
+      "removed_text": "] Independent voter: often called unaffiliated voter in U.S.; does not align with a political party.\n[F5] CIS: established December 8, 1991, Belovezh Accords, ending Soviet Union; alliance of former Soviet republics."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-01a99ae6-b4c5-9628-b995-f4708a7058f4",
+      "prompt_sha256": "41fea397bf817c4a177ee75bdb34b4cb83c55aaa29d9c61606396d55a35903bc",
+      "latency_seconds": 2.1522912080000047,
+      "api_usage": {
+        "prompt_tokens": 4380,
+        "completion_tokens": 259,
+        "total_tokens": 4639
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 252,
+      "output_text": "Rules:\n[R1] Commonwealth designation: In the U.S., Massachusetts, Kentucky, Pennsylvania, and Virginia are styled commonwealths, not states, though functionally there is no difference.\n\nApplicability conditions:\n[R1] Commonwealth designation: Applies to those four U.S. states; Pennsylvania is also called the Keystone State (postal abbreviation PA).\n\nExceptions:\n\nFacts and relationships:\n[F1] Hampton: independent city in Commonwealth of Virginia; 2010 census population=137,436; one of seven major Hampton Roads cities; southeastern Virginia Peninsula.\n[F2] Galax: independent city in Commonwealth of Virginia; 2010 census population=7,042; 2015 estimated population=6,941; BEA combines with Carroll County for statistics.\n[F3] Middlesex County: county in Commonwealth of Massachusetts; 2014 estimated population=1,570,315; 23rd most populous U.S. county; most populous in Massachusetts and New England.\n[F4] Independent voter: often called unaffiliated voter in the U.S.; does not align with a political party.\n[F5] CIS: established December 8, 1991, Belovezh Accords, ending Soviet Union; alliance of former Soviet republics."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-deb1b2cf-b47e-9a0d-9b04-4b9b21743465",
+      "prompt_sha256": "9a4a73bc793b4c6e08c2da7d04ccf11c8e73bd2f8b6018ea6ea3a6d33113a7f9",
+      "latency_seconds": 2.0175369160000045,
+      "api_usage": {
+        "prompt_tokens": 4669,
+        "completion_tokens": 249,
+        "total_tokens": 4918
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 244,
+      "output_text": "Rules:\n[R1] Commonwealth designation: U.S. states styled commonwealths are Massachusetts, Kentucky, Pennsylvania, and Virginia; functionally no difference from states.\n\nApplicability conditions:\n[R1] Commonwealth designation: applies to those four U.S. states; Pennsylvania also called Keystone State, postal abbreviation PA.\n\nExceptions:\n\nFacts and relationships:\n[F1] Hampton: independent city, Commonwealth of Virginia; 2010 census population=137,436; one of seven major Hampton Roads cities; southeastern Virginia Peninsula.\n[F2] Galax: independent city, Commonwealth of Virginia; 2010 census population=7,042; 2015 estimated population=6,941; BEA combines with Carroll County for statistics.\n[F3] Middlesex County: county, Commonwealth of Massachusetts; 2014 estimated population=1,570,315; 23rd most populous U.S. county; most populous in Massachusetts and New England.\n[F4] Independent voter: often called unaffiliated voter in U.S.; does not align with a political party.\n[F5] CIS: established December 8, 1991, Belovezh Accords, ending Soviet Union; alliance of former Soviet republics."
+    }
+  ],
+  "llm_total_latency_seconds": 4.169828124000009,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.514910749999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7573485228128969231,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 191,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "c57462e51b529e86719c4d353dcbc81f10d37db790f6abfef8ae27de09bcd844",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 252,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:07:21Z"
+}

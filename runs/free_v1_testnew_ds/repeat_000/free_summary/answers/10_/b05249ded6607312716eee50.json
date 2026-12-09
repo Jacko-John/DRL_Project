@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup-assigned instance attributes are `_explicit_tearDown`, `_testcase`, and `_obj`.\n\nDirect assignments in `runtest` and `teardown` combined:\n- `_explicit_tearDown`: 2 (`= None` in setup is not counted; in `runtest` it is assigned `self._testcase.tearDown`, and in `teardown` it is cleared to `None`)\n- `_testcase`: 2 (assigned in `runtest`? No — in `teardown` it is set to `None`; in `runtest` it is not directly assigned, only used. Wait: `runtest` does not assign `_testcase`; `setup` does. So `_testcase` count = 1 in `teardown`)\n- `_obj`: 2 (`runtest` sets `self._testcase`? No. `runtest` sets the bound method on the testcase, not `_obj`. `teardown` sets `_obj = None`. So `_obj` count = 1)\n\nRechecking `runtest`: it saves `self._testcase.tearDown` into `_explicit_tearDown`, replaces instance `tearDown`, sets bound method on testcase to `self.obj`, runs, deletes attribute. No direct assignment to `_testcase` or `_obj` in `runtest`.\n\n`teardown`: calls `_explicit_tearDown` if set then clears it (`_explicit_tearDown = None`), sets `_testcase = None` and `_obj = None`.\n\nCounts:\n- `_explicit_tearDown`: 2 (one in `runtest`, one in `teardown`)\n- `_testcase`: 1\n- `_obj`: 1\n\nTotal = 4. Largest count = 2 for `_explicit_tearDown`. Fraction = 2/4 = 1/2.\n\n**Answer:** The attribute is `_explicit_tearDown`; it has 2 of the 4 direct assignments, so the fraction is **1/2**.",
+  "finished_at": "2026-12-09T07:47:25Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q157",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "**Constant assignments in the two branches:**\n\n- **Windows (`nt`) branch:** `LOCK_SH = 0`, `LOCK_NB = 0x1`, `LOCK_EX = 0x2`.\n- **`fcntl` import-fails branch:** `LOCK_EX = LOCK_SH = LOCK_NB = 0`.\n\n**Which exact constant assignments differ:** `LOCK_SH` (0 vs 0 — same), `LOCK_NB` (0x1 vs 0 — differs), `LOCK_EX` (0x2 vs 0 — differs). So the differing assignments are `LOCK_NB` and `LOCK_EX`; `LOCK_SH` is the same in both.\n\n**Pre-fix POSIX `lock()` return on a successful lock:** `fcntl.flock` returns `None` on success, and the source's check is `ret == 0`, which is `False` for `None`. Therefore `lock()` would return **`False`** even on a successful lock.",
+  "finished_at": "2026-12-09T09:13:47Z"
+}

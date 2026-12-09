@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q083",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "Standard mode: skipped. Debugger mode (--pdb): tearDown executes and the test fails (tearDown runs despite the class-level skip). The defective behavior is the debugger mode (--pdb), where the postponed-tearDown branch is bypassed for skipped objects, violating skip semantics. The Twisted wrapper stores the raw exception record as `_rawexcinfo` on the `twisted.python.failure.Failure` instance.",
+  "finished_at": "2026-12-09T09:15:00Z"
+}

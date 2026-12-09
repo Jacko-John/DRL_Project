@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a4eeba309d49efc8_q138",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "The first source (DeepSeek LLM) concludes that SFT lets the chat model match the base model’s few-shot scores in zero-shot settings (e.g., 0-shot chat MMLU comparable to 5-shot base MMLU). The second source (Mistral 7B) reports a reference window size of W = 4096 with a theoretical attention span of approximately 131K tokens (W × k, with k = 32 layers).\n\nWith layer depth fixed at 32 layers:\n- W = 2048 → 2048 × 32 = 65,536 tokens\n- W = 8192 → 8192 × 32 = 262,144 tokens\n\nSo under the first source’s SFT evaluation setting, the theoretical attention-span range is **65,536 to 262,144 tokens**.",
+  "finished_at": "2026-12-09T07:43:08Z"
+}

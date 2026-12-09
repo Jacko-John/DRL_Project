@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "memory": "write(self, msg='', style_func=None, ending=None):\\n   150\\t        ending = self.ending if ending is None else ending\\n   151\\t        if ending and not msg.endswith(ending):\\n   152\\t            msg += ending\\n   153\\t        style_func = style_func or self.style_func\\n   154\\t\\nReview the changes and make sure they are as expected. Edit the file again if necessary.\", \"source_call_id\": \"call_823d9bcf42244b0b84f14880\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"str_replace\", \"new_str\": \"def isatty(self):\\n        return hasattr(self._out, 'isatty') and self._out.isatty()\\n\\n    def flush(self):\\n        self._out.flush()\\n\\n    def write(self, msg='', style_func=None, ending=None):\", \"old_str\": \"def isatty(self):\\n        return hasattr(self._out, 'isatty') and self._out.isatty()\\n\\n    def write(self, msg='', style_func=None, ending=None):\", \"path\": \"/testbed/django/core/management/base.py\"}, \"function_name\": find_command, get_random_secret_key, is_ignored_path,\\n    normalize_path_patterns, popen_wrapper,\\n)\\nfrom django.db import connection\\nfrom django.test import SimpleTestCase, override_settings\\nfrom django.test.utils import captured_stderr, extend_sys_path, ignore_warnings\\nfrom django.utils import translation\\nfrom django.utils.deprecation import RemovedInDjango41Warning\\nfrom django.utils.version import PY37\\n\\nfrom .management.commands import dance\\n\\n\\n# A minimal set of apps to avoid system checks running on all apps.\\n@override_settings(\\n    INSTALLED_APPS=[\\n        'django.contrib.auth',\\n        'django.contrib.contenttypes',\\n        'user_commands',\\n    ],\\n)\\nclass CommandTests(SimpleTestCase):\\n    def test_command(self):\\n        out = StringIO()\\n---UtilsTests---\\nclass UtilsTests(SimpleTestCase):\\n\\n    def test_no_existent_external_program(self):\\n        msg = 'Error executing a_42_command_that_doesnt_exist_42'\\n        with self.assertRaisesMessage(CommandError, msg):\\n            popen_wrapper(['a_42_command_that_doesnt_exist_42'])\\n\\n    def user_commands.tests.CommandTests.test_outputwrapper_flush` passes\\n- Full `user_commands` suite (44 tests) passes\"}, \"function_name\": \"finish\", \"tool_call_id\": \"call_4b43855bd85b449c806f3eac\"}]}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 49
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 15378635420954355107,
+    "candidate_order": [
+      35,
+      24,
+      10,
+      42,
+      28,
+      4,
+      46,
+      34,
+      29,
+      41,
+      27,
+      2,
+      43,
+      3,
+      20,
+      16,
+      11,
+      23,
+      40,
+      31,
+      15,
+      8,
+      39,
+      45,
+      12,
+      33,
+      48,
+      30,
+      44,
+      14,
+      9,
+      26,
+      7,
+      25,
+      47,
+      38,
+      32,
+      13,
+      19,
+      18,
+      6,
+      0,
+      17,
+      21,
+      37,
+      22,
+      1,
+      5,
+      36
+    ],
+    "selected_order": [
+      24,
+      35,
+      48
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 24,
+      "char_start": 21688,
+      "char_end": 22615,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 32413,
+      "char_end": 33496,
+      "token_count": 250
+    },
+    {
+      "chunk_id": 48,
+      "char_start": 44856,
+      "char_end": 45050,
+      "token_count": 56
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.6088915830000019,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 15378635420954355107,
+  "ratio": 0.05,
+  "source_tokens": 12163,
+  "limit_tokens": 608,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 608,
+  "retained_tokens": 559,
+  "budget_utilization": 0.9194078947368421,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4cde7960bf08540a16f768443e5ff5f288136194f2b23d31f3bb32459254c54c",
+  "memory_sha256": "1734060782411a79cfd6320613e880e1c3bae4f631e0e325f3a7ceeb954f18c0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 559,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:31Z"
+}

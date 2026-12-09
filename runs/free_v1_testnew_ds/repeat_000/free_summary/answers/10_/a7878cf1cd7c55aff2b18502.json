@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q031",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "The bug report says success should be indicated by `True`.\n\n- fcntl `lock` on success: before the fix returns `ret == 0`, which is `False` (since `flock` returns `None`).\n- fcntl `unlock` on success: same, returns `False`.\n- fallback `lock`: body simply runs; the fallback returns `None` (no explicit return), not `True`.\n- fallback `unlock`: same, returns `None`.\n\nSo none of the four normal outcomes return `True`. Fraction: **0/4 = 0**, representing **0 outcomes**.",
+  "finished_at": "2026-12-09T07:46:09Z"
+}

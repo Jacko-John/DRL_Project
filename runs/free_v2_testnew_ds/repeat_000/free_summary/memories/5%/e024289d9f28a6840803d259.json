@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Bug: with `--pdb`, `unittest.TestCase.tearDown` executes for classes marked `@unittest.skip` (class-level skip; analogous to function-level #7215). Repro `test_repro_skip_class.py`: `@unittest.skip(\"hello\")` on a `unittest.TestCase` subclass whose `setUp`/`tearDown` reference undefined `xxx`. Plain `pytest` gives `1 skipped`; `pytest --pdb` gives `sE` and `NameError` in `tearDown` (line 10), entering PDB post-mortem. Environment: Python 3.10.5, pytest 7.1.2, pluggy 1.0.0, Ubuntu 20.04.4.\n\nFix location: `src/_pytest/unittest.py`. `_is_skipped(obj)` (412-414) returns `bool(getattr(obj, \"__unittest_skip__\", False))`. `UnitTestCase.collect` (65-94) computes `skipped = _is_skipped(cls)`; if not skipped it calls `_inject_setup_teardown_fixtures(cls)` and `_inject_setup_class_fixture()`; it always calls `parsefactories` and yields `TestCaseFunction` items from `TestLoader.getTestCaseNames`.\n\n`_make_xunit_fixture` (122-180) builds autouse fixtures for `setUpClass`/`tearDownClass`/`doClassCleanups` (Scope.Class, pass_self=False) and `setup_method`/`teardown_method` (Scope.Function, pass_self=True). If `_is_skipped(self)`, it raises `pytest.skip.Exception(reason, _use_item_location=True)` using `self.__unittest_skip_why__`; otherwise setup, yield, teardown in `try`/`finally` with cleanup.\n\nDecisive: `TestCaseFunction.runtest` (301-329) calls `maybe_wrap_pytest_function_for_tracing(self)`; async tests run via `self._testcase(result=self)`. Otherwise, when `self.config.getoption(\"usepdb\")` and not `_is_skipped(self.obj)`, it sets `self._explicit_tearDown = self._testcase.tearDown` and replaces `tearDown` with a no-op lambda, then sets `self._testcase.<name> = self.obj` and runs `self._testcase(result=self)` in `try`/`finally` deleting the attribute. `teardown()` (206-211)",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 653,
+  "post_rewrite_output_tokens": 631,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 631,
+      "kept_tokens": 498,
+      "removed_token_start": 498,
+      "removed_token_end": 631,
+      "removed_char_start": 1790,
+      "removed_char_end": 2317,
+      "removed_text": " invokes `_explicit_tearDown` if set. The guard checks `self.obj` (the test method), not the class, so class-level skip is missed; the fix should also treat the class as skipped (e.g. check `self.parent.obj` via `_is_skipped`) so tearDown is not postponed/executed for skipped classes.\n\nSupporting: `compat.py` provides `getimfunc`, `is_async_function`, `get_real_func`, `safe_getattr`, `cached_property` fallback; `pytest/__main__.py` is the entry point. The sample patch (euclidean/bresenham) is illustrative only, unrelated."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-044efeb9-787b-92ee-94f7-dccba9ec4ec5",
+      "prompt_sha256": "b3302700b476b6c816eb48fb01c4ce79f29097d19bb0bdcfcd4e1bddfc9ae56d",
+      "latency_seconds": 8.23805837499998,
+      "api_usage": {
+        "prompt_tokens": 11098,
+        "completion_tokens": 735,
+        "total_tokens": 11833
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 653,
+      "output_text": "The bug: with `--pdb`, `unittest.TestCase.tearDown` runs for classes marked `@unittest.skip` (class-level skip; analogous to function-level issue #7215). Repro `test_repro_skip_class.py`: `@unittest.skip(\"hello\")` on a `unittest.TestCase` subclass whose `setUp`/`tearDown` reference undefined `xxx`. Plain `pytest` reports `1 skipped`; `pytest --pdb` shows `sE` and a `NameError` in `tearDown` at line 10, entering PDB post-mortem. Environment: Python 3.10.5, pytest 7.1.2, pluggy 1.0.0, Ubuntu 20.04.4.\n\nRelevant code is `src/_pytest/unittest.py`. `_is_skipped(obj)` (lines 412-414) returns `bool(getattr(obj, \"__unittest_skip__\", False))`. `UnitTestCase.collect` (65-94) computes `skipped = _is_skipped(cls)` and, if not skipped, calls `_inject_setup_teardown_fixtures(cls)` and `_inject_setup_class_fixture()`; it always calls `parsefactories` and yields `TestCaseFunction` items via `TestLoader.getTestCaseNames`.\n\n`_make_xunit_fixture` (122-180) builds autouse fixtures for `setUpClass`/`tearDownClass`/`doClassCleanups` (Scope.Class, pass_self=False) and `setup_method`/`teardown_method` (Scope.Function, pass_self=True). Inside the fixture, if `_is_skipped(self)` it raises `pytest.skip.Exception(reason, _use_item_location=True)` using `self.__unittest_skip_why__`; otherwise runs setup, yields, then teardown in `try`/`finally` with cleanup.\n\n`TestCaseFunction.runtest` (301-329) is the decisive location: it calls `maybe_wrap_pytest_function_for_tracing(self)`, handles async via `self._testcase(result=self)`, else, when `self.config.getoption(\"usepdb\")` and not `_is_skipped(self.obj)`, sets `self._explicit_tearDown = self._testcase.tearDown` and replaces `tearDown` with a no-op lambda, then sets `self._testcase.<name> = self.obj` and runs `self._testcase(result=self)` in `try`/`finally` deleting the attribute. `teardown()` (206-211) invokes `_explicit_tearDown` if set. The skip guard here checks `self.obj` (the test method), not the class, so class-level skip is missed; the fix should also treat the class as skipped (e.g. check `self.parent.obj`/`_is_skipped` on the class) so tearDown is not postponed/executed for skipped classes.\n\nOther context: `compat.py` provides `getimfunc`, `is_async_function`, `get_real_func`, `safe_getattr`, `cached_property` fallback; `pytest/__main__.py` is the entry point. The sample patch (euclidean/bresenham) is illustrative only, unrelated to this fix."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-05e43f54-22f8-9a83-9af8-0f71f9d99777",
+      "prompt_sha256": "ede5744c0931f99c2756f5a8ecc6995a6aa4c1a221b96c6d2f27839a9d6d4ad9",
+      "latency_seconds": 8.727114083000004,
+      "api_usage": {
+        "prompt_tokens": 11872,
+        "completion_tokens": 714,
+        "total_tokens": 12586
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 631,
+      "output_text": "Bug: with `--pdb`, `unittest.TestCase.tearDown` executes for classes marked `@unittest.skip` (class-level skip; analogous to function-level #7215). Repro `test_repro_skip_class.py`: `@unittest.skip(\"hello\")` on a `unittest.TestCase` subclass whose `setUp`/`tearDown` reference undefined `xxx`. Plain `pytest` gives `1 skipped`; `pytest --pdb` gives `sE` and `NameError` in `tearDown` (line 10), entering PDB post-mortem. Environment: Python 3.10.5, pytest 7.1.2, pluggy 1.0.0, Ubuntu 20.04.4.\n\nFix location: `src/_pytest/unittest.py`. `_is_skipped(obj)` (412-414) returns `bool(getattr(obj, \"__unittest_skip__\", False))`. `UnitTestCase.collect` (65-94) computes `skipped = _is_skipped(cls)`; if not skipped it calls `_inject_setup_teardown_fixtures(cls)` and `_inject_setup_class_fixture()`; it always calls `parsefactories` and yields `TestCaseFunction` items from `TestLoader.getTestCaseNames`.\n\n`_make_xunit_fixture` (122-180) builds autouse fixtures for `setUpClass`/`tearDownClass`/`doClassCleanups` (Scope.Class, pass_self=False) and `setup_method`/`teardown_method` (Scope.Function, pass_self=True). If `_is_skipped(self)`, it raises `pytest.skip.Exception(reason, _use_item_location=True)` using `self.__unittest_skip_why__`; otherwise setup, yield, teardown in `try`/`finally` with cleanup.\n\nDecisive: `TestCaseFunction.runtest` (301-329) calls `maybe_wrap_pytest_function_for_tracing(self)`; async tests run via `self._testcase(result=self)`. Otherwise, when `self.config.getoption(\"usepdb\")` and not `_is_skipped(self.obj)`, it sets `self._explicit_tearDown = self._testcase.tearDown` and replaces `tearDown` with a no-op lambda, then sets `self._testcase.<name> = self.obj` and runs `self._testcase(result=self)` in `try`/`finally` deleting the attribute. `teardown()` (206-211) invokes `_explicit_tearDown` if set. The guard checks `self.obj` (the test method), not the class, so class-level skip is missed; the fix should also treat the class as skipped (e.g. check `self.parent.obj` via `_is_skipped`) so tearDown is not postponed/executed for skipped classes.\n\nSupporting: `compat.py` provides `getimfunc`, `is_async_function`, `get_real_func`, `safe_getattr`, `cached_property` fallback; `pytest/__main__.py` is the entry point. The sample patch (euclidean/bresenham) is illustrative only, unrelated."
+    }
+  ],
+  "llm_total_latency_seconds": 16.965172457999984,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 17.380662958000016,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g08",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 10653057176787454980,
+  "ratio": 0.05,
+  "source_tokens": 9973,
+  "limit_tokens": 498,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 498,
+  "retained_tokens": 498,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "e716bb2114a4af3affc6bdf72c4f42b755a7fdfae7fa05eb3f7c1461aa03f3dc",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 653,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:10:19Z"
+}

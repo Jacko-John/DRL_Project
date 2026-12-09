@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Four adults, 32 teeth each. Removed: 1/4×32=8; 3/8×32=12; 1/2×32=16; last 4. Total 40.\n- Emily: 3 cookies per 5 brownies; cookies $2, brownies $3. Per $21 revenue, $15 brownies; $210=$21×10, brownies=$150.\n- Solo: 4+20+7+8=39 pages; read 15 Monday; 24 remain over 4 days = 6/day.\n- John: 4 glasses weekdays×5=20; weekends 3/day (soda replaces dinner water)×2=6; total 26.\n- Boxes: outer 5×6×4 in, walls 1 in; inner 3×4×2=24 in³ each; 3 boxes=72 in³.\n- Bees: 30 leave; 15 return; 60 leave; total left 90, 15 returned, so 75 unreturned return last.\n- Fries: 5 left +1 ants=6; 6 is one-third before raccoon (stole two-thirds), so 18; +9 pigeons=27; seagull ate 14/2=7, so 34; +14 Dave=48.\n- Blake: 15×2×100=3000 yd. Kelly: 2×100=200 plus 34×2×40=2720, total 2920; difference 80 yd.\n- Angelo/Melanie: 2 chapters×3 h=6; 4 worksheets×1.5 h=6; 12 study hours. Breaks: 12×10=120 min + 3×10=30 snack + 30 lunch =180 min=3 h; total 15 h; 15/4=3.75, so 4 days.\n- Basketball: Mark 25×2=50, 8×3=24, 10 free throws=10; total 84. Opponents double 2-pointers=100, half 3-pointers=",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1132,
+  "post_rewrite_output_tokens": 1108,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1108,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 1108,
+      "removed_char_start": 1091,
+      "removed_char_end": 3293,
+      "removed_text": "12, half free throws=5; total 117; combined 201.\n- Bella: 60 marbles; frisbees=60/2=30; deck cards=30−20=10. Increases by 2/5: marbles +24=84, frisbees +12=42, cards +4=14; total 140.\n- Fruit baskets: first three each 9+15+14=38, total 114; fourth 2 less each: 7+13+12=32; total 146.\n- Fruit prices: 36 evenly split among 3 =12 each. Oranges 12×$0.50=$6; remaining $60 for 12 watermelons and 12 apples. 1 watermelon=4 apples, so $60=12(4A)+12A=60A; A=$1.\n- Susy: 100+40=140; +20; +10=170. Sarah: 50+90=140; +30; +10=180; Sarah has most, 180.\n- Sam: 12 boxes×$10=$120; 12×30=360 highlighters. 5 boxes×6=30 sold for 5×$3=$15; 330 remain=110 groups of 3 at $2=$220; revenue $235; profit $115.\n- School: male:female 3:2 of 1000; 5 parts, 200 each; 600 males, 400 females. Basketball: 600×2/3=400 males, 400×1/5=80 females; 480 play; 520 don't; 52%.\n\nRules:\n- Multiply per-unit rates by counts, then add or subtract as required.\n- For reverse problems, undo operations in reverse order (add removed amounts, multiply by reciprocal fractions).\n- For wall thickness, subtract twice the thickness from each outer dimension before computing volume.\n- For “how much farther,” subtract smaller distance from larger.\n- For planning with daily caps, divide total required time by daily maximum and round up to whole days.\n- For ratios, divide total by sum of ratio parts, then multiply by each part.\n- For percentage, divide subgroup by total and multiply by 100.\n\nApplicability conditions:\n- Fractional removals apply to each person's full 32 teeth.\n- Weekend water count excludes dinner water because soda is substituted.\n- Break/lunch time is added to study time before dividing by the 4-hour daily limit.\n- “2/5 times more” means increase by 2/5 of the current amount.\n- Evenly split among three fruit types means equal counts of each.\n\nExceptions:\n- In the basketball problem, opponents' “half the 3 pointers and free throws” is applied to points (24/2=12; 10/2=5), not counts.\n- In the fries problem, the raccoon's two-thirds removal leaves one-third, so multiply remaining 6 by 3.\n- In the school problem, basketball-liking percentages apply separately to male and female subgroups, not the whole population."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8e6a23fa-10ef-9032-a250-dd5b210c6cae",
+      "prompt_sha256": "529a887d6bf2dd1fd8a314f973e8889aa0dea116728d9df03cf09b9f5995b688",
+      "latency_seconds": 12.776849125000012,
+      "api_usage": {
+        "prompt_tokens": 4813,
+        "completion_tokens": 1125,
+        "total_tokens": 5938
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1132,
+      "output_text": "Facts and relationships:\n- Four adults each have 32 teeth. Removed: 1/4×32=8; 3/8×32=12; 1/2×32=16; last person 4. Total 8+12+16+4=40.\n- Emily: 3 cookies per 5 brownies; cookies $2, brownies $3. Per $21 revenue, $15 from brownies; $210=$21×10, brownies=$150.\n- Solo: 4+20+7+8=39 pages; read 15 Monday; 24 remain over 4 days = 6/day.\n- John: 4 glasses on weekdays (5 days)=20; weekends 3 glasses/day (soda replaces dinner water), 2 days=6; total 26.\n- Boxes: outer 5×6×4 in, walls 1 in thick; inner dimensions subtract twice thickness: 3×4×2=24 in³ each; 3 boxes=72 in³.\n- Bees: 30 leave; 15 return; 60 leave; total left 90, 15 returned, so 75 unreturned return last.\n- Fries: 5 left +1 ants=6; 6 is one-third before raccoon (stole two-thirds), so 18; +9 pigeons=27; seagull ate 14/2=7, so 34; +14 Dave=48.\n- Blake: 15×2×100=3000 yd. Kelly: 2×100=200 plus 34×2×40=2720, total 2920; difference 80 yd.\n- Angelo/Melanie: 2 chapters×3 h=6; 4 worksheets×1.5 h=6; 12 study hours. Breaks: 12×10=120 min + 3×10=30 snack + 30 lunch =180 min=3 h; total 15 h; 15/4=3.75, so 4 days.\n- Basketball: Mark 25×2=50, 8×3=24, 10 free throws=10; total 84. Opponents double 2-pointers=100, half 3-pointers=12, half free throws=5; total 117; combined 201.\n- Bella: 60 marbles; frisbees=60/2=30; deck cards=30−20=10. Increases by 2/5: marbles +24=84, frisbees +12=42, cards +4=14; total 140.\n- Fruit baskets: first three each 9+15+14=38, total 114; fourth has 2 less each: 7+13+12=32; total 146.\n- Fruit prices: 36 evenly split among 3 =12 each. Oranges 12×$0.50=$6; remaining $60 for 12 watermelons and 12 apples. 1 watermelon=4 apples, so $60=12(4A)+12A=60A; A=$1.\n- Susy: 100+40=140; +20; +10=170. Sarah: 50+90=140; +30; +10=180; Sarah has most, 180.\n- Sam: 12 boxes×$10=$120; 12×30=360 highlighters. 5 boxes×6=30 sold for 5×$3=$15; 330 remain =110 groups of 3 at $2=$220; revenue $235; profit $115.\n- School: male:female 3:2 of 1000; 5 parts, 200 each; 600 males, 400 females. Basketball: 600×2/3=400 males, 400×1/5=80 females; 480 play; 520 don't; 52%.\n\nRules:\n- Compute totals by multiplying per-unit rates by counts, then add or subtract as required.\n- For reverse problems, undo operations in reverse order (add removed amounts, multiply by reciprocal fractions).\n- For wall thickness, subtract twice the thickness from each outer dimension before computing volume.\n- For “how much farther,” subtract smaller distance from larger.\n- For planning with daily caps, divide total required time by daily maximum and round up to whole days.\n- For ratios, divide total by sum of ratio parts, then multiply by each part.\n- For percentage, divide subgroup by total and multiply by 100.\n\nApplicability conditions:\n- Fractional removals apply to each person's full 32 teeth.\n- Weekend water count excludes dinner water because soda is substituted.\n- Break/lunch time is added to study time before dividing by the 4-hour daily limit.\n- “2/5 times more” means increase by 2/5 of the current amount.\n- Evenly split among three fruit types means equal counts of each.\n\nExceptions:\n- In the basketball problem, opponents' “half the 3 pointers and free throws” is applied to points (24/2=12; 10/2=5), not counts.\n- In the fries problem, the raccoon's two-thirds removal leaves one-third, so multiply remaining 6 by 3.\n- In the school problem, basketball-liking percentages apply separately to male and female subgroups, not the whole population."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-48c5bb75-5266-96b6-a154-997efdf08604",
+      "prompt_sha256": "300e366d7ec5ba6aef9a56665a9446ab74b062ed0a8c36d710752d0b510f00fb",
+      "latency_seconds": 9.054157167000028,
+      "api_usage": {
+        "prompt_tokens": 5968,
+        "completion_tokens": 1100,
+        "total_tokens": 7068
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1108,
+      "output_text": "Facts and relationships:\n- Four adults, 32 teeth each. Removed: 1/4×32=8; 3/8×32=12; 1/2×32=16; last 4. Total 40.\n- Emily: 3 cookies per 5 brownies; cookies $2, brownies $3. Per $21 revenue, $15 brownies; $210=$21×10, brownies=$150.\n- Solo: 4+20+7+8=39 pages; read 15 Monday; 24 remain over 4 days = 6/day.\n- John: 4 glasses weekdays×5=20; weekends 3/day (soda replaces dinner water)×2=6; total 26.\n- Boxes: outer 5×6×4 in, walls 1 in; inner 3×4×2=24 in³ each; 3 boxes=72 in³.\n- Bees: 30 leave; 15 return; 60 leave; total left 90, 15 returned, so 75 unreturned return last.\n- Fries: 5 left +1 ants=6; 6 is one-third before raccoon (stole two-thirds), so 18; +9 pigeons=27; seagull ate 14/2=7, so 34; +14 Dave=48.\n- Blake: 15×2×100=3000 yd. Kelly: 2×100=200 plus 34×2×40=2720, total 2920; difference 80 yd.\n- Angelo/Melanie: 2 chapters×3 h=6; 4 worksheets×1.5 h=6; 12 study hours. Breaks: 12×10=120 min + 3×10=30 snack + 30 lunch =180 min=3 h; total 15 h; 15/4=3.75, so 4 days.\n- Basketball: Mark 25×2=50, 8×3=24, 10 free throws=10; total 84. Opponents double 2-pointers=100, half 3-pointers=12, half free throws=5; total 117; combined 201.\n- Bella: 60 marbles; frisbees=60/2=30; deck cards=30−20=10. Increases by 2/5: marbles +24=84, frisbees +12=42, cards +4=14; total 140.\n- Fruit baskets: first three each 9+15+14=38, total 114; fourth 2 less each: 7+13+12=32; total 146.\n- Fruit prices: 36 evenly split among 3 =12 each. Oranges 12×$0.50=$6; remaining $60 for 12 watermelons and 12 apples. 1 watermelon=4 apples, so $60=12(4A)+12A=60A; A=$1.\n- Susy: 100+40=140; +20; +10=170. Sarah: 50+90=140; +30; +10=180; Sarah has most, 180.\n- Sam: 12 boxes×$10=$120; 12×30=360 highlighters. 5 boxes×6=30 sold for 5×$3=$15; 330 remain=110 groups of 3 at $2=$220; revenue $235; profit $115.\n- School: male:female 3:2 of 1000; 5 parts, 200 each; 600 males, 400 females. Basketball: 600×2/3=400 males, 400×1/5=80 females; 480 play; 520 don't; 52%.\n\nRules:\n- Multiply per-unit rates by counts, then add or subtract as required.\n- For reverse problems, undo operations in reverse order (add removed amounts, multiply by reciprocal fractions).\n- For wall thickness, subtract twice the thickness from each outer dimension before computing volume.\n- For “how much farther,” subtract smaller distance from larger.\n- For planning with daily caps, divide total required time by daily maximum and round up to whole days.\n- For ratios, divide total by sum of ratio parts, then multiply by each part.\n- For percentage, divide subgroup by total and multiply by 100.\n\nApplicability conditions:\n- Fractional removals apply to each person's full 32 teeth.\n- Weekend water count excludes dinner water because soda is substituted.\n- Break/lunch time is added to study time before dividing by the 4-hour daily limit.\n- “2/5 times more” means increase by 2/5 of the current amount.\n- Evenly split among three fruit types means equal counts of each.\n\nExceptions:\n- In the basketball problem, opponents' “half the 3 pointers and free throws” is applied to points (24/2=12; 10/2=5), not counts.\n- In the fries problem, the raccoon's two-thirds removal leaves one-third, so multiply remaining 6 by 3.\n- In the school problem, basketball-liking percentages apply separately to male and female subgroups, not the whole population."
+    }
+  ],
+  "llm_total_latency_seconds": 21.83100629200004,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 22.300170874999992,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 10278049083158643746,
+  "ratio": 0.1,
+  "source_tokens": 4573,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "4eff46d5e6232ef3f800e5dcbd874ea71fa15f2afebbf7badb3c11a991183722",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1132,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:55Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LEval_7e2d8dae9230aebb_q069",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "status": "ok",
+  "answer": "The per-word component list includes GloVe 300-d word embeddings, POS and NER 16-d each, ConceptNet relation 10-d, and features (word match, log term frequency, essential-term indicator we). The later concatenation WfQ includes POS, NER, relation, and feature embeddings—so the GloVe word embedding is not included in that concatenation. It is not removed from the model because the word embedding is already part of the sequence-modeling input (WQ), which feeds the BiLSTM to produce Hq; WfQ is concatenated with Hq afterward.",
+  "finished_at": "2026-12-09T07:40:28Z"
+}

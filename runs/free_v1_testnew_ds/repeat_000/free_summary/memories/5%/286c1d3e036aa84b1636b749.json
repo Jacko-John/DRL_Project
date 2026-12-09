@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Resolution 31 917 dockets six comprehensive-plan amendments for possible 2021 adoption, requesting OPCD and Planning Commission review: University District Urban Center expansion west of 15th Avenue NE; tree policies; renaming Single Family Zoning to neighborhood residential; 130th Street light-rail station-area changes; and Industrial Maritime Strategies. Executive items include South Park urban village, 132nd station planning, fossil-fuel impact reduction, and impact-fee analysis. The renaming was requested in 2018 and 2019 but not studied,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 157,
+  "post_rewrite_output_tokens": 142,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 142,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 142,
+      "removed_char_start": 548,
+      "removed_char_end": 692,
+      "removed_text": " so it was excluded from the 2020 update. Impact fees could fund transit, bridge maintenance, or a Transportation Benefit District. Adopted 9–0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-da81bf45-00a1-9122-869b-08520ad8d05d",
+      "prompt_sha256": "1b90fc9b4656aad65fa3547749926e99fe3782ae6bef499721e0b350f543cf1d",
+      "latency_seconds": 2.994251458000008,
+      "api_usage": {
+        "prompt_tokens": 2409,
+        "completion_tokens": 160,
+        "total_tokens": 2569
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 157,
+      "output_text": "Council considered Resolution 31 917, identifying proposed comprehensive-plan amendments for possible 2021 adoption and requesting OPCD and Planning Commission review/recommendations. Six amendments were docketed, including expanding University District Urban Center west of 15th Avenue NE, tree policies, renaming Single Family Zoning to neighborhood residential, 130th Street light-rail station-area changes, and Industrial Maritime Strategies. Executive items included South Park urban village, 132nd station planning, fossil-fuel impact reduction, and impact-fee analysis. Single-family renaming was requested in 2018, 2019, and again here; not studied, so not in 2020 update. Impact fees could fund transit, bridge maintenance, or a Transportation Benefit District. Resolution adopted 9–0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-598d18eb-bfef-9a5e-84b7-ae156a06eb29",
+      "prompt_sha256": "3ff88313c7b3931d9a0a837672f8de81a65409aecc43cd1970234d0b8f1d599d",
+      "latency_seconds": 1.3999301669999795,
+      "api_usage": {
+        "prompt_tokens": 2599,
+        "completion_tokens": 144,
+        "total_tokens": 2743
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 142,
+      "output_text": "Resolution 31 917 dockets six comprehensive-plan amendments for possible 2021 adoption, requesting OPCD and Planning Commission review: University District Urban Center expansion west of 15th Avenue NE; tree policies; renaming Single Family Zoning to neighborhood residential; 130th Street light-rail station-area changes; and Industrial Maritime Strategies. Executive items include South Park urban village, 132nd station planning, fossil-fuel impact reduction, and impact-fee analysis. The renaming was requested in 2018 and 2019 but not studied, so it was excluded from the 2020 update. Impact fees could fund transit, bridge maintenance, or a Transportation Benefit District. Adopted 9–0."
+    }
+  ],
+  "llm_total_latency_seconds": 4.394181624999987,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.732470083999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4178969974394705602,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "e852820e3412e800a3b786dc3dd37ad0c36bc8969a15a49aa91d23f1b5ac3b16",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 157,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:04Z"
+}

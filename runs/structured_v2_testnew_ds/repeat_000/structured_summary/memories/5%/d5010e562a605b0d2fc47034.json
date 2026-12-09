@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Fix srepr dict/set printing: add ReprPrinter methods _print_dict and _print_set in sympy/printing/repr.py printing each element via self._print (dict: key/value pairs; set: elements), matching _print_list/_print_tuple executable-repr behavior.\n\nApplicability conditions:\n[R1] Fix srepr dict/set printing: applies to ReprPrinter in sympy/printing/repr.py; srepr(expr) calls ReprPrinter(settings).doprint(expr).\n\nExceptions:\n[R1] _print_tuple single-element case -> returns \"(%s,)\" with trailing comma.\n\nFacts and relationships:\n[F1] srepr_goal=eval(srepr(expr))=expr; printmethod=\"_sympyrepr\"; defaults order=None, perm_cyclic=True.\n[F2] bug: srepr({x,y}) -> {x, y}; srepr({x: y}) -> {x: y}; correct: srepr([x,y]) -> [Symbol('x'), Symbol('y')]; srepr((x,y)) -> (Symbol('x'), Symbol('y')).\n[F3] history: started by Ondřej Čertík 2005; Fabian Pedregosa joined Feb 2007; 5 GSoC students summer 2007 (Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu); Pearu Peterson rewrote core (10x-100x faster); Jurjen N.E. Bos pretty-printing; Fredrik Johansson wrote mpmath.\n[F4] GSoC: every year since 2007; most development from GSoC students.\n[F5] leadership: 2011 Čertík stepped down; Aaron Meurer (ex-G",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 567,
+  "post_rewrite_output_tokens": 551,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 551,
+      "kept_tokens": 371,
+      "removed_token_start": 371,
+      "removed_token_end": 551,
+      "removed_char_start": 1227,
+      "removed_char_end": 1748,
+      "removed_text": "SoC student) took over; Čertík still active but busy with work/family.\n[F6] git history back to 2007 (svn to hg); pre-history at github.com/sympy/sympy-old; git shortlog -ns lists developers by commits; --since=\"1 year\" top last year.\n[F7] citation: Meurer A, Smith CP, Paprocki M, Čertík O, et al. (2017) SymPy: symbolic computing in Python. PeerJ Computer Science 3:e103; doi 10.7717/peerj-cs.103; volume=3, pages=e103, issn=2376-5992.\n[F8] license=New BSD; mpmath>=0.19; ANTLR4 antlr=4.7 for LaTeX parser regeneration."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-031d0f45-6b17-90ca-9ebc-93e0d833689a",
+      "prompt_sha256": "3e6446d7ebe59b6af75e3a5c5c0e95a443ba165eb012987556a64b91839660df",
+      "latency_seconds": 3.8599147080000193,
+      "api_usage": {
+        "prompt_tokens": 8268,
+        "completion_tokens": 571,
+        "total_tokens": 8839
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 567,
+      "output_text": "Rules:\n[R1] Fix srepr dict/set printing: add ReprPrinter methods _print_dict and _print_set in sympy/printing/repr.py that print each element via self._print (dict: key/value pairs; set: elements) so output is executable repr form, matching _print_list/_print_tuple behavior.\n\nApplicability conditions:\n[R1] Fix srepr dict/set printing: applies to ReprPrinter in sympy/printing/repr.py; srepr(expr) calls ReprPrinter(settings).doprint(expr).\n\nExceptions:\n[R1] _print_tuple single-element case -> returns \"(%s,)\" with trailing comma.\n\nFacts and relationships:\n[F1] srepr_goal=eval(srepr(expr))=expr in appropriate environment; printmethod=\"_sympyrepr\"; defaults order=None, perm_cyclic=True.\n[F2] bug: srepr({x,y}) -> {x, y}; srepr({x: y}) -> {x: y}; correct: srepr([x,y]) -> [Symbol('x'), Symbol('y')]; srepr((x,y)) -> (Symbol('x'), Symbol('y')).\n[F3] history: started by Ondřej Čertík 2005; Fabian Pedregosa joined Feb 2007; 5 GSoC students summer 2007 (Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu); Pearu Peterson rewrote core (10x-100x faster); Jurjen N.E. Bos pretty-printing; Fredrik Johansson wrote mpmath.\n[F4] GSoC: participated every year since 2007; most development from GSoC students.\n[F5] leadership: 2011 Ondřej Čertík stepped down; Aaron Meurer (ex-GSoC student) took over; Čertík still active but busy with work/family.\n[F6] git history back to 2007 (svn to hg); pre-history at github.com/sympy/sympy-old; git shortlog -ns lists developers by commits; --since=\"1 year\" top last year.\n[F7] citation: Meurer A, Smith CP, Paprocki M, Čertík O, et al. (2017) SymPy: symbolic computing in Python. PeerJ Computer Science 3:e103; doi 10.7717/peerj-cs.103; volume=3, pages=e103, issn=2376-5992.\n[F8] license=New BSD; mpmath dependency version >= 0.19; ANTLR4 antlr=4.7 for LaTeX parser regeneration."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1dd78ec8-6c92-955f-aa57-584e1877de68",
+      "prompt_sha256": "65dc928097cb3f5640d4c153d06210690648409d647d488d8ad35188be48bd0f",
+      "latency_seconds": 3.1861574579999967,
+      "api_usage": {
+        "prompt_tokens": 8869,
+        "completion_tokens": 557,
+        "total_tokens": 9426
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 551,
+      "output_text": "Rules:\n[R1] Fix srepr dict/set printing: add ReprPrinter methods _print_dict and _print_set in sympy/printing/repr.py printing each element via self._print (dict: key/value pairs; set: elements), matching _print_list/_print_tuple executable-repr behavior.\n\nApplicability conditions:\n[R1] Fix srepr dict/set printing: applies to ReprPrinter in sympy/printing/repr.py; srepr(expr) calls ReprPrinter(settings).doprint(expr).\n\nExceptions:\n[R1] _print_tuple single-element case -> returns \"(%s,)\" with trailing comma.\n\nFacts and relationships:\n[F1] srepr_goal=eval(srepr(expr))=expr; printmethod=\"_sympyrepr\"; defaults order=None, perm_cyclic=True.\n[F2] bug: srepr({x,y}) -> {x, y}; srepr({x: y}) -> {x: y}; correct: srepr([x,y]) -> [Symbol('x'), Symbol('y')]; srepr((x,y)) -> (Symbol('x'), Symbol('y')).\n[F3] history: started by Ondřej Čertík 2005; Fabian Pedregosa joined Feb 2007; 5 GSoC students summer 2007 (Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, Chris Wu); Pearu Peterson rewrote core (10x-100x faster); Jurjen N.E. Bos pretty-printing; Fredrik Johansson wrote mpmath.\n[F4] GSoC: every year since 2007; most development from GSoC students.\n[F5] leadership: 2011 Čertík stepped down; Aaron Meurer (ex-GSoC student) took over; Čertík still active but busy with work/family.\n[F6] git history back to 2007 (svn to hg); pre-history at github.com/sympy/sympy-old; git shortlog -ns lists developers by commits; --since=\"1 year\" top last year.\n[F7] citation: Meurer A, Smith CP, Paprocki M, Čertík O, et al. (2017) SymPy: symbolic computing in Python. PeerJ Computer Science 3:e103; doi 10.7717/peerj-cs.103; volume=3, pages=e103, issn=2376-5992.\n[F8] license=New BSD; mpmath>=0.19; ANTLR4 antlr=4.7 for LaTeX parser regeneration."
+    }
+  ],
+  "llm_total_latency_seconds": 7.046072166000016,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.104452457999997,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g08",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3964582868342434366,
+  "ratio": 0.05,
+  "source_tokens": 7431,
+  "limit_tokens": 371,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 371,
+  "retained_tokens": 371,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "bad5082de323ae955bdc5f9d2e5b28527eb2522b43d2bb6c0c3fa7d569186cf4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 567,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:23Z"
+}

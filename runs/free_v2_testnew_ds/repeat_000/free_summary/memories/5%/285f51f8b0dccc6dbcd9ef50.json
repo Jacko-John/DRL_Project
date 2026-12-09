@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Determinants of health are multiple, interactive personal, social, economic, and environmental factors determining individual or population health status; they may be biological, socioeconomic, psychosocial, behavioral, or social. Scientists generally recognize five population determinants: biology/genetics (sex, age); individual behavior (alcohol, injection drug use, unprotected sex, smoking); social environment (discrimination, income, gender); physical environment; health services. Social determinants of health (SDOH) have no single definition but share commonalities. SDOH are circumstances of birth, growth, living, work, and aging, plus illness systems, shaped by economics, social policies, and politics—or money, power, and resource distribution globally, nationally, locally. SDOH are overlapping social structures and economic systems responsible for most health inequities, including social and physical environments,",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 306,
+  "post_rewrite_output_tokens": 286,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 286,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 286,
+      "removed_char_start": 934,
+      "removed_char_end": 1536,
+      "removed_text": " health services, and structural/societal factors; they affect outcomes via early childhood development, education, and employment, and interact with individual behaviors. Chronic stress is hypothesized as a major influence, with direct and indirect effects. Contrasting frameworks: the health triangle requires physical, mental, and social health for optimal wellness; wellness covers mental, emotional, physical, spiritual, social, and relationship health; WHO (1948) defines health as complete physical, mental, and social well-being, not merely absence of disease, though The Lancet questions this."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f7aa1aa9-5672-9014-a029-0ec36978d2cc",
+      "prompt_sha256": "18e3d0a05d66a3451dd26e27ec23772205ee43d53018ab57439b6b81877f2459",
+      "latency_seconds": 4.274564249999997,
+      "api_usage": {
+        "prompt_tokens": 3757,
+        "completion_tokens": 298,
+        "total_tokens": 4055
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 306,
+      "output_text": "Determinants of health are factors contributing to a person's current health, possibly biological, socioeconomic, psychosocial, behavioral, or social; they are multiple and interactive, spanning personal, social, economic, and environmental factors determining individual or population health status. Scientists generally recognize five population determinants: biology/genetics (sex, age), individual behavior (alcohol, injection drug use, unprotected sex, smoking), social environment (discrimination, income, gender), physical environment, and health services. Social determinants of health (SDOH) lack a single definition but share commonalities. SDOH are the circumstances of birth, growth, living, work, and aging, plus systems for dealing with illness, shaped by economics, social policies, and politics—or by distribution of money, power, and resources globally, nationally, and locally. SDOH comprise overlapping social structures and economic systems responsible for most health inequities, including social and physical environments, health services, and structural/societal factors; they affect health outcomes via early childhood development, education, and employment, and interact with individual behaviors. Chronic stress is hypothesized as a major influence, with direct and indirect effects. Contrasting frameworks: the health triangle requires physical, mental, and social health for optimal wellness; wellness covers mental, emotional, physical, spiritual, social, and relationship health; WHO (1948) defines health as complete physical, mental, and social well-being, not merely absence of disease, though The Lancet questions this."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-50dcb61a-1d64-9265-8145-5de15c17e024",
+      "prompt_sha256": "235f30824cbe8abc0364d453d810a708ef85f50b73518b603bc7dd35fbec278e",
+      "latency_seconds": 2.3063898749999794,
+      "api_usage": {
+        "prompt_tokens": 4094,
+        "completion_tokens": 278,
+        "total_tokens": 4372
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 286,
+      "output_text": "Determinants of health are multiple, interactive personal, social, economic, and environmental factors determining individual or population health status; they may be biological, socioeconomic, psychosocial, behavioral, or social. Scientists generally recognize five population determinants: biology/genetics (sex, age); individual behavior (alcohol, injection drug use, unprotected sex, smoking); social environment (discrimination, income, gender); physical environment; health services. Social determinants of health (SDOH) have no single definition but share commonalities. SDOH are circumstances of birth, growth, living, work, and aging, plus illness systems, shaped by economics, social policies, and politics—or money, power, and resource distribution globally, nationally, locally. SDOH are overlapping social structures and economic systems responsible for most health inequities, including social and physical environments, health services, and structural/societal factors; they affect outcomes via early childhood development, education, and employment, and interact with individual behaviors. Chronic stress is hypothesized as a major influence, with direct and indirect effects. Contrasting frameworks: the health triangle requires physical, mental, and social health for optimal wellness; wellness covers mental, emotional, physical, spiritual, social, and relationship health; WHO (1948) defines health as complete physical, mental, and social well-being, not merely absence of disease, though The Lancet questions this."
+    }
+  ],
+  "llm_total_latency_seconds": 6.580954124999977,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.5900934999999805,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 15235247000596874801,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "8b7eb35b732187f0429d03f508ee078f2a0568a87ae2aa7ea3efaff2c6fd61b9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 306,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:05:41Z"
+}

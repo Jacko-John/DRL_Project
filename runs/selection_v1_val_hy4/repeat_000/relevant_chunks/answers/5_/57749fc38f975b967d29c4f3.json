@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After `Running migrations:`, the callback writes:\n\n`  Applying myapp.0002_auto_20200817_1030...`\n\nwith no newline or ` OK` yet; the later success write appends ` OK`.\n\nThe callback’s `self.stdout.flush()` becomes effective because the patch adds the operative line:\n\n`self._out.flush()`\n\nin `OutputWrapper.flush()`.\n\nBefore the patch, `self.stdout.flush()` hit the inherited `TextIOBase.flush()` no-op instead of delegating to the wrapped stream, so the partial status text stayed buffered and only appeared at the end.",
+  "finished_at": "2026-12-07T14:06:47Z"
+}

@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "memory": "if\n38         # the extension does not tell its status.\n39         self.parallel_write_safe = kwargs.pop('parallel_write_safe', True)\n40 \n41 \n42 def verify_needs_extensions(app: \"Sphinx\", config: Config) -> None:\n43     \"\"\"Verify the required Sphinx extensions are loaded.\"\"\"\n44     if config.needs_extensions is None:\n45         return\n46 \n47     for extname, reqversion in config.needs_extensions.items():\n48         extension = app.extensions.get(extname)\n49         if extension is None:\n50             logger.warning(__('The %s extension is required by needs_extensions settings, '\n51                               'but it is not loaded.'), extname)\n52             continue\n53 \n54         if extension.version == 'unknown version' or reqversion > extension.version:\n55             raise VersionRequirementError(__('This project needs the extension %s at least in '\n56                                              'version %s and therefore cannot be built with '\n57                                              'the loaded version (%s).') %\n58                                           (extname, reqversion, extension.version))\n59 \n60 \n61 def setup(app: \"Sphinx\") -> Dict[str, Any]:\n62     app.connect('config-inited', verify_needs_extensions, priority=800)\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 12
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 6890602522718690496,
+    "candidate_order": [
+      8,
+      0,
+      1,
+      5,
+      3,
+      4,
+      2,
+      7,
+      9,
+      6,
+      11,
+      10
+    ],
+    "selected_order": [
+      8
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 8,
+      "char_start": 7819,
+      "char_end": 9081,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.057826250000005075,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 6890602522718690496,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 255,
+  "budget_utilization": 0.897887323943662,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "bbbf2224c9653b9362963e53963c0fcceba5ab889f96dac93c66d0e01c3bc208",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 255,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:38Z"
+}

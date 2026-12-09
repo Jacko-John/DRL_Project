@@ -1,0 +1,38 @@
+{
+  "schema_version": "d2.official_run.v1",
+  "input": "/Users/xiaoh/Desktop/exam/code/GACC-Bench/data/test_new.jsonl",
+  "input_sha256": "66c05ac5830788912da7072b04833939e1399d34fe1504d689c10dc0cae9075e",
+  "contexts": 50,
+  "goals": 100,
+  "questions": 518,
+  "config": {
+    "budgets": [
+      0.05,
+      0.1
+    ],
+    "strategies": [
+      "relevant_chunks"
+    ],
+    "repeats": 1,
+    "base_seed": 2026,
+    "max_chunk_tokens": 256,
+    "include_full_context": false,
+    "include_no_context": false,
+    "prompt_version": "d2-summary-v1",
+    "sampling": {
+      "temperature": 0.0
+    },
+    "selection_version": "v2",
+    "bm25_b": 0.5,
+    "shortlist_token_limit": 24000
+  },
+  "compressor_model": "deepseek-v4.1-flash",
+  "reader_model": "deepseek-v4.1-flash",
+  "judge_model": "deepseek-v4.1-flash",
+  "official_source_sha256": {
+    "evaluate.py": "e2ac16739045ecd90d4a89d42ab00bb911f39d2736b3b874411274938fcb2fdf",
+    "prompts/compression.txt": "247387e23b71e997a9974c19b49488a0ff2e755393ee0fb68dc6a989f7eecda3",
+    "prompts/reader.txt": "d2fa599672abd09324be80bbfe4d11fc9d2073379fb6e18c2f561107c0fa6615",
+    "prompts/judge.txt": "6842b0ae530a465aaa22ef590ecbbcb8126a1ea09016abc3fd950a53e86f8cd3"
+  }
+}

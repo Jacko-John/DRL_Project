@@ -1,0 +1,191 @@
+{
+  "schema_version": "d2.official_run.v1",
+  "input": "/Users/xiaoh/Desktop/exam/code/GACC-Bench/data/test_new.jsonl",
+  "input_sha256": "66c05ac5830788912da7072b04833939e1399d34fe1504d689c10dc0cae9075e",
+  "contexts": 50,
+  "goals": 100,
+  "questions": 518,
+  "config": {
+    "budgets": [
+      0.05,
+      0.1
+    ],
+    "strategies": [
+      "random_chunks"
+    ],
+    "repeats": 1,
+    "base_seed": 2026,
+    "max_chunk_tokens": 256,
+    "include_full_context": true,
+    "include_no_context": true,
+    "prompt_version": "d2-summary-v1",
+    "sampling": {
+      "temperature": 0.0
+    },
+    "selection_version": "v3",
+    "bm25_b": 0.5,
+    "shortlist_token_limit": 24000
+  },
+  "compressor_model": "deepseek-v4.1-flash",
+  "reader_model": "deepseek-v4.1-flash",
+  "judge_model": "deepseek-v4.1-flash",
+  "official_source_sha256": {
+    "evaluate.py": "e2ac16739045ecd90d4a89d42ab00bb911f39d2736b3b874411274938fcb2fdf",
+    "prompts/compression.txt": "247387e23b71e997a9974c19b49488a0ff2e755393ee0fb68dc6a989f7eecda3",
+    "prompts/reader.txt": "d2fa599672abd09324be80bbfe4d11fc9d2073379fb6e18c2f561107c0fa6615",
+    "prompts/judge.txt": "6842b0ae530a465aaa22ef590ecbbcb8126a1ea09016abc3fd950a53e86f8cd3"
+  },
+  "repeat": 0,
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "conditions": {
+    "no_context": {
+      "benchmarks": {
+        "LBv2": {
+          "questions": {
+            "planned": 8,
+            "evaluated": 8,
+            "correct": 0,
+            "incorrect": 8,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 2,
+            "evaluated": 2,
+            "correct": 0,
+            "incorrect": 2,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0,
+          "macro_accuracy": 0.0
+        },
+        "HELMET": {
+          "questions": {
+            "planned": 61,
+            "evaluated": 61,
+            "correct": 0,
+            "incorrect": 61,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 12,
+            "evaluated": 12,
+            "correct": 0,
+            "incorrect": 12,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0,
+          "macro_accuracy": 0.0
+        },
+        "L-Eval": {
+          "questions": {
+            "planned": 148,
+            "evaluated": 148,
+            "correct": 0,
+            "incorrect": 148,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 26,
+            "evaluated": 26,
+            "correct": 0,
+            "incorrect": 26,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0,
+          "macro_accuracy": 0.0
+        },
+        "Loong": {
+          "questions": {
+            "planned": 53,
+            "evaluated": 53,
+            "correct": 0,
+            "incorrect": 53,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 10,
+            "evaluated": 10,
+            "correct": 0,
+            "incorrect": 10,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0,
+          "macro_accuracy": 0.0
+        },
+        "MB": {
+          "questions": {
+            "planned": 102,
+            "evaluated": 102,
+            "correct": 0,
+            "incorrect": 102,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 22,
+            "evaluated": 22,
+            "correct": 0,
+            "incorrect": 22,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0,
+          "macro_accuracy": 0.0
+        },
+        "LCB": {
+          "questions": {
+            "planned": 95,
+            "evaluated": 95,
+            "correct": 0,
+            "incorrect": 95,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 18,
+            "evaluated": 18,
+            "correct": 0,
+            "incorrect": 18,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0,
+          "macro_accuracy": 0.0
+        },
+        "SWE": {
+          "questions": {
+            "planned": 51,
+            "evaluated": 51,
+            "correct": 1,
+            "incorrect": 50,
+            "failed": 0
+          },
+          "goals": {
+            "planned": 10,
+            "evaluated": 10,
+            "correct": 0,
+            "incorrect": 10,
+            "failed": 0
+          },
+          "micro_accuracy": 0.0196078431372549,
+          "macro_accuracy": 0.0
+        }
+      },
+      "overall": {
+        "questions": {
+          "planned": 518,
+          "evaluated": 518,
+          "correct": 1,
+          "incorrect": 517,
+          "failed": 0
+        },
+        "goals": {
+          "planned": 100,
+          "evaluated": 100,
+          "correct": 0,
+          "incorrect": 100,
+          "failed": 0
+        },
+        "micro_accuracy": 0.0019305019305019305,
+        "macro_accuracy": 0.0
+      }
+    }
+  },
+  "compression_usage": {}
+}

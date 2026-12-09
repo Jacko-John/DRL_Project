@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The user reported a bug in the POSIX (fcntl) branch of django/core/files/locks.py: lock/unlock used `ret = fcntl.flock(...); return ret == 0`, but flock returns None on success and raises OSError on failure, so it always returned False; this matters for non-blocking locks (LOCKS_NB). The user proposed try/except OSError returning True/False. The agent viewed the file, confirming the buggy code, then edited lock and unlock to use try/except OSError: return False, else return True. The git diff confirmed the change. Attempting `python -m pytest tests/core_tests/test_files` failed because pytest was not installed. Manual checks: lock EX returned True; non-blocking lock on a new file returned True; unlock returned True. With two fds on the same file, f1 EX lock returned True, f2 non-blocking EX lock returned False, and f1 unlock returned True. The agent concluded the fix was complete and verified, noting the test suite could not be run.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 208,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-72c2c6fd-9427-9095-ac41-ae089b0dfdde",
+      "prompt_sha256": "b1fdf7117a343ba94c0dddd6973c6a0109316bd203e68e26a17d971e7c03d05e",
+      "latency_seconds": 3.6763003749999825,
+      "api_usage": {
+        "prompt_tokens": 4581,
+        "completion_tokens": 227,
+        "total_tokens": 4808
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 208,
+      "output_text": "The user reported a bug in the POSIX (fcntl) branch of django/core/files/locks.py: lock/unlock used `ret = fcntl.flock(...); return ret == 0`, but flock returns None on success and raises OSError on failure, so it always returned False; this matters for non-blocking locks (LOCKS_NB). The user proposed try/except OSError returning True/False. The agent viewed the file, confirming the buggy code, then edited lock and unlock to use try/except OSError: return False, else return True. The git diff confirmed the change. Attempting `python -m pytest tests/core_tests/test_files` failed because pytest was not installed. Manual checks: lock EX returned True; non-blocking lock on a new file returned True; unlock returned True. With two fds on the same file, f1 EX lock returned True, f2 non-blocking EX lock returned False, and f1 unlock returned True. The agent concluded the fix was complete and verified, noting the test suite could not be run."
+    }
+  ],
+  "llm_total_latency_seconds": 3.6763003749999825,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.6781594159999713,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14008807425917726664,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 208,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "da3f146eaa09aa3fc7861d1174077aed8b8970bcbf155e95732c76e8aaf0ec20",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 208,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:36:30Z"
+}

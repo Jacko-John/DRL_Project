@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Council requested a 60-day report on Long Beach senior housing, with the City Manager working with Development Services and other departments (economic development, housing authority). Senior projects are hard to incentivize because financials often don’t make sense; inclusionary housing covers workforce/low-mid units but not comparably senior housing, and little investment targets seniors. Focus on mixed-use, walkable projects and keeping downsizing seniors in Long Beach. Amendments: include people with disabilities; ease navigation (seniors apply at each building, no central system); involve the Senior Commission (report first, then input); consider surplus city/school land; include mobile home parks (~2,000); report seniors’ citywide density/proportion. State density bonuses apply to affordable housing, not only seniors. Concerns",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 244,
+  "post_rewrite_output_tokens": 218,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 218,
+      "kept_tokens": 158,
+      "removed_token_start": 158,
+      "removed_token_end": 218,
+      "removed_char_start": 844,
+      "removed_char_end": 1090,
+      "removed_text": ": expiring covenants/refinancing can end senior requirements, risking displacement; need perpetual covenants. Homeless count: over 50% over age 54. Examples: Senior Arts Colony, Ramona Senior Housing (61 units), Mercy Housing. Motion carried 9-0."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ed839c5c-408d-9b52-ae66-aa9ca0731f58",
+      "prompt_sha256": "06f337ca18922491752c7675dd93175b6b9e9b006b836790b9c2df02a3d32695",
+      "latency_seconds": 2.623163458000022,
+      "api_usage": {
+        "prompt_tokens": 3383,
+        "completion_tokens": 239,
+        "total_tokens": 3622
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 244,
+      "output_text": "The Council requested a report within 60 days on senior housing status in Long Beach, with the City Manager working with Development Services and other departments (economic development, housing authority). Key points: financials often make senior projects hard to incentivize; inclusionary housing addresses workforce/low-mid affordable units but not comparably senior housing; little investment specifically in senior housing despite overall housing investment. Desired focus: mixed-use, walkable senior projects and keeping downsizing seniors in Long Beach. Amendments: include people with disabilities; examine easing senior housing navigation (currently apply at each building, no central system); involve the Senior Commission (report first, then input); consider surplus city and school district land; include mobile home parks (about 2,000 parks); report density/proportion of seniors citywide. Density bonuses exist under state law for affordable housing, not restricted to seniors. Concerns raised: expiring covenants and refinancing can end senior-housing requirements, risking displacement; need perpetual covenants. Homeless count showed over 50% of people on streets over age 54. Examples: Senior Arts Colony, Ramona Senior Housing (61 units), Mercy Housing. Motion carried 9-0."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-885150c4-cb26-9ee8-bc1a-6b35581a2d19",
+      "prompt_sha256": "20097e7bd681f6848b4d321d6116af8b4f5199467ec50eacd648c664b86bc8d8",
+      "latency_seconds": 2.6542537500000094,
+      "api_usage": {
+        "prompt_tokens": 3652,
+        "completion_tokens": 214,
+        "total_tokens": 3866
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 218,
+      "output_text": "Council requested a 60-day report on Long Beach senior housing, with the City Manager working with Development Services and other departments (economic development, housing authority). Senior projects are hard to incentivize because financials often don’t make sense; inclusionary housing covers workforce/low-mid units but not comparably senior housing, and little investment targets seniors. Focus on mixed-use, walkable projects and keeping downsizing seniors in Long Beach. Amendments: include people with disabilities; ease navigation (seniors apply at each building, no central system); involve the Senior Commission (report first, then input); consider surplus city/school land; include mobile home parks (~2,000); report seniors’ citywide density/proportion. State density bonuses apply to affordable housing, not only seniors. Concerns: expiring covenants/refinancing can end senior requirements, risking displacement; need perpetual covenants. Homeless count: over 50% over age 54. Examples: Senior Arts Colony, Ramona Senior Housing (61 units), Mercy Housing. Motion carried 9-0."
+    }
+  ],
+  "llm_total_latency_seconds": 5.277417208000031,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.782120082999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_b6041326c27d3027",
+  "goal_id": "MeetingBank_b6041326c27d3027_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1507745876339567396,
+  "ratio": 0.05,
+  "source_tokens": 3164,
+  "limit_tokens": 158,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 158,
+  "retained_tokens": 158,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b6041326c27d30277c9d4448b2e680bcf6e7c5d65132f140630f2e6783622f07",
+  "memory_sha256": "c3f90b23fcc449da27e70227874901558fdf8fe3c9fc8024eeb276a3e5260182",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 244,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:36:15Z"
+}

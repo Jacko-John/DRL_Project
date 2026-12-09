@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] RidgeClassifierCV store_cv_values fix: add store_cv_values=False to RidgeClassifierCV.__init__ and forward it to _BaseRidgeCV.__init__ (alphas, fit_intercept, normalize, scoring, cv, store_cv_values); add matching docstring parameter; _BaseRidgeCV.fit with cv=None builds _RidgeGCV(store_cv_values=...) and copies estimator.cv_values_ to self.cv_values_.\n\nApplicability conditions:\n[R1] RidgeClassifierCV store_cv_values: only effective with cv=None (Generalized Cross-Validation); RidgeClassifierCV.fit binarizes y via LabelBinarizer(pos_label=1, neg_label=-1) and passes Y to _BaseRidgeCV.fit.\n\nExceptions:\n[R1] cv!=None and store_cv_values=True -> ValueError(\"cv!=None and store_cv_values=True are incompatible\") raised in _BaseRidgeCV.fit.\n\nFacts and relationships:\n[F1] issue: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10-10.0.14393-SP0; TypeError: __init__() got an unexpected keyword argument 'store_cv_values'.\n[F2] _RidgeGCV.fit cv_values shape: len(y.shape)==1 -> (n_samples, len(alphas)); else (n_samples, n_y, len(alphas)); n_y=1 if 1-d else y.shape[1].\n[F3] test_ridgecv_store_cv_values: n_samples=8, n_features=5, alphas=[1e-1,1e0,1e1], n_alphas=3; RidgeCV 1-d -> (8,3); 2-d n_responses=3 -> (8,3,3).\n[F4] RidgeClassifierCV binary y (rng.randint(0,2,8)) observed cv_values_ shape (8,1,3) != (8,3); test changed to y=rng.randint(0,3,8) expecting (n_samples,3,n_alphas) -> passed.\n[F5] Repro with n=100, 30 features, alphas=np.arange(0.1,1000,0.1) (9999 alphas), 3 classes -> cv_values_ shape (100,3,9999).\n[F6] test_ridge.py full run: 28 passed, 1 xfailed, 22 warnings.\n[F7] RidgeClassifierCV docstring cv_values_ shape: [n_samples, n_alphas] or [n_samples, n_responses, n_alphas], if store_cv_values=True and cv=None.\n[F8] RidgeClassifierCV default alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 605,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b618d5d1-85ff-947d-8fe9-9f1d165ce2f7",
+      "prompt_sha256": "f6b820d2ded85de3e354bb9223c82bfedc27f55cb3d8819c959731f96ffcb716",
+      "latency_seconds": 3.5619375840000203,
+      "api_usage": {
+        "prompt_tokens": 15348,
+        "completion_tokens": 628,
+        "total_tokens": 15976
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 605,
+      "output_text": "Rules:\n[R1] RidgeClassifierCV store_cv_values fix: add store_cv_values=False to RidgeClassifierCV.__init__ and forward it to _BaseRidgeCV.__init__ (alphas, fit_intercept, normalize, scoring, cv, store_cv_values); add matching docstring parameter; _BaseRidgeCV.fit with cv=None builds _RidgeGCV(store_cv_values=...) and copies estimator.cv_values_ to self.cv_values_.\n\nApplicability conditions:\n[R1] RidgeClassifierCV store_cv_values: only effective with cv=None (Generalized Cross-Validation); RidgeClassifierCV.fit binarizes y via LabelBinarizer(pos_label=1, neg_label=-1) and passes Y to _BaseRidgeCV.fit.\n\nExceptions:\n[R1] cv!=None and store_cv_values=True -> ValueError(\"cv!=None and store_cv_values=True are incompatible\") raised in _BaseRidgeCV.fit.\n\nFacts and relationships:\n[F1] issue: sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows-10-10.0.14393-SP0; TypeError: __init__() got an unexpected keyword argument 'store_cv_values'.\n[F2] _RidgeGCV.fit cv_values shape: len(y.shape)==1 -> (n_samples, len(alphas)); else (n_samples, n_y, len(alphas)); n_y=1 if 1-d else y.shape[1].\n[F3] test_ridgecv_store_cv_values: n_samples=8, n_features=5, alphas=[1e-1,1e0,1e1], n_alphas=3; RidgeCV 1-d -> (8,3); 2-d n_responses=3 -> (8,3,3).\n[F4] RidgeClassifierCV binary y (rng.randint(0,2,8)) observed cv_values_ shape (8,1,3) != (8,3); test changed to y=rng.randint(0,3,8) expecting (n_samples,3,n_alphas) -> passed.\n[F5] Repro with n=100, 30 features, alphas=np.arange(0.1,1000,0.1) (9999 alphas), 3 classes -> cv_values_ shape (100,3,9999).\n[F6] test_ridge.py full run: 28 passed, 1 xfailed, 22 warnings.\n[F7] RidgeClassifierCV docstring cv_values_ shape: [n_samples, n_alphas] or [n_samples, n_responses, n_alphas], if store_cv_values=True and cv=None.\n[F8] RidgeClassifierCV default alphas=(0.1,1.0,10.0), fit_intercept=True, normalize=False, scoring=None, cv=None, class_weight=None."
+    }
+  ],
+  "llm_total_latency_seconds": 3.5619375840000203,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.327014958000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 5745408649308063381,
+  "ratio": 0.05,
+  "source_tokens": 14158,
+  "limit_tokens": 707,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 707,
+  "retained_tokens": 605,
+  "budget_utilization": 0.8557284299858557,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "33992aea8cb25ce607bbdf164283a2546d9784124e66bd71c431d578c2054e45",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 605,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:44Z"
+}

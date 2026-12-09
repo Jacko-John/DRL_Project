@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Branch selection for contributions: when creating a branch to identify the issue, if submitting a bug or documentation fix, branch off the latest \".x\" branch (git checkout -b your-branch-name origin/2.0.x); if submitting a feature addition or change, branch off \"main\" (origin/main).\n\nApplicability conditions:\n[R1] Branch selection for contributions: applies when creating a branch to identify the issue being worked on.\n\nExceptions:\n\nFacts and relationships:\n[F1] version_series: pyproject.toml version=3.1.0.dev; CHANGES.rst 3.1.0=Unreleased; requires-python=>=3.9; mypy python_version=3.9; pyright pythonVersion=3.9\n[F2] release_dates: 3.0.2=2024-10-18; 3.0.1=2024-10-08; 3.0.0=2024-10-07; 2.1.5=2024-02-02; 2.1.4=2024-01-19; 2.1.3=2023-06-02; 2.1.2=2023-01-17; 2.1.1=2022-03-14; 2.1.0=2022-02-17; 2.0.1=2021-05-18; 2.0.0=2021-05-11; 1.1.1=2019-02-23; 1.1.0=2018-11-05; 1.0=2017-03-07; 0.18=2013-05-22; 0.17=2013-05-21; 0.16=2013-05-20; 0.15=2011-07-20; 0.14=2011-07-20; 0.13=2011-07-20; 0.12=2011-02-17\n[F3] python_support_drops: 3.0.0=dropped 3.7,3.8; 2.1.0=dropped 3.6; 2.0.0=dropped 2.7,3.4,3.5; 1.1.0=dropped 2.6,3.3; 0.16=removed 3.2,2.5\n[F4] 3.0.0_changes: __version__ deprecated (use importlib.metadata.version(\"markupsafe\")); strip/lstrip/rstrip/removeprefix/removesuffix/partition/rpartition no longer escape argument; replace escapes only new; speedups simplified; plain-string escaping 40% faster\n[F5] __version__: deprecated, removal planned in MarkupSafe 3.1\n[F6] build_requires: setuptools>=70.1 (3.0.2); build-backend=setuptools.build_meta\n[F7] pre_commit: ruff-pre-commit rev=v0.7.1 (ruff, ruff-format); pre-commit-hooks rev=v5.0.0\n[F8] docs_build: readthedocs python=3.12, builder=dirhtml, fail_on_warning=true; tox docs uses sphinx-build -E -W -b dirhtml\n[F9] tox_envlist: py3{13,12,11,10,9}, pypy310, style, typing, docs; skip_missing_interpreters=true\n[F10]",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 926,
+  "post_rewrite_output_tokens": 932,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 932,
+      "kept_tokens": 760,
+      "removed_token_start": 760,
+      "removed_token_end": 932,
+      "removed_char_start": 1894,
+      "removed_char_end": 2360,
+      "removed_text": " dev_requirements: markupsafe==3.0.2 (via jinja2); sphinx==8.1.3; mypy==1.13.0; pyright==1.1.386; pytest==8.3.3; tox==4.23.2; pre-commit==4.0.1\n[F11] speedups: disabled for PyPy, Jython, GraalVM; CIBUILDWHEEL=1 builds binary; build failure falls back to plain-Python build\n[F12] escape_order: type(s) is str -> _escape_inner; hasattr __html__ -> Markup(s.__html__()); else _escape_inner(str(s))\n[F13] native_escape_map: &->&amp;; >->&gt;; <->&lt;; '->&#39;; \"->&#34;"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5876a2d9-fac7-9219-8c5f-f7cbdcefbbad",
+      "prompt_sha256": "bdb91b02657a43518b44f7854c9ff63568f9995dcbdba777993cbdb9161162fe",
+      "latency_seconds": 5.602076833000012,
+      "api_usage": {
+        "prompt_tokens": 16807,
+        "completion_tokens": 979,
+        "total_tokens": 17786
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 926,
+      "output_text": "Rules:\n[R1] Branch selection for contributions: if submitting a bug or documentation fix, branch off the latest \".x\" branch (e.g. git checkout -b your-branch-name origin/2.0.x); if submitting a feature addition or change, branch off \"main\" (origin/main).\n\nApplicability conditions:\n[R1] Branch selection for contributions: applies when creating a branch to identify the issue being worked on.\n\nExceptions:\n\nFacts and relationships:\n[F1] version_series: pyproject.toml version=3.1.0.dev; CHANGES.rst 3.1.0=Unreleased; requires-python=>=3.9; mypy python_version=3.9; pyright pythonVersion=3.9\n[F2] release_dates: 3.0.2=2024-10-18; 3.0.1=2024-10-08; 3.0.0=2024-10-07; 2.1.5=2024-02-02; 2.1.4=2024-01-19; 2.1.3=2023-06-02; 2.1.2=2023-01-17; 2.1.1=2022-03-14; 2.1.0=2022-02-17; 2.0.1=2021-05-18; 2.0.0=2021-05-11; 1.1.1=2019-02-23; 1.1.0=2018-11-05; 1.0=2017-03-07; 0.18=2013-05-22; 0.17=2013-05-21; 0.16=2013-05-20; 0.15=2011-07-20; 0.14=2011-07-20; 0.13=2011-07-20; 0.12=2011-02-17\n[F3] python_support_drops: 3.0.0=dropped 3.7,3.8; 2.1.0=dropped 3.6; 2.0.0=dropped 2.7,3.4,3.5; 1.1.0=dropped 2.6,3.3; 0.16=removed 3.2,2.5\n[F4] 3.0.0_changes: __version__ deprecated (use importlib.metadata.version(\"markupsafe\")); strip/lstrip/rstrip/removeprefix/removesuffix/partition/rpartition no longer escape argument; replace escapes only new; speedups simplified; plain-string escaping 40% faster\n[F5] __version__: deprecated, removal planned in MarkupSafe 3.1\n[F6] build_requires: setuptools>=70.1 (3.0.2); build-backend=setuptools.build_meta\n[F7] pre_commit: ruff-pre-commit rev=v0.7.1 (ruff, ruff-format); pre-commit-hooks rev=v5.0.0\n[F8] docs_build: readthedocs python=3.12, builder=dirhtml, fail_on_warning=true; tox docs uses sphinx-build -E -W -b dirhtml\n[F9] tox_envlist: py3{13,12,11,10,9}, pypy310, style, typing, docs; skip_missing_interpreters=true\n[F10] dev_requirements: markupsafe==3.0.2 (via jinja2); sphinx==8.1.3; mypy==1.13.0; pyright==1.1.386; pytest==8.3.3; tox==4.23.2; pre-commit==4.0.1\n[F11] speedups: disabled for PyPy, Jython, GraalVM; CIBUILDWHEEL=1 builds binary; build failure falls back to plain-Python build\n[F12] escape_order: type(s) is str -> _escape_inner; hasattr __html__ -> Markup(s.__html__()); else _escape_inner(str(s))\n[F13] native_escape_map: &->&amp;; >->&gt;; <->&lt;; '->&#39;; \"->&#34;"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c55a0d3a-f9ee-9d2f-a8dc-95c247c1e28f",
+      "prompt_sha256": "ba41c6cbf116a6d4a40a83c276781987b84866cf0737991fa9ce119149028d68",
+      "latency_seconds": 5.201022709,
+      "api_usage": {
+        "prompt_tokens": 17816,
+        "completion_tokens": 985,
+        "total_tokens": 18801
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 932,
+      "output_text": "Rules:\n[R1] Branch selection for contributions: when creating a branch to identify the issue, if submitting a bug or documentation fix, branch off the latest \".x\" branch (git checkout -b your-branch-name origin/2.0.x); if submitting a feature addition or change, branch off \"main\" (origin/main).\n\nApplicability conditions:\n[R1] Branch selection for contributions: applies when creating a branch to identify the issue being worked on.\n\nExceptions:\n\nFacts and relationships:\n[F1] version_series: pyproject.toml version=3.1.0.dev; CHANGES.rst 3.1.0=Unreleased; requires-python=>=3.9; mypy python_version=3.9; pyright pythonVersion=3.9\n[F2] release_dates: 3.0.2=2024-10-18; 3.0.1=2024-10-08; 3.0.0=2024-10-07; 2.1.5=2024-02-02; 2.1.4=2024-01-19; 2.1.3=2023-06-02; 2.1.2=2023-01-17; 2.1.1=2022-03-14; 2.1.0=2022-02-17; 2.0.1=2021-05-18; 2.0.0=2021-05-11; 1.1.1=2019-02-23; 1.1.0=2018-11-05; 1.0=2017-03-07; 0.18=2013-05-22; 0.17=2013-05-21; 0.16=2013-05-20; 0.15=2011-07-20; 0.14=2011-07-20; 0.13=2011-07-20; 0.12=2011-02-17\n[F3] python_support_drops: 3.0.0=dropped 3.7,3.8; 2.1.0=dropped 3.6; 2.0.0=dropped 2.7,3.4,3.5; 1.1.0=dropped 2.6,3.3; 0.16=removed 3.2,2.5\n[F4] 3.0.0_changes: __version__ deprecated (use importlib.metadata.version(\"markupsafe\")); strip/lstrip/rstrip/removeprefix/removesuffix/partition/rpartition no longer escape argument; replace escapes only new; speedups simplified; plain-string escaping 40% faster\n[F5] __version__: deprecated, removal planned in MarkupSafe 3.1\n[F6] build_requires: setuptools>=70.1 (3.0.2); build-backend=setuptools.build_meta\n[F7] pre_commit: ruff-pre-commit rev=v0.7.1 (ruff, ruff-format); pre-commit-hooks rev=v5.0.0\n[F8] docs_build: readthedocs python=3.12, builder=dirhtml, fail_on_warning=true; tox docs uses sphinx-build -E -W -b dirhtml\n[F9] tox_envlist: py3{13,12,11,10,9}, pypy310, style, typing, docs; skip_missing_interpreters=true\n[F10] dev_requirements: markupsafe==3.0.2 (via jinja2); sphinx==8.1.3; mypy==1.13.0; pyright==1.1.386; pytest==8.3.3; tox==4.23.2; pre-commit==4.0.1\n[F11] speedups: disabled for PyPy, Jython, GraalVM; CIBUILDWHEEL=1 builds binary; build failure falls back to plain-Python build\n[F12] escape_order: type(s) is str -> _escape_inner; hasattr __html__ -> Markup(s.__html__()); else _escape_inner(str(s))\n[F13] native_escape_map: &->&amp;; >->&gt;; <->&lt;; '->&#39;; \"->&#34;"
+    }
+  ],
+  "llm_total_latency_seconds": 10.803099542000012,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.462458958000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2977764382100128064,
+  "ratio": 0.05,
+  "source_tokens": 15219,
+  "limit_tokens": 760,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 760,
+  "retained_tokens": 760,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "d3511200d08fcfe63c1e4159f4c4b8546068d2760dcb4d4fddb93a580bca89df",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 926,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:02Z"
+}

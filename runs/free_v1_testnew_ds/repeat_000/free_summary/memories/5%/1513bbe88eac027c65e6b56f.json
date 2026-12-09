@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "README: pytest is a framework for small tests that scales to complex functional testing; detailed assertion introspection means only plain `assert` is needed. Features: auto-discovery of test modules/functions, modular fixtures, running unittest/nose/trial suites, Python 3.5+ and PyPy3, rich plugin architecture (315+ external plugins). Docs at docs.pytest.org; bugs via GitHub issue tracker; changelog page; MIT license (Holger Krekel et al., 2004–2019); Tidelift support/security contact.\n\nSerialization in `src/_pytest/reports.py`: `BaseReport._to_json` (originally xdist's `serialize_report`) copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, calls `disassembled_report`, else stores `str(longrepr)`. `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and for data values having `__dict__`, replaces them with their `__dict__.copy()`; returns `reprcrash`, `reprtraceback`, `sections`. Paths (`py.path.local`, `Path`) become strings; `result` becomes None.\n\n`_from_json` reverses this: for `ReprEntry` rebuild",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 476,
+  "post_rewrite_output_tokens": 467,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 467,
+      "kept_tokens": 305,
+      "removed_token_start": 305,
+      "removed_token_end": 467,
+      "removed_char_start": 1191,
+      "removed_char_end": 1870,
+      "removed_text": "s `ReprFuncArgs`, `ReprFileLocation`, `ReprLocals`; for `ReprEntryNative` uses lines; unknown types call `_report_unserialization_failure` (prints INTERNALERROR and raises RuntimeError). It builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))` and re-adds sections.\n\n`pytest_report_to_serializable` adds `_report_type` (TestReport/CollectReport); `pytest_report_from_serializable` dispatches on it.\n\nIssue: chained exceptions (both `raise ... from` and implicit \"during handling\") display fully without xdist but only the last exception with xdist (`-n auto`), because serialization does not include chained exceptions."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b312e12b-35f7-90cc-8637-b40acb691e62",
+      "prompt_sha256": "5ec5d753d25204629aa5dd3538c7fe0f4c92655edd91c5af5a57dcf5d8047064",
+      "latency_seconds": 5.435625332999962,
+      "api_usage": {
+        "prompt_tokens": 6872,
+        "completion_tokens": 500,
+        "total_tokens": 7372
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 476,
+      "output_text": "The README describes pytest as a framework for small tests that scales to complex functional testing, with detailed assertion introspection so only plain `assert` statements are needed. Features include auto-discovery of test modules/functions, modular fixtures, running unittest/nose/trial suites, Python 3.5+ and PyPy3, and a rich plugin architecture (315+ external plugins). Docs at docs.pytest.org; bugs via GitHub issue tracker; changelog page; MIT license (Holger Krekel et al., 2004–2019); Tidelift support/security contact.\n\nFailure-report serialization lives in `src/_pytest/reports.py`. `BaseReport._to_json` (originally xdist's `serialize_report`) copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report`, else stores `str(longrepr)`. `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and for data values having `__dict__`, replaces them with their `__dict__.copy()`; returns `reprcrash`, `reprtraceback`, `sections`. Paths (`py.path.local`, `Path`) become strings; `result` becomes None.\n\n`_from_json` reverses this: for `ReprEntry` rebuilds `ReprFuncArgs`, `ReprFileLocation`, `ReprLocals`; for `ReprEntryNative` uses lines; unknown types call `_report_unserialization_failure` (prints INTERNALERROR and raises RuntimeError). It builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))` and re-adds sections.\n\n`pytest_report_to_serializable` adds `_report_type` (TestReport/CollectReport); `pytest_report_from_serializable` dispatches on it.\n\nIssue: chained exceptions (both `raise ... from` and implicit \"during handling\") display fully without xdist but only the last exception with xdist (`-n auto`), because serialization does not include chained exceptions."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-bfcd4e5f-2729-9ee9-a3bf-714eb0d334c1",
+      "prompt_sha256": "0fe496b362c641a054b757d5d2372213c3fdf3a6f6162afa96aa02f077f4eb42",
+      "latency_seconds": 4.100057375000006,
+      "api_usage": {
+        "prompt_tokens": 7402,
+        "completion_tokens": 490,
+        "total_tokens": 7892
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 467,
+      "output_text": "README: pytest is a framework for small tests that scales to complex functional testing; detailed assertion introspection means only plain `assert` is needed. Features: auto-discovery of test modules/functions, modular fixtures, running unittest/nose/trial suites, Python 3.5+ and PyPy3, rich plugin architecture (315+ external plugins). Docs at docs.pytest.org; bugs via GitHub issue tracker; changelog page; MIT license (Holger Krekel et al., 2004–2019); Tidelift support/security contact.\n\nSerialization in `src/_pytest/reports.py`: `BaseReport._to_json` (originally xdist's `serialize_report`) copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, calls `disassembled_report`, else stores `str(longrepr)`. `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and for data values having `__dict__`, replaces them with their `__dict__.copy()`; returns `reprcrash`, `reprtraceback`, `sections`. Paths (`py.path.local`, `Path`) become strings; `result` becomes None.\n\n`_from_json` reverses this: for `ReprEntry` rebuilds `ReprFuncArgs`, `ReprFileLocation`, `ReprLocals`; for `ReprEntryNative` uses lines; unknown types call `_report_unserialization_failure` (prints INTERNALERROR and raises RuntimeError). It builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))` and re-adds sections.\n\n`pytest_report_to_serializable` adds `_report_type` (TestReport/CollectReport); `pytest_report_from_serializable` dispatches on it.\n\nIssue: chained exceptions (both `raise ... from` and implicit \"during handling\") display fully without xdist but only the last exception with xdist (`-n auto`), because serialization does not include chained exceptions."
+    }
+  ],
+  "llm_total_latency_seconds": 9.535682707999968,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.14369312499997,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 6876188817381755200,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 305,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "4da8942561acf9cfd6dbb4a8d3f0087d6b56bfd897ce4e592b63b0d32e8ab0dd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 476,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:36Z"
+}

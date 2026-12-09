@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Councilwoman Price requested a City Manager report within 60 days on senior housing status in Long Beach; Councilman Austin signed on.\n- Austin cited the recent homeless count: more than 50% of people on the streets were over age 54.\n- Price noted no comprehensive senior housing report in her eight years; developers find senior projects financially difficult.\n- Allen cited Alan Goldstein on affordable housing and elder abuse.\n- Zendejas asked to include people with disabilities.\n- Public comment: Terry Quinn asked to include mobile home parks; another speaker cited three buildings with expiring covenants and transit-hub development.\n- Examples: Senior Arts Colony; Ramona Senior Housing (61 units).\n\nRules:\n- Report should cover incentives, mixed-use senior housing,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 202,
+  "post_rewrite_output_tokens": 198,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 198,
+      "kept_tokens": 158,
+      "removed_token_start": 158,
+      "removed_token_end": 198,
+      "removed_char_start": 801,
+      "removed_char_end": 1000,
+      "removed_text": " downsizing, surplus city/school district land, all departments, senior housing navigation, Senior Commission input, and density bonuses.\n\nApplicability conditions:\n- Motion carried 9-0.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-db89dfd1-5de2-9006-84f8-26bf1054537c",
+      "prompt_sha256": "a8bd4cc592522773cf8711e16ec746fcd302abe77ac7b2e72b623eb2b3ab76e8",
+      "latency_seconds": 3.373510042000021,
+      "api_usage": {
+        "prompt_tokens": 3414,
+        "completion_tokens": 199,
+        "total_tokens": 3613
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 202,
+      "output_text": "Facts and relationships:\n- Councilwoman Price requested a City Manager report within 60 days on senior housing status in Long Beach; Councilman Austin signed on.\n- Austin cited the recent homeless count: more than 50% of people on the streets were over age 54.\n- Price noted no comprehensive senior housing report in her eight years; developers find senior projects financially difficult.\n- Councilwoman Allen cited Alan Goldstein on affordable housing and elder abuse.\n- Councilwoman Zendejas asked to include people with disabilities.\n- Public comment: Terry Quinn asked to include mobile home parks; another speaker cited three buildings with expiring covenants and transit-hub development.\n- Examples: Senior Arts Colony; Ramona Senior Housing (61 units).\n\nRules:\n- Report should cover incentives, mixed-use senior housing, downsizing, surplus city/school district land, all departments, senior housing navigation, Senior Commission input, and density bonuses.\n\nApplicability conditions:\n- Motion carried 9-0.\n\nExceptions:"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5286e168-4f96-9686-b1dd-a576fd46caa1",
+      "prompt_sha256": "188b1cd6de2b0aab2f23accbdaf6fa7c0d9dfa77b1bc603cc54865de8b1b5358",
+      "latency_seconds": 2.7712126659999967,
+      "api_usage": {
+        "prompt_tokens": 3643,
+        "completion_tokens": 195,
+        "total_tokens": 3838
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 198,
+      "output_text": "Facts and relationships:\n- Councilwoman Price requested a City Manager report within 60 days on senior housing status in Long Beach; Councilman Austin signed on.\n- Austin cited the recent homeless count: more than 50% of people on the streets were over age 54.\n- Price noted no comprehensive senior housing report in her eight years; developers find senior projects financially difficult.\n- Allen cited Alan Goldstein on affordable housing and elder abuse.\n- Zendejas asked to include people with disabilities.\n- Public comment: Terry Quinn asked to include mobile home parks; another speaker cited three buildings with expiring covenants and transit-hub development.\n- Examples: Senior Arts Colony; Ramona Senior Housing (61 units).\n\nRules:\n- Report should cover incentives, mixed-use senior housing, downsizing, surplus city/school district land, all departments, senior housing navigation, Senior Commission input, and density bonuses.\n\nApplicability conditions:\n- Motion carried 9-0.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 6.1447227080000175,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.2027113749999785,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_b6041326c27d3027",
+  "goal_id": "MeetingBank_b6041326c27d3027_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 58866646317531747,
+  "ratio": 0.05,
+  "source_tokens": 3164,
+  "limit_tokens": 158,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 158,
+  "retained_tokens": 158,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b6041326c27d30277c9d4448b2e680bcf6e7c5d65132f140630f2e6783622f07",
+  "memory_sha256": "e390a60b04f32bed46b466983563a56a59e7386256b58b55a565a58260489f39",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 202,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:34Z"
+}

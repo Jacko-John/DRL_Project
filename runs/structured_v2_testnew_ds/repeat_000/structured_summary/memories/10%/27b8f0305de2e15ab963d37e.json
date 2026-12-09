@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Branch selection for contributions: if submitting a bug or documentation fix, branch off the latest \".x\" branch (e.g. git fetch origin; git checkout -b your-branch-name origin/2.0.x); if submitting a feature addition or change, branch off \"main\" (git fetch origin; git checkout -b your-branch-name origin/main).\n\nApplicability conditions:\n[R1] Branch selection for contributions: applies when creating a branch to identify the issue to work on; bug/documentation fixes use latest \".x\" branch, feature additions/changes use \"main\".\n\nExceptions:\n[R1] C extension build failure -> if not CIBUILDWHEEL=1 and platform supports speedups, BuildFailed triggers retry without C extension (plain-Python build succeeds); if platform is PyPy/Jython/GraalVM, no C extension attempted.\n\nFacts and relationships:\n[F1] version=3.1.0.dev; requires-python=>=3.9; build requires setuptools>=70.1; name=MarkupSafe\n[F2] release chronology (CHANGES.rst): 3.1.0 Unreleased; 3.0.2 2024-10-18; 3.0.1 2024-10-08; 3.0.0 2024-10-07; 2.1.5 2024-02-02; 2.1.4 2024-01-19; 2.1.3 2023-06-02; 2.1.2 2023-01-17; 2.1.1 2022-03-14; 2.1.0 2022-02-17; 2.0.1 2021-05-18; 2.0.0 2021-05-11; 1.1.1 2019-02-23; 1.1.0 2018-11-05; 1.0 2017-03-07; 0.18 2013-05-22; 0.17 2013-05-21; 0.16 2013-05-20; 0.15 2011-07-20; 0.14 2011-07-20; 0.13 2011-07-20; 0.12 2011-02-17\n[F3] 3.0.0 changes: support Python 3.13 and free-threaded build; drop Python 3.7/3.8; pyproject.toml replaces setup.cfg; distutils->setuptools; deferred annotations; positional-only args; strip/lstrip/rstrip/removeprefix/removesuffix/partition/rpartition no longer escape argument, replace escapes only new; __version__ deprecated; plain-string escaping 40% faster\n[F4] 3.0.2: fix __str__ returning str subclass (issue 472); build requires setuptools>=70.1 (issue 475)\n[F5] 3.0.1: address GCC 14 compiler warnings-as-errors (466); proxy object compatibility (467)\n[F6] 2.1.0: drop Python 3.6; remove soft_unicode (use soft_str); error on missing single placeholder; disable speedups for GraalPython\n[F7] 2.0.0: drop Python 2.7/3.4/3.5; Markup.unescape uses html.unescape; add type annotations\n[F8] 1.1.0: drop Python 2.6/3.3; build wheels Linux/Mac/Windows; newer CPython API 1.5x speedup; escape wraps __html__ result in Markup\n[F9] 1.0: fix custom types not invoking __unicode__ with format(); add __version__; leave lone ampersands alone\n[F10] 0.16: improved Python 3 support, removed 2to3; removed Python 3.2 and 2.5\n[F11] 0.13: do not compile extension for PyPy or Jython; work around 64bit Windows issues\n[F12] __version__ deprecation warning says removed in MarkupSafe 3.1; use importlib.metadata.version(\"markupsafe\")\n[F13] tox envlist: py3{13,12,11,10,9}, pypy310, style, typing, docs; skip_missing_interpreters=true\n[F14] pre-commit: ruff-pre-commit v0.7.1 (ruff, ruff-format); pre-commit-hooks v5.0.0 (check-merge-conflict, debug-statements, fix-byte-order-marker, trailing-whitespace, end-of-file-fixer)\n[F15] docs build: sphinx dirhtml, fail_on_warning=true, ubuntu-24.04, python 3.12; docs deps include markupsafe==3.0.2 via jinja2\n[F16] escape replaces &,<,>,' ,\" with &amp;,&lt;,&gt;,&#39;,&#34;; escape_silent(None)=Markup(''); soft_str preserves Markup\n[F17] format: __html_format__ called if present; else __html__ (ValueError if format spec given without __html_format__); else default format then escaped",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 1129,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-70dd2c44-bf3c-95e7-9fc2-77df8b13de93",
+      "prompt_sha256": "e063c530765edbc3d60463e7cd52c0c5b2d09955ae120851f2df25a4fe569530",
+      "latency_seconds": 6.631904999999989,
+      "api_usage": {
+        "prompt_tokens": 16808,
+        "completion_tokens": 1187,
+        "total_tokens": 17995
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1129,
+      "output_text": "Rules:\n[R1] Branch selection for contributions: if submitting a bug or documentation fix, branch off the latest \".x\" branch (e.g. git fetch origin; git checkout -b your-branch-name origin/2.0.x); if submitting a feature addition or change, branch off \"main\" (git fetch origin; git checkout -b your-branch-name origin/main).\n\nApplicability conditions:\n[R1] Branch selection for contributions: applies when creating a branch to identify the issue to work on; bug/documentation fixes use latest \".x\" branch, feature additions/changes use \"main\".\n\nExceptions:\n[R1] C extension build failure -> if not CIBUILDWHEEL=1 and platform supports speedups, BuildFailed triggers retry without C extension (plain-Python build succeeds); if platform is PyPy/Jython/GraalVM, no C extension attempted.\n\nFacts and relationships:\n[F1] version=3.1.0.dev; requires-python=>=3.9; build requires setuptools>=70.1; name=MarkupSafe\n[F2] release chronology (CHANGES.rst): 3.1.0 Unreleased; 3.0.2 2024-10-18; 3.0.1 2024-10-08; 3.0.0 2024-10-07; 2.1.5 2024-02-02; 2.1.4 2024-01-19; 2.1.3 2023-06-02; 2.1.2 2023-01-17; 2.1.1 2022-03-14; 2.1.0 2022-02-17; 2.0.1 2021-05-18; 2.0.0 2021-05-11; 1.1.1 2019-02-23; 1.1.0 2018-11-05; 1.0 2017-03-07; 0.18 2013-05-22; 0.17 2013-05-21; 0.16 2013-05-20; 0.15 2011-07-20; 0.14 2011-07-20; 0.13 2011-07-20; 0.12 2011-02-17\n[F3] 3.0.0 changes: support Python 3.13 and free-threaded build; drop Python 3.7/3.8; pyproject.toml replaces setup.cfg; distutils->setuptools; deferred annotations; positional-only args; strip/lstrip/rstrip/removeprefix/removesuffix/partition/rpartition no longer escape argument, replace escapes only new; __version__ deprecated; plain-string escaping 40% faster\n[F4] 3.0.2: fix __str__ returning str subclass (issue 472); build requires setuptools>=70.1 (issue 475)\n[F5] 3.0.1: address GCC 14 compiler warnings-as-errors (466); proxy object compatibility (467)\n[F6] 2.1.0: drop Python 3.6; remove soft_unicode (use soft_str); error on missing single placeholder; disable speedups for GraalPython\n[F7] 2.0.0: drop Python 2.7/3.4/3.5; Markup.unescape uses html.unescape; add type annotations\n[F8] 1.1.0: drop Python 2.6/3.3; build wheels Linux/Mac/Windows; newer CPython API 1.5x speedup; escape wraps __html__ result in Markup\n[F9] 1.0: fix custom types not invoking __unicode__ with format(); add __version__; leave lone ampersands alone\n[F10] 0.16: improved Python 3 support, removed 2to3; removed Python 3.2 and 2.5\n[F11] 0.13: do not compile extension for PyPy or Jython; work around 64bit Windows issues\n[F12] __version__ deprecation warning says removed in MarkupSafe 3.1; use importlib.metadata.version(\"markupsafe\")\n[F13] tox envlist: py3{13,12,11,10,9}, pypy310, style, typing, docs; skip_missing_interpreters=true\n[F14] pre-commit: ruff-pre-commit v0.7.1 (ruff, ruff-format); pre-commit-hooks v5.0.0 (check-merge-conflict, debug-statements, fix-byte-order-marker, trailing-whitespace, end-of-file-fixer)\n[F15] docs build: sphinx dirhtml, fail_on_warning=true, ubuntu-24.04, python 3.12; docs deps include markupsafe==3.0.2 via jinja2\n[F16] escape replaces &,<,>,' ,\" with &amp;,&lt;,&gt;,&#39;,&#34;; escape_silent(None)=Markup(''); soft_str preserves Markup\n[F17] format: __html_format__ called if present; else __html__ (ValueError if format spec given without __html_format__); else default format then escaped"
+    }
+  ],
+  "llm_total_latency_seconds": 6.631904999999989,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.502869125000018,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 17640595288204152716,
+  "ratio": 0.1,
+  "source_tokens": 15219,
+  "limit_tokens": 1521,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1521,
+  "retained_tokens": 1129,
+  "budget_utilization": 0.7422748191978962,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "d4d79aed353bf2e107add2092557725c6a7c4eb24e9e5f2de6d18a35cbdcec44",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 1129,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:58Z"
+}

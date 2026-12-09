@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_d0b2f3b2ab202c17_q162",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "status": "ok",
+  "answer": "The module documented as providing utilities for Sphinx extensions is `sphinx.util.extension` (per the context, `Extension.__init__` and `verify_needs_extensions`). Under its verification routine, comparing configured minimum version `1.2` with loaded extension version `1.10` uses string-based comparison, so `'1.2' > '1.10'` is true, producing a `VersionRequirementError`.",
+  "finished_at": "2026-12-09T08:46:33Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Autodoc mock generic-class build: building docs for a generically-typed class makes mock._make_subclass concatenate a str to a TypeVar, raising TypeError; expected: docs still build when generics are involved.\n\nApplicability conditions:\n[R1] Autodoc mock generic-class build: Sphinx 3.1.1, Python 3.7.7, Mac 10.15.5 (19F101); extensions sphinx.ext.autodoc, intersphinx, coverage, ifconfig, napoleon; repro installs sphinx pyhamcrest selenium typing_extensions and runs make html in screenpy/docs.\n\nExceptions:\n[R1] Reporter uncertainty: may be user not knowing Sphinx-friendly generic typing rather than a Sphinx defect -> reporter asks to be told if so.\n\nFacts and relationships:\n[F1] _make_subclass(name, module, superclass=_MockObject, attributes=None): attrs={'__module__': module, '__display_name__': module + '.' + name}; attrs.update(attributes or {}); returns type(name, (superclass,), attrs).\n[F2] _MockObject.__new__: if len(args)==3 and isinstance(args[1], tuple), superclass=args[1][-1].__class__; if superclass is cls, returns _make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2]).\n[F3] _MockObject.__getitem__/__getattr__: return _make_subclass(key, self.__display_name__, self.__class__)(); __mro_entries__ returns (self.__class__,).\n[F4] MockFinder.find_spec: matches modname==fullname or",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 471,
+  "post_rewrite_output_tokens": 452,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 452,
+      "kept_tokens": 337,
+      "removed_token_start": 337,
+      "removed_token_end": 452,
+      "removed_char_start": 1358,
+      "removed_char_end": 1801,
+      "removed_text": " fullname.startswith(modname + '.'); returns ModuleSpec(fullname, self.loader), else None.\n[F5] mock(modnames): inserts MockFinder at sys.meta_path[0]; finally removes finder and calls finder.invalidate_caches(), which pops mocked_modules from sys.modules.\n[F6] README: install pip install -U sphinx; beta pip install -U --pre sphinx; testing Travis (Linux unit/style), AppVeyor (Windows unit), CircleCI (TeX); release keys 498D6B9E, 5EBA0E07."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-80575952-7ee8-94c0-bd1b-5bb0f3a524b5",
+      "prompt_sha256": "001a9b8ff541e0da2310308bb8c916444108a40baf3c69b19286870a1209dd72",
+      "latency_seconds": 3.4568919159999894,
+      "api_usage": {
+        "prompt_tokens": 7717,
+        "completion_tokens": 520,
+        "total_tokens": 8237
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 471,
+      "output_text": "Rules:\n[R1] Autodoc mock generic-class build: when building docs for a generically-typed class, mock._make_subclass concatenates a str to a TypeVar and raises TypeError; expected behavior is that docs still build when generics are involved.\n\nApplicability conditions:\n[R1] Autodoc mock generic-class build: applies to Sphinx 3.1.1, Python 3.7.7, OS Mac 10.15.5 (19F101), with extensions sphinx.ext.autodoc, intersphinx, coverage, ifconfig, napoleon; reproduction installs sphinx pyhamcrest selenium typing_extensions and runs make html in screenpy/docs.\n\nExceptions:\n[R1] Reporter uncertainty: may be user not knowing Sphinx-friendly generic typing rather than a Sphinx defect -> reporter asks to be told if so.\n\nFacts and relationships:\n[F1] _make_subclass(name: str, module: str, superclass=_MockObject, attributes=None): attrs={'__module__': module, '__display_name__': module + '.' + name}; attrs.update(attributes or {}); returns type(name, (superclass,), attrs).\n[F2] _MockObject.__new__: if len(args)==3 and isinstance(args[1], tuple), superclass=args[1][-1].__class__; if superclass is cls, returns _make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2]).\n[F3] _MockObject.__getitem__/__getattr__: return _make_subclass(key, self.__display_name__, self.__class__)(); __mro_entries__ returns (self.__class__,).\n[F4] MockFinder.find_spec: matches modname==fullname or fullname.startswith(modname + '.'); returns ModuleSpec(fullname, self.loader), else None.\n[F5] mock(modnames) context: inserts MockFinder at sys.meta_path[0]; finally removes finder and calls finder.invalidate_caches(), which pops mocked_modules from sys.modules.\n[F6] README: Sphinx install via pip install -U sphinx; beta via pip install -U --pre sphinx; testing by Travis (Linux unit/style), AppVeyor (Windows unit), CircleCI (TeX compilation); release keys 498D6B9E, 5EBA0E07."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5a0efcba-9c15-9a42-906c-92c0d5238a02",
+      "prompt_sha256": "ac90efe1d48fe4394081ba543791fdcf266d60e4d01bd2c2f5c3d679c4b2229c",
+      "latency_seconds": 3.156938832999998,
+      "api_usage": {
+        "prompt_tokens": 8267,
+        "completion_tokens": 501,
+        "total_tokens": 8768
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 452,
+      "output_text": "Rules:\n[R1] Autodoc mock generic-class build: building docs for a generically-typed class makes mock._make_subclass concatenate a str to a TypeVar, raising TypeError; expected: docs still build when generics are involved.\n\nApplicability conditions:\n[R1] Autodoc mock generic-class build: Sphinx 3.1.1, Python 3.7.7, Mac 10.15.5 (19F101); extensions sphinx.ext.autodoc, intersphinx, coverage, ifconfig, napoleon; repro installs sphinx pyhamcrest selenium typing_extensions and runs make html in screenpy/docs.\n\nExceptions:\n[R1] Reporter uncertainty: may be user not knowing Sphinx-friendly generic typing rather than a Sphinx defect -> reporter asks to be told if so.\n\nFacts and relationships:\n[F1] _make_subclass(name, module, superclass=_MockObject, attributes=None): attrs={'__module__': module, '__display_name__': module + '.' + name}; attrs.update(attributes or {}); returns type(name, (superclass,), attrs).\n[F2] _MockObject.__new__: if len(args)==3 and isinstance(args[1], tuple), superclass=args[1][-1].__class__; if superclass is cls, returns _make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2]).\n[F3] _MockObject.__getitem__/__getattr__: return _make_subclass(key, self.__display_name__, self.__class__)(); __mro_entries__ returns (self.__class__,).\n[F4] MockFinder.find_spec: matches modname==fullname or fullname.startswith(modname + '.'); returns ModuleSpec(fullname, self.loader), else None.\n[F5] mock(modnames): inserts MockFinder at sys.meta_path[0]; finally removes finder and calls finder.invalidate_caches(), which pops mocked_modules from sys.modules.\n[F6] README: install pip install -U sphinx; beta pip install -U --pre sphinx; testing Travis (Linux unit/style), AppVeyor (Windows unit), CircleCI (TeX); release keys 498D6B9E, 5EBA0E07."
+    }
+  ],
+  "llm_total_latency_seconds": 6.6138307489999875,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.185896417000009,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 15862490809628526870,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 337,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "c309978bd483285963ab6b22e79a10654aaaee69e774faf4402d401a640cbf36",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 471,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:20Z"
+}

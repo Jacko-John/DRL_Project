@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q117",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "status": "ok",
+  "answer": "The source's corrected classification test uses `n_samples` samples and a 3-class target (`rng.randint(0, 3, n_samples)`), and asserts `cv_values_.shape == (n_samples, 3, n_alphas)`. The RidgeCV fixture's alpha list is `np.arange(0.1, 1000, 0.1)`; appending the next value in that progression adds one more alpha, so `n_alphas` increases by one. The resulting shape must therefore be `(n_samples, 3, n_alphas + 1)` — i.e., `(n_samples, 3, len(extended_alphas))`.\n\nThe `class_weight='balanced'` rule does not change this shape: it only reweights samples during fitting, while `cv_values_` remains indexed by samples, responses (classes), and alphas.",
+  "finished_at": "2026-12-09T06:19:31Z"
+}

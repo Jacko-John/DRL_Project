@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The agent validated the PostgreSQL dbshell parameter-ordering fix by editing `django/db/backends/postgresql/client.py` so `args.extend(parameters)` runs before `if dbname: args += [dbname]` (previously dbname was appended first, then parameters). The user's issue claimed psql expects all options before the database name; with the old order, `./manage.py dbshell -- -c \"select * from some_table;\"` produced warnings that `-c` and the query were ignored (psql 10.21). The agent also updated `test_parameters` in `tests/dbshell/test_postgresql.py` to expect `([\"psql\", \"--help\", \"dbname\"], None)` instead of `([\"psql\", \"dbname\", \"--help\"], None)`.\n\nPost-edit test run: `python tests/runtests.py dbshell.test_postgresql --verbosity 2` ran 10 tests in 0.030s, OK with 1 skipped. The skip was `test_sigint_handler`, decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`; it was skipped with that message. All other tests passed: test_accent, test_basic, test_column, test_crash_password_does_not_leak, test_nopass, test_parameters, test_passfile, test_service, test_ssl_certificate. The run reported testing against Django installed in `/testbed/django`, importing application dbshell, and \"Skipping setup of unused database(s): default, other.\"\n\nSettings context: an earlier `python -m pytest` failed with \"No module named pytest\"; `python -m django test dbshell.test_postgresql` failed with ImproperlyConfigured (TEST_RUNNER requested but settings not configured; DJANGO_SETTINGS_MODULE not defined). The successful run used `tests/runtests.py`, which sets DJANGO_SETTINGS_MODULE (defaulting to `test_sqlite`). Repo state: branch main at commit ec9331c1d7 \"SWE-bench\"; untracked Dockerfile. The agent's final summary claims the fix is complete and tests pass; this is an agent claim, while the test output is a tool observation.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 438,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-72d963b5-02d8-9425-8ca5-5595f4ce0044",
+      "prompt_sha256": "abd74e514eb640cfbb7b5a1e08944e8be7408102d54457f976e45faaf92c66d6",
+      "latency_seconds": 5.059122625000043,
+      "api_usage": {
+        "prompt_tokens": 9927,
+        "completion_tokens": 492,
+        "total_tokens": 10419
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 438,
+      "output_text": "The agent validated the PostgreSQL dbshell parameter-ordering fix by editing `django/db/backends/postgresql/client.py` so `args.extend(parameters)` runs before `if dbname: args += [dbname]` (previously dbname was appended first, then parameters). The user's issue claimed psql expects all options before the database name; with the old order, `./manage.py dbshell -- -c \"select * from some_table;\"` produced warnings that `-c` and the query were ignored (psql 10.21). The agent also updated `test_parameters` in `tests/dbshell/test_postgresql.py` to expect `([\"psql\", \"--help\", \"dbname\"], None)` instead of `([\"psql\", \"dbname\", \"--help\"], None)`.\n\nPost-edit test run: `python tests/runtests.py dbshell.test_postgresql --verbosity 2` ran 10 tests in 0.030s, OK with 1 skipped. The skip was `test_sigint_handler`, decorated `@skipUnless(connection.vendor == \"postgresql\", \"Requires a PostgreSQL connection\")`; it was skipped with that message. All other tests passed: test_accent, test_basic, test_column, test_crash_password_does_not_leak, test_nopass, test_parameters, test_passfile, test_service, test_ssl_certificate. The run reported testing against Django installed in `/testbed/django`, importing application dbshell, and \"Skipping setup of unused database(s): default, other.\"\n\nSettings context: an earlier `python -m pytest` failed with \"No module named pytest\"; `python -m django test dbshell.test_postgresql` failed with ImproperlyConfigured (TEST_RUNNER requested but settings not configured; DJANGO_SETTINGS_MODULE not defined). The successful run used `tests/runtests.py`, which sets DJANGO_SETTINGS_MODULE (defaulting to `test_sqlite`). Repo state: branch main at commit ec9331c1d7 \"SWE-bench\"; untracked Dockerfile. The agent's final summary claims the fix is complete and tests pass; this is an agent claim, while the test output is a tool observation."
+    }
+  ],
+  "llm_total_latency_seconds": 5.059122625000043,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.061740666999981,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 16834654531698516497,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 438,
+  "budget_utilization": 0.9668874172185431,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "d63ffb042bb1f3c1af7709a6776794a2fbf027f4f319b9263081b02732ce8c12",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 438,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:40Z"
+}

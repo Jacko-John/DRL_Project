@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Bug report (user, Step 2): POSIX branch of django/core/files/locks.py always returns False because fcntl.flock returns None on success and raises OSError on failure; proposed try/except returning True/False for lock and unlock. Original code (Step 4): `ret = fcntl.flock(_fd(f), flags); return ret == 0` and same for LOCK_UN. Agent edit (Step 5): try flock, `except OSError: return False`, `else: return True`, for both lock and unlock; git diff confirmed (Step 6). pytest unavailable (\"No module named pytest\"), so suite not run. Manual checks (Steps 7–8): lock EX True; lock NB on new file True; unlock True; with two fds on same file, f1 EX True, f2 LOCK_EX|LOCK_NB False, f1 unlock True. Agent concluded fix complete and verified (Step 9).",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 191,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-be8a0835-fd47-9dab-b25a-33f46521643e",
+      "prompt_sha256": "64fe4f8de75853eec80b7565d7c3bcb7b81ce29e119b31545c9dd56d0dda25be",
+      "latency_seconds": 1.8639267500000187,
+      "api_usage": {
+        "prompt_tokens": 4664,
+        "completion_tokens": 203,
+        "total_tokens": 4867
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 191,
+      "output_text": "Bug report (user, Step 2): POSIX branch of django/core/files/locks.py always returns False because fcntl.flock returns None on success and raises OSError on failure; proposed try/except returning True/False for lock and unlock. Original code (Step 4): `ret = fcntl.flock(_fd(f), flags); return ret == 0` and same for LOCK_UN. Agent edit (Step 5): try flock, `except OSError: return False`, `else: return True`, for both lock and unlock; git diff confirmed (Step 6). pytest unavailable (\"No module named pytest\"), so suite not run. Manual checks (Steps 7–8): lock EX True; lock NB on new file True; unlock True; with two fds on same file, f1 EX True, f2 LOCK_EX|LOCK_NB False, f1 unlock True. Agent concluded fix complete and verified (Step 9)."
+    }
+  ],
+  "llm_total_latency_seconds": 1.8639267500000187,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 1.8657568749999882,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14008807425917726664,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 191,
+  "budget_utilization": 0.9182692307692307,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "50ae860f248dfc70554f756377d0a3c8c79ca99724a3db6d56a700ba2742f063",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 191,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:10Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q077",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "status": "ok",
+  "answer": "No. The source does not record the exact URL written in the `pastebin session-log:` line; it only says `pytest_unconfigure` calls `create_new_paste(sessionlog)` and writes `pastebin session-log: %s`.\n\nThe only explicit returned paste/show URL in the source is `https://bpaste.net/show/3c0c6750bd`, from the test fixture’s dummy response and the original `test_create_new_paste` assertion. It cannot be substituted for the `--pastebin=all` path because it is a fixed mocked/test value, not the actual URL produced by `create_new_paste` during `pytest_unconfigure`.",
+  "finished_at": "2026-12-09T08:50:33Z"
+}

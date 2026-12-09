@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q172",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "For Python 3, the version check selects the expected stdout failure-line pattern `\"^E +Failed: .*$\"`. The same version check in the pre-fix `create_new_paste` code selects the lexer value `\"python3\"`. Per the issue report’s if-then rule, to avoid the HTTP 400 error the replacement lexer value is `\"text\"`.",
+  "finished_at": "2026-12-09T08:46:17Z"
+}

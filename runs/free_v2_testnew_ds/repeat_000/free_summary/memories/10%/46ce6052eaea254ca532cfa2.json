@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net selects essential question words; these are concatenated with each answer choice Cn to form a query. The retriever (e.g. Elastic Search) returns top K sentences, concatenated into evidence passage Pn. The reader scores each triple {Q, Cn, Pn} and selects the highest-scoring choice. K = 10 in main experiments.\n\nReader: five layers plus choice interaction.\n- Input layer: per-word components concatenated into WQ ∈ R^{q×dQ}, WC ∈ R^{c×dC}, WP ∈ R^{p×dP}: GloVe word embedding dw = 300; POS and named-entity embeddings, each dimension 16; relation embedding dimension 10 (ConceptNet relation between each P word and any Q or C word; if multiple, one chosen uniformly at random); three handcrafted features—word match (1 if P word or lemma exists in Q or C), log term frequency, and essential-term feature we_i (1 if i-th Q word is essential), giving we = [we_1,…,we_q].\n- Attention layer (Eq. 1): M′UV = WU U·(WV V)^T; row-wise softmax; WV_U = MUV·(WV V), with U ∈ R^{dU×dw}, V ∈ R^{dV×dw}. Three attentions: question-aware passage WQP ∈ R^{p×dw}, question-aware choice WQ_C ∈ R^{c×dw}, passage-aware choice WPC ∈ R^{c×dW}.\n- Sequence modeling: BiLSTMs give Hq = BiLSTM[WQ]; Hc = BiLSTM[WC; WPC; WQ_C]; Hp = BiLSTM[WP; WQP], with hidden states in R^{q×l}, R^{c×l}, R^{p×l}; l = 96, 1 layer.\n- Fusion layer: αq = softmax([Hq; we]·wsq^T), q = Hq^T αq; αc = softmax(Hc·wsc^T),",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 683,
+  "post_rewrite_output_tokens": 673,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 673,
+      "kept_tokens": 459,
+      "removed_token_start": 459,
+      "removed_token_end": 673,
+      "removed_char_start": 1474,
+      "removed_char_end": 2117,
+      "removed_text": " c = Hc^T αc (we concatenated with Hq); αp = softmax(Hp·q), p = Hp^T αp (bilinear matching).\n- Choice interaction: cinter = Maxpool(Hcn − (1/(N−1))Σ_{i≠n} Hci); cfinal = [c; cinter].\n- Output: spc_n = pn Wpc cfinal_n; sqc_n = q Wqc cfinal_n; s = softmax(spc) + softmax(sqc); cross-entropy loss.\n\nET-Net reuses the reader's input, attention, and sequence-modeling design: Q and concatenated C are embedded, word-level attention gives choice-aware WCQ, Hq = BiLSTM[WQ; WCQ], and y = [Hq; WfQ]·ws, where WfQ concatenates POS, NER, relation, and feature embeddings. It is trained with binary cross-entropy; words with yi > 0.5 are essential terms."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-cdeeaefb-fe05-9e27-90dc-494d01f22872",
+      "prompt_sha256": "e2c122d4d82d8505dc77c9788b47d29717bf6c4ac3d0b6a0b0b0601ea5d53d75",
+      "latency_seconds": 7.826102082999995,
+      "api_usage": {
+        "prompt_tokens": 4938,
+        "completion_tokens": 696,
+        "total_tokens": 5634
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 683,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA: an essential term selector (ET-Net) picks key question words, which are concatenated with each answer choice Cn to form a query; the retriever (e.g. Elastic Search) returns top K sentences, concatenated into evidence passage Pn; the reader scores each triple {Q, Cn, Pn} and selects the highest-scoring choice. K = 10 in all main experiments.\n\nReader architecture (five layers plus choice interaction):\n- Input layer: per-word components concatenated into WQ ∈ R^{q×dQ}, WC ∈ R^{c×dC}, WP ∈ R^{p×dP}: GloVe word embedding dw = 300; POS and named-entity embeddings, each dimension 16; relation embedding dimension 10 (ConceptNet relation between each P word and any Q or C word; if multiple relations, one chosen uniformly at random); three handcrafted features—word match (1 if P word or lemma exists in Q or C), log term frequency, and essential-term feature we_i (1 if i-th Q word is essential), giving vector we = [we_1,…,we_q].\n- Attention layer (Eq. 1): M′UV = WU U·(WV V)^T; row-wise softmax; WV_U = MUV·(WV V), with U ∈ R^{dU×dw}, V ∈ R^{dV×dw}. Three attentions: question-aware passage WQP ∈ R^{p×dw}, question-aware choice WQ_C ∈ R^{c×dw}, passage-aware choice WPC ∈ R^{c×dW}.\n- Sequence modeling: BiLSTMs give Hq = BiLSTM[WQ]; Hc = BiLSTM[WC; WPC; WQ_C]; Hp = BiLSTM[WP; WQP], with hidden states in R^{q×l}, R^{c×l}, R^{p×l}; l = 96, 1 layer.\n- Fusion layer: αq = softmax([Hq; we]·wsq^T), q = Hq^T αq; αc = softmax(Hc·wsc^T), c = Hc^T αc (we concatenated with Hq); αp = softmax(Hp·q), p = Hp^T αp (bilinear matching).\n- Choice interaction: cinter = Maxpool(Hcn − (1/(N−1))Σ_{i≠n} Hci); cfinal = [c; cinter].\n- Output: spc_n = pn Wpc cfinal_n; sqc_n = q Wqc cfinal_n; s = softmax(spc) + softmax(sqc); cross-entropy loss.\n\nET-Net reuses the reader's input, attention, and sequence-modeling design: Q and concatenated C are embedded, word-level attention gives choice-aware WCQ, Hq = BiLSTM[WQ; WCQ], and y = [Hq; WfQ]·ws, where WfQ concatenates POS, NER, relation, and feature embeddings. It is trained with binary cross-entropy; words with yi > 0.5 are essential terms."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-968d9b54-5ab8-92c3-a23b-fe84bc0afd39",
+      "prompt_sha256": "3a9f634ef0a20eaf50adde12bbd314fa6686d411718e0066fe3cffc406243bec",
+      "latency_seconds": 5.892044916000003,
+      "api_usage": {
+        "prompt_tokens": 5673,
+        "completion_tokens": 686,
+        "total_tokens": 6359
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 673,
+      "output_text": "ET-RR is a two-stage essential-term-aware Retriever-Reader for open-domain multiple-choice QA. ET-Net selects essential question words; these are concatenated with each answer choice Cn to form a query. The retriever (e.g. Elastic Search) returns top K sentences, concatenated into evidence passage Pn. The reader scores each triple {Q, Cn, Pn} and selects the highest-scoring choice. K = 10 in main experiments.\n\nReader: five layers plus choice interaction.\n- Input layer: per-word components concatenated into WQ ∈ R^{q×dQ}, WC ∈ R^{c×dC}, WP ∈ R^{p×dP}: GloVe word embedding dw = 300; POS and named-entity embeddings, each dimension 16; relation embedding dimension 10 (ConceptNet relation between each P word and any Q or C word; if multiple, one chosen uniformly at random); three handcrafted features—word match (1 if P word or lemma exists in Q or C), log term frequency, and essential-term feature we_i (1 if i-th Q word is essential), giving we = [we_1,…,we_q].\n- Attention layer (Eq. 1): M′UV = WU U·(WV V)^T; row-wise softmax; WV_U = MUV·(WV V), with U ∈ R^{dU×dw}, V ∈ R^{dV×dw}. Three attentions: question-aware passage WQP ∈ R^{p×dw}, question-aware choice WQ_C ∈ R^{c×dw}, passage-aware choice WPC ∈ R^{c×dW}.\n- Sequence modeling: BiLSTMs give Hq = BiLSTM[WQ]; Hc = BiLSTM[WC; WPC; WQ_C]; Hp = BiLSTM[WP; WQP], with hidden states in R^{q×l}, R^{c×l}, R^{p×l}; l = 96, 1 layer.\n- Fusion layer: αq = softmax([Hq; we]·wsq^T), q = Hq^T αq; αc = softmax(Hc·wsc^T), c = Hc^T αc (we concatenated with Hq); αp = softmax(Hp·q), p = Hp^T αp (bilinear matching).\n- Choice interaction: cinter = Maxpool(Hcn − (1/(N−1))Σ_{i≠n} Hci); cfinal = [c; cinter].\n- Output: spc_n = pn Wpc cfinal_n; sqc_n = q Wqc cfinal_n; s = softmax(spc) + softmax(sqc); cross-entropy loss.\n\nET-Net reuses the reader's input, attention, and sequence-modeling design: Q and concatenated C are embedded, word-level attention gives choice-aware WCQ, Hq = BiLSTM[WQ; WCQ], and y = [Hq; WfQ]·ws, where WfQ concatenates POS, NER, relation, and feature embeddings. It is trained with binary cross-entropy; words with yi > 0.5 are essential terms."
+    }
+  ],
+  "llm_total_latency_seconds": 13.718146998999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.726711583999986,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1212837406456523194,
+  "ratio": 0.1,
+  "source_tokens": 4595,
+  "limit_tokens": 459,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 459,
+  "retained_tokens": 459,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "2bcb2540c1cff1a7a739da5e0dce6b1cb593946b8216a42baa31157c5316619c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 683,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:42Z"
+}

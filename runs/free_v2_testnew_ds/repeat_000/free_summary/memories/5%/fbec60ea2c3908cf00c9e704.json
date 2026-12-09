@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Issue: pytest report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`, originally xdist's `serialize_report`) drops chained exceptions. Without xdist, full chains display: with `from`, \"The above exception was the direct cause of the following exception:\"; without, \"During handling of the above exception, another exception occurred:\". With xdist (`-n auto`), only the last exception (ValueError 13 / 23) shows. Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\nReport model: `BaseReport` holds `longrepr`, `sections`, `outcome`; `TestReport` (nodeid, location, keywords, outcome, longrepr, when, sections, duration, user_properties) built via `from_item_and_call`; `CollectReport` (when=\"collect\", result). `_to_json` disassembles `longrepr` into `reprcrash` and `reprtraceback` dicts, converting each `reprentries` entry to `{\"type\": type name, \"data\": entry.__dict__}` (nested `__dict__` for objects), plus `sections`; non-traceback longrepr becomes `str`. `_from_json` rebuilds `ReprEntry`/`ReprEntryNative` entries and `ReprExceptionInfo(reprtraceback=ReprTraceback(**...), reprcrash",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 412,
+  "post_rewrite_output_tokens": 403,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 403,
+      "kept_tokens": 305,
+      "removed_token_start": 305,
+      "removed_token_end": 403,
+      "removed_char_start": 1114,
+      "removed_char_end": 1530,
+      "removed_text": "=ReprFileLocation(**...))`, re-adding sections; unknown entry types raise via `_report_unserialization_failure`. Hooks: `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json`/`CollectReport._from_json`.\n\nFix direction: serialize chained exception info (e.g., `ExceptionInfo`/`ReprExceptionInfo` chain) so all linked tracebacks survive round-trip."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-38a1c07e-60fc-9683-b90a-63f66f232a8e",
+      "prompt_sha256": "dc9b2f509ed44440e92f78b63f29857d3eab9c29e6bfebef8b8b7e03bb9491dc",
+      "latency_seconds": 6.587843833000022,
+      "api_usage": {
+        "prompt_tokens": 6955,
+        "completion_tokens": 440,
+        "total_tokens": 7395
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 412,
+      "output_text": "The issue: pytest's report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`, originally xdist's `serialize_report`) drops chained exceptions. Without xdist, full chained tracebacks display (with `from`: \"The above exception was the direct cause of the following exception:\"; without `from`: \"During handling of the above exception, another exception occurred:\"). With xdist (`-n auto`), only the last exception (ValueError 13 / 23) is shown. Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\nReport model: `BaseReport` holds `longrepr`, `sections`, `outcome`; `TestReport` (nodeid, location, keywords, outcome, longrepr, when, sections, duration, user_properties) built via `from_item_and_call`; `CollectReport` (when=\"collect\", result). `_to_json` disassembles `longrepr` into `reprcrash` and `reprtraceback` dicts, converting each `reprentries` entry to `{\"type\": type name, \"data\": entry.__dict__}` (nested `__dict__` for objects), plus `sections`; non-traceback longrepr becomes `str`. `_from_json` rebuilds `ReprEntry`/`ReprEntryNative` entries and `ReprExceptionInfo(reprtraceback=ReprTraceback(**...), reprcrash=ReprFileLocation(**...))`, re-adding sections; unknown entry types raise via `_report_unserialization_failure`. Serialization hooks: `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json`/`CollectReport._from_json`.\n\nFix direction: serialize chained exception info (e.g., `ExceptionInfo`/`ReprExceptionInfo` chain) so all linked tracebacks survive round-trip."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-031b2b91-74a5-9b67-b638-aaa48bdcca06",
+      "prompt_sha256": "c011a6951df0bc054720ed3f06598a7d5ce9afe81c76da29b4c11005f8887336",
+      "latency_seconds": 2.5452369580000322,
+      "api_usage": {
+        "prompt_tokens": 7434,
+        "completion_tokens": 431,
+        "total_tokens": 7865
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 403,
+      "output_text": "Issue: pytest report serialization (`_to_json`/`_from_json` in `src/_pytest/reports.py`, originally xdist's `serialize_report`) drops chained exceptions. Without xdist, full chains display: with `from`, \"The above exception was the direct cause of the following exception:\"; without, \"During handling of the above exception, another exception occurred:\". With xdist (`-n auto`), only the last exception (ValueError 13 / 23) shows. Setup: pytest 4.0.2, pytest-xdist 1.25.0, Python 3.6.7.\n\nReport model: `BaseReport` holds `longrepr`, `sections`, `outcome`; `TestReport` (nodeid, location, keywords, outcome, longrepr, when, sections, duration, user_properties) built via `from_item_and_call`; `CollectReport` (when=\"collect\", result). `_to_json` disassembles `longrepr` into `reprcrash` and `reprtraceback` dicts, converting each `reprentries` entry to `{\"type\": type name, \"data\": entry.__dict__}` (nested `__dict__` for objects), plus `sections`; non-traceback longrepr becomes `str`. `_from_json` rebuilds `ReprEntry`/`ReprEntryNative` entries and `ReprExceptionInfo(reprtraceback=ReprTraceback(**...), reprcrash=ReprFileLocation(**...))`, re-adding sections; unknown entry types raise via `_report_unserialization_failure`. Hooks: `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json`/`CollectReport._from_json`.\n\nFix direction: serialize chained exception info (e.g., `ExceptionInfo`/`ReprExceptionInfo` chain) so all linked tracebacks survive round-trip."
+    }
+  ],
+  "llm_total_latency_seconds": 9.133080791000054,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.162401750000015,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 12830607603382272589,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 305,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "9a90f30a63d30a9cb3e2932833e57ada456a87a08b14f5cb8b2d588c8b778b57",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 412,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:23Z"
+}

@@ -1,0 +1,253 @@
+{
+  "status": "ok",
+  "memory": "the former models the relationship among posts in a sequence of replies and the latter models inter-topic relationships, e.g., users who oppose abortion could be conservative and thus are likely to oppose gay rights.\nFor work focusing on online forum text, since posts are linked through user replies, sequential labeling methods have been used to model relationships between posts. For example, Hasan and Ng use hidden Markov models (HMMs) to model dependent relationships to the preceding post BIBREF9 ; Burfoot et al. use iterative classification to repeatedly generate new estimates based on the current state of knowledge BIBREF11 ; Sridhar et al. use probabilistic soft logic (PSL) to model reply links via collaborative filtering BIBREF12 . In the Facebook dataset we study, we use comments instead of reply links. However, as the ultimate goal in this paper is predicting not comment stance but post stance, we treat comments as extra information for use in predicting post stance.\nDeep Learning on Extra-Linguistic Features\nIn recent years neural network models have been applied to document sentiment classification BIBREF13 , BIBREF4 , BIBREF14 , BIBREF15 , BIBREF2 . Text features can be used in deep networks to capture text semantics or content, and comment information, the full UTCNN produces the highest f-scores on all Sup, Neu, and Uns stances among models that predict the Uns class, and the highest macro-average f-score overall. This shows its ability to balance a biased dataset and supports our claim that UTCNN successfully bridges content and user, topic, and comment information for stance classification on social media text. Another merit of UTCNN is that it does not require a balanced training data. This is supported by its outperforming other models though no oversampling technique is applied to the UTCNN related experiments as shown in this paper. Thus we can conclude that the user information provides strong clues and it is still rich even in the minority class.\nWe also investigate the semantic difference when a user acts as an author/liker or a commenter. We evaluated a variation in which all embeddings from the same user were forced to be identical (this is the UTCNN shared user embedding setting in Table TABREF22 ). This setting yielded only a 2.5% improvement over the model without comments, which is not statistically significant. However, when separating authors/likers and commenters embeddings (i.e., the UTCNN full model), we achieved much greater improvements (4.8%). We attribute this ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 23
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "among",
+      "and",
+      "architecture",
+      "classification",
+      "components",
+      "experiments",
+      "in",
+      "information",
+      "its",
+      "model",
+      "of",
+      "relationships",
+      "reported",
+      "s",
+      "source",
+      "stance",
+      "the",
+      "understand",
+      "utcnn",
+      "variations"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      18,
+      3,
+      22,
+      21,
+      17,
+      1,
+      5,
+      16,
+      9,
+      0,
+      7,
+      15,
+      20,
+      2,
+      10,
+      12,
+      4,
+      11,
+      13,
+      14,
+      8,
+      19,
+      6
+    ],
+    "scores": [
+      {
+        "chunk_id": 18,
+        "score": 0.9269196933816692,
+        "char_start": 22775,
+        "char_end": 24066
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8006950390937307,
+        "char_start": 3809,
+        "char_end": 5060
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.7681007918690939,
+        "char_start": 27920,
+        "char_end": 28884
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.74823574100042,
+        "char_start": 26614,
+        "char_end": 27920
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.7271018469249787,
+        "char_start": 21407,
+        "char_end": 22775
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.6485505003717404,
+        "char_start": 1233,
+        "char_end": 2590
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.6363558363468195,
+        "char_start": 6340,
+        "char_end": 7675
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.5699076421661609,
+        "char_start": 20107,
+        "char_end": 21407
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.5014845527872835,
+        "char_start": 11586,
+        "char_end": 12995
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.4874789540865913,
+        "char_start": 0,
+        "char_end": 1233
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.4472097586594119,
+        "char_start": 8949,
+        "char_end": 10243
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.44407339408473556,
+        "char_start": 18878,
+        "char_end": 20107
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.4139122294991498,
+        "char_start": 25356,
+        "char_end": 26614
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.37823994022142604,
+        "char_start": 2590,
+        "char_end": 3809
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.2977832440144751,
+        "char_start": 12995,
+        "char_end": 14103
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.21440385476343754,
+        "char_start": 15274,
+        "char_end": 16513
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.21014683229430292,
+        "char_start": 5060,
+        "char_end": 6340
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.18746972400114448,
+        "char_start": 14103,
+        "char_end": 15274
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.18085254396321987,
+        "char_start": 16513,
+        "char_end": 17687
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.16070569404291363,
+        "char_start": 17687,
+        "char_end": 18878
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.1440069866864008,
+        "char_start": 10243,
+        "char_end": 11586
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.1401927436654299,
+        "char_start": 24066,
+        "char_end": 25356
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.10752802424519135,
+        "char_start": 7675,
+        "char_end": 8949
+      }
+    ],
+    "selected_order": [
+      3,
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 3809,
+      "char_end": 5060,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 22775,
+      "char_end": 24066,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.12243374999999901,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 13099550557768796498,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 510,
+  "budget_utilization": 0.8823529411764706,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "e0d0268698c03d9a3adbac26979b9bc27af37248a1284c55cd9b5c591d5dbbeb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 510,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:41Z"
+}

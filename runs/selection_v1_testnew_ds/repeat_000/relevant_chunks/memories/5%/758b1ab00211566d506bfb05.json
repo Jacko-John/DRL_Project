@@ -1,0 +1,169 @@
+{
+  "status": "ok",
+  "memory": "Communication from Councilwoman Mongo, Councilwoman Price Council Super supernormal recommendation to request the city manager to develop a neighborhood engagement and community communications plan. Thank you, Councilwoman Mongo. Yes, I appreciate the work that our Public Information Office does. We are fortunate to have had a great team of individuals that work together. Sometimes the resources of public information aren't all housed in one department. Our Technology and Innovation Department has the go along each division within our individual departments. There are many public outreach efforts, but they're inconsistent. And at this time we have recently had",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 9
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 114,
+      "removed_token_start": 114,
+      "removed_token_end": 256,
+      "removed_char_start": 668,
+      "removed_char_end": 1306,
+      "removed_text": " an A Arpaio left the city headquarters to go to our port and we'll be recruiting and hiring a new public information officer. I think it's a great time to take a fresh strategy on coordinating all of those efforts so that the community can have a clear expectation of the methods in which they are communicated with and the best methods to be communicating to the city. And so I look forward to seeing the report when I see items in a budget, $40,000 for a survey of this or a survey of that, I'd like to see a more global and encompassing plan. And so I'd like to make the motion that this come back as per the council item. Thank you. ",
+      "chunk_id": 0
+    }
+  ],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "about",
+      "and",
+      "beach",
+      "city",
+      "civic",
+      "communications",
+      "community",
+      "concerns",
+      "contexts",
+      "council",
+      "deliberation",
+      "engagement",
+      "exchanges",
+      "how",
+      "including",
+      "long",
+      "neighborhood",
+      "participants",
+      "plan",
+      "procedural",
+      "proposed",
+      "s",
+      "shaping",
+      "the",
+      "understand",
+      "unfolded"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      7,
+      4,
+      6,
+      2,
+      5,
+      3,
+      8,
+      1
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 0.870912802785056,
+        "char_start": 0,
+        "char_end": 1306
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.72313939548503,
+        "char_start": 8329,
+        "char_end": 9470
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.5031529410470125,
+        "char_start": 4883,
+        "char_end": 6127
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.4532777527471208,
+        "char_start": 7198,
+        "char_end": 8329
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.3831982598659676,
+        "char_start": 2502,
+        "char_end": 3748
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.35649979805113124,
+        "char_start": 6127,
+        "char_end": 7198
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.32832713585501344,
+        "char_start": 3748,
+        "char_end": 4883
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.2785691469326501,
+        "char_start": 9470,
+        "char_end": 10551
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.2095462165032776,
+        "char_start": 1306,
+        "char_end": 2502
+      }
+    ],
+    "selected_order": [
+      0
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1306,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 668
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.022514791000006085,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 1555629653166836491,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "9b7befd2677ab6ddf0cf5198708d568091768d8c8758c2146c5d2c410dae982b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 114,
+  "truncated": true,
+  "finished_at": "2026-12-09T06:10:46Z"
+}

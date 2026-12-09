@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The bug: Sphinx's `source-read` event fires for included files (the handler sees the included docname and its modified `source[0]`), but the replacement never reaches final HTML. In `sphinx/directives/other.py`, `Include.run()` (lines 365–379) resolves the path via `self.env.relfn2path`, sets `self.arguments[0] = filename`, calls `self.env.note_included(filename)`, then delegates to docutils' `BaseInclude.run()`. The base Include reads file content directly from disk during parsing, bypassing the already-read/modified source stored by Sphinx's read phase, so `source-read` modifications to included files are discarded. The fix must make `Include` use the environment's stored (post-`source-read`) source text for the included file rather than re-reading the raw file, or otherwise route included content through the same source-read pipeline. Expected: `&REPLACE_ME;` in `something-to-include.rst` becomes `REPLACED` in output.\n\nKey entities in `other.py`:\n- `TocTree` (38–165): `run()` builds `addnodes.toctree` with `parent`, `entries`, `includefiles`, `maxdepth` (default -1), `caption`, `glob`, `hidden`, `includehidden`, `numbered` (default 0), `titlesonly`; wraps in `nodes.compound(classes=['toctree-wrapper'])`. `parse_content()` handles glob entries (skipping generated docs, warning if no match), explicit titles via `explicit_title_re`, URL/`self` refs, suffix stripping, `docname_join` absolutization, excluded/nonexisting warnings (`note_reread()`), duplicate-entry warnings, and `reversed` option reversing both `entries` and `includefiles`.\n- `Only` (307–362): saves `memo.title_styles`/`memo.section_level`, resets to `[]`/0, nested-parses with `match_titles=True`, then computes `current_depth` (walking parents, minus 2), `nested_depth` from `surrounding_title_styles.index(title_style)`, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up parents and appends node, returning `[]`; restores memo in `finally`.\n- `HList` (270–304): `columns` option (default 2), nested-parses, requires single bullet_list, distributes items via `divmod(len, ncolumns)` with `npercol+1` for the first `nmore` columns into `addnodes.hlistcol`.\n- `Acks` (248–267): nested-parses, requires single bullet_list else warns.\n- `Author` (168–199): only emits if `config.show_authors`; prefixes by directive name (sectionauthor/moduleauthor/codeauthor/Author).\n- `SeeAlso` (BaseAdmonition, node_class `addnodes.seealso`), `Tabular",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 709,
+  "post_rewrite_output_tokens": 708,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 708,
+      "kept_tokens": 632,
+      "removed_token_start": 632,
+      "removed_token_end": 708,
+      "removed_char_start": 2440,
+      "removed_char_end": 2821,
+      "removed_text": "Columns`, `Centered` (returns `[]` if no arguments).\n- `setup()` registers all directives and returns version 'builtin', parallel_read_safe/write_safe True.\n\nThe patch should modify `Include.run()` to feed the environment's modified source into the base include mechanism (e.g., by overriding the content read or passing the stored source), ensuring the replacement reaches output."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-09b19250-c3ce-99ff-ba26-7c215d564776",
+      "prompt_sha256": "62d642173ca9348fe2aa70f59d11555e63069243c3bde3cc6585e36535580554",
+      "latency_seconds": 8.456257291999975,
+      "api_usage": {
+        "prompt_tokens": 7229,
+        "completion_tokens": 741,
+        "total_tokens": 7970
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 709,
+      "output_text": "The issue: Sphinx's `source-read` event fires for included files (the handler sees the included docname and its modified `source[0]`), but the replacement never reaches the final HTML. In `sphinx/directives/other.py`, `Include.run()` (lines 365–379) resolves the path via `self.env.relfn2path`, sets `self.arguments[0] = filename`, calls `self.env.note_included(filename)`, then delegates to docutils' `BaseInclude.run()`. The base Include reads the file content directly from disk during parsing, bypassing the already-read/modified source stored by Sphinx's read phase—so `source-read` modifications to included files are discarded. The fix must make `Include` use the environment's stored (post-`source-read`) source text for the included file rather than re-reading the raw file, or otherwise route included content through the same source-read pipeline.\n\nKey entities in `other.py`:\n- `TocTree` (lines 38–165): `run()` builds `addnodes.toctree` with `parent`, `entries`, `includefiles`, `maxdepth` (default -1), `caption`, `glob`, `hidden`, `includehidden`, `numbered` (default 0), `titlesonly`; wraps in `nodes.compound(classes=['toctree-wrapper'])`. `parse_content()` handles glob entries (skipping generated docs, warning if no match), explicit titles via `explicit_title_re`, URL/`self` refs, suffix stripping, `docname_join` absolutization, excluded/nonexisting warnings (`note_reread()`), duplicate-entry warnings, and `reversed` option reversing both `entries` and `includefiles`.\n- `Only` (lines 307–362): saves `memo.title_styles`/`memo.section_level`, resets to `[]`/0, nested-parses with `match_titles=True`, then computes `current_depth` (walking parents, minus 2), `nested_depth` from `surrounding_title_styles.index(title_style)`, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up parents and appends node, returning `[]`; restores memo in `finally`.\n- `HList` (lines 270–304): `columns` option (default 2), nested-parses, requires single bullet_list, distributes items via `divmod(len, ncolumns)` with `npercol+1` for the first `nmore` columns into `addnodes.hlistcol`.\n- `Acks` (248–267): nested-parses, requires single bullet_list else warns.\n- `Author` (168–199): only emits if `config.show_authors`; prefixes by directive name (sectionauthor/moduleauthor/codeauthor/Author).\n- `SeeAlso` (BaseAdmonition, node_class `addnodes.seealso`), `TabularColumns`, `Centered` (returns `[]` if no arguments).\n- `setup()` registers all directives and returns version 'builtin', parallel_read_safe/write_safe True.\n\nThe patch should modify `Include.run()` to feed the environment's modified source into the base include mechanism (e.g., by overriding the content read or passing the stored source), ensuring `&REPLACE_ME;` in `something-to-include.rst` becomes `REPLACED` in output."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-06c7cef8-e0df-9898-9039-f8f730f37944",
+      "prompt_sha256": "48912565563833d68377c3d7a2a7a8aa8e698f9e530858b1bccb8b2a4f39303e",
+      "latency_seconds": 6.03016895899998,
+      "api_usage": {
+        "prompt_tokens": 8009,
+        "completion_tokens": 740,
+        "total_tokens": 8749
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 708,
+      "output_text": "The bug: Sphinx's `source-read` event fires for included files (the handler sees the included docname and its modified `source[0]`), but the replacement never reaches final HTML. In `sphinx/directives/other.py`, `Include.run()` (lines 365–379) resolves the path via `self.env.relfn2path`, sets `self.arguments[0] = filename`, calls `self.env.note_included(filename)`, then delegates to docutils' `BaseInclude.run()`. The base Include reads file content directly from disk during parsing, bypassing the already-read/modified source stored by Sphinx's read phase, so `source-read` modifications to included files are discarded. The fix must make `Include` use the environment's stored (post-`source-read`) source text for the included file rather than re-reading the raw file, or otherwise route included content through the same source-read pipeline. Expected: `&REPLACE_ME;` in `something-to-include.rst` becomes `REPLACED` in output.\n\nKey entities in `other.py`:\n- `TocTree` (38–165): `run()` builds `addnodes.toctree` with `parent`, `entries`, `includefiles`, `maxdepth` (default -1), `caption`, `glob`, `hidden`, `includehidden`, `numbered` (default 0), `titlesonly`; wraps in `nodes.compound(classes=['toctree-wrapper'])`. `parse_content()` handles glob entries (skipping generated docs, warning if no match), explicit titles via `explicit_title_re`, URL/`self` refs, suffix stripping, `docname_join` absolutization, excluded/nonexisting warnings (`note_reread()`), duplicate-entry warnings, and `reversed` option reversing both `entries` and `includefiles`.\n- `Only` (307–362): saves `memo.title_styles`/`memo.section_level`, resets to `[]`/0, nested-parses with `match_titles=True`, then computes `current_depth` (walking parents, minus 2), `nested_depth` from `surrounding_title_styles.index(title_style)`, `n_sects_to_raise = current_depth - nested_depth + 1`, walks up parents and appends node, returning `[]`; restores memo in `finally`.\n- `HList` (270–304): `columns` option (default 2), nested-parses, requires single bullet_list, distributes items via `divmod(len, ncolumns)` with `npercol+1` for the first `nmore` columns into `addnodes.hlistcol`.\n- `Acks` (248–267): nested-parses, requires single bullet_list else warns.\n- `Author` (168–199): only emits if `config.show_authors`; prefixes by directive name (sectionauthor/moduleauthor/codeauthor/Author).\n- `SeeAlso` (BaseAdmonition, node_class `addnodes.seealso`), `TabularColumns`, `Centered` (returns `[]` if no arguments).\n- `setup()` registers all directives and returns version 'builtin', parallel_read_safe/write_safe True.\n\nThe patch should modify `Include.run()` to feed the environment's modified source into the base include mechanism (e.g., by overriding the content read or passing the stored source), ensuring the replacement reaches output."
+    }
+  ],
+  "llm_total_latency_seconds": 14.486426250999955,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.900456375000033,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 17124251495335686895,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 632,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "5adccd02805289003f4a94c7794d89ab9ee45e6d87b3025b178696e131f643d1",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 709,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:36Z"
+}

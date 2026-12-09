@@ -1,0 +1,231 @@
+{
+  "status": "ok",
+  "memory": "once on the full field, which is 2 * 100 yards = 200 yards. \nAfter that, she runs to the 40-yard line and back 34 times. Each of these trips is 2 * 40 yards = 80 yards. So, for the 34 trips, Kelly ran 34 times * 80 yards = 2720 yards. \nAdding the initial full field run, Kelly ran a total of 200 yards + 2720 yards = 2920 yards.\nNow, to find out how much farther the winner ran than the loser, we need to subtract the smaller distance from the larger one. Blake ran 3000 yards and Kelly ran 2920 yards. So, the difference is 3000 yards - 2920 yards = 80 yards.\nThe answer is 80\n\nQuestion: Angelo and Melanie want to plan how many hours over the next week they should study together for their test next week. They have 2 chapters of their textbook to study and 4 worksheets to memorize. They figure out that they should dedicate 3 hours to each chapter of their textbook",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 18
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 256,
+      "removed_char_start": 869,
+      "removed_char_end": 971,
+      "removed_text": " and 1.5 hours for each worksheet. If they plan to study no more than 4 hours each day, how many days ",
+      "chunk_id": 8
+    }
+  ],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "arithmetic",
+      "calculations",
+      "enough",
+      "growth",
+      "hypothetical",
+      "in",
+      "multistep",
+      "novel",
+      "patterns",
+      "planning",
+      "problems",
+      "quantities",
+      "recombine",
+      "rules",
+      "s",
+      "source",
+      "starting",
+      "the",
+      "their",
+      "to",
+      "understand",
+      "weekly",
+      "well",
+      "word"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      8,
+      2,
+      9,
+      10,
+      0,
+      5,
+      7,
+      17,
+      11,
+      15,
+      3,
+      13,
+      4,
+      12,
+      14,
+      16,
+      6,
+      1
+    ],
+    "scores": [
+      {
+        "chunk_id": 8,
+        "score": 0.5619548700499353,
+        "char_start": 7752,
+        "char_end": 8723
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.4324432681642676,
+        "char_start": 1961,
+        "char_end": 2923
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.39404846903844293,
+        "char_start": 8723,
+        "char_end": 9684
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.3938503702203361,
+        "char_start": 9684,
+        "char_end": 10620
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.23686311032222684,
+        "char_start": 0,
+        "char_end": 1023
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.2057718991229887,
+        "char_start": 4851,
+        "char_end": 5817
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.1868752861627017,
+        "char_start": 6813,
+        "char_end": 7752
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.18534110990294558,
+        "char_start": 15937,
+        "char_end": 16795
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.16492928302654936,
+        "char_start": 10620,
+        "char_end": 11539
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.16136230735611468,
+        "char_start": 14065,
+        "char_end": 15024
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.15811558439530282,
+        "char_start": 2923,
+        "char_end": 3893
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.13774218065305532,
+        "char_start": 12347,
+        "char_end": 13282
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.13675047567525567,
+        "char_start": 3893,
+        "char_end": 4851
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.11996835308884793,
+        "char_start": 11539,
+        "char_end": 12347
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.10694260618247833,
+        "char_start": 13282,
+        "char_end": 14065
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.10659300211469863,
+        "char_start": 15024,
+        "char_end": 15937
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.0900164384489382,
+        "char_start": 5817,
+        "char_end": 6813
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.0887822995337652,
+        "char_start": 1023,
+        "char_end": 1961
+      }
+    ],
+    "selected_order": [
+      8
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 8,
+      "char_start": 7752,
+      "char_end": 8723,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 8621
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.09390966699999836,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g06",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 17889443168587091507,
+  "ratio": 0.05,
+  "source_tokens": 4573,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "813334b4d67601d9805cc5c225cc32ce3f9404aac12b56c1a666b9002cd2937f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 228,
+  "truncated": true,
+  "finished_at": "2026-12-09T06:10:43Z"
+}

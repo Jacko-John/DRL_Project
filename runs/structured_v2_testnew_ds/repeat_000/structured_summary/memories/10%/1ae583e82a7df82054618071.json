@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), return if config.needs_extensions is None; for each extname/reqversion, get app.extensions[extname]; if missing, warn and continue; if extension.version=='unknown version' or reqversion > extension.version, raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: applies only when config.needs_extensions is not None; each entry checked against loaded extension's version.\n\nExceptions:\n[R1] extension not loaded -> warning logged, entry skipped (no error); extension.version=='unknown version' -> VersionRequirementError raised.\n\nFacts and relationships:\n[F1] Extension defaults: version='unknown version'; parallel_read_safe=None (warned on parallel reading); parallel_write_safe=True.\n[F2] setup returns version='builtin', parallel_read_safe=True, parallel_write_safe=True.\n[F3] Bug: reqversion > extension.version compares strings, so '0.6' > '0.10' is True; sphinx-gallery 0.10.0 rejected against minimum 0.6.0 under Sphinx 4.1.2.\n[F4] Expected: 0.10.0 accepted when 0.6 is minimum.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 258,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ebfabbfe-34e1-95d6-8898-b8b89a7a1c7e",
+      "prompt_sha256": "aae7efd27fb0c5f17b86ce21e0f28ca07db0e00b077331b45a79430d61909bfb",
+      "latency_seconds": 2.5905782920000036,
+      "api_usage": {
+        "prompt_tokens": 3643,
+        "completion_tokens": 277,
+        "total_tokens": 3920
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 258,
+      "output_text": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), return if config.needs_extensions is None; for each extname/reqversion, get app.extensions[extname]; if missing, warn and continue; if extension.version=='unknown version' or reqversion > extension.version, raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: applies only when config.needs_extensions is not None; each entry checked against loaded extension's version.\n\nExceptions:\n[R1] extension not loaded -> warning logged, entry skipped (no error); extension.version=='unknown version' -> VersionRequirementError raised.\n\nFacts and relationships:\n[F1] Extension defaults: version='unknown version'; parallel_read_safe=None (warned on parallel reading); parallel_write_safe=True.\n[F2] setup returns version='builtin', parallel_read_safe=True, parallel_write_safe=True.\n[F3] Bug: reqversion > extension.version compares strings, so '0.6' > '0.10' is True; sphinx-gallery 0.10.0 rejected against minimum 0.6.0 under Sphinx 4.1.2.\n[F4] Expected: 0.10.0 accepted when 0.6 is minimum."
+    }
+  ],
+  "llm_total_latency_seconds": 2.5905782920000036,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.591297916000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 12740572069658621332,
+  "ratio": 0.1,
+  "source_tokens": 2843,
+  "limit_tokens": 284,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 284,
+  "retained_tokens": 258,
+  "budget_utilization": 0.9084507042253521,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "9598c39fb1e363550ebce6e017fb04d3892893d20cc7b80d827678c044ecb471",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 258,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:04Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] srepr container printing: ReprPrinter dispatches via printmethod \"_sympyrepr\"; _print_list returns \"[%s]\" % reprify(expr, \", \"); _print_tuple returns \"(%s,)\" for length 1 else \"(%s)\" % reprify(expr, \", \"); dict and set lack handlers, so emptyPrinter falls back to str(expr), yielding non-executable {x, y} and {x: y}.\n\nApplicability conditions:\n[R1] srepr container printing: applies to Python list, tuple, dict and set inputs to srepr(expr, **settings), which calls ReprPrinter(settings).doprint(expr); goal is eval(srepr(expr))=expr.\n\nExceptions:\n[R1] dict/set elements -> printed via emptyPrinter fallback as raw str, not srepr of elements.\n\nFacts and relationships:\n[F1] ReprPrinter._default_settings: order=None; perm_cyclic=True.\n[F2] emptyPrinter order: str -> return expr; __srepr__ -> expr.__srepr__(); args iterable -> ClassName(args); __module__/__name__ -> \"<'module.name'>\"; else str(expr).\n[F3] _print_Add/_print_Mul: nargs>255 -> clsname + \"(*[%s])\" (Issue #10259, Python < 3.7); else clsname + \"(%s)\".\n[F4] _print_Mul: order not in ('old','none') -> as_ordered_factors(); else Mul.make_args(expr).\n[F5] _print_Symbol: assumptions generator d; Dummy adds d['dummy_index']=expr.dummy_index; d=={} -> \"Class(name)\"; else \"Class(name, k=v, ...)\".\n[F6] _print_Float: \"%s('%s', precision=%i)\" using mlib_to_str(expr._mpf_, repr_dps(expr._prec)).\n[F7] _print_Rational: 'Rational(p, q)'; _print_Half: 'Rational(1, 2)'; _print_Integer: 'Integer(%i)' % expr.p.\n[F8] _print_Permutation: perm_cyclic from Permutation.print_cyclic (deprecation warning, issue 15201, since 1.6) else setting; cyclic empty size -> 'Permutation()'; non-cyclic empty support: size<5 -> 'Permutation(array_form)', else 'Permutation([], size=N)'.\n[F9] _print_MatrixBase: rows==0 XOR cols==0 -> 'Class(rows, cols, [])'; else nested list of elements.\n[F10] _print_FunctionClass: AppliedUndef subclass -> 'Function(%r)' % name; else name.\n[F11] _print_BooleanTrue='true'; _print_BooleanFalse='false'; _print_NaN='nan'; _print_str=repr(expr).\n[F12] _print_MonogenicFiniteExtension: 'FiniteExtension(%s)' % str(ext.modulus); _print_ExtensionElement: 'ExtElem(rep, ext)'.\n[F13] _print_PolynomialRingBase: order appended as \", order=\"+order only if order != ring.default_order.\n[F14] _print_DMP: ringstr=\", ring=\"+srepr(ring) if p.ring is not None else \"\".\n[F15] _print_PolyElement: terms sorted by poly.ring.order reverse=True; _print_FracElement sorts numer/denom terms by field.order reverse=True.\n[F16] _print_Manifold/_print_Patch/_print_CoordSystem/_print_BaseScalarField use func.__",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 863,
+  "post_rewrite_output_tokens": 863,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 863,
+      "kept_tokens": 743,
+      "removed_token_start": 743,
+      "removed_token_end": 863,
+      "removed_char_start": 2574,
+      "removed_char_end": 2931,
+      "removed_text": "name__ and print name, dim/manifold/patch/_names/_coord_sys,_index.\n[F17] _print_Sum2: \"Sum2(f, (i, a, b))\"; _print_AlgebraicNumber: 'Class(root, coeffs())'.\n[F18] _print_Predicate: 'Class(name)'; _print_AppliedPredicate: 'Class(func, arg)'; _print_WildFunction: \"Class('name')\".\n[F19] _print_Cycle: expr.__repr__(); _print_Function: srepr(func) + '(args)'."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c9203d6e-5e31-9bcf-b80e-09b33ac43f46",
+      "prompt_sha256": "dbf775a3ef8a26b16c03481c4cdc06ee227c15acca55f9fa6182551381c807d4",
+      "latency_seconds": 6.091046416000012,
+      "api_usage": {
+        "prompt_tokens": 8254,
+        "completion_tokens": 939,
+        "total_tokens": 9193
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 863,
+      "output_text": "Rules:\n[R1] srepr container printing: ReprPrinter dispatches via printmethod \"_sympyrepr\"; _print_list returns \"[%s]\" % reprify(expr, \", \"); _print_tuple returns \"(%s,)\" for length 1 else \"(%s)\" % reprify(expr, \", \"); dict and set lack handlers, so emptyPrinter falls back to str(expr), yielding non-executable {x, y} and {x: y}.\n\nApplicability conditions:\n[R1] srepr container printing: applies to Python list, tuple, dict and set inputs to srepr(expr, **settings), which calls ReprPrinter(settings).doprint(expr); goal is eval(srepr(expr))=expr.\n\nExceptions:\n[R1] dict/set elements -> printed via emptyPrinter fallback as raw str, not srepr of elements.\n\nFacts and relationships:\n[F1] ReprPrinter._default_settings: order=None; perm_cyclic=True.\n[F2] emptyPrinter order: str -> return expr; __srepr__ -> expr.__srepr__(); args iterable -> ClassName(args); __module__/__name__ -> \"<'module.name'>\"; else str(expr).\n[F3] _print_Add/_print_Mul: nargs>255 -> clsname + \"(*[%s])\" (Issue #10259, Python < 3.7); else clsname + \"(%s)\".\n[F4] _print_Mul: order not in ('old','none') -> as_ordered_factors(); else Mul.make_args(expr).\n[F5] _print_Symbol: assumptions generator d; Dummy adds d['dummy_index']=expr.dummy_index; d=={} -> \"Class(name)\"; else \"Class(name, k=v, ...)\".\n[F6] _print_Float: \"%s('%s', precision=%i)\" using mlib_to_str(expr._mpf_, repr_dps(expr._prec)).\n[F7] _print_Rational: 'Rational(p, q)'; _print_Half: 'Rational(1, 2)'; _print_Integer: 'Integer(%i)' % expr.p.\n[F8] _print_Permutation: perm_cyclic from Permutation.print_cyclic (deprecation warning, issue 15201, since 1.6) else setting; cyclic empty size -> 'Permutation()'; non-cyclic empty support: size<5 -> 'Permutation(array_form)', else 'Permutation([], size=N)'.\n[F9] _print_MatrixBase: rows==0 XOR cols==0 -> 'Class(rows, cols, [])'; else nested list of elements.\n[F10] _print_FunctionClass: AppliedUndef subclass -> 'Function(%r)' % name; else name.\n[F11] _print_BooleanTrue='true'; _print_BooleanFalse='false'; _print_NaN='nan'; _print_str=repr(expr).\n[F12] _print_MonogenicFiniteExtension: 'FiniteExtension(%s)' % str(ext.modulus); _print_ExtensionElement: 'ExtElem(rep, ext)'.\n[F13] _print_PolynomialRingBase: order appended as \", order=\"+order only if order != ring.default_order.\n[F14] _print_DMP: ringstr=\", ring=\"+srepr(ring) if p.ring is not None else \"\".\n[F15] _print_PolyElement: terms sorted by poly.ring.order reverse=True; _print_FracElement sorts numer/denom terms by field.order reverse=True.\n[F16] _print_Manifold/_print_Patch/_print_CoordSystem/_print_BaseScalarField use func.__name__ and print name, dim/manifold/patch/_names/_coord_sys,_index.\n[F17] _print_Sum2: \"Sum2(f, (i, a, b))\"; _print_AlgebraicNumber: 'Class(root, coeffs())'.\n[F18] _print_Predicate: 'Class(name)'; _print_AppliedPredicate: 'Class(func, arg)'; _print_WildFunction: \"Class('name')\".\n[F19] _print_Cycle: expr.__repr__(); _print_Function: srepr(func) + '(args)'."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d19412c4-0eb3-9ed8-a61d-e47351470750",
+      "prompt_sha256": "aca7cf8c994bc4d1b84af3108d9e2677d0bafab50d1c326da7690ebbe9665baa",
+      "latency_seconds": 4.383297583000001,
+      "api_usage": {
+        "prompt_tokens": 9223,
+        "completion_tokens": 939,
+        "total_tokens": 10162
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 863,
+      "output_text": "Rules:\n[R1] srepr container printing: ReprPrinter dispatches via printmethod \"_sympyrepr\"; _print_list returns \"[%s]\" % reprify(expr, \", \"); _print_tuple returns \"(%s,)\" for length 1 else \"(%s)\" % reprify(expr, \", \"); dict and set lack handlers, so emptyPrinter falls back to str(expr), yielding non-executable {x, y} and {x: y}.\n\nApplicability conditions:\n[R1] srepr container printing: applies to Python list, tuple, dict and set inputs to srepr(expr, **settings), which calls ReprPrinter(settings).doprint(expr); goal is eval(srepr(expr))=expr.\n\nExceptions:\n[R1] dict/set elements -> printed via emptyPrinter fallback as raw str, not srepr of elements.\n\nFacts and relationships:\n[F1] ReprPrinter._default_settings: order=None; perm_cyclic=True.\n[F2] emptyPrinter order: str -> return expr; __srepr__ -> expr.__srepr__(); args iterable -> ClassName(args); __module__/__name__ -> \"<'module.name'>\"; else str(expr).\n[F3] _print_Add/_print_Mul: nargs>255 -> clsname + \"(*[%s])\" (Issue #10259, Python < 3.7); else clsname + \"(%s)\".\n[F4] _print_Mul: order not in ('old','none') -> as_ordered_factors(); else Mul.make_args(expr).\n[F5] _print_Symbol: assumptions generator d; Dummy adds d['dummy_index']=expr.dummy_index; d=={} -> \"Class(name)\"; else \"Class(name, k=v, ...)\".\n[F6] _print_Float: \"%s('%s', precision=%i)\" using mlib_to_str(expr._mpf_, repr_dps(expr._prec)).\n[F7] _print_Rational: 'Rational(p, q)'; _print_Half: 'Rational(1, 2)'; _print_Integer: 'Integer(%i)' % expr.p.\n[F8] _print_Permutation: perm_cyclic from Permutation.print_cyclic (deprecation warning, issue 15201, since 1.6) else setting; cyclic empty size -> 'Permutation()'; non-cyclic empty support: size<5 -> 'Permutation(array_form)', else 'Permutation([], size=N)'.\n[F9] _print_MatrixBase: rows==0 XOR cols==0 -> 'Class(rows, cols, [])'; else nested list of elements.\n[F10] _print_FunctionClass: AppliedUndef subclass -> 'Function(%r)' % name; else name.\n[F11] _print_BooleanTrue='true'; _print_BooleanFalse='false'; _print_NaN='nan'; _print_str=repr(expr).\n[F12] _print_MonogenicFiniteExtension: 'FiniteExtension(%s)' % str(ext.modulus); _print_ExtensionElement: 'ExtElem(rep, ext)'.\n[F13] _print_PolynomialRingBase: order appended as \", order=\"+order only if order != ring.default_order.\n[F14] _print_DMP: ringstr=\", ring=\"+srepr(ring) if p.ring is not None else \"\".\n[F15] _print_PolyElement: terms sorted by poly.ring.order reverse=True; _print_FracElement sorts numer/denom terms by field.order reverse=True.\n[F16] _print_Manifold/_print_Patch/_print_CoordSystem/_print_BaseScalarField use func.__name__ and print name, dim/manifold/patch/_names/_coord_sys,_index.\n[F17] _print_Sum2: \"Sum2(f, (i, a, b))\"; _print_AlgebraicNumber: 'Class(root, coeffs())'.\n[F18] _print_Predicate: 'Class(name)'; _print_AppliedPredicate: 'Class(func, arg)'; _print_WildFunction: \"Class('name')\".\n[F19] _print_Cycle: expr.__repr__(); _print_Function: srepr(func) + '(args)'."
+    }
+  ],
+  "llm_total_latency_seconds": 10.474343999000013,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.206379666999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 12526106421134436095,
+  "ratio": 0.1,
+  "source_tokens": 7431,
+  "limit_tokens": 743,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 743,
+  "retained_tokens": 743,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "38c743f4f0787e4c51c6131af2c4445bc2c2d31e65648499faa19df122460ed2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 863,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:26Z"
+}

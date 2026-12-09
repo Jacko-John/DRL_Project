@@ -1,0 +1,2331 @@
+{
+  "status": "ok",
+  "memory": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent\n# Small LLMs Are Weak Tool Learners: A Multi-LLM Agent \n\nWeizhou Shen ${ }^{1}$, Chenliang $\\mathbf{L i}^{2}$, Hongzhan Chen ${ }^{1}$, Ming Yan ${ }^{2 *}$,<br>Xiaojun Quan ${ }^{1 *}$, Hehong Chen ${ }^{2}$, Ji Zhang ${ }^{2}$, Fei Huang ${ }^{2}$<br>${ }^{1}$ School of Computer Science and Engineering, Sun Yat-sen University, China<br>${ }^{2}$ Alibaba Group<br>shenwzh3@ mail2.sysu.edu.cn, quanxj3@ mail.sysu.edu.cn,<br>ym119608@alibaba-inc.com<br>https://github.com/X-PLUG/Multi-LLM-Agent\n\n\n#### Abstract\n\nLarge Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance limitations become apparent, particularly with smaller models. To overcome these challenges, we propose a novel approach that decomposes the aforementioned capabilities into a planner, caller, and summarizer. Each component is implemented by a single LLM that focuses on a specific capability and collaborates with others to accomplish the task. This modular framework facilitates individual updates and the potential use of smaller LLMs for building each capability. To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task. Second, the fine-tuned LLM is used to instantiate the planner, caller, and summarizer respectively, which are continually fine-tuned on respective sub-tasks. Evaluation across various tool-use benchmarks illustrates that our proposed multi-LLM framework surpasses the traditional single-LLM approach, highlighting its efficacy and advantages in tool learning.\n\n\n## 1 Introduction\n\nLarge Language Models (LLMs) have revolutionized natural language processing with First, an LLM backbone is trained on the original training dataset without discriminating between sub-tasks, enhancing the comprehensive understanding of the toollearning task. Three copies of this LLM backbone are created to instantiate the planner, caller, and summarizer, respectively. In the second stage, the training dataset is reorganized into new datasets tailored to each LLM's role in tool use, and continual[^1]\n\nfine-tuning of the planner, caller, and summarizer is performed on their respective datasets.\n\nWe employ LLaMA-2 (Touvron et al., 2023b) series to implement the LLM backbone and evaluate our $\\alpha$-UMi agent on several tool learning benchmarks (Qin et al., 2023b; Tang et al., 2023). Experimental results demonstrate that our proposed framework outperforms the single-LLM approach across various model and data sizes. Moreover, we show the necessity of the GLPFT strategy for the success of our framework and delve into the reasons behind the improved performance. Finally, the results confirm our assumption that smaller LLMs can be used in our multi-LLM framework to cultivate individual tool learning capabilities and attain a competitive overall performance.\n\nTo sum up, this work makes three critical contributions. First, we demonstrate that small LLMs are weak tool learners and introduce $\\alpha$-UMi, a multiLLM framework for building LLM agents, that outperforms the existing single-LLM approach in tool use. Second, we propose a GLPFT fine-tuning strategy, which has proven to be essential for the success of our framework. Third, we perform a thorough analysis, delving into data scaling laws and investigating the underlying reasons behind the superior performance of our framework.\n\n## 2 Related Works\n\n### 2.1 Tool Learning\n\nThe ability of LLMs to use external tools has become a pivotal component in the development of AI agents, attracting rapidly growing attention (Qin et al., 2023b; Schick et al., 2023; Yang et al., 2023b; Shen et al., 2023; Patil et al., 2023; Qin et al., 2023a). Toolformer (Schick et al., 2023) was one of the pioneering work in tool learning, employing tools in a self-supervised manner. Subsequently, a diverse array of external tools has been employed to enhance LLMs in various ways, including the improvement (Zhong et al., 2023) enriches agents with long-term memory. Recent efforts have also emerged in fine-tuning open-source LLMs as agents, exemplified by works like FiREACT (Chen et al., 2023) and AgentTuning (Zeng et al., 2023). However, these endeavors primarily focus on finetuning a single LLM, unlike our approach, which explores an effective method for fine-tuning a multiLLM agent specifically for tool learning.\n\n## 3 Methodology\n\n### 3.1 Preliminary\n\nAgents for tool learning are systems designed to assist users in completing tasks through a series of decision-making processes and tool use (Yujia et al., 2023). In recent years, these agents commonly adhere to the ReACT framework (Yao et al., 2022). The backbone of the agent is an LLM denoted as $\\mathcal{M}$. Given the user instruction $q$ and the system prompt $\\mathcal{P}$, the agent solves the instruction step by step. In the $t$ th step, the LLM $\\mathcal{M}$ generates a rationale $r_{t}$ and an action $a_{t}$ a single open-source LLM, especially when opting for a smaller LLM, appears to be challenging. To address this challenge, we introduce the $\\alpha$-UMi framework, which breaks down the tool learning task into three sub-tasks and assigns each sub-task to a dedicated LLM. Figure 1 presents an illustration of our framework, which incorporates three distinct LLM components: planner $\\mathcal{M}_{\\text {plan }}$, caller $\\mathcal{M}_{\\text {call }}$, and summarizer $\\mathcal{M}_{\\text {sum }}$. These components are differentiated by their roles in tool use, and each component model has a unique task definition, system prompt ${ }^{2}$, and model input.[^2]\n\nThe workflow of $\\alpha$-UMi is shown in Figure 2. Upon receiving the user instruction $q$, the planner generates a rationale comprising hints for the this step. This may trigger the caller to engage with the tools and subsequently receive observations from the tools. This iterative planner-caller-tool loop continues until the planner determines that it has gathered sufficient information to resolve the instruction. At this point, the planner transitions to the summarizer to generate the final answer. Alternatively, if the planner contrast, our $\\alpha$-UMi aims to ease the LLM's workload in tool-use tasks by integrating multiple LLMs to form an agent, particularly suitable for open-source, small LLMs. Additionally, we introduce the novel GLPFT method for fine-tuning the multi-LLM system, a contribution not found in existing multi-agent works.\n\n## 4 Experimental Settings\n\n### 4.1 Benchmarks\n\nWe evaluate the effectiveness of our $\\alpha$-UMi on two tool learning benchmarks: ToolBench (Qin et al., 2023b) and ToolAlpaca (Tang et al., 2023). These tasks involve integrating API calls to accomplish tasks, where the agent must accurately select the appropriate API and compose necessary API requests. Moreover, we partition the test set of ToolBench into in-domain and out-of-domain based on whether the tools used in the test instances have been seen during training. This division allows us to evaluate performance in both in-distribution and out-of-distribution scenarios. For additional details and statistics regarding these datasets, please refer to Appendix B. We also evaluate $\\alpha$-UMi on other benchmarks such as program-aided agent for mathematical reasoning (Hendrycks |  |  |\n\nTable 3: The cost of training and inference.\n\nTherefore, our discussion focuses on the training curves of $\\alpha$-UMi from the third epoch.\n\nThe plotted curves reveal a consistent decrease in the training loss for rationale, action, and answer components during the initial two epochs. However, in the third epoch, the losses of Single-LLM exhibit a nearly stagnant trend. In contrast, $\\alpha$-UMi experiences continued reductions in the losses associated with rationale and action, indicating further optimization within our $\\alpha$-UMi framework.\n\nThese observations suggest that the key factor contributing to the success of $\\alpha$-UMi lies in its ability to surpass the performance upper-bound of Single-LLM. This is achieved by leveraging GLPFT and decomposing the agent into a multiLLM system, even after Single-LLM has attained its upper-bound abilities via sufficient fine-tuning.\n\n### 5.5 Cost of $\\alpha$-UMi\n\nGiven that $\\alpha$-UMi operates as a multi-LLM framework, it introduces potential additional costs in terms of training, storage, and deployment. Table 3 provides a summary of the costs associated with Single-LLM and of Single-LLM featuring a 13B model, both in terms of training and inference. This underscores the cost-effectiveness of $\\alpha$-UMi as a means to achieve, and even surpass, the performance of a larger LLM.\n\n### 5.6 Case Study\n\nFigure 6 and Figure 7 show two cases of our $\\alpha$ UMi executing real tasks in ToolBench. In the case of Figure 6, the user specifies the available tools in the instructions, making the tool invocation process simpler. The $\\alpha$-UMi framework completes the task within two steps through the collaboration of the planner, caller, and summarizer. In the case of Figure 7, $\\alpha$-UMi initially attempts to use the \"video_for_simple_youtube_search\" to obtain detailed video information at step 0 . However, it realizes that this API has broken and cannot be invoked. Therefore, the planner informs the caller to try an alternative API and obtain accurate information. Ultimately, the user's task is successfully resolved.\n\nTo further analyze the specific advantages of our $\\alpha$-UMi and Single-LLM frameworks in task execution, we have presented some comparative examples of the two frameworks in Tables 5, 6, 7, and 8 . Tables 5 and 6 illustrate simple tasks that require only a single step tool invocation to be completed, in which case both $\\alpha$-UMi and Single-LLM can successfully accomplish the tasks. However, in the complex tasks presented in Tables 7 and 8 , where the tasks require the models to accomplish some composite objectives, $\\alpha$-UMi's planner can quickly understand the user's intentions and plan out steps based on the prompts provided by the caller and summarizer. On the other hand, Single-LLM exhibited some behaviors that did not align with the user's intentions during planning, such as invoking APIs that did not match the intent and entering loops in these misaligned APIs, ultimately failing to provide sufficient information to complete the user's instructions. This result indicates that $\\alpha$-UMi's decomposing Single-LLM into a planner, caller, and summarizer reduces the burden on the model during reasoning, allowing the planner model to focus solely on understanding the user's intentions and making effective plans, thereby better accomplishing the tasks.\n\n## 6 Conclusion\n\nThe objective of this paper is to address the challenge of designing and fine-tuning a single small\n\nLLM to acquire the extensive abilities required for a tool learning agent. To this end, we introduce $\\alpha$ UMi, a multi-LLM tool learning agent framework that breaks down the tool learning task into three distinct sub-tasks delegated to three small LLMs: planner, caller, and summarizer. Moreover, we propose a global-to-local progressive fine-tuning strategy and demonstrate its effectiveness in training the multi-LLM framework. We evaluate our approach against single-LLM baselines on four tool learning benchmarks, supplemented by various indepth analyses, including a data scaling law experiment. Our findings highlight the significance of our proposed method, validating that the system's design for decomposing tool learning tasks and the progressive fine-tuning strategy contribute to enhancing the upper-bound ability of a single LLM. Besides, we acknowledge the potential to utilize small LLMs to surpass the capabilities of an agent framework that relies on a single, larger LLM.\n\n## 7 Limitations\n\nWhile our framework has been demonstrated to outperform the single-LLM framework in tool learning tasks, there are still some limitations to this work. Firstly, there are additional avenues for exploration, such as integrating small LLMs with a powerful closed-source LLM like GPT-4 to create a [12-15].\n\nGiven a practical task, prior work grounds the tool-use process in an iterative plan-execute-observe pipeline [16-19]. As shown in Figure 1 (a), the LLM first plans a series of tools in a step-by-step manner [20-22]. For each step, the LLM generates arguments in a handcrafted format [23, 24] or code snippets [12, 19] for execution, continuously incorporating intermediate results into the context for subsequent actions. However, they suffer from two challenges in realistic scenarios. First, their[^0]\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_20442f848b1cffa6777ag-02.jpg?height=726&width=1347&top_left_y=255&top_left_x=386)\n\nFigure 1: The comparison between previous plan-execute-observe pipeline (left) and our proposed framework (right).\n\nworkflow to interact with tools is typically manually designed and ad-hoc, struggling to generalize to different tool-use scenarios. The handcrafted workflow also constrains the LLM to local planning, leading to diminished performance in long-term planning tasks. Second, the LLM can only use manually demonstrated tools or built-in Python functions, which limits the toolset scope. To this end, we address the above challenges with a focus on two research objectives in our work: (1) Empower the LLM as an automatic Multi-tool user to generate a tool-use chain; (2) Further empower the LLM as an active Multi-tool learner to instruct themselves to master new tools.\n\nTo address the first objective, we propose Automatic Tool Chain (ATC), a framework that enables the LLM to utilize a chain of tools through programming. As shown in Figure 1 (b), the LLM directly learns the input-output schema and data flow dependency of various tools from tool protocols (a.k.a., tool documentation). Different from the short-form docstring of simple Python functions in previous work [13, 25, 15], the protocol comprehensively outlines meta-information about a complex tool, such as arguments requirement, structural response specifications (i.e., a general schema elaborating expected execution results) and possible execution statuses. With the assistance of the provided protocols, we instruct the LLM to generate a program that sequentially calls a chain of tools, parses the tool response to cache useful information and derives the final answer. To correct runtime errors in the generated programs, we introduce an attributable reflection mechanism, which allows the LLM to track faulty snippets, pinpoint incorrect tool usage, and calibrate the programs accordingly.\n\nIn realistic scenarios, a potential challenge that limits the scope of the toolset in our framework is the continuous crafting of documented protocols for diverse and fast-paced tools, which is typically done by software developers [26, 27]. Therefore, we propose a black-box probing method to address the second objective. This approach enables the LLM to be an active tool learner that can probe the input-output schema of new tools and teach itself how to use them. Initially, the LLM is instructed to generate testing instances that target the functionality of a tool, including relevant tasks and tool-use program solutions. While executing the generated program, we transform the task-specific tool response into a general schema and leverage these instances as practical usage demonstrations, thereby documenting the tool protocol. Considering that a single tool may fail to probe due to the absence of private arguments, which are only acquired through other tools, we introduce a chain of probing algorithms. This algorithm effectively optimizes the cooperation among tools that have a strong input-output dependency.\n\nWe first investigate the capability of LLMs to generate a chain of tools on two well-established datasets from RestBench [14]. For a comprehensive evaluation, we also create a new benchmark testbed named ToolFlow, including 224 tasks across 107 real-world tools. ToolFlow diverges from the existing benchmarks by its more long-term planning tasks, the thorough protocol of the toolset, and complex data flow interdependency among tools, which evaluates our method under more challenging scenarios. The results show that (1) the LLM can well understand the tool protocol; (2)\nthe LLM exhibits strong capability in planning a chain of tools programmatically; and (3) despite the straightforward design, our framework substantially surpasses previous baselines with higher efficiency. In addition, the proposed black-box probing method effectively instructs LLMs to probe tool protocols and teach themselves to master new tools, extending the scope of the tools in our ATC.\n\nOur contributions are summarized as follows: (i) We propose the Automatic tool chain (ATC), a framework to empower the LLM as a multi-tool user. (ii) We introduce a black-box probing method, which further enables the LLM to act as an active tool learner to the scope of the toolset in our ATC. (iii) We release a new benchmark, ToolFlow, to evaluate tool learning methods in more challenging scenarios. ![](https://cdn.mathpix.com/cropped/2024_06_04_20442f848b1cffa6777ag-04.jpg?height=230&width=623&top_left_y=476&top_left_x=1095)\n\n(b) Black-box Tool probing\n\nFigure 2: Left: An overview of our framework with the proposed attributable reflection mechanism ( $\\$ 3.3$. Right: Our black-box probing method ( $\\$ 4.1$.\n\n### 3.2 Chain of Tools Generation\n\nGiven a task $x$, we first provide the LLM with the documented protocol $d_{i} \\in \\mathcal{D}$ for each tool $t_{i}$ in the candidate toolset $\\mathcal{T}$. The documented protocol $d_{i}$ records meta information, including the description to outline what the tool $t_{i}$ can be used for, the argument requirements to describe how to invoke it, and the response schema to specify the expected type of execution results. With the assistance of this meta information, the LLM can automatically learn the tool usage, and master the detailed input-output schema as well as the data flow relation among various tools. Then, we instruct the learning capabilities of LLMs (Li et al., 2023b; Huang et al., 2024c; Chen et al., 2023b) and how to enhance it to strengthen the capabilities of LLMs (Qin et al., 2024; Xu et al., 2023; Gao et al., 2024a; Zhao et al., 2024d). Given the increasing attention and rapid development of tool learning with LLMs, it is essential to systematically review the most recent advancements and challenges, so as to benefit researchers and industrial developers in understanding the current progress and inspire more future work in this area.\n\nIn this survey, we conduct a systematic exploration of existing studies in two primary dimensions: (1) why tool learning is beneficial and (2) how tool learning is implemented. Specifically, the \"why tool learning\" dimension examines both the advantages of tool integration and the inherent benefits of the tool learning paradigm, while the \"how tool learning\" dimension details the four stages of the entire tool learning workflow: task planning, tool selection, tool calling, and response generation. These dimensions are foundational to understanding tool learning with LLMs. Moreover, we provide a systematic summary of existing benchmarks and evaluation methods, et al., 2024c), they often mention tools or tool learning but do not extensively explore this aspect. Compared with them, our survey provides a focused and detailed analysis of tool learning with LLMs, especially elucidating the dual aspects of why tool learning is essential for LLMs and how tool learning can be systematically implemented. Through these two principle aspects, we offer an up-to-date and comprehensive review of tool learning with LLMs. Meanwhile, we also acknowledge the foundational contributions of earlier perspective papers like those by Mialon et al. (2023) and Qin et al. (2023), which initially highlighted the promising opportunities that tools present to enhance LLMs capabilities. Since the field has seen rapid growth with many new studies emerging, our survey provides a broader introduction to these latest developments. Additionally, a more recent survey (Wang et al., 2024f) discusses various tooling scenarios and approaches employed in language models, serving as an excellent supplement to our comprehensive review.\n\nThe remaining part of this paper (as illustrated\nin Figure 2) is organized as follows: We begin by introducing the foundational concepts and terminology related to tool learning (\\$2). Following this, we explore the significance of tool learning for LLMs from six specific aspects (§3). We then systematically review the recent advancements in tool learning, focusing on four distinct stages of the tool learning workflow (\\$4). Subsequently, we provide a summary of the resources available for tool learning, including benchmarks and evaluation methods (\\$5). Next, we discuss the current challenges in the field and outline open directions for future research (\\$6). Lastly, we conclude the survey ( $\\$ 7$ ).\n\n## 2 Background\n\nIn this section, we present an overview of the concept and terminology associated with tool learning.\n\nWhat is a Tool? The definition of a tool is notably broad within the context of augmented LLMs. Mialon et al. (2023) articulates a tool as \"the external employment of an unattached or manipulable attached environmental object to alter more efficiently the form, position, or condition of another object.\" On the other hand, Wang et al. (2024f) define a tool as \"An LM-used tool is a function interface to a computer program that runs externally to the LM, where the LM generates the function calls and input arguments in order to use the tool.\" Similarly, it is our contention that any method enhancing LLMs through external means qualifies as a tool. Notably, retrieval-augmented generation (RAG) represents a specific instance of tool learning, wherein the search engine is employed as a tool for LLMs. Meanwhile, the definition of \"tool\" often remains vague and inconsistent across different papers. For example, some studies distinctly define tools and APIs, positing that a tool comprises an aggregation of multiple APIs (Patil et al., 2023; Xu et al., 2023; Qin et al., 2024). Conversely, other studies treat each API as an independent tool (Anantha et al., 2023; Li et al., 2023b; Tang et al., 2023). In this survey, adhering to the definitions of tools established earlier in the text, we consider each API as an individual tool.\n\nWhat is Tool Learning? Tool learning refers to the process that \"aims to unleash the power of LLMs to effectively interact with various tools to accomplish complex tasks\" (Qin et al., 2024). This paradigm significantly improves the ability of LLMs to solve complex problems. For example, when ChatGPT receives a user query, it evaluates the necessity of calling a specific tool. If a tool is required, ChatGPT will al., 2024a). Merely minor modifications to these inputs can elicit substantial changes in the responses, highlighting a lack of robustness in LLMs. In the real world, different users have varying interests and ways of asking questions, leading to a diverse array of prompts. The integration of specialized tools has been proposed as a strategy to reduce reliance on the statistical patterns in the training data (Qin et al., 2023; Shen et al., 2024b; Schick et al., 2024; Qin et al., 2024; Hao et al., 2024). This enhancement increases the resistance of LLMs to input perturbations and their adaptability to new environments. Consequently, such integration not only stabilizes the models in uncertain conditions but also reduces the risks associated with input errors.\n\n## 4 How Tool Learning?\n\nIn this section, we will first introduce the overall paradigm of tool learning, which includes four distinct stages and two typical paradigms. Following this framework, we provide a detailed review of each stage within the tool learning workflow, along with the latest advancements associated with each stage. It's important to note that many works involve multiple stages of tool learning, but we only discuss its core stages here. For each stage, we also present a real example utilizing GPT-4 for tool learning to address a specific problem, which are designed to help newcomers better understand what each stage involves and how it is implemented.\n\n### 4.1 Overall Paradigm of Tool Learning\n\nIn this section, we will introduce the entire process of tool learning, including four stages and two paradigms involved in the utilization of toolaugmented LLMs.\n\nFour Stages of Tool Learning. As illustrated in the left part of Figure 3, the typical process of tool learning comprises four stages: task planning, tool selection, tool calling, and response generation, which is adopted in numerous works related to tools (Song et al., 2023; Shen et al., 2024b; Ruan et al., 2023a; Shen et al., 2024a). This process outlines the user interaction pipeline with toolaugmented LLMs: given a user question, the preliminary stage involves the LLMs analyzing the requests of users to understand their intent and decompose it into potential solvable sub-questions. Subsequently, the appropriate tools are selected to tackle these sub-questions. This tool selection process is categorized into two types based on whether a retriever is are furnished to the LLMs, enabling it to select the optimal tool and configure the necessary parameters for tool calling. This necessitates that the LLMs possess a keen awareness of using tools and be able to correctly select the tools needed. Moreover, it is imperative for the LLMs to extract the correct tool parameters from the user query, a process that demands not only the accuracy of the parameter content but also adherence to the specific format requirements of the tool's parameters. Following the invocation of the tool, the LLMs utilizes the results returned by the tool to craft a superior response for the user.\n\nTwo Paradigms of Tool Learning. As illustrated in the right part of Figure 3, the paradigms for employing tool learning can be categorized into two types: tool learning with one-step task solving and tool learning with iterative task solving. These are also referred to as planning without feedback and planning with feedback in Wang et al. (2024c), and decomposition-first and interleaved decomposition in Huang et al. (2024b). In earlier studies on tool learning (Schick et al., 2024; Shen et al., 2024b; Lu et al., 2024), the primary paradigm is tool learning with one-step task specified objective. Additionally, given the dependency relationships inherent among some tasks, the planner is also tasked with delineating the dependencies and execution sequence of the decomposed tasks, thereby facilitating the establishment of interconnections between the sub-questions. For example, a real example for task planning with GPT-4 is shown as follows:\n\nAn Example for Task Planning with GPT-4\n\nInstruction Prompt: You are currently in the task planning stage. You are given a user query requiring multi-step actions and reasoning. You will break down the user's query into sub-questions, and you only need to output these sub-questions after the breakdown. Ensure that the original problem is comprehensively covered through the minimal number of sub-questions.\n\nUser Question: I would like to know the value of 5 ounces of gold plus 1 million AMZN stocks in CNY.\n\nOutput: 1. What is the current price of gold per ounce in USD? 2. What is the current stock price of Amazon (AMZN) per share in USD? 3. What is the current exchange rate between USD and CNY (Chinese Yuan)?\n\nThe tool learning with iterative task solving paradigm is not convenient for staged demonstrations, so this example uses the tool learning with one-step task solving can see that for the subquestion about obtaining the price of gold, GPT-4 can correctly select the necessary tools. Specifically, when faced with multiple candidate tools, GPT-4 can analyze the features of each tool and choose the one most suitable for answering the question. In this example, GPT-4 selects the Metals Prices Rates API because it provides real-time updated information on gold prices. This demonstrates accuracy and effectiveness of GPT-4 in tool selection. Next, we will introduce the latest de-\nvelopments in two categories: retriever-based tool selection and LLM-based tool selection.\n\n### 4.3.1 Retriever-based Tool Selection\n\nReal-world systems often incorporate a wide array of tools, making it impractical to input descriptions of all tools into LLMs due to length limitations and latency constraints. Therefore, to fully exploit the potential of tool-augmented LLMs, it is crucial to develop an efficient tool retrieval system. This system aims to bridge the gap between the broad capabilities of LLMs and the practical limitations of input size by efficiently selecting the top- $K$ most suitable tools for a given query from a vast tool set. State-of-the-art retrieval methods can be categorized into two types: term-based date, there has been no publication of a tool learning dataset that encompasses authentic interactions between users and tool-augmented LLMs. The release of such a dataset, along with the establishment of a corresponding benchmark, is believed to significantly advance the development of tool learning.\n\n### 6.7 Tool Learning with Multi-Modal\n\nWhile numerous studies have focused on bridging the LLMs with external tools to broaden the application scenarios, the majority of existing work on LLMs in tool learning has been confined to textbased queries. This limitation potentially leads to ambiguous interpretations of the true user intent. LLMs are poised to enhance understanding of user intent through the integration of visual and auditory information. The increasing use of multimodal data, such as images, audio, 3D, and video, opens up significant opportunities for further development. This encompasses exploring the capabilities of multi-modal LLMs in tool use and the combination of multi-modal tools to generate superior responses. Several pioneering research projects have explored this area. For example, Wang et al. (2024b) propose the MLLM-Tool, a system that incorporates open-source LLMs and multi-modal encoders, enabling the learned LLMs to be aware of multi-modal input instructions and subsequently select the correctly matched tool. Despite these initial efforts, the exploration of tool learning with multi-modal inputs has not been extensively studied. A comprehensive understanding of the capabilities of multi-modal LLMs in tool use is crucial for advancing the field.\n\n## 7 Conclusion\n\nIn this paper, with reviewing about 100 papers, we present a comprehensive survey of tool learning with LLMs. We begin the survey with a brief introduction to the concepts of 'tool' and 'tool learning,' providing beginners with a foundational overview and essential background knowledge. Then we elucidate the benefits of tool integration and tool learning paradigm, detailing six specific aspects to underscore why tool learning is crucial for LLMs. Moreover, to provide a more detailed introduction to how to conduct tool learning, we break down the tool learning process into four distinct phases: task planning, tool selection, tool calling, and response generation. Each phase is discussed in depth, integrating the latest research advancements to provide a thorough understanding of each step. Additionally, we summarize and categorize existing benchmarks and evaluation methods specific to these stages of tool learning, offering a structured\noverview of evaluation protocols. Finally, we highlight some potential challenges and identify future directions for research within this evolving field. We hope this survey can provide a comprehensive and Xiaolong Chen, Xingmei Wang, Hao Wang, Defu Lian, Yasheng Wang, Ruiming Tang, and Enhong Chen. 2024b. Understanding the planning of llm agents: A survey. arXiv preprint arXiv:2402.02716.\n\nYue Huang, Jiawen Shi, Yuan Li, Chenrui Fan, Siyuan Wu, Qihui Zhang, Yixin Liu, Pan Zhou, Yao Wan, Neil Zhenqiang Gong, et al. 2024c. Metatool benchmark for large language models: Deciding whether to use tools and which to use. In Proceedings of 12th International Conference on Learning Representations (ICLR).\n\nTatsuro Inaba, Hirokazu Kiyomaru, Fei Cheng, and Sadao Kurohashi. 2023. MultiTool-CoT: GPT-3 can use multiple external tools with chain of thought prompting. In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), pages 1522-1532, Toronto, Canada. Association for Computational Linguistics.\n\nGautier Izacard, Mathilde 2023), with preliminary scaling analysis specific to a type of models (Yao et al., 2022b; Schick et al., 2023; Nakano et al., 2021).[^0]\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_ac37e24bb50eb32d2ad0g-02.jpg?height=474&width=751&top_left_y=294&top_left_x=378)\n\nLanguage Agent Fine-tuning\n\n- Advantages over prompting\n\n. More diverse learning support\n\n- Generalization and robustness\n- Cost and efficiency\n- Controllability\n- New research questions\n- Scaling effect of fine-tune data?\n\nWhich LM type and size to use?\n\n- How to mix methods and tasks?\n- When to use tools or reflect?\n\nFigure 1: While language agents and language model fine-tuning are both popular topics, their intersection is understudied. This work takes an initial step to show multiple advantages of finetuning LMs for agentic uses, and opens up various new questions toward language agent fine-tuning.\n\nIn this work, we take an initial step toward a more systematic study of language agent fine-tuning. We propose ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 295
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "agent",
+      "among",
+      "and",
+      "bibliographic",
+      "citation",
+      "collection",
+      "in",
+      "language",
+      "llm",
+      "of",
+      "papers",
+      "referenced",
+      "relationships",
+      "the",
+      "this",
+      "tool",
+      "understand",
+      "use",
+      "works"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      1,
+      134,
+      49,
+      66,
+      179,
+      67,
+      18,
+      5,
+      9,
+      65,
+      11,
+      0,
+      228,
+      178,
+      47,
+      138,
+      48,
+      124,
+      6,
+      45,
+      72,
+      136,
+      120,
+      145,
+      64,
+      123,
+      122,
+      133,
+      191,
+      155,
+      259,
+      62,
+      15,
+      81,
+      68,
+      115,
+      224,
+      96,
+      144,
+      148,
+      176,
+      172,
+      169,
+      137,
+      159,
+      75,
+      76,
+      240,
+      177,
+      202,
+      125,
+      71,
+      151,
+      74,
+      260,
+      69,
+      147,
+      121,
+      174,
+      135,
+      43,
+      19,
+      37,
+      2,
+      231,
+      50,
+      150,
+      160,
+      98,
+      36,
+      70,
+      16,
+      41,
+      28,
+      3,
+      7,
+      271,
+      12,
+      211,
+      10,
+      173,
+      79,
+      119,
+      116,
+      152,
+      92,
+      34,
+      157,
+      29,
+      143,
+      118,
+      167,
+      168,
+      82,
+      35,
+      130,
+      106,
+      275,
+      154,
+      239,
+      8,
+      225,
+      63,
+      46,
+      91,
+      4,
+      17,
+      276,
+      252,
+      153,
+      188,
+      269,
+      77,
+      198,
+      227,
+      190,
+      226,
+      203,
+      42,
+      166,
+      206,
+      132,
+      210,
+      261,
+      208,
+      83,
+      94,
+      158,
+      186,
+      189,
+      258,
+      223,
+      217,
+      13,
+      257,
+      149,
+      30,
+      142,
+      175,
+      195,
+      238,
+      215,
+      194,
+      220,
+      61,
+      99,
+      235,
+      230,
+      140,
+      288,
+      254,
+      255,
+      221,
+      256,
+      199,
+      114,
+      90,
+      291,
+      78,
+      97,
+      185,
+      80,
+      60,
+      57,
+      187,
+      109,
+      131,
+      103,
+      289,
+      182,
+      251,
+      219,
+      237,
+      212,
+      53,
+      105,
+      104,
+      236,
+      110,
+      139,
+      113,
+      279,
+      14,
+      277,
+      107,
+      204,
+      129,
+      216,
+      244,
+      59,
+      156,
+      73,
+      180,
+      241,
+      93,
+      218,
+      117,
+      141,
+      193,
+      205,
+      201,
+      55,
+      38,
+      51,
+      264,
+      213,
+      249,
+      112,
+      27,
+      100,
+      181,
+      170,
+      284,
+      196,
+      126,
+      84,
+      214,
+      207,
+      270,
+      95,
+      287,
+      128,
+      26,
+      146,
+      267,
+      58,
+      56,
+      111,
+      280,
+      192,
+      229,
+      102,
+      274,
+      233,
+      243,
+      253,
+      20,
+      39,
+      183,
+      197,
+      247,
+      222,
+      246,
+      52,
+      22,
+      89,
+      54,
+      209,
+      25,
+      232,
+      127,
+      171,
+      290,
+      184,
+      234,
+      292,
+      268,
+      108,
+      262,
+      200,
+      101,
+      266,
+      40,
+      265,
+      24,
+      283,
+      23,
+      44,
+      248,
+      272,
+      293,
+      263,
+      278,
+      285,
+      281,
+      164,
+      250,
+      88,
+      87,
+      286,
+      294,
+      282
+    ],
+    "scores": [
+      {
+        "chunk_id": 1,
+        "score": 1.8474154412850154,
+        "char_start": 824,
+        "char_end": 2237
+      },
+      {
+        "chunk_id": 134,
+        "score": 1.7021875988205077,
+        "char_start": 128389,
+        "char_end": 129579
+      },
+      {
+        "chunk_id": 49,
+        "score": 1.562418270461938,
+        "char_start": 44193,
+        "char_end": 45482
+      },
+      {
+        "chunk_id": 66,
+        "score": 1.5600745398385092,
+        "char_start": 60319,
+        "char_end": 61735
+      },
+      {
+        "chunk_id": 179,
+        "score": 1.53649080609754,
+        "char_start": 178520,
+        "char_end": 179969
+      },
+      {
+        "chunk_id": 67,
+        "score": 1.511634329210582,
+        "char_start": 61735,
+        "char_end": 62979
+      },
+      {
+        "chunk_id": 18,
+        "score": 1.5042968428117538,
+        "char_start": 19449,
+        "char_end": 20607
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.470389687247455,
+        "char_start": 5828,
+        "char_end": 7045
+      },
+      {
+        "chunk_id": 9,
+        "score": 1.4451002011157432,
+        "char_start": 9902,
+        "char_end": 10882
+      },
+      {
+        "chunk_id": 65,
+        "score": 1.3839231623902446,
+        "char_start": 59029,
+        "char_end": 60319
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.3570439119620765,
+        "char_start": 11792,
+        "char_end": 12990
+      },
+      {
+        "chunk_id": 0,
+        "score": 1.313577401833578,
+        "char_start": 0,
+        "char_end": 824
+      },
+      {
+        "chunk_id": 228,
+        "score": 1.2754421009134138,
+        "char_start": 222265,
+        "char_end": 223255
+      },
+      {
+        "chunk_id": 178,
+        "score": 1.2647637891512462,
+        "char_start": 177199,
+        "char_end": 178520
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.244705039627825,
+        "char_start": 41817,
+        "char_end": 42959
+      },
+      {
+        "chunk_id": 138,
+        "score": 1.2428922418912245,
+        "char_start": 133082,
+        "char_end": 134338
+      },
+      {
+        "chunk_id": 48,
+        "score": 1.234690875311261,
+        "char_start": 42959,
+        "char_end": 44193
+      },
+      {
+        "chunk_id": 124,
+        "score": 1.2248672760157806,
+        "char_start": 116977,
+        "char_end": 118085
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.2240416642417515,
+        "char_start": 7045,
+        "char_end": 8109
+      },
+      {
+        "chunk_id": 45,
+        "score": 1.163122498815192,
+        "char_start": 39603,
+        "char_end": 40755
+      },
+      {
+        "chunk_id": 72,
+        "score": 1.1541125035334132,
+        "char_start": 67238,
+        "char_end": 68227
+      },
+      {
+        "chunk_id": 136,
+        "score": 1.1538055611285425,
+        "char_start": 130615,
+        "char_end": 131826
+      },
+      {
+        "chunk_id": 120,
+        "score": 1.1274592953555889,
+        "char_start": 112290,
+        "char_end": 113489
+      },
+      {
+        "chunk_id": 145,
+        "score": 1.1264100331002376,
+        "char_start": 141389,
+        "char_end": 142639
+      },
+      {
+        "chunk_id": 64,
+        "score": 1.125457710479712,
+        "char_start": 57952,
+        "char_end": 59029
+      },
+      {
+        "chunk_id": 123,
+        "score": 1.1226797699604325,
+        "char_start": 115753,
+        "char_end": 116977
+      },
+      {
+        "chunk_id": 122,
+        "score": 1.114906695123659,
+        "char_start": 114444,
+        "char_end": 115753
+      },
+      {
+        "chunk_id": 133,
+        "score": 1.101987613701996,
+        "char_start": 127161,
+        "char_end": 128389
+      },
+      {
+        "chunk_id": 191,
+        "score": 1.096912964154528,
+        "char_start": 189699,
+        "char_end": 190579
+      },
+      {
+        "chunk_id": 155,
+        "score": 1.089133619446562,
+        "char_start": 153461,
+        "char_end": 154864
+      },
+      {
+        "chunk_id": 259,
+        "score": 1.0856612882518186,
+        "char_start": 251557,
+        "char_end": 252745
+      },
+      {
+        "chunk_id": 62,
+        "score": 1.0751522483104285,
+        "char_start": 55478,
+        "char_end": 56637
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.071160795670637,
+        "char_start": 15889,
+        "char_end": 17127
+      },
+      {
+        "chunk_id": 81,
+        "score": 1.0705036235792162,
+        "char_start": 76574,
+        "char_end": 77814
+      },
+      {
+        "chunk_id": 68,
+        "score": 1.0481154623226832,
+        "char_start": 62979,
+        "char_end": 64205
+      },
+      {
+        "chunk_id": 115,
+        "score": 1.0419022382178227,
+        "char_start": 106572,
+        "char_end": 107604
+      },
+      {
+        "chunk_id": 224,
+        "score": 1.0405240132807956,
+        "char_start": 218067,
+        "char_end": 219035
+      },
+      {
+        "chunk_id": 96,
+        "score": 1.0299119857307353,
+        "char_start": 89992,
+        "char_end": 91198
+      },
+      {
+        "chunk_id": 144,
+        "score": 1.028538784154649,
+        "char_start": 140199,
+        "char_end": 141389
+      },
+      {
+        "chunk_id": 148,
+        "score": 1.0274958027739551,
+        "char_start": 144872,
+        "char_end": 146264
+      },
+      {
+        "chunk_id": 176,
+        "score": 1.0240797390857483,
+        "char_start": 174372,
+        "char_end": 175694
+      },
+      {
+        "chunk_id": 172,
+        "score": 1.0163036086640387,
+        "char_start": 169229,
+        "char_end": 170460
+      },
+      {
+        "chunk_id": 169,
+        "score": 1.0131920672070345,
+        "char_start": 166668,
+        "char_end": 167801
+      },
+      {
+        "chunk_id": 137,
+        "score": 1.0085457791256205,
+        "char_start": 131826,
+        "char_end": 133082
+      },
+      {
+        "chunk_id": 159,
+        "score": 0.9932481923123776,
+        "char_start": 158163,
+        "char_end": 159515
+      },
+      {
+        "chunk_id": 75,
+        "score": 0.9887658794180024,
+        "char_start": 70389,
+        "char_end": 71518
+      },
+      {
+        "chunk_id": 76,
+        "score": 0.9840216674420825,
+        "char_start": 71518,
+        "char_end": 72604
+      },
+      {
+        "chunk_id": 240,
+        "score": 0.9737261955626009,
+        "char_start": 234145,
+        "char_end": 235097
+      },
+      {
+        "chunk_id": 177,
+        "score": 0.9683392713364295,
+        "char_start": 175694,
+        "char_end": 177199
+      },
+      {
+        "chunk_id": 202,
+        "score": 0.9574581644880514,
+        "char_start": 199124,
+        "char_end": 200079
+      },
+      {
+        "chunk_id": 125,
+        "score": 0.951080524407635,
+        "char_start": 118085,
+        "char_end": 119447
+      },
+      {
+        "chunk_id": 71,
+        "score": 0.9418932442397875,
+        "char_start": 66483,
+        "char_end": 67238
+      },
+      {
+        "chunk_id": 151,
+        "score": 0.9415053747430304,
+        "char_start": 148600,
+        "char_end": 149956
+      },
+      {
+        "chunk_id": 74,
+        "score": 0.937252077169347,
+        "char_start": 69310,
+        "char_end": 70389
+      },
+      {
+        "chunk_id": 260,
+        "score": 0.9351541715792527,
+        "char_start": 252745,
+        "char_end": 253802
+      },
+      {
+        "chunk_id": 69,
+        "score": 0.9310686960022616,
+        "char_start": 64205,
+        "char_end": 65453
+      },
+      {
+        "chunk_id": 147,
+        "score": 0.9272819415028,
+        "char_start": 143676,
+        "char_end": 144872
+      },
+      {
+        "chunk_id": 121,
+        "score": 0.9167769947943468,
+        "char_start": 113489,
+        "char_end": 114444
+      },
+      {
+        "chunk_id": 174,
+        "score": 0.9163062121678591,
+        "char_start": 171735,
+        "char_end": 173261
+      },
+      {
+        "chunk_id": 135,
+        "score": 0.914239967188218,
+        "char_start": 129579,
+        "char_end": 130615
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.9129243378891089,
+        "char_start": 38250,
+        "char_end": 39107
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.9071679773009563,
+        "char_start": 20607,
+        "char_end": 21696
+      },
+      {
+        "chunk_id": 37,
+        "score": 0.8985975250977287,
+        "char_start": 32921,
+        "char_end": 34026
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.8934946220144587,
+        "char_start": 2237,
+        "char_end": 3368
+      },
+      {
+        "chunk_id": 231,
+        "score": 0.891172691444631,
+        "char_start": 225253,
+        "char_end": 226391
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.879525636398197,
+        "char_start": 45482,
+        "char_end": 46466
+      },
+      {
+        "chunk_id": 150,
+        "score": 0.8792455195531187,
+        "char_start": 147473,
+        "char_end": 148600
+      },
+      {
+        "chunk_id": 160,
+        "score": 0.8762760110646359,
+        "char_start": 159515,
+        "char_end": 160756
+      },
+      {
+        "chunk_id": 98,
+        "score": 0.8688102264286003,
+        "char_start": 92388,
+        "char_end": 93661
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.8625393308058247,
+        "char_start": 31816,
+        "char_end": 32921
+      },
+      {
+        "chunk_id": 70,
+        "score": 0.8579399119575526,
+        "char_start": 65453,
+        "char_end": 66483
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.8536111708980401,
+        "char_start": 17127,
+        "char_end": 18321
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.8504591536073242,
+        "char_start": 36204,
+        "char_end": 37322
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.8463372207105012,
+        "char_start": 26147,
+        "char_end": 26979
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8353646562033952,
+        "char_start": 3368,
+        "char_end": 4473
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.8254825667243498,
+        "char_start": 8109,
+        "char_end": 8970
+      },
+      {
+        "chunk_id": 271,
+        "score": 0.8043962826638227,
+        "char_start": 261881,
+        "char_end": 262658
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.7966217418166035,
+        "char_start": 12990,
+        "char_end": 13997
+      },
+      {
+        "chunk_id": 211,
+        "score": 0.7963748220539909,
+        "char_start": 206744,
+        "char_end": 207701
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.792391716017501,
+        "char_start": 10882,
+        "char_end": 11792
+      },
+      {
+        "chunk_id": 173,
+        "score": 0.7738410019961641,
+        "char_start": 170460,
+        "char_end": 171735
+      },
+      {
+        "chunk_id": 79,
+        "score": 0.7698115013937396,
+        "char_start": 74652,
+        "char_end": 75560
+      },
+      {
+        "chunk_id": 119,
+        "score": 0.7668383735173171,
+        "char_start": 111075,
+        "char_end": 112290
+      },
+      {
+        "chunk_id": 116,
+        "score": 0.7665900755079654,
+        "char_start": 107604,
+        "char_end": 108976
+      },
+      {
+        "chunk_id": 152,
+        "score": 0.7509115819479628,
+        "char_start": 149956,
+        "char_end": 151097
+      },
+      {
+        "chunk_id": 92,
+        "score": 0.750363451078293,
+        "char_start": 85899,
+        "char_end": 86881
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.7499221146431455,
+        "char_start": 30159,
+        "char_end": 31021
+      },
+      {
+        "chunk_id": 157,
+        "score": 0.7485996914436129,
+        "char_start": 155911,
+        "char_end": 157053
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.7447746841694456,
+        "char_start": 26979,
+        "char_end": 28104
+      },
+      {
+        "chunk_id": 143,
+        "score": 0.7434836100236218,
+        "char_start": 138912,
+        "char_end": 140199
+      },
+      {
+        "chunk_id": 118,
+        "score": 0.7307121725390804,
+        "char_start": 110091,
+        "char_end": 111075
+      },
+      {
+        "chunk_id": 167,
+        "score": 0.7290382216735931,
+        "char_start": 164562,
+        "char_end": 165631
+      },
+      {
+        "chunk_id": 168,
+        "score": 0.7168685492491969,
+        "char_start": 165631,
+        "char_end": 166668
+      },
+      {
+        "chunk_id": 82,
+        "score": 0.7137817068414636,
+        "char_start": 77814,
+        "char_end": 78893
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.7116462627073373,
+        "char_start": 31021,
+        "char_end": 31816
+      },
+      {
+        "chunk_id": 130,
+        "score": 0.7077608739630874,
+        "char_start": 123717,
+        "char_end": 124834
+      },
+      {
+        "chunk_id": 106,
+        "score": 0.7057273247690985,
+        "char_start": 99334,
+        "char_end": 100140
+      },
+      {
+        "chunk_id": 275,
+        "score": 0.7004805740345096,
+        "char_start": 265076,
+        "char_end": 265866
+      },
+      {
+        "chunk_id": 154,
+        "score": 0.6727173158949329,
+        "char_start": 152310,
+        "char_end": 153461
+      },
+      {
+        "chunk_id": 239,
+        "score": 0.664403424668147,
+        "char_start": 233097,
+        "char_end": 234145
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.6639775285721079,
+        "char_start": 8970,
+        "char_end": 9902
+      },
+      {
+        "chunk_id": 225,
+        "score": 0.6637331882000984,
+        "char_start": 219035,
+        "char_end": 220210
+      },
+      {
+        "chunk_id": 63,
+        "score": 0.6630149763413229,
+        "char_start": 56637,
+        "char_end": 57952
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.6611958767957756,
+        "char_start": 40755,
+        "char_end": 41817
+      },
+      {
+        "chunk_id": 91,
+        "score": 0.6600591509531939,
+        "char_start": 84765,
+        "char_end": 85899
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.6573212954988118,
+        "char_start": 4473,
+        "char_end": 5828
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.6561214916100001,
+        "char_start": 18321,
+        "char_end": 19449
+      },
+      {
+        "chunk_id": 276,
+        "score": 0.6528380879063835,
+        "char_start": 265866,
+        "char_end": 266645
+      },
+      {
+        "chunk_id": 252,
+        "score": 0.649499148108988,
+        "char_start": 244491,
+        "char_end": 245604
+      },
+      {
+        "chunk_id": 153,
+        "score": 0.6494597157814899,
+        "char_start": 151097,
+        "char_end": 152310
+      },
+      {
+        "chunk_id": 188,
+        "score": 0.6447230674442079,
+        "char_start": 186874,
+        "char_end": 187757
+      },
+      {
+        "chunk_id": 269,
+        "score": 0.6444364504721684,
+        "char_start": 260235,
+        "char_end": 261070
+      },
+      {
+        "chunk_id": 77,
+        "score": 0.6405483508788614,
+        "char_start": 72604,
+        "char_end": 73758
+      },
+      {
+        "chunk_id": 198,
+        "score": 0.6382140551634207,
+        "char_start": 195688,
+        "char_end": 196617
+      },
+      {
+        "chunk_id": 227,
+        "score": 0.6338805529553239,
+        "char_start": 221319,
+        "char_end": 222265
+      },
+      {
+        "chunk_id": 190,
+        "score": 0.6326313518808019,
+        "char_start": 188683,
+        "char_end": 189699
+      },
+      {
+        "chunk_id": 226,
+        "score": 0.6262858119337417,
+        "char_start": 220210,
+        "char_end": 221319
+      },
+      {
+        "chunk_id": 203,
+        "score": 0.6179437384216899,
+        "char_start": 200079,
+        "char_end": 200962
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.6153445813241001,
+        "char_start": 37322,
+        "char_end": 38250
+      },
+      {
+        "chunk_id": 166,
+        "score": 0.6145290102768646,
+        "char_start": 163699,
+        "char_end": 164562
+      },
+      {
+        "chunk_id": 206,
+        "score": 0.6136129246876582,
+        "char_start": 202573,
+        "char_end": 203363
+      },
+      {
+        "chunk_id": 132,
+        "score": 0.6118159997962631,
+        "char_start": 126040,
+        "char_end": 127161
+      },
+      {
+        "chunk_id": 210,
+        "score": 0.6105991725320101,
+        "char_start": 205889,
+        "char_end": 206744
+      },
+      {
+        "chunk_id": 261,
+        "score": 0.6090992557181255,
+        "char_start": 253802,
+        "char_end": 254929
+      },
+      {
+        "chunk_id": 208,
+        "score": 0.6001793200845876,
+        "char_start": 204175,
+        "char_end": 205012
+      },
+      {
+        "chunk_id": 83,
+        "score": 0.5943873479540636,
+        "char_start": 78893,
+        "char_end": 79864
+      },
+      {
+        "chunk_id": 94,
+        "score": 0.5902132471595124,
+        "char_start": 87801,
+        "char_end": 89100
+      },
+      {
+        "chunk_id": 158,
+        "score": 0.5880072120365637,
+        "char_start": 157053,
+        "char_end": 158163
+      },
+      {
+        "chunk_id": 186,
+        "score": 0.5866675275704236,
+        "char_start": 185152,
+        "char_end": 186009
+      },
+      {
+        "chunk_id": 189,
+        "score": 0.58331751940642,
+        "char_start": 187757,
+        "char_end": 188683
+      },
+      {
+        "chunk_id": 258,
+        "score": 0.5818028441502009,
+        "char_start": 250311,
+        "char_end": 251557
+      },
+      {
+        "chunk_id": 223,
+        "score": 0.5677647970398393,
+        "char_start": 217137,
+        "char_end": 218067
+      },
+      {
+        "chunk_id": 217,
+        "score": 0.566457750707328,
+        "char_start": 211955,
+        "char_end": 212825
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.558593016687904,
+        "char_start": 13997,
+        "char_end": 15048
+      },
+      {
+        "chunk_id": 257,
+        "score": 0.5446160946138064,
+        "char_start": 249146,
+        "char_end": 250311
+      },
+      {
+        "chunk_id": 149,
+        "score": 0.541987111175252,
+        "char_start": 146264,
+        "char_end": 147473
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.5401571373253831,
+        "char_start": 28104,
+        "char_end": 28908
+      },
+      {
+        "chunk_id": 142,
+        "score": 0.5395208581916232,
+        "char_start": 137769,
+        "char_end": 138912
+      },
+      {
+        "chunk_id": 175,
+        "score": 0.5333455784042044,
+        "char_start": 173261,
+        "char_end": 174372
+      },
+      {
+        "chunk_id": 195,
+        "score": 0.5270173513104267,
+        "char_start": 193203,
+        "char_end": 194113
+      },
+      {
+        "chunk_id": 238,
+        "score": 0.5267500277983617,
+        "char_start": 231963,
+        "char_end": 233097
+      },
+      {
+        "chunk_id": 215,
+        "score": 0.5213601930356907,
+        "char_start": 210221,
+        "char_end": 211039
+      },
+      {
+        "chunk_id": 194,
+        "score": 0.5142451219915523,
+        "char_start": 192315,
+        "char_end": 193203
+      },
+      {
+        "chunk_id": 220,
+        "score": 0.5101081291732225,
+        "char_start": 214526,
+        "char_end": 215449
+      },
+      {
+        "chunk_id": 61,
+        "score": 0.5082019575882899,
+        "char_start": 54664,
+        "char_end": 55478
+      },
+      {
+        "chunk_id": 99,
+        "score": 0.5067749517011104,
+        "char_start": 93661,
+        "char_end": 94472
+      },
+      {
+        "chunk_id": 235,
+        "score": 0.5014957768638226,
+        "char_start": 228975,
+        "char_end": 229814
+      },
+      {
+        "chunk_id": 230,
+        "score": 0.49731153852808135,
+        "char_start": 224126,
+        "char_end": 225253
+      },
+      {
+        "chunk_id": 140,
+        "score": 0.49576842712363534,
+        "char_start": 135412,
+        "char_end": 136593
+      },
+      {
+        "chunk_id": 288,
+        "score": 0.4957559313250211,
+        "char_start": 275079,
+        "char_end": 275841
+      },
+      {
+        "chunk_id": 254,
+        "score": 0.4940970941709139,
+        "char_start": 246246,
+        "char_end": 246914
+      },
+      {
+        "chunk_id": 255,
+        "score": 0.4929126235569385,
+        "char_start": 246914,
+        "char_end": 247998
+      },
+      {
+        "chunk_id": 221,
+        "score": 0.491044938380676,
+        "char_start": 215449,
+        "char_end": 216300
+      },
+      {
+        "chunk_id": 256,
+        "score": 0.4889424908828622,
+        "char_start": 247998,
+        "char_end": 249146
+      },
+      {
+        "chunk_id": 199,
+        "score": 0.48737895124367636,
+        "char_start": 196617,
+        "char_end": 197427
+      },
+      {
+        "chunk_id": 114,
+        "score": 0.48220463011283243,
+        "char_start": 105810,
+        "char_end": 106572
+      },
+      {
+        "chunk_id": 90,
+        "score": 0.48094607588634763,
+        "char_start": 83586,
+        "char_end": 84765
+      },
+      {
+        "chunk_id": 291,
+        "score": 0.4795502583085582,
+        "char_start": 277408,
+        "char_end": 278276
+      },
+      {
+        "chunk_id": 78,
+        "score": 0.47746696788940923,
+        "char_start": 73758,
+        "char_end": 74652
+      },
+      {
+        "chunk_id": 97,
+        "score": 0.4751135579069717,
+        "char_start": 91198,
+        "char_end": 92388
+      },
+      {
+        "chunk_id": 185,
+        "score": 0.4740147525155277,
+        "char_start": 184302,
+        "char_end": 185152
+      },
+      {
+        "chunk_id": 80,
+        "score": 0.4723248969340806,
+        "char_start": 75560,
+        "char_end": 76574
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.47223758066616645,
+        "char_start": 53886,
+        "char_end": 54664
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.4710177066140022,
+        "char_start": 51442,
+        "char_end": 52270
+      },
+      {
+        "chunk_id": 187,
+        "score": 0.46137820364455384,
+        "char_start": 186009,
+        "char_end": 186874
+      },
+      {
+        "chunk_id": 109,
+        "score": 0.4602355009898998,
+        "char_start": 101705,
+        "char_end": 102527
+      },
+      {
+        "chunk_id": 131,
+        "score": 0.4598761006551956,
+        "char_start": 124834,
+        "char_end": 126040
+      },
+      {
+        "chunk_id": 103,
+        "score": 0.45978563335661254,
+        "char_start": 96824,
+        "char_end": 97723
+      },
+      {
+        "chunk_id": 289,
+        "score": 0.4564041317625644,
+        "char_start": 275841,
+        "char_end": 276639
+      },
+      {
+        "chunk_id": 182,
+        "score": 0.44425816494767306,
+        "char_start": 181742,
+        "char_end": 182574
+      },
+      {
+        "chunk_id": 251,
+        "score": 0.43951578306181616,
+        "char_start": 243529,
+        "char_end": 244491
+      },
+      {
+        "chunk_id": 219,
+        "score": 0.43680491710626423,
+        "char_start": 213685,
+        "char_end": 214526
+      },
+      {
+        "chunk_id": 237,
+        "score": 0.4358787695936837,
+        "char_start": 230865,
+        "char_end": 231963
+      },
+      {
+        "chunk_id": 212,
+        "score": 0.4324207867748314,
+        "char_start": 207701,
+        "char_end": 208528
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.43133536346672036,
+        "char_start": 48150,
+        "char_end": 49007
+      },
+      {
+        "chunk_id": 105,
+        "score": 0.4302375489896555,
+        "char_start": 98537,
+        "char_end": 99334
+      },
+      {
+        "chunk_id": 104,
+        "score": 0.42925077135378437,
+        "char_start": 97723,
+        "char_end": 98537
+      },
+      {
+        "chunk_id": 236,
+        "score": 0.4280031170253175,
+        "char_start": 229814,
+        "char_end": 230865
+      },
+      {
+        "chunk_id": 110,
+        "score": 0.42523909305296614,
+        "char_start": 102527,
+        "char_end": 103359
+      },
+      {
+        "chunk_id": 139,
+        "score": 0.42444995949820297,
+        "char_start": 134338,
+        "char_end": 135412
+      },
+      {
+        "chunk_id": 113,
+        "score": 0.42150248694838427,
+        "char_start": 104998,
+        "char_end": 105810
+      },
+      {
+        "chunk_id": 279,
+        "score": 0.4193514872037327,
+        "char_start": 268197,
+        "char_end": 269045
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.4192117040915819,
+        "char_start": 15048,
+        "char_end": 15889
+      },
+      {
+        "chunk_id": 277,
+        "score": 0.4185203088882171,
+        "char_start": 266645,
+        "char_end": 267411
+      },
+      {
+        "chunk_id": 107,
+        "score": 0.41678797367834475,
+        "char_start": 100140,
+        "char_end": 100921
+      },
+      {
+        "chunk_id": 204,
+        "score": 0.416242477490658,
+        "char_start": 200962,
+        "char_end": 201758
+      },
+      {
+        "chunk_id": 129,
+        "score": 0.4155824020213963,
+        "char_start": 122650,
+        "char_end": 123717
+      },
+      {
+        "chunk_id": 216,
+        "score": 0.41319169147085444,
+        "char_start": 211039,
+        "char_end": 211955
+      },
+      {
+        "chunk_id": 244,
+        "score": 0.40688056505453224,
+        "char_start": 237410,
+        "char_end": 238469
+      },
+      {
+        "chunk_id": 59,
+        "score": 0.4055388092652644,
+        "char_start": 53101,
+        "char_end": 53886
+      },
+      {
+        "chunk_id": 156,
+        "score": 0.40492993074497935,
+        "char_start": 154864,
+        "char_end": 155911
+      },
+      {
+        "chunk_id": 73,
+        "score": 0.4046704528078094,
+        "char_start": 68227,
+        "char_end": 69310
+      },
+      {
+        "chunk_id": 180,
+        "score": 0.4008655188055319,
+        "char_start": 179969,
+        "char_end": 180924
+      },
+      {
+        "chunk_id": 241,
+        "score": 0.3997073236936726,
+        "char_start": 235097,
+        "char_end": 236002
+      },
+      {
+        "chunk_id": 93,
+        "score": 0.39714651630615216,
+        "char_start": 86881,
+        "char_end": 87801
+      },
+      {
+        "chunk_id": 218,
+        "score": 0.39598493503426446,
+        "char_start": 212825,
+        "char_end": 213685
+      },
+      {
+        "chunk_id": 117,
+        "score": 0.3951800545392642,
+        "char_start": 108976,
+        "char_end": 110091
+      },
+      {
+        "chunk_id": 141,
+        "score": 0.39484808538843325,
+        "char_start": 136593,
+        "char_end": 137769
+      },
+      {
+        "chunk_id": 193,
+        "score": 0.3940997309009308,
+        "char_start": 191425,
+        "char_end": 192315
+      },
+      {
+        "chunk_id": 205,
+        "score": 0.38654783144983534,
+        "char_start": 201758,
+        "char_end": 202573
+      },
+      {
+        "chunk_id": 201,
+        "score": 0.38282688915875795,
+        "char_start": 198183,
+        "char_end": 199124
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.375471371632158,
+        "char_start": 49800,
+        "char_end": 50630
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.3731121231578657,
+        "char_start": 34026,
+        "char_end": 34894
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.3712952862963877,
+        "char_start": 46466,
+        "char_end": 47283
+      },
+      {
+        "chunk_id": 264,
+        "score": 0.36683176173467036,
+        "char_start": 256475,
+        "char_end": 257204
+      },
+      {
+        "chunk_id": 213,
+        "score": 0.3639076176978043,
+        "char_start": 208528,
+        "char_end": 209322
+      },
+      {
+        "chunk_id": 249,
+        "score": 0.35883401096207973,
+        "char_start": 241789,
+        "char_end": 242644
+      },
+      {
+        "chunk_id": 112,
+        "score": 0.3585804063207521,
+        "char_start": 104132,
+        "char_end": 104998
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.35693130039043625,
+        "char_start": 25384,
+        "char_end": 26147
+      },
+      {
+        "chunk_id": 100,
+        "score": 0.3530638546459448,
+        "char_start": 94472,
+        "char_end": 95273
+      },
+      {
+        "chunk_id": 181,
+        "score": 0.34806342315609295,
+        "char_start": 180924,
+        "char_end": 181742
+      },
+      {
+        "chunk_id": 170,
+        "score": 0.3461468527777394,
+        "char_start": 167801,
+        "char_end": 168503
+      },
+      {
+        "chunk_id": 284,
+        "score": 0.34539744791862925,
+        "char_start": 272101,
+        "char_end": 272820
+      },
+      {
+        "chunk_id": 196,
+        "score": 0.34505520097799175,
+        "char_start": 194113,
+        "char_end": 194947
+      },
+      {
+        "chunk_id": 126,
+        "score": 0.34487502506232776,
+        "char_start": 119447,
+        "char_end": 120544
+      },
+      {
+        "chunk_id": 84,
+        "score": 0.3323692274597538,
+        "char_start": 79864,
+        "char_end": 80908
+      },
+      {
+        "chunk_id": 214,
+        "score": 0.33174887144307025,
+        "char_start": 209322,
+        "char_end": 210221
+      },
+      {
+        "chunk_id": 207,
+        "score": 0.3305381413336177,
+        "char_start": 203363,
+        "char_end": 204175
+      },
+      {
+        "chunk_id": 270,
+        "score": 0.3292720681990266,
+        "char_start": 261070,
+        "char_end": 261881
+      },
+      {
+        "chunk_id": 95,
+        "score": 0.32091668626696723,
+        "char_start": 89100,
+        "char_end": 89992
+      },
+      {
+        "chunk_id": 287,
+        "score": 0.31613684308183526,
+        "char_start": 274347,
+        "char_end": 275079
+      },
+      {
+        "chunk_id": 128,
+        "score": 0.31315487414164367,
+        "char_start": 121730,
+        "char_end": 122650
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.3064772294039039,
+        "char_start": 24705,
+        "char_end": 25384
+      },
+      {
+        "chunk_id": 146,
+        "score": 0.30569471347530164,
+        "char_start": 142639,
+        "char_end": 143676
+      },
+      {
+        "chunk_id": 267,
+        "score": 0.3009375615815518,
+        "char_start": 258678,
+        "char_end": 259467
+      },
+      {
+        "chunk_id": 58,
+        "score": 0.3007569904920713,
+        "char_start": 52270,
+        "char_end": 53101
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.2965658362375245,
+        "char_start": 50630,
+        "char_end": 51442
+      },
+      {
+        "chunk_id": 111,
+        "score": 0.29579654394837995,
+        "char_start": 103359,
+        "char_end": 104132
+      },
+      {
+        "chunk_id": 280,
+        "score": 0.2926498722352663,
+        "char_start": 269045,
+        "char_end": 269819
+      },
+      {
+        "chunk_id": 192,
+        "score": 0.29069733382402285,
+        "char_start": 190579,
+        "char_end": 191425
+      },
+      {
+        "chunk_id": 229,
+        "score": 0.28896038543167,
+        "char_start": 223255,
+        "char_end": 224126
+      },
+      {
+        "chunk_id": 102,
+        "score": 0.2837462912680725,
+        "char_start": 96048,
+        "char_end": 96824
+      },
+      {
+        "chunk_id": 274,
+        "score": 0.2801771264577532,
+        "char_start": 264226,
+        "char_end": 265076
+      },
+      {
+        "chunk_id": 233,
+        "score": 0.2787544499675544,
+        "char_start": 227451,
+        "char_end": 228183
+      },
+      {
+        "chunk_id": 243,
+        "score": 0.27405483945194054,
+        "char_start": 236447,
+        "char_end": 237410
+      },
+      {
+        "chunk_id": 253,
+        "score": 0.26748450456781775,
+        "char_start": 245604,
+        "char_end": 246246
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.26289956099021505,
+        "char_start": 21696,
+        "char_end": 22286
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.26172938061293566,
+        "char_start": 34894,
+        "char_end": 35488
+      },
+      {
+        "chunk_id": 183,
+        "score": 0.2593240443783539,
+        "char_start": 182574,
+        "char_end": 183447
+      },
+      {
+        "chunk_id": 197,
+        "score": 0.2548766767520527,
+        "char_start": 194947,
+        "char_end": 195688
+      },
+      {
+        "chunk_id": 247,
+        "score": 0.2519261492101621,
+        "char_start": 239754,
+        "char_end": 240832
+      },
+      {
+        "chunk_id": 222,
+        "score": 0.25151139549720125,
+        "char_start": 216300,
+        "char_end": 217137
+      },
+      {
+        "chunk_id": 246,
+        "score": 0.25134690548158034,
+        "char_start": 238898,
+        "char_end": 239754
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.25121565365278803,
+        "char_start": 47283,
+        "char_end": 48150
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.2465874785043405,
+        "char_start": 22739,
+        "char_end": 23231
+      },
+      {
+        "chunk_id": 89,
+        "score": 0.24613349204450702,
+        "char_start": 82870,
+        "char_end": 83586
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.2404258365383529,
+        "char_start": 49007,
+        "char_end": 49800
+      },
+      {
+        "chunk_id": 209,
+        "score": 0.23515932380475946,
+        "char_start": 205012,
+        "char_end": 205889
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.23380210974081697,
+        "char_start": 24210,
+        "char_end": 24705
+      },
+      {
+        "chunk_id": 232,
+        "score": 0.23220874375741019,
+        "char_start": 226391,
+        "char_end": 227451
+      },
+      {
+        "chunk_id": 127,
+        "score": 0.2304624761330795,
+        "char_start": 120544,
+        "char_end": 121730
+      },
+      {
+        "chunk_id": 171,
+        "score": 0.22802154921722637,
+        "char_start": 168503,
+        "char_end": 169229
+      },
+      {
+        "chunk_id": 290,
+        "score": 0.21679254950901303,
+        "char_start": 276639,
+        "char_end": 277408
+      },
+      {
+        "chunk_id": 184,
+        "score": 0.21595610228905426,
+        "char_start": 183447,
+        "char_end": 184302
+      },
+      {
+        "chunk_id": 234,
+        "score": 0.21278875907500117,
+        "char_start": 228183,
+        "char_end": 228975
+      },
+      {
+        "chunk_id": 292,
+        "score": 0.20424116325755015,
+        "char_start": 278276,
+        "char_end": 278980
+      },
+      {
+        "chunk_id": 268,
+        "score": 0.20245913370273227,
+        "char_start": 259467,
+        "char_end": 260235
+      },
+      {
+        "chunk_id": 108,
+        "score": 0.20242565022801448,
+        "char_start": 100921,
+        "char_end": 101705
+      },
+      {
+        "chunk_id": 262,
+        "score": 0.183429146709026,
+        "char_start": 254929,
+        "char_end": 255694
+      },
+      {
+        "chunk_id": 200,
+        "score": 0.17662051032689977,
+        "char_start": 197427,
+        "char_end": 198183
+      },
+      {
+        "chunk_id": 101,
+        "score": 0.16963053410001133,
+        "char_start": 95273,
+        "char_end": 96048
+      },
+      {
+        "chunk_id": 266,
+        "score": 0.15924881835801663,
+        "char_start": 257862,
+        "char_end": 258678
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.15587995885923922,
+        "char_start": 35488,
+        "char_end": 36204
+      },
+      {
+        "chunk_id": 265,
+        "score": 0.1421515139657758,
+        "char_start": 257204,
+        "char_end": 257862
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.13902311248502178,
+        "char_start": 23667,
+        "char_end": 24210
+      },
+      {
+        "chunk_id": 283,
+        "score": 0.13486740200746997,
+        "char_start": 271267,
+        "char_end": 272101
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.1343090866298882,
+        "char_start": 23231,
+        "char_end": 23667
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.13255333679495007,
+        "char_start": 39107,
+        "char_end": 39603
+      },
+      {
+        "chunk_id": 248,
+        "score": 0.12688172593560748,
+        "char_start": 240832,
+        "char_end": 241789
+      },
+      {
+        "chunk_id": 272,
+        "score": 0.12338428145565003,
+        "char_start": 262658,
+        "char_end": 263481
+      },
+      {
+        "chunk_id": 293,
+        "score": 0.12324288342179208,
+        "char_start": 278980,
+        "char_end": 279759
+      },
+      {
+        "chunk_id": 263,
+        "score": 0.10626991995629309,
+        "char_start": 255694,
+        "char_end": 256475
+      },
+      {
+        "chunk_id": 278,
+        "score": 0.09176093002912633,
+        "char_start": 267411,
+        "char_end": 268197
+      },
+      {
+        "chunk_id": 285,
+        "score": 0.08831025516344988,
+        "char_start": 272820,
+        "char_end": 273596
+      },
+      {
+        "chunk_id": 281,
+        "score": 0.08670448022302035,
+        "char_start": 269819,
+        "char_end": 270563
+      },
+      {
+        "chunk_id": 164,
+        "score": 0.07587789963653628,
+        "char_start": 162437,
+        "char_end": 163069
+      },
+      {
+        "chunk_id": 250,
+        "score": 0.07298385268939363,
+        "char_start": 242644,
+        "char_end": 243529
+      },
+      {
+        "chunk_id": 88,
+        "score": 0.027447983887113715,
+        "char_start": 82392,
+        "char_end": 82870
+      },
+      {
+        "chunk_id": 87,
+        "score": 0.02725933571428587,
+        "char_start": 81854,
+        "char_end": 82392
+      },
+      {
+        "chunk_id": 286,
+        "score": 0.015144733996947424,
+        "char_start": 273596,
+        "char_end": 274347
+      },
+      {
+        "chunk_id": 294,
+        "score": 0.009190286347914819,
+        "char_start": 279759,
+        "char_end": 280218
+      },
+      {
+        "chunk_id": 282,
+        "score": 0.00764280913858979,
+        "char_start": 270563,
+        "char_end": 271267
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.0,
+        "char_start": 22286,
+        "char_end": 22739
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.0,
+        "char_start": 28908,
+        "char_end": 29329
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.0,
+        "char_start": 29329,
+        "char_end": 29725
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.0,
+        "char_start": 29725,
+        "char_end": 30159
+      },
+      {
+        "chunk_id": 85,
+        "score": 0.0,
+        "char_start": 80908,
+        "char_end": 81362
+      },
+      {
+        "chunk_id": 86,
+        "score": 0.0,
+        "char_start": 81362,
+        "char_end": 81854
+      },
+      {
+        "chunk_id": 161,
+        "score": 0.0,
+        "char_start": 160756,
+        "char_end": 161294
+      },
+      {
+        "chunk_id": 162,
+        "score": 0.0,
+        "char_start": 161294,
+        "char_end": 161860
+      },
+      {
+        "chunk_id": 163,
+        "score": 0.0,
+        "char_start": 161860,
+        "char_end": 162437
+      },
+      {
+        "chunk_id": 165,
+        "score": 0.0,
+        "char_start": 163069,
+        "char_end": 163699
+      },
+      {
+        "chunk_id": 242,
+        "score": 0.0,
+        "char_start": 236002,
+        "char_end": 236447
+      },
+      {
+        "chunk_id": 245,
+        "score": 0.0,
+        "char_start": 238469,
+        "char_end": 238898
+      },
+      {
+        "chunk_id": 273,
+        "score": 0.0,
+        "char_start": 263481,
+        "char_end": 264226
+      }
+    ],
+    "selected_order": [
+      0,
+      1,
+      5,
+      6,
+      9,
+      11,
+      18,
+      45,
+      47,
+      48,
+      49,
+      64,
+      65,
+      66,
+      67,
+      72,
+      120,
+      122,
+      123,
+      124,
+      133,
+      134,
+      136,
+      138,
+      145,
+      178,
+      179,
+      191,
+      228
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 824,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 1,
+      "char_start": 824,
+      "char_end": 2237,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 5,
+      "char_start": 5828,
+      "char_end": 7045,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 6,
+      "char_start": 7045,
+      "char_end": 8109,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 9,
+      "char_start": 9902,
+      "char_end": 10882,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 11,
+      "char_start": 11792,
+      "char_end": 12990,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 19449,
+      "char_end": 20607,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 45,
+      "char_start": 39603,
+      "char_end": 40755,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 47,
+      "char_start": 41817,
+      "char_end": 42959,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 48,
+      "char_start": 42959,
+      "char_end": 44193,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 49,
+      "char_start": 44193,
+      "char_end": 45482,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 64,
+      "char_start": 57952,
+      "char_end": 59029,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 65,
+      "char_start": 59029,
+      "char_end": 60319,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 66,
+      "char_start": 60319,
+      "char_end": 61735,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 67,
+      "char_start": 61735,
+      "char_end": 62979,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 72,
+      "char_start": 67238,
+      "char_end": 68227,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 120,
+      "char_start": 112290,
+      "char_end": 113489,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 122,
+      "char_start": 114444,
+      "char_end": 115753,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 123,
+      "char_start": 115753,
+      "char_end": 116977,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 124,
+      "char_start": 116977,
+      "char_end": 118085,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 133,
+      "char_start": 127161,
+      "char_end": 128389,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 134,
+      "char_start": 128389,
+      "char_end": 129579,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 136,
+      "char_start": 130615,
+      "char_end": 131826,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 138,
+      "char_start": 133082,
+      "char_end": 134338,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 145,
+      "char_start": 141389,
+      "char_end": 142639,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 178,
+      "char_start": 177199,
+      "char_end": 178520,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 179,
+      "char_start": 178520,
+      "char_end": 179969,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 191,
+      "char_start": 189699,
+      "char_end": 190579,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 228,
+      "char_start": 222265,
+      "char_end": 223255,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 15.360921708,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_1a655650aa1c5dda",
+  "goal_id": "Loong_1a655650aa1c5dda_g07",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 7952960446906279573,
+  "ratio": 0.1,
+  "source_tokens": 74610,
+  "limit_tokens": 7461,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 7461,
+  "retained_tokens": 7385,
+  "budget_utilization": 0.9898136978957245,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "1a655650aa1c5dda5d0162bf4fc5d6dcaaa898abcadc2eae9a0f74fac945c539",
+  "memory_sha256": "8493b54ba32b5c67637622afb01fef89dec2c43b60122b0905d0c242305332f8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 7385,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:33Z"
+}

@@ -1,0 +1,773 @@
+{
+  "status": "ok",
+  "memory": "Introduction\n However, for user-generated posts on social media like Facebook or Twitter, there is more information that should not be ignored. On social media platforms, a user can act either as the author of a post or as a reader who expresses his or her comments about the post.\nIn this paper, we classify posts taking into account post authorship, likes, topics, and comments.\nIn this paper, we propose the user-topic-comment neural network (UTCNN), a deep learning model that utilizes user, topic, and comment information. We attempt to learn user and topic representations which encode user interactions and topic influences to further enhance text classification, and we also incorporate comment information. We evaluate this model on a post stance classification task on forum-style social media platforms.\n\n\n We also seek to inject user information into the neural network model. In comparison to the research of Tang et al. on sentiment classification for product reviews, the difference is two-fold. First, we take into account multiple users (one author and potentially many likers) for one post, whereas only one user (the reviewer) is involved in a review.\nMethod\n\nExperiment\nWe start with the experimental dataset and then describe the training process as well as the implementation of the baselines. We also implement several variations to reveal the effects of features: authors, likers, comment, and commenters. In the results section we compare our model with related work.\nDataset\nWe tested the proposed UTCNN on two different datasets: FBFans and CreateDebate. FBFans is a privately-owned, single-topic, Chinese, unbalanced, social media dataset, and CreateDebate is a public, multiple-topic, English, balanced, forum dataset. Results using these two datasets show the applicability and superiority for different topics, languages, data distributions, and platforms.\nThe FBFans dataset contains data from anti-nuclear-power Chinese Facebook fan groups from September 2013 to August 2014, including posts and their author and liker IDs.\n\nThe FBFans dataset has more integrated functions than the CreateDebate dataset; thus our model can utilize all linguistic and extra-linguistic features. For the CreateDebate dataset, on the other hand, the like and comment features are not available (as there is a stance label for each reply, replies are evaluated as posts as other previous work) but we still implemented our model using the content, author, and topic information.\nSettings\n\n\n\n\n\n In sum, Table TABREF22 together with Table TABREF24 show that UTCNN achieves promising performance regardless of topic, language, data distribution, and platform.\nConclusion\nWe have proposed UTCNN, a neural network model that incorporates user, topic, content and comment information for stance classification on social media texts. UTCNN learns user embeddings for all users with minimum active degree, i.e., one post or one like.",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 72
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_bm25_partial_fit_v2",
+    "selection_version": "v2",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "bm25_fallback",
+    "fallback_reason": "no_llm_client",
+    "goal_terms": [
+      "account",
+      "certain",
+      "characterized",
+      "classification",
+      "constructed",
+      "createdebate",
+      "datasets",
+      "fbfans",
+      "informative",
+      "signals",
+      "social",
+      "source",
+      "stance",
+      "treated"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 0,
+      "prompt_tokens": null,
+      "chunk_ids": [],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "not_applicable",
+      "new_call_count": 0,
+      "ranking": null
+    },
+    "candidate_order": [
+      31,
+      30,
+      1,
+      5,
+      40,
+      69,
+      16,
+      56,
+      60,
+      45,
+      32,
+      20,
+      41,
+      43,
+      6,
+      70,
+      8,
+      17,
+      9,
+      49,
+      50,
+      38,
+      54,
+      36,
+      34,
+      4,
+      63,
+      61,
+      67,
+      39,
+      44,
+      12,
+      0,
+      10,
+      47,
+      11,
+      25,
+      37,
+      65,
+      26,
+      48,
+      3,
+      2,
+      62,
+      28,
+      51,
+      53,
+      29,
+      35,
+      27,
+      7,
+      13,
+      14,
+      15,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      33,
+      42,
+      46,
+      52,
+      55,
+      57,
+      58,
+      59,
+      64,
+      66,
+      68,
+      71
+    ],
+    "scores": [
+      {
+        "chunk_id": 31,
+        "score": 9.356590125110507,
+        "char_start": 13008,
+        "char_end": 13483
+      },
+      {
+        "chunk_id": 30,
+        "score": 6.630989801246577,
+        "char_start": 12605,
+        "char_end": 13008
+      },
+      {
+        "chunk_id": 1,
+        "score": 6.14420849141598,
+        "char_start": 431,
+        "char_end": 798
+      },
+      {
+        "chunk_id": 5,
+        "score": 5.330542117690484,
+        "char_start": 1921,
+        "char_end": 2355
+      },
+      {
+        "chunk_id": 40,
+        "score": 5.271427606699158,
+        "char_start": 16545,
+        "char_end": 16979
+      },
+      {
+        "chunk_id": 69,
+        "score": 4.744062901027398,
+        "char_start": 27919,
+        "char_end": 28351
+      },
+      {
+        "chunk_id": 16,
+        "score": 4.73601620295418,
+        "char_start": 6238,
+        "char_end": 6591
+      },
+      {
+        "chunk_id": 56,
+        "score": 4.643977185815849,
+        "char_start": 22974,
+        "char_end": 23407
+      },
+      {
+        "chunk_id": 60,
+        "score": 4.612113260845511,
+        "char_start": 24546,
+        "char_end": 24884
+      },
+      {
+        "chunk_id": 45,
+        "score": 4.3713568648669066,
+        "char_start": 18520,
+        "char_end": 18963
+      },
+      {
+        "chunk_id": 32,
+        "score": 4.068960144925402,
+        "char_start": 13483,
+        "char_end": 13785
+      },
+      {
+        "chunk_id": 20,
+        "score": 4.042494103298615,
+        "char_start": 7795,
+        "char_end": 8160
+      },
+      {
+        "chunk_id": 41,
+        "score": 3.8539313314339525,
+        "char_start": 16979,
+        "char_end": 17358
+      },
+      {
+        "chunk_id": 43,
+        "score": 3.706959373879268,
+        "char_start": 17671,
+        "char_end": 18093
+      },
+      {
+        "chunk_id": 6,
+        "score": 3.60860549080102,
+        "char_start": 2355,
+        "char_end": 2717
+      },
+      {
+        "chunk_id": 70,
+        "score": 3.4952526436373317,
+        "char_start": 28351,
+        "char_end": 28743
+      },
+      {
+        "chunk_id": 8,
+        "score": 3.484660968959643,
+        "char_start": 3104,
+        "char_end": 3481
+      },
+      {
+        "chunk_id": 17,
+        "score": 3.4532676268969436,
+        "char_start": 6591,
+        "char_end": 6995
+      },
+      {
+        "chunk_id": 9,
+        "score": 3.2889319814807387,
+        "char_start": 3481,
+        "char_end": 4025
+      },
+      {
+        "chunk_id": 49,
+        "score": 3.1918801176448013,
+        "char_start": 20106,
+        "char_end": 20416
+      },
+      {
+        "chunk_id": 50,
+        "score": 2.980552459633632,
+        "char_start": 20416,
+        "char_end": 20898
+      },
+      {
+        "chunk_id": 38,
+        "score": 2.9258095202302066,
+        "char_start": 15852,
+        "char_end": 16178
+      },
+      {
+        "chunk_id": 54,
+        "score": 2.886341938340624,
+        "char_start": 22073,
+        "char_end": 22431
+      },
+      {
+        "chunk_id": 36,
+        "score": 2.818453958410686,
+        "char_start": 15089,
+        "char_end": 15407
+      },
+      {
+        "chunk_id": 34,
+        "score": 2.714612445223443,
+        "char_start": 14141,
+        "char_end": 14696
+      },
+      {
+        "chunk_id": 4,
+        "score": 2.521794122273426,
+        "char_start": 1551,
+        "char_end": 1921
+      },
+      {
+        "chunk_id": 63,
+        "score": 2.5038942271847047,
+        "char_start": 25654,
+        "char_end": 26049
+      },
+      {
+        "chunk_id": 61,
+        "score": 2.0547176444977757,
+        "char_start": 24884,
+        "char_end": 25239
+      },
+      {
+        "chunk_id": 67,
+        "score": 2.026825549776086,
+        "char_start": 27137,
+        "char_end": 27493
+      },
+      {
+        "chunk_id": 39,
+        "score": 1.8481124057791867,
+        "char_start": 16178,
+        "char_end": 16545
+      },
+      {
+        "chunk_id": 44,
+        "score": 1.816655173340392,
+        "char_start": 18093,
+        "char_end": 18520
+      },
+      {
+        "chunk_id": 12,
+        "score": 1.769515606103082,
+        "char_start": 4798,
+        "char_end": 5095
+      },
+      {
+        "chunk_id": 0,
+        "score": 1.6304270431779486,
+        "char_start": 0,
+        "char_end": 431
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.6163107917218624,
+        "char_start": 4025,
+        "char_end": 4446
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.6093439348609924,
+        "char_start": 19328,
+        "char_end": 19746
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.390353565452351,
+        "char_start": 4446,
+        "char_end": 4798
+      },
+      {
+        "chunk_id": 25,
+        "score": 1.3410283835294292,
+        "char_start": 10164,
+        "char_end": 10615
+      },
+      {
+        "chunk_id": 37,
+        "score": 1.335107728414509,
+        "char_start": 15407,
+        "char_end": 15852
+      },
+      {
+        "chunk_id": 65,
+        "score": 1.2000075416106597,
+        "char_start": 26414,
+        "char_end": 26799
+      },
+      {
+        "chunk_id": 26,
+        "score": 1.1721003894801794,
+        "char_start": 10615,
+        "char_end": 11098
+      },
+      {
+        "chunk_id": 48,
+        "score": 0.8803548776881696,
+        "char_start": 19746,
+        "char_end": 20106
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8765272477851775,
+        "char_start": 1167,
+        "char_end": 1551
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.8652414892300035,
+        "char_start": 798,
+        "char_end": 1167
+      },
+      {
+        "chunk_id": 62,
+        "score": 0.8652414892300035,
+        "char_start": 25239,
+        "char_end": 25654
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.861543876028166,
+        "char_start": 11672,
+        "char_end": 12124
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.861543876028166,
+        "char_start": 20898,
+        "char_end": 21286
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.8578777318748546,
+        "char_start": 21650,
+        "char_end": 22073
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.8470641470192893,
+        "char_start": 12124,
+        "char_end": 12605
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.8400052791274619,
+        "char_start": 14696,
+        "char_end": 15089
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.7783832702339415,
+        "char_start": 11098,
+        "char_end": 11672
+      },
+      {
+        "chunk_id": 7,
+        "score": 0,
+        "char_start": 2717,
+        "char_end": 3104
+      },
+      {
+        "chunk_id": 13,
+        "score": 0,
+        "char_start": 5095,
+        "char_end": 5411
+      },
+      {
+        "chunk_id": 14,
+        "score": 0,
+        "char_start": 5411,
+        "char_end": 5847
+      },
+      {
+        "chunk_id": 15,
+        "score": 0,
+        "char_start": 5847,
+        "char_end": 6238
+      },
+      {
+        "chunk_id": 18,
+        "score": 0,
+        "char_start": 6995,
+        "char_end": 7445
+      },
+      {
+        "chunk_id": 19,
+        "score": 0,
+        "char_start": 7445,
+        "char_end": 7795
+      },
+      {
+        "chunk_id": 21,
+        "score": 0,
+        "char_start": 8160,
+        "char_end": 8632
+      },
+      {
+        "chunk_id": 22,
+        "score": 0,
+        "char_start": 8632,
+        "char_end": 9107
+      },
+      {
+        "chunk_id": 23,
+        "score": 0,
+        "char_start": 9107,
+        "char_end": 9549
+      },
+      {
+        "chunk_id": 24,
+        "score": 0,
+        "char_start": 9549,
+        "char_end": 10164
+      },
+      {
+        "chunk_id": 33,
+        "score": 0,
+        "char_start": 13785,
+        "char_end": 14141
+      },
+      {
+        "chunk_id": 42,
+        "score": 0,
+        "char_start": 17358,
+        "char_end": 17671
+      },
+      {
+        "chunk_id": 46,
+        "score": 0,
+        "char_start": 18963,
+        "char_end": 19328
+      },
+      {
+        "chunk_id": 52,
+        "score": 0,
+        "char_start": 21286,
+        "char_end": 21650
+      },
+      {
+        "chunk_id": 55,
+        "score": 0,
+        "char_start": 22431,
+        "char_end": 22974
+      },
+      {
+        "chunk_id": 57,
+        "score": 0,
+        "char_start": 23407,
+        "char_end": 23787
+      },
+      {
+        "chunk_id": 58,
+        "score": 0,
+        "char_start": 23787,
+        "char_end": 24178
+      },
+      {
+        "chunk_id": 59,
+        "score": 0,
+        "char_start": 24178,
+        "char_end": 24546
+      },
+      {
+        "chunk_id": 64,
+        "score": 0,
+        "char_start": 26049,
+        "char_end": 26414
+      },
+      {
+        "chunk_id": 66,
+        "score": 0,
+        "char_start": 26799,
+        "char_end": 27137
+      },
+      {
+        "chunk_id": 68,
+        "score": 0,
+        "char_start": 27493,
+        "char_end": 27919
+      },
+      {
+        "chunk_id": 71,
+        "score": 0,
+        "char_start": 28743,
+        "char_end": 28884
+      }
+    ],
+    "selected_order": [
+      0,
+      1,
+      5,
+      8,
+      10,
+      12,
+      16,
+      18,
+      30,
+      31,
+      38,
+      40,
+      41,
+      43,
+      44,
+      52,
+      64,
+      65,
+      69
+    ],
+    "partial_fill_count": 12
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 13,
+      "token_count": 2,
+      "partial": true,
+      "retained_char_end": 13,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 1,
+      "char_start": 431,
+      "char_end": 798,
+      "token_count": 75
+    },
+    {
+      "chunk_id": 5,
+      "char_start": 1921,
+      "char_end": 2355,
+      "token_count": 76
+    },
+    {
+      "chunk_id": 8,
+      "char_start": 3104,
+      "char_end": 3105,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 3105,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 10,
+      "char_start": 4025,
+      "char_end": 4026,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 4026,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 12,
+      "char_start": 4798,
+      "char_end": 4799,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 4799,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 6238,
+      "char_end": 6591,
+      "token_count": 71
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 6995,
+      "char_end": 7003,
+      "token_count": 3,
+      "partial": true,
+      "retained_char_end": 7003,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 30,
+      "char_start": 12605,
+      "char_end": 13008,
+      "token_count": 81
+    },
+    {
+      "chunk_id": 31,
+      "char_start": 13008,
+      "char_end": 13483,
+      "token_count": 98
+    },
+    {
+      "chunk_id": 38,
+      "char_start": 15852,
+      "char_end": 15853,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 15853,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 40,
+      "char_start": 16545,
+      "char_end": 16979,
+      "token_count": 89
+    },
+    {
+      "chunk_id": 41,
+      "char_start": 16979,
+      "char_end": 16989,
+      "token_count": 3,
+      "partial": true,
+      "retained_char_end": 16989,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 43,
+      "char_start": 17671,
+      "char_end": 17672,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 17672,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 44,
+      "char_start": 18093,
+      "char_end": 18094,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 18094,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 52,
+      "char_start": 21286,
+      "char_end": 21287,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 21287,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 64,
+      "char_start": 26049,
+      "char_end": 26050,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 26050,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 65,
+      "char_start": 26414,
+      "char_end": 26415,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 26415,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 69,
+      "char_start": 27919,
+      "char_end": 28351,
+      "token_count": 84
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [],
+  "llm_calls_shared": false,
+  "llm_total_latency_seconds": 0,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 0.3336787500000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 16435967848108142128,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 577,
+  "budget_utilization": 0.9982698961937716,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "f4f352a2aba4c05d9bfa550487a1c3069516bc84e8bf477d09f001469d809e4e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ff28b9bb77488194d9748172c61d6fb9cd398a2cc4266a10bb751e1a7abd5ab1",
+  "generated_tokens": 577,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:40:58Z"
+}

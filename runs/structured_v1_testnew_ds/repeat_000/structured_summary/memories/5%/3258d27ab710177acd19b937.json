@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- README Testing section: continuous testing provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- README badges: PyPI version, Read the Docs documentation status, Travis CI build status, AppVeyor build status, CircleCI build status, Codecov coverage status, BSD 3-Clause license.\n- Travis badge targets https://travis-ci.org/sphinx-doc/sphinx; AppVeyor targets https://ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI targets https://circleci.com/gh/sphinx-doc/sphinx.\n- Testing section links to the contributors guide for running tests locally.\n- Issue: Autodoc mock file throws TypeError for generic-typed classes; `mock._make_subclass` concatenates a `str` to a `TypeVar`.\n- `_make_subclass` builds attrs with `'__display_name__': module + '.' + name`.\n- `_MockObject.__getitem__` and `__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)()`.\n- `_MockObject.__new__` handles subclassing MockObject via `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`.\n- `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`.\n- Expected behavior: docs can still be built when generics are involved.\n- Environment: Mac 10.15.5, Python 3.7.7, Sphinx 3.1.1;",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 429,
+  "post_rewrite_output_tokens": 414,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 414,
+      "kept_tokens": 337,
+      "removed_token_start": 337,
+      "removed_token_end": 414,
+      "removed_char_start": 1350,
+      "removed_char_end": 1668,
+      "removed_text": " extensions autodoc, intersphinx, coverage, ifconfig, napoleon.\n\nRules:\n- `_make_subclass` creates a type with `__module__` set to module and `__display_name__` set to module + '.' + name.\n\nApplicability conditions:\n- TypeError occurs when building docs for a generically-typed class with Autodoc mocking.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-da1b8525-c639-9032-960d-b38282751ef6",
+      "prompt_sha256": "88718e11a3d34ddb432db9096234480e1e72fe8a9678be9f6cd1810207be96fd",
+      "latency_seconds": 3.898204667000016,
+      "api_usage": {
+        "prompt_tokens": 7374,
+        "completion_tokens": 458,
+        "total_tokens": 7832
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 429,
+      "output_text": "Facts and relationships:\n- The README Testing section states continuous testing is provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), and CircleCI (large processes like TeX compilation).\n- README status badges include PyPI version, Read the Docs documentation status, Travis CI build status, AppVeyor build status, CircleCI build status, Codecov coverage status, and BSD 3-Clause license.\n- Travis badge targets https://travis-ci.org/sphinx-doc/sphinx; AppVeyor badge targets https://ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI badge targets https://circleci.com/gh/sphinx-doc/sphinx.\n- Testing section links to the contributors guide for running tests locally.\n- Issue: Autodoc mock file throws TypeError for generic-typed classes; `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`.\n- `_make_subclass` builds attrs with `'__display_name__': module + '.' + name`.\n- `_MockObject.__getitem__` and `__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)()`.\n- `_MockObject.__new__` handles subclassing MockObject via `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`.\n- `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`.\n- Expected behavior: docs can still be built when generics are involved.\n- Environment: Mac 10.15.5, Python 3.7.7, Sphinx 3.1.1; extensions autodoc, intersphinx, coverage, ifconfig, napoleon.\n\nRules:\n- `_make_subclass` creates a type with `__module__` set to module and `__display_name__` set to module + '.' + name.\n\nApplicability conditions:\n- The TypeError occurs when building docs for a generically-typed class with Autodoc mocking.\n\nExceptions:\n- None supported by source."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9a7deaf9-8266-9aec-ac06-4d621d8a16bd",
+      "prompt_sha256": "5e293038f80eea73971b825fc7640f8932e5561b2955ead3c95b0de55838d6a6",
+      "latency_seconds": 4.245082792000005,
+      "api_usage": {
+        "prompt_tokens": 7862,
+        "completion_tokens": 442,
+        "total_tokens": 8304
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 414,
+      "output_text": "Facts and relationships:\n- README Testing section: continuous testing provided by Travis (unit tests and style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation).\n- README badges: PyPI version, Read the Docs documentation status, Travis CI build status, AppVeyor build status, CircleCI build status, Codecov coverage status, BSD 3-Clause license.\n- Travis badge targets https://travis-ci.org/sphinx-doc/sphinx; AppVeyor targets https://ci.appveyor.com/project/sphinxdoc/sphinx; CircleCI targets https://circleci.com/gh/sphinx-doc/sphinx.\n- Testing section links to the contributors guide for running tests locally.\n- Issue: Autodoc mock file throws TypeError for generic-typed classes; `mock._make_subclass` concatenates a `str` to a `TypeVar`.\n- `_make_subclass` builds attrs with `'__display_name__': module + '.' + name`.\n- `_MockObject.__getitem__` and `__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)()`.\n- `_MockObject.__new__` handles subclassing MockObject via `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`.\n- `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`.\n- Expected behavior: docs can still be built when generics are involved.\n- Environment: Mac 10.15.5, Python 3.7.7, Sphinx 3.1.1; extensions autodoc, intersphinx, coverage, ifconfig, napoleon.\n\nRules:\n- `_make_subclass` creates a type with `__module__` set to module and `__display_name__` set to module + '.' + name.\n\nApplicability conditions:\n- TypeError occurs when building docs for a generically-typed class with Autodoc mocking.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 8.143287459000021,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.250469541999962,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14180088868534005801,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 337,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "df008819a71b682355ba6f3f9b7b6582c463b3e7d97cbf8e05ea7856fcdf7248",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 429,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:11Z"
+}

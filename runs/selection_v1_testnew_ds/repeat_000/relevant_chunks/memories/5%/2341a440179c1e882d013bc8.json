@@ -1,0 +1,204 @@
+{
+  "status": "ok",
+  "memory": "commonwealth, territory, county, city, municipality, town, township or village.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 16
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "a",
+      "account",
+      "and",
+      "are",
+      "attributes",
+      "cases",
+      "categories",
+      "commonwealth",
+      "demographic",
+      "described",
+      "descriptor",
+      "designated",
+      "how",
+      "institutional",
+      "local",
+      "municipalities",
+      "of",
+      "reported",
+      "s",
+      "shared",
+      "source",
+      "states",
+      "the",
+      "those",
+      "through",
+      "u",
+      "understand",
+      "voter"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      8,
+      14,
+      2,
+      12,
+      4,
+      9,
+      1,
+      7,
+      11,
+      6,
+      13,
+      10,
+      0,
+      5,
+      3,
+      15
+    ],
+    "scores": [
+      {
+        "chunk_id": 8,
+        "score": 1.1161985382021962,
+        "char_start": 9593,
+        "char_end": 10655
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.9717500071901354,
+        "char_start": 16642,
+        "char_end": 17889
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.8646908799133229,
+        "char_start": 2355,
+        "char_end": 3510
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.7608827218876398,
+        "char_start": 14253,
+        "char_end": 15489
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.7165763170434931,
+        "char_start": 4670,
+        "char_end": 5796
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.7044057642736993,
+        "char_start": 10655,
+        "char_end": 11872
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.6788285550256554,
+        "char_start": 1201,
+        "char_end": 2355
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.6442977345318065,
+        "char_start": 8372,
+        "char_end": 9593
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.42388934355907504,
+        "char_start": 13001,
+        "char_end": 14253
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.3450381926937536,
+        "char_start": 7082,
+        "char_end": 8372
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.34049257541598504,
+        "char_start": 15489,
+        "char_end": 16642
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.3207040367250682,
+        "char_start": 11872,
+        "char_end": 13001
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.30967836144154937,
+        "char_start": 0,
+        "char_end": 1201
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.29971353533288564,
+        "char_start": 5796,
+        "char_end": 7082
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.2315349512828698,
+        "char_start": 3510,
+        "char_end": 4670
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.030791106710338356,
+        "char_start": 17889,
+        "char_end": 17968
+      }
+    ],
+    "selected_order": [
+      15
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 15,
+      "char_start": 17889,
+      "char_end": 17968,
+      "token_count": 17
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06114133300000191,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_51b31ec157b17aa2",
+  "goal_id": "HELMET_51b31ec157b17aa2_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 11340908758242013026,
+  "ratio": 0.05,
+  "source_tokens": 3830,
+  "limit_tokens": 191,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 191,
+  "retained_tokens": 17,
+  "budget_utilization": 0.08900523560209424,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "51b31ec157b17aa2c1d019a5f0979bebb1ad7b554568519c994a30206648ff22",
+  "memory_sha256": "b34b06ce73f731641ae3416378d10d81cdbd78e1efbae2bf0d3da6828e792a0e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 17,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:38Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Comprehensive plan docket resolution: public/department/council amendments evaluated against Resolution 37 criteria; six potential amendments docketed; OPCD and Planning Commission review and recommend for 2021 action.\n\nApplicability conditions:\n[R1] Docket resolution: amendments must fit comprehensive plan or criteria; executive-identified items also docketed for additional review.\n\nExceptions:\n[R1] Tree canopy target-date change -> deferred to Urban Forest Management Plan and new tree ordinance context.\n\nFacts and relationships:\n[F1] Item=19; Resolution=31 917; vote=9-0 adopted; prior cycle=2020.\n[F2] Docket items: University District Urban Center boundary west of 15th Ave NE; tree goals/policies; Single Family Zoning title to neighborhood residential; 130th St light rail station area; Industrial Maritime Strategies; South Park urban village criteria; 132nd station planning; fossil fuel production/storage impacts; impact fees analysis.\n[F3] Single-family renaming requested 2018 companion resolution and 2019 docket",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 261,
+  "post_rewrite_output_tokens": 261,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 261,
+      "kept_tokens": 218,
+      "removed_token_start": 218,
+      "removed_token_end": 261,
+      "removed_char_start": 1043,
+      "removed_char_end": 1231,
+      "removed_text": "; not in 2020 transmitted legislation; third docketing; next plan update=2024.\n[F4] Impact fee uses: transit, bridge maintenance, or combination via GMA or Transportation Benefit District."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-08f55030-3ce0-9c28-8e2e-e89c9914ef1d",
+      "prompt_sha256": "4bbd876fee30f046f976d0b8027430fec7d3eec01b40df9eb56d849acf550499",
+      "latency_seconds": 3.0579930000000104,
+      "api_usage": {
+        "prompt_tokens": 2770,
+        "completion_tokens": 267,
+        "total_tokens": 3037
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 261,
+      "output_text": "Rules:\n[R1] Comprehensive plan docket resolution: public/department/council amendments evaluated against Resolution 37 criteria; six potential amendments docketed; OPCD and Planning Commission review and recommend for 2021 action.\n\nApplicability conditions:\n[R1] Docket resolution: amendments must fit comprehensive plan or criteria; executive-identified items also docketed for additional review.\n\nExceptions:\n[R1] Tree canopy target-date change -> deferred to Urban Forest Management Plan and new tree ordinance context.\n\nFacts and relationships:\n[F1] Item=19; Resolution=31 917; vote=9-0 adopted; prior cycle=2020.\n[F2] Docket items: University District Urban Center boundary west of 15th Ave NE; tree goals/policies; Single Family Zoning title to neighborhood residential; 130th St light rail station area; Industrial Maritime Strategies; South Park urban village criteria; 132nd station planning; fossil fuel production/storage impacts; impact fees analysis.\n[F3] Single-family renaming requested 2018 companion resolution and 2019 docket; not in 2020 transmitted legislation; third docketing; next plan update=2024.\n[F4] Impact fee uses: transit, bridge maintenance, or combination via GMA or Transportation Benefit District."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ce2579a2-915e-9b39-9f71-1c4635097bf3",
+      "prompt_sha256": "797054bf44a9dd945cd768d37781a7a3e82e2564ab26c4dfee0eb32f9fc72871",
+      "latency_seconds": 2.1120797910000135,
+      "api_usage": {
+        "prompt_tokens": 3067,
+        "completion_tokens": 267,
+        "total_tokens": 3334
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 261,
+      "output_text": "Rules:\n[R1] Comprehensive plan docket resolution: public/department/council amendments evaluated against Resolution 37 criteria; six potential amendments docketed; OPCD and Planning Commission review and recommend for 2021 action.\n\nApplicability conditions:\n[R1] Docket resolution: amendments must fit comprehensive plan or criteria; executive-identified items also docketed for additional review.\n\nExceptions:\n[R1] Tree canopy target-date change -> deferred to Urban Forest Management Plan and new tree ordinance context.\n\nFacts and relationships:\n[F1] Item=19; Resolution=31 917; vote=9-0 adopted; prior cycle=2020.\n[F2] Docket items: University District Urban Center boundary west of 15th Ave NE; tree goals/policies; Single Family Zoning title to neighborhood residential; 130th St light rail station area; Industrial Maritime Strategies; South Park urban village criteria; 132nd station planning; fossil fuel production/storage impacts; impact fees analysis.\n[F3] Single-family renaming requested 2018 companion resolution and 2019 docket; not in 2020 transmitted legislation; third docketing; next plan update=2024.\n[F4] Impact fee uses: transit, bridge maintenance, or combination via GMA or Transportation Benefit District."
+    }
+  ],
+  "llm_total_latency_seconds": 5.170072791000024,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.869133209000012,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7382449171871183307,
+  "ratio": 0.1,
+  "source_tokens": 2182,
+  "limit_tokens": 218,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 218,
+  "retained_tokens": 218,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "aaba401b2542ed76cf7528aef76d5b452257104ebe83f99af52a0adf6b53c1bb",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 261,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:25Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Post-judgment collection: creditor obtains judgment order, then execution order (usually fi fa); if execution yields no payment, creditor may get judgment mortgage; methods include wage garnishment, bank levy, real-estate lien.\n\nApplicability conditions:\n[R1] Execution timing: default judgment executable immediately after entry; non-default judgment only after 30-day appeal deadline passes with no appeal filed.\n\nExceptions:\n[R1] Appeal filed -> cannot execute small-claims judgment; execute appeal judgment after appeal deadline if contested.\n\nFacts and relationships:\n[F1] NC: enforceable 10 years from entry, extendable once 10 more.\n[F2] CT: good 20 years, renewable 20 more.\n[F3] AZ: good 5 years.\n[F4] FCRA: credit report at least 7 years,",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 251,
+  "post_rewrite_output_tokens": 246,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 246,
+      "kept_tokens": 172,
+      "removed_token_start": 172,
+      "removed_token_end": 246,
+      "removed_char_start": 760,
+      "removed_char_end": 1073,
+      "removed_text": " longer per state law.\n[F5] Lien removal: pay judgment; creditor completes notarized EJ-100; either party eFiles; certified copy recorded in county.\n[F6] Judgment proof: no collectible income/property; judgment still obtainable.\n[F7] Declaratory judgment declares rights, orders no action, no enforcement/damages."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f99c61d2-60e8-97a2-b7cb-9a3c5c4ec9ee",
+      "prompt_sha256": "9824bfea66d3dfa18dfd4148549ff704df4f7196a4fb228713a2802aeed15fcd",
+      "latency_seconds": 2.8656745830000006,
+      "api_usage": {
+        "prompt_tokens": 4046,
+        "completion_tokens": 255,
+        "total_tokens": 4301
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 251,
+      "output_text": "Rules:\n[R1] Post-judgment collection: creditor gets judgment order, then execution order (usually fi fa); if execution yields no payment, creditor may get judgment mortgage; collection methods include wage garnishment, bank levy, real-estate lien.\n\nApplicability conditions:\n[R1] Execution timing: default judgment executable immediately after entry; non-default judgment only after 30-day appeal deadline passes with no appeal filed.\n\nExceptions:\n[R1] Appeal filed -> cannot execute small-claims judgment; execute appeal judgment after appeal deadline if contested.\n\nFacts and relationships:\n[F1] NC: judgment enforceable 10 years from entry, extendable once for 10 more.\n[F2] CT: good 20 years, renewable 20 more.\n[F3] AZ: good 5 years.\n[F4] FCRA: judgment on credit report at least 7 years, longer per state law.\n[F5] Lien removal: pay judgment, creditor completes notarized EJ-100; either party eFiles; certified copy recorded in county.\n[F6] Judgment proof: no collectible income/property; judgment still obtainable.\n[F7] Declaratory judgment declares rights, orders no action, no enforcement/damages."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b508c3fb-2611-9be0-8453-9795b9647179",
+      "prompt_sha256": "4159c57a5ab30c8fa73f4cd9bd9b3b515b4d97651c785865aeae9315e5484f98",
+      "latency_seconds": 1.8704162080000017,
+      "api_usage": {
+        "prompt_tokens": 4331,
+        "completion_tokens": 250,
+        "total_tokens": 4581
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 246,
+      "output_text": "Rules:\n[R1] Post-judgment collection: creditor obtains judgment order, then execution order (usually fi fa); if execution yields no payment, creditor may get judgment mortgage; methods include wage garnishment, bank levy, real-estate lien.\n\nApplicability conditions:\n[R1] Execution timing: default judgment executable immediately after entry; non-default judgment only after 30-day appeal deadline passes with no appeal filed.\n\nExceptions:\n[R1] Appeal filed -> cannot execute small-claims judgment; execute appeal judgment after appeal deadline if contested.\n\nFacts and relationships:\n[F1] NC: enforceable 10 years from entry, extendable once 10 more.\n[F2] CT: good 20 years, renewable 20 more.\n[F3] AZ: good 5 years.\n[F4] FCRA: credit report at least 7 years, longer per state law.\n[F5] Lien removal: pay judgment; creditor completes notarized EJ-100; either party eFiles; certified copy recorded in county.\n[F6] Judgment proof: no collectible income/property; judgment still obtainable.\n[F7] Declaratory judgment declares rights, orders no action, no enforcement/damages."
+    }
+  ],
+  "llm_total_latency_seconds": 4.736090791000002,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.738308875000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_16b65f49e4ac32b9",
+  "goal_id": "HELMET_16b65f49e4ac32b9_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16679120735412008820,
+  "ratio": 0.05,
+  "source_tokens": 3441,
+  "limit_tokens": 172,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 172,
+  "retained_tokens": 172,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "16b65f49e4ac32b951147f88385385c8db4ecf7f8f50b31632664e1069720e28",
+  "memory_sha256": "362871482c749057acd29059116f5c9c2d7a7da8333802843374e97c2fae4970",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 251,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:07:46Z"
+}

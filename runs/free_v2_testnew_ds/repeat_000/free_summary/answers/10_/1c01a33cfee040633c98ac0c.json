@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "For each phase group in `migration_progress_callback` (verbosity >= 1):\n\n- **Applying:** start writes `\"  Applying %s...\" % migration` with `ending=\"\"` and calls `self.stdout.flush()`; completion suffix is `\" OK\"` (with elapsed time only when verbosity > 1).\n- **Unapplying:** start writes `\"  Unapplying %s...\"` with `ending=\"\"` and calls `self.stdout.flush()`; completion suffix is `\" FAKED\"`.\n- **Rendering model states:** start writes `\"  Rendering model states...\"` with `ending=\"\"` and calls `self.stdout.flush()`; completion suffix is `\" DONE\"`.\n\nStart calls use `ending=\"\"` (no newline) and an explicit `self.stdout.flush()`. Completion calls invoke the style wrapper (`style_func`) via `write(...)`.",
+  "finished_at": "2026-12-09T08:17:58Z"
+}

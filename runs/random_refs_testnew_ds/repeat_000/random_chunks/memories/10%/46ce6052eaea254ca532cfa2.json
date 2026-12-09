@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "memory": "score as the answer 6Different from ET-RR, in the original BiDAF baseline, the sentences returned by each query are mixed together, then the top N ×K sentences are aggregated as a whole passage and passed to the reader. 7Snapshot from http://data.allenai.org/arc/ on September 26, 2018 4.3 ABLATION STUDY\nFinally, we investigate how each component contributes to model performance.\nAttention components. Table 6 demonstrates how the attention components contribute to the performance of ET-RR. As shown, ET-RR with all attention components performs the best on the ARC test set. The performance of ET-RR without passage-question attention drops the most significantly out of all the components. It is worth noting that the choice interaction layer gives a further 0.24% boost on test accuracy.\nEssential term selection. To understand the contribution of our essential-term selector, we introduce two variants of ET-RR:\n• ET-RR (Concat). Concatenates the original question and answer choice as the query. • ET-RR (TF-IDF). We calculate the TF-IDF scores and take top 30% words8 with the highest\nscores in the question to concatenate with each answer of the terms in each question are labelled as essential.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 19
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 17126127685868194433,
+    "candidate_order": [
+      16,
+      0,
+      11,
+      8,
+      7,
+      12,
+      9,
+      1,
+      6,
+      2,
+      17,
+      4,
+      18,
+      14,
+      13,
+      5,
+      3,
+      10,
+      15
+    ],
+    "selected_order": [
+      16,
+      18
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 17056,
+      "char_end": 18205,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 19400,
+      "char_end": 19456,
+      "token_count": 11
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.13057587499999812,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 17126127685868194433,
+  "ratio": 0.1,
+  "source_tokens": 4595,
+  "limit_tokens": 459,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 459,
+  "retained_tokens": 266,
+  "budget_utilization": 0.579520697167756,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "9defeb6eb9716cd9eb0ef3f92d9440fd0217715d2ebdcdc0bc75aa34403d4a7d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 266,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:27Z"
+}

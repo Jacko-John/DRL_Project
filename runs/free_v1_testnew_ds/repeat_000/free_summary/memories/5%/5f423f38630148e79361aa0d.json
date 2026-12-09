@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The source treats arithmetic word problems as linked quantitative scenarios centered on proportional and fractional relationships. Fractions of a base are computed then combined (1/4, 3/8, 1/2 of 32 teeth; 2/3 of 600 males; 1/5 of 400 females). Ratios define shares (3:2 among 1000 students; 3 cookies per 5 brownies; 4 apples equal 1 watermelon). Some require backward reconstruction (fries: 5 left, +1 ant, ×3 before raccoon, +9 pigeons, +7 seagull, +14 Dave = 48) or forward accumulation (followers, water glasses, distances). Conditions matter: weekday vs. weekend water intake (4 vs. 3 glasses; total 26); wall thickness subtracted twice per dimension (inner volume 3×4×2=24; ×3 boxes=72); study time includes breaks and lunch, rounding up days (15/4=3.75 → 4). Percentages use part/whole×100 (520/1000=",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 310,
+  "post_rewrite_output_tokens": 294,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 294,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 294,
+      "removed_char_start": 808,
+      "removed_char_end": 942,
+      "removed_text": "52%). Profit subtracts cost from revenue ($235−$120=$115). Answers: 40, 150, 6, 26, 72, 75, 48, 80, 4, 201, 140, 146, 1, 180, 115, 52."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7c3d7ad3-8895-96de-b983-a1991bff2b76",
+      "prompt_sha256": "6293ab4a9567d51f611883cd6aad25cb8002cb799a9f5246a349a145040361b1",
+      "latency_seconds": 3.6925056249999955,
+      "api_usage": {
+        "prompt_tokens": 4779,
+        "completion_tokens": 309,
+        "total_tokens": 5088
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 310,
+      "output_text": "The source presents arithmetic word problems as linked quantitative scenarios, emphasizing proportional and fractional relationships. Key patterns: compute a fraction of a base (e.g., 1/4, 3/8, 1/2 of 32 teeth; 2/3 of 600 males; 1/5 of 400 females), then combine parts. Ratios often define shares (3:2 among 1000 students; 3 cookies per 5 brownies; 4 apples equal 1 watermelon). Multi-step problems require working backward (fries: 5 left, +1 ant, ×3 before raccoon, +9 pigeons, +7 seagull, +14 Dave = 48) or forward accumulation (followers, water glasses, distances). Conditions matter: weekday vs. weekend water intake (4 vs. 3 glasses; total 26); wall thickness subtracted twice per dimension (inner volume 3×4×2=24; ×3 boxes=72); study time includes breaks and lunch, rounding up days (15 hours/4 = 3.75 → 4 days). Percentages derive from part/whole ×100 (520/1000 = 52%). Profit subtracts cost from revenue ($235−$120=$115). Answers include 40, 150, 6, 26, 72, 75, 48, 80, 4, 201, 140, 146, 1, 180, 115, 52."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-631e2c2a-c859-9520-bb4b-59bb48199de5",
+      "prompt_sha256": "55f1b943381dad5b50d83cbe37e514411917984bb4f2d1e3fe2ae0d07a8f5413",
+      "latency_seconds": 3.183239458999992,
+      "api_usage": {
+        "prompt_tokens": 5118,
+        "completion_tokens": 292,
+        "total_tokens": 5410
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 294,
+      "output_text": "The source treats arithmetic word problems as linked quantitative scenarios centered on proportional and fractional relationships. Fractions of a base are computed then combined (1/4, 3/8, 1/2 of 32 teeth; 2/3 of 600 males; 1/5 of 400 females). Ratios define shares (3:2 among 1000 students; 3 cookies per 5 brownies; 4 apples equal 1 watermelon). Some require backward reconstruction (fries: 5 left, +1 ant, ×3 before raccoon, +9 pigeons, +7 seagull, +14 Dave = 48) or forward accumulation (followers, water glasses, distances). Conditions matter: weekday vs. weekend water intake (4 vs. 3 glasses; total 26); wall thickness subtracted twice per dimension (inner volume 3×4×2=24; ×3 boxes=72); study time includes breaks and lunch, rounding up days (15/4=3.75 → 4). Percentages use part/whole×100 (520/1000=52%). Profit subtracts cost from revenue ($235−$120=$115). Answers: 40, 150, 6, 26, 72, 75, 48, 80, 4, 201, 140, 146, 1, 180, 115, 52."
+    }
+  ],
+  "llm_total_latency_seconds": 6.875745083999988,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.879974875000016,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 17750999972102703918,
+  "ratio": 0.05,
+  "source_tokens": 4573,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "22421de0c79fdb390c1e3cb328be11240c3ad062a77012a48227649e8b45dd7a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 310,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:20Z"
+}

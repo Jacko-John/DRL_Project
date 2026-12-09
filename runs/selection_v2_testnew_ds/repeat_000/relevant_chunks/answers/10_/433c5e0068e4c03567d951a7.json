@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q083",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The standard mode shows the class-level skipped test as skipped (terminal outcome: skipped); under `pytest --pdb` the debugger mode shows a terminal failure (the `tearDown()` of the class-level `unittest.skip`-decorated `TestCase` runs and fails). The issue identifies the debugger mode (`pytest --pdb`) as the defective behavior relative to skip semantics. The raw exception record built by the Twisted trial failure-constructor wrapper for the explicit-exception branch is `sys.exc_info()`.",
+  "finished_at": "2026-12-09T06:50:28Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "**Fix:** `RidgeClassifierCV` now accepts `store_cv_values` by adding `store_cv_values=False` to its `__init__` and forwarding it to `_BaseRidgeCV.__init__` (alongside `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`); `class_weight` remains set locally. The missing `store_cv_values` parameter documentation was also added to the `RidgeClassifierCV` docstring. The reported error was `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'` (user report, sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows 10); the docstring already advertised `cv_values_` for `store_cv_values=True` with `cv=None`. The parent `_BaseRidgeCV` already supported the flag (used by `RidgeCV`); `RidgeClassifierCV` simply did not forward it.\n\n**Code path determining `cv_values_` shape:** `RidgeClassifierCV.fit` binarizes labels with `LabelBinarizer(pos_label=1, neg_label=-1)`, producing `Y`; for non-multilabel targets it also calls `column_or_1d(y)`. It applies `class_weight` via `compute_sample_weight` (defaulting `sample_weight` to 1.) and calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`. In `_BaseRidgeCV.fit`, if `cv is None`, it constructs `_RidgeGCV(..., store_cv_values=self.store_cv_values)`, fits it, copies `alpha_`, and, if `store_cv_values`, copies `estimator.cv_values_`. If `cv != None` and `store_cv_values=True`, it raises `ValueError(\"cv!=None and store_cv_values=True  are incompatible\")`; otherwise it uses `GridSearchCV` over `Ridge` with `{'alpha': self.alphas}`.\n\nIn `_RidgeGCV.fit`, `n_y = 1 if len(y.shape) == 1 else y.shape[1]`; `cv_values` is allocated as `np.zeros((n_samples * n_y, len(self.alphas)))` and filled column-by-column per alpha (`cv_values[:, i] = out.ravel()`). When storing, the shape is `(n_samples, len(self.alphas))` if `len(y.shape) == 1`, else `(n_samples, n_y, len(self.alphas))`, and `cv_values.reshape(cv_values_shape)` is assigned to `self.cv_values_`. Because the classifier passes the 2-D binarized `Y`, `n_y` equals the number of binarized response columns (one per class in the one-vs-all setup), so the classifier's `cv_values_` is 3-D: `(n_samples, n_classes, n_alphas)`.\n\n**Observed test behavior:** The first added test used binary labels (`rng.randint(0, 2, n_samples)`) and expected `(n_samples, n_alphas)`; it failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` — actual `(8, 1, 3)` for `n_samples=8`, `alphas=[1e-1, 1e0, 1e1]` (3 alphas). The test was changed to 3-class labels (`rng.randint(0, 3, n_samples)`) expecting `(n_samples, 3, n_alphas)`, which passed. The full `test_ridge.py` run passed: 28 passed, 1 xfailed. A reproduction with `n=100`, 30 features, 3 classes, `alphas=np.arange(0.1, 1000, 0.1)` (9999 alphas), `normalize=True`, `store_cv_values=True` printed `cv_values_ shape: (100, 3, 9999)`.\n\n**Existing test context:** `test_ridgecv_store_cv_values` (RandomState 42, `n_samples=8`, `n_features=5`, `alphas=[1e-1, 1e0, 1e1]`) checks `RidgeCV` gives `(n_samples, n_alphas)` for 1-D `y` and `(n_samples, n_responses, n_alphas)` with `n_responses=3` for 2-D `y`. Other tests cover `RidgeClassifierCV(cv=KFold(5))`, `class_weight` variants, and `alphas` lists. The agent's summary states the fix preserves the `cv != None` incompatibility because validation lives in `_BaseRidgeCV.fit`.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 1013,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-71eda4ce-bd7c-9b1f-ba3b-e2a80ab3394e",
+      "prompt_sha256": "00d2591d2458d0b8cdd9a44aa25c01f5139594dcdd4b05dcb773f8e5a1f521f2",
+      "latency_seconds": 9.691217915999971,
+      "api_usage": {
+        "prompt_tokens": 15072,
+        "completion_tokens": 1060,
+        "total_tokens": 16132
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1013,
+      "output_text": "**Fix:** `RidgeClassifierCV` now accepts `store_cv_values` by adding `store_cv_values=False` to its `__init__` and forwarding it to `_BaseRidgeCV.__init__` (alongside `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`); `class_weight` remains set locally. The missing `store_cv_values` parameter documentation was also added to the `RidgeClassifierCV` docstring. The reported error was `TypeError: __init__() got an unexpected keyword argument 'store_cv_values'` (user report, sklearn 0.19.1, Python 3.6.3, NumPy 1.13.3, SciPy 0.19.1, Windows 10); the docstring already advertised `cv_values_` for `store_cv_values=True` with `cv=None`. The parent `_BaseRidgeCV` already supported the flag (used by `RidgeCV`); `RidgeClassifierCV` simply did not forward it.\n\n**Code path determining `cv_values_` shape:** `RidgeClassifierCV.fit` binarizes labels with `LabelBinarizer(pos_label=1, neg_label=-1)`, producing `Y`; for non-multilabel targets it also calls `column_or_1d(y)`. It applies `class_weight` via `compute_sample_weight` (defaulting `sample_weight` to 1.) and calls `_BaseRidgeCV.fit(self, X, Y, sample_weight=...)`. In `_BaseRidgeCV.fit`, if `cv is None`, it constructs `_RidgeGCV(..., store_cv_values=self.store_cv_values)`, fits it, copies `alpha_`, and, if `store_cv_values`, copies `estimator.cv_values_`. If `cv != None` and `store_cv_values=True`, it raises `ValueError(\"cv!=None and store_cv_values=True  are incompatible\")`; otherwise it uses `GridSearchCV` over `Ridge` with `{'alpha': self.alphas}`.\n\nIn `_RidgeGCV.fit`, `n_y = 1 if len(y.shape) == 1 else y.shape[1]`; `cv_values` is allocated as `np.zeros((n_samples * n_y, len(self.alphas)))` and filled column-by-column per alpha (`cv_values[:, i] = out.ravel()`). When storing, the shape is `(n_samples, len(self.alphas))` if `len(y.shape) == 1`, else `(n_samples, n_y, len(self.alphas))`, and `cv_values.reshape(cv_values_shape)` is assigned to `self.cv_values_`. Because the classifier passes the 2-D binarized `Y`, `n_y` equals the number of binarized response columns (one per class in the one-vs-all setup), so the classifier's `cv_values_` is 3-D: `(n_samples, n_classes, n_alphas)`.\n\n**Observed test behavior:** The first added test used binary labels (`rng.randint(0, 2, n_samples)`) and expected `(n_samples, n_alphas)`; it failed with `AssertionError: Tuples differ: (8, 1, 3) != (8, 3)` — actual `(8, 1, 3)` for `n_samples=8`, `alphas=[1e-1, 1e0, 1e1]` (3 alphas). The test was changed to 3-class labels (`rng.randint(0, 3, n_samples)`) expecting `(n_samples, 3, n_alphas)`, which passed. The full `test_ridge.py` run passed: 28 passed, 1 xfailed. A reproduction with `n=100`, 30 features, 3 classes, `alphas=np.arange(0.1, 1000, 0.1)` (9999 alphas), `normalize=True`, `store_cv_values=True` printed `cv_values_ shape: (100, 3, 9999)`.\n\n**Existing test context:** `test_ridgecv_store_cv_values` (RandomState 42, `n_samples=8`, `n_features=5`, `alphas=[1e-1, 1e0, 1e1]`) checks `RidgeCV` gives `(n_samples, n_alphas)` for 1-D `y` and `(n_samples, n_responses, n_alphas)` with `n_responses=3` for 2-D `y`. Other tests cover `RidgeClassifierCV(cv=KFold(5))`, `class_weight` variants, and `alphas` lists. The agent's summary states the fix preserves the `cv != None` incompatibility because validation lives in `_BaseRidgeCV.fit`."
+    }
+  ],
+  "llm_total_latency_seconds": 9.691217915999971,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.694721125000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 2709491327085759117,
+  "ratio": 0.1,
+  "source_tokens": 14158,
+  "limit_tokens": 1415,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1415,
+  "retained_tokens": 1013,
+  "budget_utilization": 0.7159010600706713,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9184fa35386f04603562e7876a8eb4fd98abbe4a5872361ff5007b946d3fcc54",
+  "memory_sha256": "f5a364301890e752f79b7c75559694ba580dcc45dc354f782dd836426b42576f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 1013,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:31Z"
+}

@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "memory": "have. Just the question for clarification. I've been on the council for a while. I'm not clear on the five priorities that are stated here. If you can. Clarify that, that'd be helpful. I'm going. You brought that up. Council priorities were set in 2005 and 2007, and the Budget Oversight Committee will be looking at those after we firm up our fiscal policies and this year's budget. But I am 100% with you, and that is why they were in the item. All right. Well, we",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 9
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 114,
+      "removed_token_start": 114,
+      "removed_token_end": 256,
+      "removed_char_start": 466,
+      "removed_char_end": 1071,
+      "removed_text": " may need a refresher since 2007. Absolutely, sir. Thank you, Councilor Durango. Communication, communication, communication. That's all very important. It always has been and always will be. The only concern I have in this area is the fact that, know when we conduct surveys, we're conduct we're paying a lot of money for surveys. We pay. We hire consultants. They come in. They only do we put an RFQ or RFP, whatever for somebody to come in and do a survey. That's the only issue I have with this with a sign. But communication is fine. Let's get the word out. Let's understand what our community needs ",
+      "chunk_id": 5
+    }
+  ],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 12401678554628506229,
+    "candidate_order": [
+      5,
+      3,
+      1,
+      8,
+      4,
+      2,
+      0,
+      6,
+      7
+    ],
+    "selected_order": [
+      5
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 5,
+      "char_start": 6127,
+      "char_end": 7198,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 6593
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.02933158300000116,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g01",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 12401678554628506229,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "d9e937a782e50fba7c1c9228c696424cfc5f760f2ab315f120a1984a4c383cf4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 114,
+  "truncated": true,
+  "finished_at": "2026-12-08T16:52:29Z"
+}

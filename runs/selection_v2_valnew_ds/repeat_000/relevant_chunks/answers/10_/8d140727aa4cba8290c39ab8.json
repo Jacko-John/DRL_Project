@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q167",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The two claims to reconcile are: (1) the tutorial states the default connection invokes the receiver when any sender emits the signal, and (2) `Signal.connect` documents a `weak` parameter for tracking the receiver with a weakref. With no optional arguments, the default `weak` behavior controls it: if the receiver is weakly referenced and the local function goes out of scope, it will be garbage collected and disconnected, so it will not later be invoked; the default subscription mode alone does not guarantee invocation.",
+  "finished_at": "2026-12-08T12:51:36Z"
+}

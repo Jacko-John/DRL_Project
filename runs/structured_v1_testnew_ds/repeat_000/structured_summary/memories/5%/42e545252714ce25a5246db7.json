@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- ET-RR is two-stage: ET-Net essential-term selector, then attention-enhanced reader.\n- ET-Net classifies each question word as essential; selected terms + each answer choice form the query.\n- Retriever returns top K sentences concatenated into passage Pn; reader scores (Q, Cn, Pn) and picks highest.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction.\n- Embeddings: GloVe 300-d; POS/NER 16-d; ConceptNet relation 10-d; features word match, log frequency, essential term.\n- Attention: question-aware passage, question-aware choice, passage-aware choice.\n- ET-Net reuses reader input/attention/sequence layers; threshold yi > 0.5.\n- Training: 96-d hidden, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n- ET-Net F1 0.81 vs ET Classifier 0.80; precision 0.74,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 548,
+  "post_rewrite_output_tokens": 512,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 512,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 512,
+      "removed_char_start": 846,
+      "removed_char_end": 1810,
+      "removed_text": " recall 0.90.\n- ARC test 36.61%, first on leaderboard; relative gains 8.1% over BiLSTM Max-out (ARC), 24.6% (RACE-Open), 10.5% (MCScript-Open) over IR solver.\n- Ablation (ARC test): full 36.61; –inter-choice 36.36; –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05 (largest drop).\n- Choice interaction adds 0.24% test accuracy.\n- K=10 used; all models best at K=10; ET-Net consistently outperforms baselines across K.\n- At K=10, ET-RR (TF-IDF) worse than ET-RR (Concat).\n\nRules:\n- Final score combines softmax over passage-choice and question-choice bilinear scores; cross-entropy loss.\n\nApplicability conditions:\n- ARC: Challenge set, provided corpus.\n- RACE-Open: passages concatenated with sentence deduplication; only questions >15 words.\n- MCScript-Open: passages concatenated; questions >10 words.\n- ET-Net dataset: 2,223 annotated questions, four choices each; 8:1:1 split.\n\nExceptions:\n- TF-IDF top-30% term selection is not effective."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3c0e1262-49c8-93f7-8bff-273f865ba39d",
+      "prompt_sha256": "9039e8da1904eb525b6b6111e484b35382389dfb572a889f3dd35b61eaa1641b",
+      "latency_seconds": 3.853202957999997,
+      "api_usage": {
+        "prompt_tokens": 4889,
+        "completion_tokens": 558,
+        "total_tokens": 5447
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 548,
+      "output_text": "Facts and relationships:\n- ET-RR is a two-stage essential-term-aware Retriever-Reader: ET-Net selector, then attention-enhanced reader.\n- ET-Net selects essential question terms via per-word binary classification; selected terms concatenated with each answer choice form the retrieval query.\n- Retriever returns top K sentences, concatenated into passage Pn; reader scores triples (Q, Cn, Pn) and picks highest-scoring choice.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction module.\n- Input embeddings: GloVe 300-d; POS/NER 16-d; ConceptNet relation 10-d; features word match, log word frequency, essential term.\n- Attention types: question-aware passage, question-aware choice, passage-aware choice.\n- ET-Net uses reader's input/attention/sequence layers; threshold yi > 0.5.\n- Training: 96-d hidden states, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n- ET-Net F1 0.81 vs ET Classifier 0.80; precision 0.74, recall 0.90.\n- ARC test accuracy 36.61%, first on leaderboard; relative gains: 8.1% over BiLSTM Max-out (ARC), 24.6% (RACE-Open), 10.5% (MCScript-Open) over IR solver.\n- Ablation (ARC test): full 36.61; –inter-choice 36.36; –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05 (largest drop).\n- Choice interaction adds 0.24% test accuracy.\n- K=10 used; all models best at K=10; ET-Net consistently outperforms baselines across K.\n- At K=10, ET-RR (TF-IDF) performs worse than ET-RR (Concat).\n\nRules:\n- Query per answer choice = essential terms + choice.\n- Final score combines softmax over passage-choice and question-choice bilinear scores; cross-entropy loss.\n\nApplicability conditions:\n- ARC uses Challenge set and provided corpus.\n- RACE-Open: passages concatenated with sentence deduplication; only questions >15 words kept.\n- MCScript-Open: passages concatenated; questions >10 words kept.\n- ET-Net dataset: 2,223 annotated questions, four choices each; 8:1:1 split.\n\nExceptions:\n- TF-IDF top-30% term selection is not effective."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fc87203b-182f-95fb-80dc-f97b7342e180",
+      "prompt_sha256": "794e007824b1faacf12487280a5c0f5612990c1875863c9c2c218b2193730684",
+      "latency_seconds": 4.386518125000009,
+      "api_usage": {
+        "prompt_tokens": 5477,
+        "completion_tokens": 520,
+        "total_tokens": 5997
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 512,
+      "output_text": "Facts and relationships:\n- ET-RR is two-stage: ET-Net essential-term selector, then attention-enhanced reader.\n- ET-Net classifies each question word as essential; selected terms + each answer choice form the query.\n- Retriever returns top K sentences concatenated into passage Pn; reader scores (Q, Cn, Pn) and picks highest.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction.\n- Embeddings: GloVe 300-d; POS/NER 16-d; ConceptNet relation 10-d; features word match, log frequency, essential term.\n- Attention: question-aware passage, question-aware choice, passage-aware choice.\n- ET-Net reuses reader input/attention/sequence layers; threshold yi > 0.5.\n- Training: 96-d hidden, 1-layer BiLSTM, dropout 0.4, Adamax lr 0.02, batch 32, 100 epochs.\n- ET-Net F1 0.81 vs ET Classifier 0.80; precision 0.74, recall 0.90.\n- ARC test 36.61%, first on leaderboard; relative gains 8.1% over BiLSTM Max-out (ARC), 24.6% (RACE-Open), 10.5% (MCScript-Open) over IR solver.\n- Ablation (ARC test): full 36.61; –inter-choice 36.36; –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05 (largest drop).\n- Choice interaction adds 0.24% test accuracy.\n- K=10 used; all models best at K=10; ET-Net consistently outperforms baselines across K.\n- At K=10, ET-RR (TF-IDF) worse than ET-RR (Concat).\n\nRules:\n- Final score combines softmax over passage-choice and question-choice bilinear scores; cross-entropy loss.\n\nApplicability conditions:\n- ARC: Challenge set, provided corpus.\n- RACE-Open: passages concatenated with sentence deduplication; only questions >15 words.\n- MCScript-Open: passages concatenated; questions >10 words.\n- ET-Net dataset: 2,223 annotated questions, four choices each; 8:1:1 split.\n\nExceptions:\n- TF-IDF top-30% term selection is not effective."
+    }
+  ],
+  "llm_total_latency_seconds": 8.239721083000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.893122000000005,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 11983694433245102084,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "c339381a16390d90fa99291051f42eb32a94a86cdfdf68bebb3008c4edd674e0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 548,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:06Z"
+}

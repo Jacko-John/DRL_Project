@@ -1,0 +1,209 @@
+{
+  "status": "ok",
+  "memory": "fcntl.flock(_fd(f), fcntl.LOCK_UN)\\n    except OSError:\\n        return False\\n    else:\\n        return True\\n```\\n\\nI verified the behavior with a manual test that exercises the actual `fcntl` code path:\\n- `lock(...)` with a normal lock returns `True`\\n- A non-blocking lock on an already-locked file correctly returns `False`\\n- `unlock(...)` returns `True`\\n\\n(`pytest` isn't installed in this environment, so I couldn't run the test suite, but the code path was verified directly.)\"}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 17
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "bug",
+      "change",
+      "checks",
+      "code",
+      "core",
+      "diagnosing",
+      "django",
+      "executed",
+      "files",
+      "fix",
+      "in",
+      "lock",
+      "locks",
+      "manual",
+      "of",
+      "posix",
+      "py",
+      "reconciling",
+      "report",
+      "s",
+      "the",
+      "trajectory",
+      "understand",
+      "unlock",
+      "validating"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      15,
+      2,
+      16,
+      8,
+      14,
+      13,
+      10,
+      11,
+      12,
+      9,
+      3,
+      4,
+      1,
+      7,
+      6
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 2.7687893717840955,
+        "char_start": 0,
+        "char_end": 1157
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.6036459392694498,
+        "char_start": 12433,
+        "char_end": 13299
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.1409528085026739,
+        "char_start": 1866,
+        "char_end": 2643
+      },
+      {
+        "chunk_id": 16,
+        "score": 1.1402064793302211,
+        "char_start": 13299,
+        "char_end": 13788
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.0147074889739693,
+        "char_start": 6423,
+        "char_end": 7195
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.8239404646371302,
+        "char_start": 11645,
+        "char_end": 12433
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.8150650076416138,
+        "char_start": 10798,
+        "char_end": 11645
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.6829026330447519,
+        "char_start": 8102,
+        "char_end": 9038
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.6455686976713981,
+        "char_start": 9038,
+        "char_end": 9971
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.5086687714661198,
+        "char_start": 9971,
+        "char_end": 10798
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.4887029232582148,
+        "char_start": 7195,
+        "char_end": 8102
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.40705211878209824,
+        "char_start": 2643,
+        "char_end": 3352
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.23177326328727563,
+        "char_start": 3352,
+        "char_end": 4099
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.2222398615196814,
+        "char_start": 1157,
+        "char_end": 1866
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.06390105252058417,
+        "char_start": 5612,
+        "char_end": 6423
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.04894359781975515,
+        "char_start": 4895,
+        "char_end": 5612
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.0,
+        "char_start": 4099,
+        "char_end": 4895
+      }
+    ],
+    "selected_order": [
+      16
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 13299,
+      "char_end": 13788,
+      "token_count": 124
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.07873899999999878,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 809880958567292020,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 124,
+  "budget_utilization": 0.5961538461538461,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "43964643cdd2d510628b4aee90d569a060386a88b93f84e148c6a29dc82f97b5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 124,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:48Z"
+}

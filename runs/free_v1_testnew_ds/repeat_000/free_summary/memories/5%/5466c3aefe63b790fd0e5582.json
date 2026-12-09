@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Issue: Sphinx's `source-read` event does not modify the source of files pulled in via `.. include::`. In `sphinx/directives/other.py`, the custom `Include` directive subclasses docutils' `BaseInclude` and `SphinxDirective` and overrides `run()`: unless the argument is wrapped in `<...>` (docutils \"standard\" includes, which skip path processing), it resolves the path with `self.env.relfn2path`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then delegates to `super().run()`. The event fires for the included file and `source[0]` is correctly replaced, but the change does not reach the final HTML: included content keeps `&REPLACE_ME;` while the main document shows `REPLACED`.\n\nDirective organization: classes are `SphinxDirective` subclasses (or `BaseAdmonition`/`BaseInclude` subclasses) declaring `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and `option_spec` (an `OptionSpec` dict mapping option names to converters such as `int`, `directives.unchanged`, `directives.unchanged_required`, `directives.flag`, or `int_or_nothing`). `TocTree` options: maxdepth, name, caption, glob, hidden, includehidden, numbered, titlesonly, reversed. `HList` has `columns`. `Author`, `Tabular",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 467,
+  "post_rewrite_output_tokens": 453,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 453,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 453,
+      "removed_char_start": 1273,
+      "removed_char_end": 1828,
+      "removed_text": "Columns`, `Centered`, `Only`, and `Acks` have empty option specs. `setup(app)` registers directives via `directives.register_directive` (toctree, sectionauthor, moduleauthor, codeauthor, seealso, tabularcolumns, centered, acks, hlist, only, include; plus `cssclass` and `rst-class` mapped to docutils `Class` for backwards compatibility) and returns version `'builtin'` with `parallel_read_safe` and `parallel_write_safe` both True. The custom extension likewise connects `source-read` in `setup` and returns version `'1.0'` with both parallel flags True."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4e2f3208-e7b1-9f34-9745-2756dd90674b",
+      "prompt_sha256": "f25dd0dc7c84d798a360d6f4798ee88dbafdfdaa98cf32a3c1dbf7026c6da043",
+      "latency_seconds": 3.2167081670000357,
+      "api_usage": {
+        "prompt_tokens": 7153,
+        "completion_tokens": 492,
+        "total_tokens": 7645
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 467,
+      "output_text": "The issue concerns Sphinx's `source-read` event not affecting the source of files pulled in via `.. include::`. In `sphinx/directives/other.py`, the custom `Include` directive (subclassing docutils' `BaseInclude` and `SphinxDirective`) overrides `run()`: for arguments not wrapped in `<...>` (docutils \"standard\" includes, which skip path processing), it resolves the path via `self.env.relfn2path`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then delegates to `super().run()`. The `source-read` event fires for the included file (docname and `source[0]` show the replacement), but the modified source does not reach the final HTML, so the included content retains `&REPLACE_ME;` while the main document shows `REPLACED`.\n\nDirective organization: classes in `other.py` are `SphinxDirective` subclasses (or `BaseAdmonition`/`BaseInclude` subclasses) declaring `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and `option_spec` (an `OptionSpec` dict mapping option names to converters such as `int`, `directives.unchanged`, `directives.unchanged_required`, `directives.flag`, or `int_or_nothing`). `TocTree` has options maxdepth, name, caption, glob, hidden, includehidden, numbered, titlesonly, reversed; `HList` has `columns`; `Author`, `TabularColumns`, `Centered`, `Only`, `Acks` have empty option specs. `setup(app)` registers directives via `directives.register_directive` (toctree, sectionauthor, moduleauthor, codeauthor, seealso, tabularcolumns, centered, acks, hlist, only, include; plus `cssclass` and `rst-class` mapped to docutils `Class` for backwards compatibility) and returns version `'builtin'` with `parallel_read_safe` and `parallel_write_safe` both True. The custom extension similarly connects `source-read` in `setup` and returns version `'1.0'` with both parallel flags True."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-38c92a40-a75a-9bab-8f85-fcde921a4428",
+      "prompt_sha256": "b8bf2c89a709a9306577d9f7b80769868a1a1f9721d05c281b79f20c71b96ece",
+      "latency_seconds": 2.6400326250000035,
+      "api_usage": {
+        "prompt_tokens": 7675,
+        "completion_tokens": 477,
+        "total_tokens": 8152
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 453,
+      "output_text": "Issue: Sphinx's `source-read` event does not modify the source of files pulled in via `.. include::`. In `sphinx/directives/other.py`, the custom `Include` directive subclasses docutils' `BaseInclude` and `SphinxDirective` and overrides `run()`: unless the argument is wrapped in `<...>` (docutils \"standard\" includes, which skip path processing), it resolves the path with `self.env.relfn2path`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then delegates to `super().run()`. The event fires for the included file and `source[0]` is correctly replaced, but the change does not reach the final HTML: included content keeps `&REPLACE_ME;` while the main document shows `REPLACED`.\n\nDirective organization: classes are `SphinxDirective` subclasses (or `BaseAdmonition`/`BaseInclude` subclasses) declaring `has_content`, `required_arguments`, `optional_arguments`, `final_argument_whitespace`, and `option_spec` (an `OptionSpec` dict mapping option names to converters such as `int`, `directives.unchanged`, `directives.unchanged_required`, `directives.flag`, or `int_or_nothing`). `TocTree` options: maxdepth, name, caption, glob, hidden, includehidden, numbered, titlesonly, reversed. `HList` has `columns`. `Author`, `TabularColumns`, `Centered`, `Only`, and `Acks` have empty option specs. `setup(app)` registers directives via `directives.register_directive` (toctree, sectionauthor, moduleauthor, codeauthor, seealso, tabularcolumns, centered, acks, hlist, only, include; plus `cssclass` and `rst-class` mapped to docutils `Class` for backwards compatibility) and returns version `'builtin'` with `parallel_read_safe` and `parallel_write_safe` both True. The custom extension likewise connects `source-read` in `setup` and returns version `'1.0'` with both parallel flags True."
+    }
+  ],
+  "llm_total_latency_seconds": 5.856740792000039,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.862484166999991,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1288362392648275184,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "e234d9adcf21487e7722f224a61c1ad7c69cda30f0d5aef9342739f93ed3dfd4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 467,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:44Z"
+}

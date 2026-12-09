@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Council adopted a substitute motion (Rincon; seconded by Vice Mayor Richardson) to add video streaming now and defer in-person meetings until health/logistics conditions are met; it carried with all districts in favor. Original item 18 (Austin, Super, Mongo) asked the city manager to identify health/safety protocols for resuming in-person meetings. Stated reasons: teleconference technical barriers (dropped internet/phone, muted speakers, outside distraction, public and council unable to see each other) and transparency/collegiality. Conditions: L.A. County, including Long Beach, still in purple tier; possible red tier in March if the downward trend reaches the 7-per-100,000 case limit plus a two-week process. More than half of city employees lack vaccine access; most department directors and some support staff are unvaccinated; the city clerk's office reportedly is not vaccinated. Unions, including AFFM's Richard Chavez, demanded meet-and-confer; none had occurred. The city manager must assess logistics/health for a 30-day return. WebEx video is feasible; equipment/internet testing with council in one to two weeks; translation software/equipment not ready",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 310,
+  "post_rewrite_output_tokens": 273,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 273,
+      "kept_tokens": 243,
+      "removed_token_start": 243,
+      "removed_token_end": 273,
+      "removed_char_start": 1173,
+      "removed_char_end": 1337,
+      "removed_text": " for a couple of weeks but won't block video. Public comment access (technology and language) should improve. Public commenter Michelle Baker urged video streaming."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-312dcce7-2280-94ea-9a5c-49e485b1cb43",
+      "prompt_sha256": "3c87cba5d210d0cb3a0a8602d30a6ee5cd620e85fe05312970aedfe861a198c6",
+      "latency_seconds": 6.310525708,
+      "api_usage": {
+        "prompt_tokens": 5177,
+        "completion_tokens": 314,
+        "total_tokens": 5491
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 310,
+      "output_text": "Council voted to adopt a substitute motion (by Councilmember Rincon, seconded by Vice Mayor Richardson) to move to video streaming now, deferring in-person meetings until health/logistics conditions are met. Original item 18 (Austin, Super, Mongo) asked the city manager to identify health/safety protocols for resuming in-person meetings. Vote carried with all districts in favor.\n\nReasons: teleconference technical barriers (dropped internet/phone, muted speakers, outside distraction, public/council can't see each other); transparency and collegiality. Councilmembers Austin, Allen, Zorro, Price and others supported video; Allen, Zorro, Richardson, and others said in-person is unsafe now.\n\nConditions: L.A. County (including Long Beach) still in purple tier; possible red tier in March if downward trend reaches the 7-per-100,000 case limit plus two-week process. More than half of city employees lack vaccine access; most department directors and some support staff unvaccinated; city clerk's office reportedly not vaccinated. Unions (e.g., AFFM's Richard Chavez letter) demand meet-and-confer; no meet-and-confer has occurred. City manager must assess logistics/health for a 30-day return.\n\nVideo: WebEx video feasible; testing equipment/internet with council in one to two weeks; translation software/equipment not ready for a couple of weeks but won't block video. Public comment access (tech and language) to be improved. Public commenter Michelle Baker urged video streaming."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-df4a97f1-d42b-9bda-9df5-e99a60149ea8",
+      "prompt_sha256": "bd1e3e00c1c6ba089d48082111ac395e316b18969292e405c6c2aeade3206a77",
+      "latency_seconds": 4.018733666999992,
+      "api_usage": {
+        "prompt_tokens": 5530,
+        "completion_tokens": 277,
+        "total_tokens": 5807
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 273,
+      "output_text": "Council adopted a substitute motion (Rincon; seconded by Vice Mayor Richardson) to add video streaming now and defer in-person meetings until health/logistics conditions are met; it carried with all districts in favor. Original item 18 (Austin, Super, Mongo) asked the city manager to identify health/safety protocols for resuming in-person meetings. Stated reasons: teleconference technical barriers (dropped internet/phone, muted speakers, outside distraction, public and council unable to see each other) and transparency/collegiality. Conditions: L.A. County, including Long Beach, still in purple tier; possible red tier in March if the downward trend reaches the 7-per-100,000 case limit plus a two-week process. More than half of city employees lack vaccine access; most department directors and some support staff are unvaccinated; the city clerk's office reportedly is not vaccinated. Unions, including AFFM's Richard Chavez, demanded meet-and-confer; none had occurred. The city manager must assess logistics/health for a 30-day return. WebEx video is feasible; equipment/internet testing with council in one to two weeks; translation software/equipment not ready for a couple of weeks but won't block video. Public comment access (technology and language) should improve. Public commenter Michelle Baker urged video streaming."
+    }
+  ],
+  "llm_total_latency_seconds": 10.329259374999992,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.289448749999991,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_50f2032cd37bb238",
+  "goal_id": "MeetingBank_50f2032cd37bb238_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 613121040146361067,
+  "ratio": 0.05,
+  "source_tokens": 4860,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 243,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "50f2032cd37bb238c1407470aa0bcf62ec3ea22ef96e03e6bf7189e4bd6a0d67",
+  "memory_sha256": "c4a526e9e918f9ebf4f524ebdc961e13d31f9cc3d0302ff17654d921786ecfa7",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 310,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:39Z"
+}

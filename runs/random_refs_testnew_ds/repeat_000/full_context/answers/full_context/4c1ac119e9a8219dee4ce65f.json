@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "Based on `src/_pytest/unittest.py`:\n\n**Attributes directly assigned in `setup`:**\n- `self._explicit_tearDown` (line 199)\n- `self._testcase` (line 201)\n- `self._obj` (line 202)\n\n**Direct assignments to these attributes in `runtest` and `teardown` (excluding `setattr`):**\n\nIn `teardown`:\n- `self._explicit_tearDown = None` (line 209)\n- `self._testcase = None` (line 210)\n- `self._obj = None` (line 211)\n\nIn `runtest`:\n- `self._explicit_tearDown = self._testcase.tearDown` (line 320)\n\n**Counts:**\n- `_explicit_tearDown`: 2\n- `_testcase`: 1\n- `_obj`: 1\n\nTotal = 4 assignments.\n\n**Largest count attribute:** `_explicit_tearDown` with 2 assignments.\n\n**Fraction:** 2/4 = **1/2**\n\n**Answer:** The attribute is `_explicit_tearDown`, and the fraction is **1/2** (2 out of 4 direct assignments).",
+  "finished_at": "2026-12-09T05:49:23Z"
+}

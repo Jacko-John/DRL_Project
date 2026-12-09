@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "After a money judgment, a creditor may garnish wages, levy bank accounts, or lien real estate; a debtor with no reachable income/property is “judgment proof,” though the judgment exists. Execute immediately on a default judgment; otherwise after the 30-day appeal deadline if no appeal. If appealed, the small-claims judgment cannot be executed; a favorable appeal judgment can be executed after the appeal deadline if contested. To remove a lien, pay the judgment and get the creditor’s notarized Acknowledgment of Satisfaction (EJ-100); either party may eFile, and a certified copy must be recorded in the property’s county. If the creditor refuses or cannot be located, payment evidence may be filed. After collection, file a Satisfaction of Judgment. Durations: North Carolina 10 years, extendable once for 10; Connecticut",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 210,
+  "post_rewrite_output_tokens": 202,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 202,
+      "kept_tokens": 172,
+      "removed_token_start": 172,
+      "removed_token_end": 202,
+      "removed_char_start": 826,
+      "removed_char_end": 942,
+      "removed_text": " 20 years, renewable for 20; Arizona 5 years. FCRA: judgments may appear at least seven years, longer per state law."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3dca52fd-7127-9b22-a146-8496ab5e3f92",
+      "prompt_sha256": "49627129e81ae5c5f1f1d629295984c46ee64d7a8a283742d81ff75873c82152",
+      "latency_seconds": 2.6048147500000027,
+      "api_usage": {
+        "prompt_tokens": 3685,
+        "completion_tokens": 211,
+        "total_tokens": 3896
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 210,
+      "output_text": "After a creditor obtains a money judgment, it may garnish wages, levy bank accounts, or place liens on real estate; a debtor with no reachable income or property is “judgment proof,” though the judgment still exists. Execution: immediately for a default judgment; otherwise after the 30-day appeal deadline if no appeal. If appealed, the small-claims judgment cannot be executed; a favorable appeal judgment can be executed after the appeal deadline if contested. To remove a lien, pay the judgment and obtain the creditor’s notarized Acknowledgment of Satisfaction (EJ-100); either party may eFile, and a certified copy must be recorded in the property’s county. If the creditor refuses or cannot be located, payment evidence may be filed. After collection, file a Satisfaction of Judgment. Durations vary: North Carolina 10 years, extendable once for 10; Connecticut 20 years, renewable for 20; Arizona 5 years. FCRA: judgments may appear at least seven years, longer per state law."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b538aafb-1fa9-9dbd-91db-fb4f623f2896",
+      "prompt_sha256": "ddaf73027aedce69a67348e34f2f1b5fa27ada9cf415450a500b7d70473f74e2",
+      "latency_seconds": 1.5534540829999912,
+      "api_usage": {
+        "prompt_tokens": 3926,
+        "completion_tokens": 204,
+        "total_tokens": 4130
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 202,
+      "output_text": "After a money judgment, a creditor may garnish wages, levy bank accounts, or lien real estate; a debtor with no reachable income/property is “judgment proof,” though the judgment exists. Execute immediately on a default judgment; otherwise after the 30-day appeal deadline if no appeal. If appealed, the small-claims judgment cannot be executed; a favorable appeal judgment can be executed after the appeal deadline if contested. To remove a lien, pay the judgment and get the creditor’s notarized Acknowledgment of Satisfaction (EJ-100); either party may eFile, and a certified copy must be recorded in the property’s county. If the creditor refuses or cannot be located, payment evidence may be filed. After collection, file a Satisfaction of Judgment. Durations: North Carolina 10 years, extendable once for 10; Connecticut 20 years, renewable for 20; Arizona 5 years. FCRA: judgments may appear at least seven years, longer per state law."
+    }
+  ],
+  "llm_total_latency_seconds": 4.158268832999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.841366416,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_16b65f49e4ac32b9",
+  "goal_id": "HELMET_16b65f49e4ac32b9_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8329660067377655989,
+  "ratio": 0.05,
+  "source_tokens": 3441,
+  "limit_tokens": 172,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 172,
+  "retained_tokens": 172,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "16b65f49e4ac32b951147f88385385c8db4ecf7f8f50b31632664e1069720e28",
+  "memory_sha256": "9560255129fb2ab95b9b174b7f651991d73a2ba00c9ed52832c2a461a6d21ef9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 210,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:33:32Z"
+}

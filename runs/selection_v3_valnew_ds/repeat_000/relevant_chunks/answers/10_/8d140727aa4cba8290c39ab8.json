@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q167",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The two claims to reconcile are: (1) the `connect` documentation states that a receiver will be automatically disconnected when garbage collected, and that when connecting a receiver defined within a function, `weak` should be set to `False`, otherwise it will be disconnected when the function scope ends; and (2) `connect`'s signature defaults `weak=True`. Since connecting with no optional arguments uses the default `weak=True`, the receiver is held weakly and will be disconnected (via the cleanup callback) once the function scope ends and it is garbage collected—so the default weak-reference behavior controls, and the receiver will not still be invoked later.",
+  "finished_at": "2026-12-08T12:57:30Z"
+}

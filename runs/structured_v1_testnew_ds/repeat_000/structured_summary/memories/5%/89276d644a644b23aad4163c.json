@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- SymPy was started by Ondřej Čertík in 2005; he wrote code in summer 2005 and more in summer 2006.\n- Fabian Pedregosa joined in February 2007, fixed many things, contributed documentation, and revived the project.\n- Summer 2007 GSoC students Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu improved SymPy.\n- Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it 10x–100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every GSoC since 2007; most development has come from GSoC students.\n- In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place.\n- Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n- Cited publication: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python,” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103.\n- Issue: for S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), `2 in S1` is False, but `2 in S1.intersect(Re",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 729,
+  "post_rewrite_output_tokens": 679,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 679,
+      "kept_tokens": 457,
+      "removed_token_start": 457,
+      "removed_token_end": 679,
+      "removed_char_start": 1450,
+      "removed_char_end": 2447,
+      "removed_text": "als)` incorrectly returns True; correct is False, and S1.intersect(Reals) should be {-1, 1}.\n\nRules:\n- SymPy is BSD licensed; use is permitted academically, commercially, or in forks/derivatives if the BSD statement is copied when redistributing.\n- Citation is not required by the license but is requested when convenient; contributing changes back is encouraged.\n- README recommends Anaconda or PyPI installation; SymPy has a hard dependency on mpmath >= 0.19.\n- Tests: `./setup.py test`; finer-grained via `bin/test` or `bin/doctest`.\n\nApplicability conditions:\n- Historical narrative applies to SymPy’s development chronology and leadership/contributor changes as described in the README.\n- Citation applies to publications citing SymPy.\n\nExceptions:\n- Ondřej Čertík remains active in the community despite stepping down as lead developer, but is too busy with work and family for a lead development role.\n- The BSD license does not require citation, though citation is requested if convenient."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9966c84e-9197-9a13-ba10-88e0989dd950",
+      "prompt_sha256": "edd14cf68d6a93942d2be7ae4dc7095dd15e358824dc73574e87cb8cf21255be",
+      "latency_seconds": 7.773859625,
+      "api_usage": {
+        "prompt_tokens": 9697,
+        "completion_tokens": 714,
+        "total_tokens": 10411
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 729,
+      "output_text": "Facts and relationships:\n- SymPy was started by Ondřej Čertík in 2005; he wrote code during summer 2005 and more during summer 2006.\n- In February 2007, Fabian Pedregosa joined, helped fix many things, contributed documentation, and made the project alive again.\n- During summer 2007, five Google Summer of Code students—Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu—improved SymPy.\n- Pearu Peterson joined during summer 2007 and rewrote the core from scratch, making it 10x to 100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches.\n- Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every Google Summer of Code since 2007; most development has come from GSoC students.\n- In 2011, Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place. Čertík remains active but is too busy with work and family for a lead development role.\n- Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n- The cited publication is Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python,” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103.\n- The issue concerns a bug in is_subset(Reals): for S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), `2 in S1` is False, but `2 in S1.intersect(Reals)` incorrectly returns True; correct behavior is False, and S1.intersect(Reals) should be {-1, 1}.\n\nRules:\n- SymPy is BSD licensed; users may use it academically, commercially, or in forks/derivatives as long as the BSD statement is copied when redistributing.\n- Citing SymPy is not required by the license but is requested when convenient; contributing changes back is also encouraged.\n- The README recommends installation through Anaconda or PyPI; SymPy has a hard dependency on mpmath version >= 0.19.\n- Tests can be run with `./setup.py test`, or finer-grained with `bin/test` / `bin/doctest`.\n\nApplicability conditions:\n- The historical narrative applies to SymPy’s development chronology and leadership/contributor changes as described in the README.\n- The citation applies to publications citing SymPy.\n\nExceptions:\n- Ondřej Čertík is still active in the community despite stepping down as lead developer.\n- The BSD license does not require citation, though citation is requested if convenient."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d6a3044a-51a1-9197-91bb-84fdf7a00ee8",
+      "prompt_sha256": "79164856e8159d7ede03c092309b5393788957959e6b5205769e0d1adc665c3d",
+      "latency_seconds": 4.918486292000011,
+      "api_usage": {
+        "prompt_tokens": 10441,
+        "completion_tokens": 666,
+        "total_tokens": 11107
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 679,
+      "output_text": "Facts and relationships:\n- SymPy was started by Ondřej Čertík in 2005; he wrote code in summer 2005 and more in summer 2006.\n- Fabian Pedregosa joined in February 2007, fixed many things, contributed documentation, and revived the project.\n- Summer 2007 GSoC students Mateusz Paprocki, Brian Jorgensen, Jason Gedge, Robert Schwarz, and Chris Wu improved SymPy.\n- Pearu Peterson joined in summer 2007 and rewrote the core from scratch, making it 10x–100x faster.\n- Jurjen N.E. Bos contributed pretty-printing and other patches; Fredrik Johansson wrote mpmath and contributed many patches.\n- SymPy has participated in every GSoC since 2007; most development has come from GSoC students.\n- In 2011 Ondřej Čertík stepped down as lead developer; Aaron Meurer, also a former GSoC student, took his place.\n- Git history goes back to 2007, when development moved from svn to hg; earlier history is at github.com/sympy/sympy-old.\n- Cited publication: Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, Kumar A, Ivanov S, Moore JK, Singh S, Rathnayake T, Vig S, Granger BE, Muller RP, Bonazzi F, Gupta H, Vats S, Johansson F, Pedregosa F, Curry MJ, Terrel AR, Roučka Š, Saboo A, Fernando I, Kulal S, Cimrman R, Scopatz A. (2017) “SymPy: symbolic computing in Python,” PeerJ Computer Science 3:e103, DOI 10.7717/peerj-cs.103.\n- Issue: for S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers), `2 in S1` is False, but `2 in S1.intersect(Reals)` incorrectly returns True; correct is False, and S1.intersect(Reals) should be {-1, 1}.\n\nRules:\n- SymPy is BSD licensed; use is permitted academically, commercially, or in forks/derivatives if the BSD statement is copied when redistributing.\n- Citation is not required by the license but is requested when convenient; contributing changes back is encouraged.\n- README recommends Anaconda or PyPI installation; SymPy has a hard dependency on mpmath >= 0.19.\n- Tests: `./setup.py test`; finer-grained via `bin/test` or `bin/doctest`.\n\nApplicability conditions:\n- Historical narrative applies to SymPy’s development chronology and leadership/contributor changes as described in the README.\n- Citation applies to publications citing SymPy.\n\nExceptions:\n- Ondřej Čertík remains active in the community despite stepping down as lead developer, but is too busy with work and family for a lead development role.\n- The BSD license does not require citation, though citation is requested if convenient."
+    }
+  ],
+  "llm_total_latency_seconds": 12.692345917000011,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.949799499999983,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14581396578506506598,
+  "ratio": 0.05,
+  "source_tokens": 9150,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 457,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "771f0fb7c95119ea5042b1ce3183e374d85a6d2d88bfc15ef76ccbc863ffa81d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 729,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:34Z"
+}

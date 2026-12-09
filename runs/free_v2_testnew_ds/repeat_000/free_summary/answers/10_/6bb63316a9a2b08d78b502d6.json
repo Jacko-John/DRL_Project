@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a4eeba309d49efc8_q138",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "The first source’s SFT evaluation conclusion: DeepSeek LLM reports that supervised fine-tuning enables **zero-shot evaluation** for the chat model relative to the base model (base models are evaluated with few-shot settings, while the chat model is evaluated zero-shot).\n\nThe second source’s reported reference values: Mistral 7B uses a sliding-window attention **window size W = 4096** tokens, giving a theoretical attention span of **~131K tokens** (with 32 layers, since 4096 × 32 = 131,072).\n\nWith layer depth unchanged at 32 layers:\n- W = 2048 → 2048 × 32 = **65,536 tokens**\n- W = 8192 → 8192 × 32 = **262,144 tokens**\n\nSo the theoretical attention-span range is **65,536 to 262,144 tokens**.",
+  "finished_at": "2026-12-09T08:14:53Z"
+}

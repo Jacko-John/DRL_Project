@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Definition comparison: when a term has multiple definitions, distinguish dictionary/standard definitions from alternative or domain-specific ones (e.g., culture as group attitudes vs. high culture; narcotic scientific vs. legal; PUD Appraisal Institute vs. FNMA; intensional vs. extensional).\n\nApplicability conditions:\n[R1] Definition comparison: applies where source presents competing or qualified definitions of the same term across domains.\n\nExceptions:\n[R1] Definition comparison: legal definition includes cocaine in some areas such as USA -> scientific definition excludes cocaine, marijuana, amphetamines as narcotics.\n\nFacts and relationships:\n[F1] AIRMET=notice of potentially hazardous weather (turbulence, icing, low visibility) along planned flight route, given to pilot before takeoff; compare sigmet; plural AIRMETs/airmets.\n[F2] SIGMET=notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in large area, given before takeoff; compare airmet; plural SIGMETs/sigmets.\n[F3] SIGMET types=convective and non-convective.\n[F4] Non-convective SIGMET criteria=severe or greater turbulence over 3,000-square-mile (7,800 km2) area; severe or greater icing over same; IMC over same due to dust, sand, or volcanic ash.\n[F5] Convective SIGMET issued for tornadoes, thunderstorm lines, embedded thunderstorms any intensity, areas >=VIP level 4 with 4/10 (40%)+ coverage, hail 3/4 inch or greater.\n[F6]",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 720,
+  "post_rewrite_output_tokens": 720,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 720,
+      "kept_tokens": 337,
+      "removed_token_start": 337,
+      "removed_token_end": 720,
+      "removed_char_start": 1447,
+      "removed_char_end": 3210,
+      "removed_text": " Rhombus=quadrilateral with four congruent sides; parallelogram could substitute for quadrilateral.\n[F7] Intensional definition=sets out essence (genus and differentia); extensional/denotative definition=lists every member of a set.\n[F8] Polypoid=of, relating to, or resembling a polyp; or having body form of a polyp.\n[F9] Shura=consultative council or assembly; or decision-making by consultation and deliberation.\n[F10] Credo=statement or system of beliefs or guiding principles.\n[F11] Ecology=scientific study of processes influencing distribution and abundance of organisms, interactions among organisms, and interactions between organisms and transformation/flux of energy and matter.\n[F12] Voltage=electromotive force or electrical potential difference between two points in a circuit, expressed in volts.\n[F13] Metatarsophalangeal joint=any of joints between metatarsals and phalanges.\n[F14] Operational definition=demonstration of process/variable/term/object via specific process or validation tests; e.g., weight measured on a scale.\n[F15] Beta software=by definition not finished, known to have bugs, perhaps serious.\n[F16] VIEW DEFINITION=lets user see metadata of securable; does not confer access to securable itself; server scope name VIEW ANY DEFINITION.\n[F17] Variable definition in C=specifies data type and list of one or more variables of that type; tells compiler where/how much storage to create.\n[F18] Definition essay=goes beyond dictionary definition; several paragraphs with examples, details, personal experience, description, causes, effects, analysis.\n[F19] Clean eating=no single definition; bodybuilder, paleo, vegan, celebrity doctor versions differ.\n[F20] Disfigurement=no definition submitted in jury charge in cited Texas case."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3ddad762-2e02-959c-a2e6-cd40b89eba77",
+      "prompt_sha256": "9e69d61239304c72d617885d75d49a0ca62bb9b43ef51aa95aab2d0903a8766f",
+      "latency_seconds": 5.513178292000006,
+      "api_usage": {
+        "prompt_tokens": 3936,
+        "completion_tokens": 732,
+        "total_tokens": 4668
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 720,
+      "output_text": "Rules:\n[R1] Definition comparison: when a term has multiple definitions, distinguish dictionary/standard definitions from alternative or domain-specific ones (e.g., culture as group attitudes vs. high culture; narcotic scientific vs. legal; PUD Appraisal Institute vs. FNMA; intensional vs. extensional).\n\nApplicability conditions:\n[R1] Definition comparison: applies where source presents competing or qualified definitions of the same term across domains.\n\nExceptions:\n[R1] Definition comparison: legal definition includes cocaine in some areas such as USA -> scientific definition excludes cocaine, marijuana, amphetamines as narcotics.\n\nFacts and relationships:\n[F1] AIRMET=notice of potentially hazardous weather (turbulence, icing, low visibility) along planned flight route, given to pilot before takeoff; compare sigmet; plural AIRMETs/airmets.\n[F2] SIGMET=notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in large area, given before takeoff; compare airmet; plural SIGMETs/sigmets.\n[F3] SIGMET types=convective and non-convective.\n[F4] Non-convective SIGMET criteria=severe or greater turbulence over 3,000-square-mile (7,800 km2) area; severe or greater icing over same; IMC over same due to dust, sand, or volcanic ash.\n[F5] Convective SIGMET issued for tornadoes, thunderstorm lines, embedded thunderstorms any intensity, areas >=VIP level 4 with 4/10 (40%)+ coverage, hail 3/4 inch or greater.\n[F6] Rhombus=quadrilateral with four congruent sides; parallelogram could substitute for quadrilateral.\n[F7] Intensional definition=sets out essence (genus and differentia); extensional/denotative definition=lists every member of a set.\n[F8] Polypoid=of, relating to, or resembling a polyp; or having body form of a polyp.\n[F9] Shura=consultative council or assembly; or decision-making by consultation and deliberation.\n[F10] Credo=statement or system of beliefs or guiding principles.\n[F11] Ecology= scientific study of processes influencing distribution and abundance of organisms, interactions among organisms, and interactions between organisms and transformation/flux of energy and matter.\n[F12] Voltage=electromotive force or electrical potential difference between two points in a circuit, expressed in volts.\n[F13] Metatarsophalangeal joint=any of joints between metatarsals and phalanges.\n[F14] Operational definition=demonstration of process/variable/term/object via specific process or validation tests; e.g., weight measured on a scale.\n[F15] Beta software=by definition not finished, known to have bugs, perhaps serious.\n[F16] VIEW DEFINITION=lets user see metadata of securable; does not confer access to securable itself; server scope name VIEW ANY DEFINITION.\n[F17] Variable definition in C=specifies data type and list of one or more variables of that type; tells compiler where/how much storage to create.\n[F18] Definition essay=goes beyond dictionary definition; several paragraphs with examples, details, personal experience, description, causes, effects, analysis.\n[F19] Clean eating=no single definition; bodybuilder, paleo, vegan, celebrity doctor versions differ.\n[F20] Disfigurement=no definition submitted in jury charge in cited Texas case."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-508145a1-7097-9e08-920e-80f4dd9b72ee",
+      "prompt_sha256": "ee3cee02a27c533442b5c7ac8f7770d0474e54e6da41160590f8851909cd6b8b",
+      "latency_seconds": 3.908475249999995,
+      "api_usage": {
+        "prompt_tokens": 4698,
+        "completion_tokens": 732,
+        "total_tokens": 5430
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 720,
+      "output_text": "Rules:\n[R1] Definition comparison: when a term has multiple definitions, distinguish dictionary/standard definitions from alternative or domain-specific ones (e.g., culture as group attitudes vs. high culture; narcotic scientific vs. legal; PUD Appraisal Institute vs. FNMA; intensional vs. extensional).\n\nApplicability conditions:\n[R1] Definition comparison: applies where source presents competing or qualified definitions of the same term across domains.\n\nExceptions:\n[R1] Definition comparison: legal definition includes cocaine in some areas such as USA -> scientific definition excludes cocaine, marijuana, amphetamines as narcotics.\n\nFacts and relationships:\n[F1] AIRMET=notice of potentially hazardous weather (turbulence, icing, low visibility) along planned flight route, given to pilot before takeoff; compare sigmet; plural AIRMETs/airmets.\n[F2] SIGMET=notice of significant hazardous weather (extreme turbulence, icing, poor visibility) in large area, given before takeoff; compare airmet; plural SIGMETs/sigmets.\n[F3] SIGMET types=convective and non-convective.\n[F4] Non-convective SIGMET criteria=severe or greater turbulence over 3,000-square-mile (7,800 km2) area; severe or greater icing over same; IMC over same due to dust, sand, or volcanic ash.\n[F5] Convective SIGMET issued for tornadoes, thunderstorm lines, embedded thunderstorms any intensity, areas >=VIP level 4 with 4/10 (40%)+ coverage, hail 3/4 inch or greater.\n[F6] Rhombus=quadrilateral with four congruent sides; parallelogram could substitute for quadrilateral.\n[F7] Intensional definition=sets out essence (genus and differentia); extensional/denotative definition=lists every member of a set.\n[F8] Polypoid=of, relating to, or resembling a polyp; or having body form of a polyp.\n[F9] Shura=consultative council or assembly; or decision-making by consultation and deliberation.\n[F10] Credo=statement or system of beliefs or guiding principles.\n[F11] Ecology=scientific study of processes influencing distribution and abundance of organisms, interactions among organisms, and interactions between organisms and transformation/flux of energy and matter.\n[F12] Voltage=electromotive force or electrical potential difference between two points in a circuit, expressed in volts.\n[F13] Metatarsophalangeal joint=any of joints between metatarsals and phalanges.\n[F14] Operational definition=demonstration of process/variable/term/object via specific process or validation tests; e.g., weight measured on a scale.\n[F15] Beta software=by definition not finished, known to have bugs, perhaps serious.\n[F16] VIEW DEFINITION=lets user see metadata of securable; does not confer access to securable itself; server scope name VIEW ANY DEFINITION.\n[F17] Variable definition in C=specifies data type and list of one or more variables of that type; tells compiler where/how much storage to create.\n[F18] Definition essay=goes beyond dictionary definition; several paragraphs with examples, details, personal experience, description, causes, effects, analysis.\n[F19] Clean eating=no single definition; bodybuilder, paleo, vegan, celebrity doctor versions differ.\n[F20] Disfigurement=no definition submitted in jury charge in cited Texas case."
+    }
+  ],
+  "llm_total_latency_seconds": 9.421653542000001,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.443901374999996,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_589bc389f6175c18",
+  "goal_id": "HELMET_589bc389f6175c18_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 5033108878709995780,
+  "ratio": 0.1,
+  "source_tokens": 3370,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 337,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "589bc389f6175c18838a28b1967413fe750804dbd3bb6b9f7a47231f58315466",
+  "memory_sha256": "d16e9e8e3ca230430f8d608f1c4d8928c9358d0323e4518a4479749cb28aa844",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 720,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:05Z"
+}

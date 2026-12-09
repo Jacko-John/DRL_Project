@@ -1,0 +1,168 @@
+{
+  "status": "ok",
+  "memory": "layover requirement of Rule XIII, clause 6(a), for a special rule, the Rules Committee may report a special rule that waives this requirement. The rule providing this waiver is subject to the same one-day layover requirement. If such a special rule is adopted, the House can then consider and adopt a special rule providing for the consideration of a measure later on the same legislative day. The special rule for the consideration of the measure can waive the 72-hour availability requirement for the measure. In this way, the House of Representatives, by majority vote, has the potential to call up, debate, and pass a measure in a single day even if the measure has not been made available prior to consideration. In order to achieve this result, however, the Rules Committee must have reported the additional special rule on the previous legislative day.\nIn summary, a simple majority of the House can call up, debate, and vote on a measure in a single calendar day, regardless of how long the text has been available, by taking the following steps:\nFirst, the House agrees to a special rule waiving the one-day layover requirement for any special rule for the consideration of a specified matter. (This rule is required to lie over for one legislative day.) Second, the ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 11
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "a",
+      "account",
+      "act",
+      "and",
+      "availability",
+      "calendar",
+      "can",
+      "day",
+      "house",
+      "how",
+      "in",
+      "layover",
+      "measure",
+      "of",
+      "on",
+      "one",
+      "or",
+      "requirements",
+      "rule",
+      "s",
+      "satisfy",
+      "source",
+      "special",
+      "the",
+      "to",
+      "understand",
+      "waive"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      6,
+      7,
+      4,
+      3,
+      5,
+      8,
+      9,
+      0,
+      1,
+      2,
+      10
+    ],
+    "scores": [
+      {
+        "chunk_id": 6,
+        "score": 1.4907138044324504,
+        "char_start": 8024,
+        "char_end": 9300
+      },
+      {
+        "chunk_id": 7,
+        "score": 1.3891461412796162,
+        "char_start": 9300,
+        "char_end": 10588
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.20098040777212,
+        "char_start": 5429,
+        "char_end": 6679
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.17619846833278,
+        "char_start": 4108,
+        "char_end": 5429
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.041765339732233,
+        "char_start": 6679,
+        "char_end": 8024
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.9184110737390464,
+        "char_start": 10588,
+        "char_end": 11905
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.8813001184379645,
+        "char_start": 11905,
+        "char_end": 13238
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.5312757439807934,
+        "char_start": 0,
+        "char_end": 1489
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.516389060942827,
+        "char_start": 1489,
+        "char_end": 2764
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.3965343448253379,
+        "char_start": 2764,
+        "char_end": 4108
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.05109239559923951,
+        "char_start": 13238,
+        "char_end": 13467
+      }
+    ],
+    "selected_order": [
+      6
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 6,
+      "char_start": 8024,
+      "char_end": 9300,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.0403197079999984,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 2060434207559127209,
+  "ratio": 0.1,
+  "source_tokens": 2586,
+  "limit_tokens": 258,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 258,
+  "retained_tokens": 256,
+  "budget_utilization": 0.9922480620155039,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "2fa0775cdeeb7db02a9891cdd71c46c729602e02931d936f9e576e5335900639",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:43Z"
+}

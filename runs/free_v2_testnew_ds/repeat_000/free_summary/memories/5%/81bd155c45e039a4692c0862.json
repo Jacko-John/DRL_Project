@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Council voted 9–0 to request a City Manager report within 60 days on Long Beach senior housing, working with Development Services and, per Austin, all departments including Economic Development and the Housing Authority. Price said developers are hard to incentivize because financials often don't make sense; senior housing lags inclusionary/workforce/low- to mid-affordable units despite investment. Report should cover mixed-use/walkable projects, downsizing retention, surplus city and school-district land, income ranges, housing-element alignment, and density bonuses (state law, not senior-specific). Amendments: include people with disabilities; ease navigation (seniors apply building-by-building, no central system); involve Senior Commission after presentation. Public comment: include mobile home parks; covenant expirations risk displacement",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 162,
+  "post_rewrite_output_tokens": 159,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 159,
+      "kept_tokens": 158,
+      "removed_token_start": 158,
+      "removed_token_end": 159,
+      "removed_char_start": 854,
+      "removed_char_end": 855,
+      "removed_text": "."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-aa72522c-11ec-94b2-b3fa-f1195f0fc292",
+      "prompt_sha256": "66c81c5ffaa8f5850a951edff5cee25d977014e7a14ae295961e3ca739bd4f4f",
+      "latency_seconds": 3.8364384999999857,
+      "api_usage": {
+        "prompt_tokens": 3466,
+        "completion_tokens": 162,
+        "total_tokens": 3628
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 162,
+      "output_text": "Council voted 9–0 to request a City Manager report within 60 days on senior housing status in Long Beach, working with Development Services and, per Austin's amendment, all departments including Economic Development and the Housing Authority. Price cited difficulty incentivizing developers because financials often don't make sense; senior housing lags inclusionary/workforce/low- to mid-affordable units despite investment. Report should cover mixed-use/walkable senior projects, downsizing retention, surplus city and school-district land, income ranges, housing-element alignment, and density bonuses (state law, not senior-specific). Amendments: include people with disabilities; ease navigation (seniors apply building-by-building, no central system); involve Senior Commission after presentation. Public comment: include mobile home parks; covenant expirations risk displacement."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-94e5f25c-decc-915c-8949-c3581a4ac0a8",
+      "prompt_sha256": "0383d30d7fe3392c0b67c2e88bc896288f09a50fab4e28271d63c307163e5ef7",
+      "latency_seconds": 2.8132462499999633,
+      "api_usage": {
+        "prompt_tokens": 3667,
+        "completion_tokens": 159,
+        "total_tokens": 3826
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 159,
+      "output_text": "Council voted 9–0 to request a City Manager report within 60 days on Long Beach senior housing, working with Development Services and, per Austin, all departments including Economic Development and the Housing Authority. Price said developers are hard to incentivize because financials often don't make sense; senior housing lags inclusionary/workforce/low- to mid-affordable units despite investment. Report should cover mixed-use/walkable projects, downsizing retention, surplus city and school-district land, income ranges, housing-element alignment, and density bonuses (state law, not senior-specific). Amendments: include people with disabilities; ease navigation (seniors apply building-by-building, no central system); involve Senior Commission after presentation. Public comment: include mobile home parks; covenant expirations risk displacement."
+    }
+  ],
+  "llm_total_latency_seconds": 6.649684749999949,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.562127207999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_b6041326c27d3027",
+  "goal_id": "MeetingBank_b6041326c27d3027_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1507745876339567396,
+  "ratio": 0.05,
+  "source_tokens": 3164,
+  "limit_tokens": 158,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 158,
+  "retained_tokens": 158,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b6041326c27d30277c9d4448b2e680bcf6e7c5d65132f140630f2e6783622f07",
+  "memory_sha256": "9d2e0ad8485e17485be6591043eda4a52268e9c9dd614cd38424557e3d645a09",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 162,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:55Z"
+}

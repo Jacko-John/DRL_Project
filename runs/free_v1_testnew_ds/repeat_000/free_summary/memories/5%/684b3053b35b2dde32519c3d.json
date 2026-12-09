@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "UC is a joint federal-state program funded by FUTA and SUTA taxes deposited into the federal Unemployment Trust Fund (UTF); reserves are credited to state accounts. Federal law requires states to pay UC benefits promptly even if accounts are depleted. Insolvent states may borrow from the UTF’s Federal Unemployment Account (FUA), funded mainly by excess EUCA revenue and repayable from other UTF accounts or Treasury general-fund loans. The governor requests advances from the Labor Secretary, paid monthly. Loans must be repaid by November 10 after the second consecutive January 1 with an outstanding loan—roughly 22–34 months—or credit reductions apply. Interest applies to new loans not repaid by fiscal year-end, at the prior December 31 UTF earnings yield, capped at 10%; 2019 loans: 2.3081%.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 245,
+  "post_rewrite_output_tokens": 244,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 244,
+      "kept_tokens": 173,
+      "removed_token_start": 173,
+      "removed_token_end": 244,
+      "removed_char_start": 799,
+      "removed_char_end": 1126,
+      "removed_text": " Interest cannot be paid from SUTA or state UTF funds; failure risks loss of certification, administrative grants, and employers’ state tax credit. Interest-free loans require September 30 repayment, no October–December loans, DOL funding goals, AHCM ≥1.0 in one of the prior five years, and maintenance-of-tax-effort criteria."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-10485a45-cfed-9c25-8f4a-89f0333aee29",
+      "prompt_sha256": "a7253aacf0bd3a05c0217497242719c47b933f243e0cb4b6d523865fde1b2eca",
+      "latency_seconds": 2.6012048339999865,
+      "api_usage": {
+        "prompt_tokens": 3675,
+        "completion_tokens": 241,
+        "total_tokens": 3916
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 245,
+      "output_text": "UC is a joint federal-state program funded by FUTA and SUTA taxes deposited into the federal Unemployment Trust Fund (UTF); reserves are credited to state accounts. Federal law requires states to pay UC benefits promptly even if their accounts are depleted. Insolvent states may borrow from the UTF's Federal Unemployment Account (FUA), funded mainly by excess EUCA revenue and repayable from other UTF accounts or Treasury general-fund loans. The governor requests advances from the Labor Secretary, paid monthly. Loans must be repaid by November 10 after the second consecutive January 1 with an outstanding loan—roughly 22–34 months—or credit reductions apply. Interest applies to new loans not repaid by fiscal year-end, at the prior December 31 UTF earnings yield, capped at 10%; 2019 loans: 2.3081%. Interest cannot be paid from SUTA or state UTF funds; failure risks loss of certification, administrative grants, and employers' state tax credit. Interest-free loans require September 30 repayment, no October–December loans, DOL funding goals, AHCM ≥1.0 in one of the prior five years, and maintenance-of-tax-effort criteria."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-aad29588-7653-9e3e-8420-ad888e6bf3b1",
+      "prompt_sha256": "6133356f232b93c3d0a59fc6de9e96bc289d8aaf998be14dcbdc91622a9684e0",
+      "latency_seconds": 2.289895874999985,
+      "api_usage": {
+        "prompt_tokens": 3946,
+        "completion_tokens": 241,
+        "total_tokens": 4187
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 244,
+      "output_text": "UC is a joint federal-state program funded by FUTA and SUTA taxes deposited into the federal Unemployment Trust Fund (UTF); reserves are credited to state accounts. Federal law requires states to pay UC benefits promptly even if accounts are depleted. Insolvent states may borrow from the UTF’s Federal Unemployment Account (FUA), funded mainly by excess EUCA revenue and repayable from other UTF accounts or Treasury general-fund loans. The governor requests advances from the Labor Secretary, paid monthly. Loans must be repaid by November 10 after the second consecutive January 1 with an outstanding loan—roughly 22–34 months—or credit reductions apply. Interest applies to new loans not repaid by fiscal year-end, at the prior December 31 UTF earnings yield, capped at 10%; 2019 loans: 2.3081%. Interest cannot be paid from SUTA or state UTF funds; failure risks loss of certification, administrative grants, and employers’ state tax credit. Interest-free loans require September 30 repayment, no October–December loans, DOL funding goals, AHCM ≥1.0 in one of the prior five years, and maintenance-of-tax-effort criteria."
+    }
+  ],
+  "llm_total_latency_seconds": 4.891100708999971,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.892383499999994,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11184466132442008341,
+  "ratio": 0.05,
+  "source_tokens": 3470,
+  "limit_tokens": 173,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 173,
+  "retained_tokens": 173,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "c32f128e53a1b24656f206d6c123d6ee86c221c2671da2bafd95c097666d1733",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 245,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:14Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q158",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "With the patched wrapper, `flush()` only flushes the wrapped output; it does not alter the text. Omitting `ending=\"\"` makes the start write use the wrapper’s default ending, so the wrapped output receives the start message plus a newline, e.g. `  Applying ...\\n` (for the example: `  Applying myapp.0002_auto_20200817_1030...\\n`).\n\nThe later ` OK` therefore appears on the next line, with its leading space, rather than appended to the start line. In the source’s original callback, `ending=\"\"` suppressed the newline, so the flushed start text stayed on an open line and the final ` OK` appeared on that same line: `  Applying ... OK`.",
+  "finished_at": "2026-12-07T14:08:38Z"
+}

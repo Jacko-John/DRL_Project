@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Include.run: for an include argument not wrapped in <...>, call env.relfn2path to resolve it, replace arguments[0] with the resolved filename, call env.note_included(filename), then delegate to BaseInclude.run.\n\nApplicability conditions:\n[R1] Include.run: applies only when arguments[0] does not start with '<' and end with '>'.\n\nExceptions:\n[R1] Include.run with argument starting '<' and ending '>' -> skip path processing and call super().run() directly (docutils standard includes).\n\nFacts and relationships:\n[F1] Only.run: saves memo.title_styles and memo.section_level, sets title_styles=[] and section_level=0, nested_parses with match_titles=True, restores memo in finally.\n[F2] Only.run promotion: if no surrounding/nested title styles, title_styles[0] not in surrounding_title_styles, or no state.parent -> return [node]; else compute current_depth (parent chain minus 2), nested_depth (index of title_style in surrounding_title_styles or len), n_sects_to_raise=current_depth-nested_depth+1, walk parent up that many levels, append node, return [].\n[F3] HList.run: ncolumns=options.get('columns',2); nested_parse into paragraph; requires exactly one child that is a bullet_list else warning and return []; distributes items via divmod(len, ncolumns), first nmore columns get npercol+1; newnode['ncolumns']=str(ncolumns).\n[F4] Acks.run: nested_parse into addnodes.acks; requires exactly one child that is a bullet_list else warning and return [].\n[F5] TocTree.run: subnode['parent']=env.docname; maxdepth default -1; numbered default 0; wrappernode=nodes.compound(classes=['toctree-wrapper']).\n[F6] TocTree.parse_content: all_docnames=found_docs|StandardDomain._virtual_doc_names minus current docname; glob entries skip generated docs; missing docname warns excluded/not_readable, calls env.note_reread; duplicate warns; 'reversed' reverses entries and includefiles.\n[F7] Author.run: returns [] unless config.show_authors; text prefix by name: sectionauthor='Section author: ', moduleauthor='Module author: ', codeauthor='Code author: ', else 'Author: '.\n[F8] setup: registers toctree, sectionauthor, moduleauthor, codeauthor, seealso, tabularcolumns, centered, acks, hlist, only, include; cssclass and rst-class map to Class; returns version='builtin', parallel_read_safe=True, parallel_write_safe=True.\n[F9] Bug report: Sphinx 5.0.2, Python 3.10, Linux; source-read handler runs for included file and replaces source[0], but included content in final HTML still shows &REPLACE_ME; expected both occurrences replaced.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 609,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2560f0ce-9664-9d7f-8627-98430b7ecceb",
+      "prompt_sha256": "30f7572559f3f70a8fdf1ea1aeaf949bd2ce71c77ce6064e0c0f08146912ef74",
+      "latency_seconds": 5.112430791000008,
+      "api_usage": {
+        "prompt_tokens": 7507,
+        "completion_tokens": 648,
+        "total_tokens": 8155
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 609,
+      "output_text": "Rules:\n[R1] Include.run: for an include argument not wrapped in <...>, call env.relfn2path to resolve it, replace arguments[0] with the resolved filename, call env.note_included(filename), then delegate to BaseInclude.run.\n\nApplicability conditions:\n[R1] Include.run: applies only when arguments[0] does not start with '<' and end with '>'.\n\nExceptions:\n[R1] Include.run with argument starting '<' and ending '>' -> skip path processing and call super().run() directly (docutils standard includes).\n\nFacts and relationships:\n[F1] Only.run: saves memo.title_styles and memo.section_level, sets title_styles=[] and section_level=0, nested_parses with match_titles=True, restores memo in finally.\n[F2] Only.run promotion: if no surrounding/nested title styles, title_styles[0] not in surrounding_title_styles, or no state.parent -> return [node]; else compute current_depth (parent chain minus 2), nested_depth (index of title_style in surrounding_title_styles or len), n_sects_to_raise=current_depth-nested_depth+1, walk parent up that many levels, append node, return [].\n[F3] HList.run: ncolumns=options.get('columns',2); nested_parse into paragraph; requires exactly one child that is a bullet_list else warning and return []; distributes items via divmod(len, ncolumns), first nmore columns get npercol+1; newnode['ncolumns']=str(ncolumns).\n[F4] Acks.run: nested_parse into addnodes.acks; requires exactly one child that is a bullet_list else warning and return [].\n[F5] TocTree.run: subnode['parent']=env.docname; maxdepth default -1; numbered default 0; wrappernode=nodes.compound(classes=['toctree-wrapper']).\n[F6] TocTree.parse_content: all_docnames=found_docs|StandardDomain._virtual_doc_names minus current docname; glob entries skip generated docs; missing docname warns excluded/not_readable, calls env.note_reread; duplicate warns; 'reversed' reverses entries and includefiles.\n[F7] Author.run: returns [] unless config.show_authors; text prefix by name: sectionauthor='Section author: ', moduleauthor='Module author: ', codeauthor='Code author: ', else 'Author: '.\n[F8] setup: registers toctree, sectionauthor, moduleauthor, codeauthor, seealso, tabularcolumns, centered, acks, hlist, only, include; cssclass and rst-class map to Class; returns version='builtin', parallel_read_safe=True, parallel_write_safe=True.\n[F9] Bug report: Sphinx 5.0.2, Python 3.10, Linux; source-read handler runs for included file and replaces source[0], but included content in final HTML still shows &REPLACE_ME; expected both occurrences replaced."
+    }
+  ],
+  "llm_total_latency_seconds": 5.112430791000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.597949125000014,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9497458421487097150,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 609,
+  "budget_utilization": 0.9636075949367089,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "311aeff1540eede3d471167f77593bfb5abf6f29a1c8e7e994dc38abcfbc5312",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 609,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:14Z"
+}

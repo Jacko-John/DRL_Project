@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Bug report (user, Step 2): POSIX branch of django/core/files/locks.py (the fcntl-importing branch) always returns False because fcntl.flock returns None on success and raises OSError on failure; the old `ret = fcntl.flock(...); return ret == 0` is therefore always False. This matters for non-blocking locks (locks.LOCK_NB), which need a valid return value. Proposed diff: wrap flock in try/except OSError, returning True on success and False on OSError, for both lock() and unlock() (unlock uses fcntl.LOCK_UN).\n\nAgent (Step 4) viewed the file: Windows branch uses msvcrt/LockFileEx/UnlockFileEx returning bool(ret); the no-fcntl fallback defines lock() returning False and unlock() returning True; the fcntl else-branch had the buggy `ret == 0` code at lines 109–115.\n\nAgent edit (Step 5, confirmed by diff in Step 6): replaced both functions with try/except OSError returning False, else returning True — same semantics as the report's proposal but using try/except/else rather than return-in-try.\n\nValidation: `python -m pytest tests/core_tests/test_files` failed because pytest is not installed in the environment (Step 6), so the test suite was not run. Manual checks (Steps 7–8) exercised the real fcntl path: lock EX on a TemporaryFile → True; LOCK_EX|LOCK_NB on a new file → True; unlock → True. With two fds on the same file, f1 LOCK_EX → True, f2 LOCK_EX|LOCK_NB → False (as expected), f1 unlock → True.\n\nAgent's Step 9 summary claims the fix is complete and verified, citing these manual results and noting pytest was unavailable. These are agent claims; tool observations establish only the printed outputs above.",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 387,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6866acad-3993-9f36-b0cb-ded5a21527b7",
+      "prompt_sha256": "c0bf1fec04fbb8004720227abe45c634997e55a16845f933e06d8e896c073803",
+      "latency_seconds": 5.283678957999996,
+      "api_usage": {
+        "prompt_tokens": 4664,
+        "completion_tokens": 420,
+        "total_tokens": 5084
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 387,
+      "output_text": "Bug report (user, Step 2): POSIX branch of django/core/files/locks.py (the fcntl-importing branch) always returns False because fcntl.flock returns None on success and raises OSError on failure; the old `ret = fcntl.flock(...); return ret == 0` is therefore always False. This matters for non-blocking locks (locks.LOCK_NB), which need a valid return value. Proposed diff: wrap flock in try/except OSError, returning True on success and False on OSError, for both lock() and unlock() (unlock uses fcntl.LOCK_UN).\n\nAgent (Step 4) viewed the file: Windows branch uses msvcrt/LockFileEx/UnlockFileEx returning bool(ret); the no-fcntl fallback defines lock() returning False and unlock() returning True; the fcntl else-branch had the buggy `ret == 0` code at lines 109–115.\n\nAgent edit (Step 5, confirmed by diff in Step 6): replaced both functions with try/except OSError returning False, else returning True — same semantics as the report's proposal but using try/except/else rather than return-in-try.\n\nValidation: `python -m pytest tests/core_tests/test_files` failed because pytest is not installed in the environment (Step 6), so the test suite was not run. Manual checks (Steps 7–8) exercised the real fcntl path: lock EX on a TemporaryFile → True; LOCK_EX|LOCK_NB on a new file → True; unlock → True. With two fds on the same file, f1 LOCK_EX → True, f2 LOCK_EX|LOCK_NB → False (as expected), f1 unlock → True.\n\nAgent's Step 9 summary claims the fix is complete and verified, citing these manual results and noting pytest was unavailable. These are agent claims; tool observations establish only the printed outputs above."
+    }
+  ],
+  "llm_total_latency_seconds": 5.283678957999996,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.285974458999988,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 14847896973857346327,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 387,
+  "budget_utilization": 0.9280575539568345,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "9ec0951eea89b6fa4bcdae1ae1fd1b6e64e406d40e9885fe32e6a20598cab0c9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 387,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:08:15Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q031",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "The bug report says success should be indicated by returning **True**. Before the fix, the fcntl implementation always returned **False** (both `lock` and `unlock`), so neither of its two successful-call outcomes returned True. The fallback implementation’s `lock` and `unlock` bodies simply run and return **True** in both cases.\n\nSo across the four normal outcomes, **2 out of 4** return the value indicating success.\n\n**Fraction: 2/4 = 1/2 (one-half), representing 2 outcomes.**",
+  "finished_at": "2026-12-09T06:44:53Z"
+}

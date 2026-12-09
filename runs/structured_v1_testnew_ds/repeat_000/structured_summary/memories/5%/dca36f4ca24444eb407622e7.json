@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Facts and relationships:**\nArctic Alaska warmed ~0.5°C/decade over ~30 years; shrub size and cover increased. Tundra active layer thaws in summer; permafrost below is year-round frozen and impermeable. Winter microbial activity in the active layer produces nitrogen; snow insulates soil. More shrubs trap snow, increasing microbes/nutrients—a loop possibly turning tundra to shrubland. Empty Quarter had two rainy/lake periods, ~37,000 and ~1,000 years ago; older lakes were long/narrow in dune valleys, newer smaller and high in dunes. Older sites have hippo, water buffalo, cattle fossils; newer only cattle; clams/snails but no fish. Language is communication, not vice versa; human language features: learnability, discreteness/productivity, displacement. Loutherbourg arrived England 1771,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 295,
+  "post_rewrite_output_tokens": 286,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 286,
+      "kept_tokens": 185,
+      "removed_token_start": 185,
+      "removed_token_end": 286,
+      "removed_char_start": 796,
+      "removed_char_end": 1255,
+      "removed_text": " Drury Lane set designer; Eidophusikon in his home; box stage; audience in dark.\n\n**Rules:**\nTorrential rain plus clay/silt pans (impermeable layers) enabled desert lake formation. Shrubs survive arctic via low height and shallow roots.\n\n**Applicability conditions:**\nPrairie dog calls claimed as language, but lack productivity/displacement.\n\n**Exceptions:**\nTemperature rise occurred winter/spring, shrub growth summer; linked via winter microbial activity."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b8bdcda2-401e-944a-9172-5611b591c78f",
+      "prompt_sha256": "09e2c1351ada0655da8b4e05b933e47c7da08cfe4715c09dd1628f56598c3efb",
+      "latency_seconds": 2.986919499999999,
+      "api_usage": {
+        "prompt_tokens": 3924,
+        "completion_tokens": 292,
+        "total_tokens": 4216
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 295,
+      "output_text": "**Facts and relationships:**\n- Arctic Alaska: temperatures rose ~0.5°C/decade over ~30 years; shrub size and cover increased.\n- Tundra: active layer thaws in summer; permafrost below is year-round frozen and impermeable.\n- Microbes in active layer produce nitrogen in winter; snow insulates soil. More shrubs trap snow, increasing microbes/nutrients—a loop possibly turning tundra to shrubland.\n- Empty Quarter: two rainy/lake periods, ~37,000 and ~1,000 years ago; older lakes long/narrow in dune valleys, newer smaller and high in dunes; older sites have hippo, water buffalo, cattle fossils; newer only cattle; clams/snails but no fish.\n- Language is communication, not vice versa; human language features: learnability, discreteness/productivity, displacement.\n- Loutherbourg arrived England 1771, Drury Lane set designer; Eidophusikon in his home; box stage; audience in dark.\n\n**Rules:**\n- Torrential rain plus clay/silt pans (impermeable layers) enabled desert lake formation.\n- Shrubs survive arctic via low height and shallow roots.\n\n**Applicability conditions:**\n- Prairie dog calls claimed as language, but lack productivity/displacement.\n\n**Exceptions:**\n- Temperature rise occurred winter/spring, shrub growth summer; linked via winter microbial activity."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a59a08ed-6755-9241-bbbd-7526fc09cd12",
+      "prompt_sha256": "c230c5ec554040ccd4279ef6b9b68569e0c550613908b41323d69bbc129ec081",
+      "latency_seconds": 2.153548083000004,
+      "api_usage": {
+        "prompt_tokens": 4246,
+        "completion_tokens": 282,
+        "total_tokens": 4528
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 286,
+      "output_text": "**Facts and relationships:**\nArctic Alaska warmed ~0.5°C/decade over ~30 years; shrub size and cover increased. Tundra active layer thaws in summer; permafrost below is year-round frozen and impermeable. Winter microbial activity in the active layer produces nitrogen; snow insulates soil. More shrubs trap snow, increasing microbes/nutrients—a loop possibly turning tundra to shrubland. Empty Quarter had two rainy/lake periods, ~37,000 and ~1,000 years ago; older lakes were long/narrow in dune valleys, newer smaller and high in dunes. Older sites have hippo, water buffalo, cattle fossils; newer only cattle; clams/snails but no fish. Language is communication, not vice versa; human language features: learnability, discreteness/productivity, displacement. Loutherbourg arrived England 1771, Drury Lane set designer; Eidophusikon in his home; box stage; audience in dark.\n\n**Rules:**\nTorrential rain plus clay/silt pans (impermeable layers) enabled desert lake formation. Shrubs survive arctic via low height and shallow roots.\n\n**Applicability conditions:**\nPrairie dog calls claimed as language, but lack productivity/displacement.\n\n**Exceptions:**\nTemperature rise occurred winter/spring, shrub growth summer; linked via winter microbial activity."
+    }
+  ],
+  "llm_total_latency_seconds": 5.140467583000003,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.73628745900001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4408565157291151801,
+  "ratio": 0.05,
+  "source_tokens": 3706,
+  "limit_tokens": 185,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 185,
+  "retained_tokens": 185,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "459cbb1bf675b9117ed2275d69c311e467fb643c225f7be15c12522c63a18fc3",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 295,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:14Z"
+}

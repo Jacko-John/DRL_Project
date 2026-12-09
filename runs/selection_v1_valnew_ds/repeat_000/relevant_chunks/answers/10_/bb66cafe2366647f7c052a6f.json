@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q148",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The context manager’s `connect` call uses `weak=False` rather than the ordinary default `weak=True`. Under the documented weak-reference rule, a receiver function defined inside a nested function would normally be weakly referenced and could be garbage-collected; using `weak=False` keeps a strong reference so it is not disconnected by weak-reference cleanup. The source states this context manager was introduced in version 1.2.",
+  "finished_at": "2026-12-08T12:46:10Z"
+}

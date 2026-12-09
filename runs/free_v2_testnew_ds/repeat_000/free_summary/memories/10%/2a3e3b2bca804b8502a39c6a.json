@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "**Issue:** pytest exception serialization drops chained exceptions. Without xdist, a test raising `ValueError(11)` → `ValueError(12) from e1` → `ValueError(13) from e2` displays all three tracebacks, separated by \"The above exception was the direct cause of the following exception:\"; the `without_from` variant (21→22→23) shows all three separated by \"During handling of the above exception, another exception occurred:\". Under xdist (`-n auto`, pytest 4.0.2 / pytest-xdist 1.25.0), only the final exception (13 or 23) is shown. The serialization path in `src/_pytest/reports.py` must preserve the full chain.\n\n**Serialization (`BaseReport._to_json`, originally xdist's `serialize_report()`):** copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, calls `disassembled_report(rep)`, which copies `rep.longrepr.reprtraceback.__dict__` and `rep.longrepr.reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested objects with `__dict__` also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. Otherwise `longrepr` becomes `str(...)` or is kept as-is. `py.path.local`/`Path` values become strings; `result` becomes `None`.\n\n**Deserialization (`_from_json`):** if `longrepr` contains both `reprcrash` and `reprtraceback`, rebuilds entries: `ReprEntry` from `lines`, `reprfuncargs` (`ReprFuncArgs`), `reprfileloc` (`ReprFileLocation`), `reprlocals` (`ReprLocals(data[\"reprlocals\"][\"lines\"])`), `style`; `ReprEntryNative` from `lines`; unknown types call `_report_unserialization_failure` (prints INTERNALERROR with report class/dict and issue URL, raises RuntimeError). Then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, re-adds sections, and returns `cls(**reportdict)`.\n\n**Entry points:** `pytest_report_to_serializable` handles `TestReport`/`CollectReport`, adds `_report_type` = class name; `pytest_report_from_serializable` dispatches on it (asserts on unknown).\n\n**Report construction:** `TestReport.from_item_and_call`: no excinfo → `passed`, `longrepr=None`; non-`ExceptionInfo` → `failed` with excinfo as longrepr; `skip.Exception` → `skipped` with `(str(r.path), r.lineno,",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 867,
+  "post_rewrite_output_tokens": 865,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 865,
+      "kept_tokens": 611,
+      "removed_token_start": 611,
+      "removed_token_end": 865,
+      "removed_char_start": 2276,
+      "removed_char_end": 3153,
+      "removed_text": " r.message)` from `_getreprcrash()`; else `failed`, using `item.repr_failure(excinfo)` for `when == \"call\"` and `item._repr_failure_py(excinfo, style=config.getoption(\"tbstyle\", \"auto\"))` for setup/teardown. Sections come from `item._report_sections` as `\"Captured {key} {rwhen}\"`. `CollectReport` has `when=\"collect\"`, `result` defaulting to `[]`, and `location` = `(fspath, None, fspath)`.\n\n**BaseReport:** `toterminal` prints slave info line if `node` exists, then longrepr via `toterminal` or `out.line` (falling back to `<unprintable longrepr>` on UnicodeEncodeError); `longreprtext` renders via markup-free TerminalWriter; `caplog`/`capstdout`/`capstderr` join matching sections; `passed`/`failed`/`skipped` derive from `outcome`; `fspath` = nodeid before `::`; `head_line` = domain from `location`. `getslaveinfoline` caches `\"[id] platform -- Python x.y.z executable\"`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-334c0fdd-fb18-94b3-88b9-7834dfd88995",
+      "prompt_sha256": "149b8f6ad1237434e996e5c1106fa205af31f2a1cfadb8149a27e4a2be6a609a",
+      "latency_seconds": 8.430226833999996,
+      "api_usage": {
+        "prompt_tokens": 6955,
+        "completion_tokens": 924,
+        "total_tokens": 7879
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 867,
+      "output_text": "**Issue:** pytest exception serialization drops chained exceptions. Without xdist, a test raising `ValueError(11)` → `ValueError(12) from e1` → `ValueError(13) from e2` displays all three tracebacks with \"The above exception was the direct cause of the following exception:\" between them; the `without_from` variant (21→22→23) shows all three with \"During handling of the above exception, another exception occurred:\". Under xdist (`-n auto`, pytest 4.0.2 / pytest-xdist 1.25.0), only the final exception (13 or 23) is shown. So the serialization path in `src/_pytest/reports.py` must preserve the full chain.\n\n**Serialization path (`BaseReport._to_json`, originally xdist's `serialize_report()`):** copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report(rep)`, which copies `rep.longrepr.reprtraceback.__dict__` and `rep.longrepr.reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested objects with `__dict__` also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. Otherwise `longrepr` becomes `str(...)` or is kept as-is. `py.path.local`/`Path` values become strings; `result` becomes `None`.\n\n**Deserialization (`_from_json`):** if `longrepr` contains both `reprcrash` and `reprtraceback`, rebuilds entries: `ReprEntry` from `lines`, `reprfuncargs` (`ReprFuncArgs`), `reprfileloc` (`ReprFileLocation`), `reprlocals` (`ReprLocals(data[\"reprlocals\"][\"lines\"])`), `style`; `ReprEntryNative` from `lines`; unknown types call `_report_unserialization_failure` (prints INTERNALERROR with report class/dict and issue URL, raises RuntimeError). Then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, re-adds sections, and returns `cls(**reportdict)`.\n\n**Entry points:** `pytest_report_to_serializable` handles `TestReport`/`CollectReport`, adds `_report_type` = class name; `pytest_report_from_serializable` dispatches on it (asserts on unknown).\n\n**Report construction:** `TestReport.from_item_and_call`: no excinfo → `passed`, `longrepr=None`; non-`ExceptionInfo` → `failed` with excinfo as longrepr; `skip.Exception` → `skipped` with `(str(r.path), r.lineno, r.message)` from `_getreprcrash()`; else `failed`, using `item.repr_failure(excinfo)` for `when == \"call\"` and `item._repr_failure_py(excinfo, style=config.getoption(\"tbstyle\", \"auto\"))` for setup/teardown. Sections come from `item._report_sections` as `\"Captured {key} {rwhen}\"`. `CollectReport` has `when=\"collect\"`, `result` defaulting to `[]`, and `location` = `(fspath, None, fspath)`.\n\n**BaseReport:** `toterminal` prints slave info line if `node` exists, then longrepr via `toterminal` or `out.line` (falling back to `<unprintable longrepr>` on UnicodeEncodeError); `longreprtext` renders via markup-free TerminalWriter; `caplog`/`capstdout`/`capstderr` join matching sections; `passed`/`failed`/`skipped` derive from `outcome`; `fspath` = nodeid before `::`; `head_line` = domain from `location`. `getslaveinfoline` caches `\"[id] platform -- Python x.y.z executable\"`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9e8e97ae-117d-91ba-92d7-8dd7a2ab8ff8",
+      "prompt_sha256": "e97d3020f27355bcfb4dd1a31d9f611d494f6c360a689ec7da43c00eb8316355",
+      "latency_seconds": 5.088974667000002,
+      "api_usage": {
+        "prompt_tokens": 7918,
+        "completion_tokens": 922,
+        "total_tokens": 8840
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 865,
+      "output_text": "**Issue:** pytest exception serialization drops chained exceptions. Without xdist, a test raising `ValueError(11)` → `ValueError(12) from e1` → `ValueError(13) from e2` displays all three tracebacks, separated by \"The above exception was the direct cause of the following exception:\"; the `without_from` variant (21→22→23) shows all three separated by \"During handling of the above exception, another exception occurred:\". Under xdist (`-n auto`, pytest 4.0.2 / pytest-xdist 1.25.0), only the final exception (13 or 23) is shown. The serialization path in `src/_pytest/reports.py` must preserve the full chain.\n\n**Serialization (`BaseReport._to_json`, originally xdist's `serialize_report()`):** copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, calls `disassembled_report(rep)`, which copies `rep.longrepr.reprtraceback.__dict__` and `rep.longrepr.reprcrash.__dict__`, converts each `reprentries` item to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}` (nested objects with `__dict__` also copied), and returns `{\"reprcrash\", \"reprtraceback\", \"sections\"}`. Otherwise `longrepr` becomes `str(...)` or is kept as-is. `py.path.local`/`Path` values become strings; `result` becomes `None`.\n\n**Deserialization (`_from_json`):** if `longrepr` contains both `reprcrash` and `reprtraceback`, rebuilds entries: `ReprEntry` from `lines`, `reprfuncargs` (`ReprFuncArgs`), `reprfileloc` (`ReprFileLocation`), `reprlocals` (`ReprLocals(data[\"reprlocals\"][\"lines\"])`), `style`; `ReprEntryNative` from `lines`; unknown types call `_report_unserialization_failure` (prints INTERNALERROR with report class/dict and issue URL, raises RuntimeError). Then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, re-adds sections, and returns `cls(**reportdict)`.\n\n**Entry points:** `pytest_report_to_serializable` handles `TestReport`/`CollectReport`, adds `_report_type` = class name; `pytest_report_from_serializable` dispatches on it (asserts on unknown).\n\n**Report construction:** `TestReport.from_item_and_call`: no excinfo → `passed`, `longrepr=None`; non-`ExceptionInfo` → `failed` with excinfo as longrepr; `skip.Exception` → `skipped` with `(str(r.path), r.lineno, r.message)` from `_getreprcrash()`; else `failed`, using `item.repr_failure(excinfo)` for `when == \"call\"` and `item._repr_failure_py(excinfo, style=config.getoption(\"tbstyle\", \"auto\"))` for setup/teardown. Sections come from `item._report_sections` as `\"Captured {key} {rwhen}\"`. `CollectReport` has `when=\"collect\"`, `result` defaulting to `[]`, and `location` = `(fspath, None, fspath)`.\n\n**BaseReport:** `toterminal` prints slave info line if `node` exists, then longrepr via `toterminal` or `out.line` (falling back to `<unprintable longrepr>` on UnicodeEncodeError); `longreprtext` renders via markup-free TerminalWriter; `caplog`/`capstdout`/`capstderr` join matching sections; `passed`/`failed`/`skipped` derive from `outcome`; `fspath` = nodeid before `::`; `head_line` = domain from `location`. `getslaveinfoline` caches `\"[id] platform -- Python x.y.z executable\"`."
+    }
+  ],
+  "llm_total_latency_seconds": 13.519201500999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.776260665999985,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 10278206054922224490,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 611,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "1d541c306b4a83ce16c84ac05ddf0145a9ecf2b08744e3db1c426b6c9d6ee07a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 867,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:32Z"
+}

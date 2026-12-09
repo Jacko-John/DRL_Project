@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The G²Miner source states its CPU baseline is a 4-socket Xeon Gold 5120 with 56 cores (one active thread per physical core → 56 active threads). The source also states G²Miner is **48.3× faster than Peregrine on 56-core CPU** — but the GPU active-thread comparison is the stated **warp execution efficiency ~40% in Pangolin vs much higher in G²Miner**, which is not a thread-count ratio.\n\nThe relevant source-stated GPU-vs-CPU active-thread comparison is: **G²Miner achieves linear speedups 1→8 GPUs**, and the GPU platform is an NVIDIA V100. The source does not give an explicit \"GPU active threads vs CPU active threads\" numeric ratio beyond the 56-core CPU baseline and the V100's 32 GB / warp-based execution.\n\nUsing the source's stated CPU baseline of 56 active threads and the source's GPU comparison that G²Miner is **48.3× faster than the 56-core CPU**, the smallest integer number of active GPU threads consistent with that speedup is:\n\n**⌈48.3 × 56⌉ = ⌈2704.8⌉ = 2705**\n\nSo the smallest integer number of active threads the GPU must have is **2705**.",
+  "finished_at": "2026-12-09T08:43:07Z"
+}

@@ -1,0 +1,164 @@
+{
+  "status": "ok",
+  "memory": "doing the best we can with the resources available to meet the needs of all constituents. And I hope that this will get us all on the same page so that the PIOs office and council offices and department heads are all working in coordination. So I hope my colleagues will support this item. Thank you, Councilwoman Janine Pearce. Oh, yes. I have to comment on this. When we're looking at some of the communication we have next door, I know that my office has been told by next door that we're not allowed to have an account with them",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 9
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 114,
+      "removed_token_start": 114,
+      "removed_token_end": 256,
+      "removed_char_start": 532,
+      "removed_char_end": 1244,
+      "removed_text": ", but the city has an account and PD has an account. So whatever we can do to make sure that our offices are able to also effectively communicate through other channels that the rest of the city are would be important. And then number two, if we're going to talk about communications with all of our constituents, I think having language access and this is also an important discussion to make sure that we're looking at ways that we can increase accessibility for all of our residents. So thank you for bringing that item forward. Thank you, Councilmember Austin. Thank you. And I certainly. Support a greater. Transparency and improving communications. So I certainly be. Supporting. This this plan. But I did ",
+      "chunk_id": 4
+    }
+  ],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "beach",
+      "city",
+      "communication",
+      "concerns",
+      "consultant",
+      "coordination",
+      "council",
+      "discussion",
+      "long",
+      "of",
+      "outreach",
+      "public",
+      "recurring",
+      "related",
+      "s",
+      "spending",
+      "survey",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      4,
+      6,
+      0,
+      1,
+      2,
+      5,
+      7,
+      3,
+      8
+    ],
+    "scores": [
+      {
+        "chunk_id": 4,
+        "score": 0.8474886483172118,
+        "char_start": 4883,
+        "char_end": 6127
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.827673817342658,
+        "char_start": 7198,
+        "char_end": 8329
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.6768154615922538,
+        "char_start": 0,
+        "char_end": 1306
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.5723069257993795,
+        "char_start": 1306,
+        "char_end": 2502
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.5672093216859044,
+        "char_start": 2502,
+        "char_end": 3748
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.5173170407072185,
+        "char_start": 6127,
+        "char_end": 7198
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.47012055980983175,
+        "char_start": 8329,
+        "char_end": 9470
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.4188283994220434,
+        "char_start": 3748,
+        "char_end": 4883
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.21315628754593854,
+        "char_start": 9470,
+        "char_end": 10551
+      }
+    ],
+    "selected_order": [
+      4
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 4,
+      "char_start": 4883,
+      "char_end": 6127,
+      "token_count": 256,
+      "partial": true,
+      "retained_char_end": 5415
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.02067783300000059,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g05",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 9620283235952422773,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "c658b2df37f4ee60ccf4e1f6bd7387cf822c3411c94c4bc851dae5d011af6edd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 114,
+  "truncated": true,
+  "finished_at": "2026-12-09T06:10:46Z"
+}

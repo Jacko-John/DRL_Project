@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a6b8b83b67656662_q085",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g01",
+  "status": "ok",
+  "answer": "The system activates the NS (fine-grained neighbor-sampling) engine. In hybrid selection, GS is chosen only when its predicted performance lies entirely above or entirely below the NS performance cone; if the GS prediction overlaps the cone, ScaleGPM chooses NS to guarantee high confidence. The GS performance shape that creates this situation comes from its cost model: preprocessing work = |E|·(w1 + p·w2), plus exact search in the sparsified graph modeled as nested loops over candidate-set cardinalities (with set difference bounded by |A| ≈ |V|/(|E|·p) and set intersection estimated via p1 = 2|E|p/|V|² and p2 = T·|V|/(2|E|²·p⁴)). Because each GS sample is a larger task whose complexity is exponential in pattern size and whose variance can be worse in the worst case, its predicted time is not a single sharp value but a range that can overlap the NS cone—whose own two-slope bounds (no breakpoint vs. first breakpoint) already span a range. This overlap is what triggers the NS choice.",
+  "finished_at": "2026-12-09T08:47:23Z"
+}

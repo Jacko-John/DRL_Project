@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q167",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The two claims to reconcile are: (1) the default connection invokes the receiver function when any sender emits the signal, and (2) `Signal.connect` accepts an optional argument to restrict the subscription to one specific sending object. The default (no optional arguments) controls: the receiver is connected to any sender, so it will still be invoked when any sender emits the signal—subject to the documented weak-referencing behavior for receivers.",
+  "finished_at": "2026-12-08T12:50:29Z"
+}

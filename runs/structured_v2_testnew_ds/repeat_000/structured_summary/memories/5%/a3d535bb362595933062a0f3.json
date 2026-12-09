@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Neighborhood engagement/community communications plan: Mongo, Price, Supernanny recommend requesting city manager develop plan; motion to return per council item; seconded; carried.\n\nApplicability conditions:\n[R1] Plan: PIO recruiting new officer after employee left for port; outreach inconsistent.\n\nExceptions:\n[R1] Library services outreach -> could be added to 8-7 specification.\n\nFacts and relationships:\n[F1] Survey example=$40,000; Durango objects to recurring consultant surveys (police, fire, public works streets).\n[F2] Council",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 200,
+  "post_rewrite_output_tokens": 170,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 170,
+      "kept_tokens": 114,
+      "removed_token_start": 114,
+      "removed_token_end": 170,
+      "removed_char_start": 549,
+      "removed_char_end": 809,
+      "removed_text": " priorities set=2005,2007; Budget Oversight Committee reviews after fiscal policies/budget firmed.\n[F3] Concerns: Nextdoor denies council offices while city/PD have accounts; language access; Speak Up Long Beach; podcasts; District 9 low newspaper circulation."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c8ad706e-449b-9dcd-872a-8d4c74aa5b37",
+      "prompt_sha256": "c1894213925963d53983f86c17de5d6af8cfaac4be9e52ce632cd1ca35b6eb0d",
+      "latency_seconds": 2.1040022500000077,
+      "api_usage": {
+        "prompt_tokens": 2864,
+        "completion_tokens": 205,
+        "total_tokens": 3069
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 200,
+      "output_text": "Rules:\n[R1] Neighborhood engagement/community communications plan: Councilwoman Mongo, Councilwoman Price and Councilmember Supernanny recommend requesting the city manager to develop a plan; motion made to return per council item; seconded; carried.\n\nApplicability conditions:\n[R1] Plan: Public Information Office recruiting a new public information officer after an employee left for the port; public outreach efforts are inconsistent.\n\nExceptions:\n[R1] Library services outreach -> could be added to the 8-7 specification.\n\nFacts and relationships:\n[F1] Survey spending example=$40,000; Councilmember Durango objects to recurring consultant surveys (police, fire, public works streets).\n[F2] Council priorities set=2005 and 2007; Budget Oversight Committee to review after fiscal policies and budget firmed up.\n[F3] Concerns: Nextdoor accounts denied to council offices while city and PD have accounts; language access; Speak Up Long Beach effectiveness; podcasts; District 9 low newspaper circulation."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7ded55f1-b56f-9f83-a031-2ab2e5674883",
+      "prompt_sha256": "426d46bc0ed3c5154c1c5b8c810f04eea634aaed1365eccf4768a61e382767f7",
+      "latency_seconds": 2.1690234170000053,
+      "api_usage": {
+        "prompt_tokens": 3099,
+        "completion_tokens": 176,
+        "total_tokens": 3275
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 170,
+      "output_text": "Rules:\n[R1] Neighborhood engagement/community communications plan: Mongo, Price, Supernanny recommend requesting city manager develop plan; motion to return per council item; seconded; carried.\n\nApplicability conditions:\n[R1] Plan: PIO recruiting new officer after employee left for port; outreach inconsistent.\n\nExceptions:\n[R1] Library services outreach -> could be added to 8-7 specification.\n\nFacts and relationships:\n[F1] Survey example=$40,000; Durango objects to recurring consultant surveys (police, fire, public works streets).\n[F2] Council priorities set=2005,2007; Budget Oversight Committee reviews after fiscal policies/budget firmed.\n[F3] Concerns: Nextdoor denies council offices while city/PD have accounts; language access; Speak Up Long Beach; podcasts; District 9 low newspaper circulation."
+    }
+  ],
+  "llm_total_latency_seconds": 4.273025667000013,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.901570875000004,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9449690719963253455,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "d8b89085edee86d892d984dd1793c269927aec08ba914ae3ce24d40d5dbba659",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 200,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:20Z"
+}

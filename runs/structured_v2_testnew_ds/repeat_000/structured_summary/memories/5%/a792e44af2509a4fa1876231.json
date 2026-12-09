@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Thai Baht conversion: use THB as Thailand’s currency; 1 baht=100 satang; apply stated exchange rates with their source dates.\n\nApplicability conditions:\n[R1] Thai Baht conversion: rates are date-specific; use the rate attached to its stated date.\n\nExceptions:\n[R1] Thai Baht banknotes -> also accepted in Laos and Cambodia.\n\nFacts and relationships:\n[F1] baht: code=THB; sign=฿; subdivisions=100 satang; issuer=Bank of Thailand; origin=mass unit, silver weight now 15 grams; early form=phot duang, Sukhothai period.\n[F2] coins: copper=25, 50 satang; silver=1, 5, 10 baht.\n[F3] rates: 1 RMB≈5.5495 THB; ≈29 THB=$1; THB/EUR=most popular Thailand Baht exchange rate.\n[F4] rate dates: IMF=September 1, 2017; converter=October 18, 2015.\n[F5] SW",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 397,
+  "post_rewrite_output_tokens": 396,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 396,
+      "kept_tokens": 234,
+      "removed_token_start": 234,
+      "removed_token_end": 396,
+      "removed_char_start": 751,
+      "removed_char_end": 1279,
+      "removed_text": "IFT: October 2014, baht=tenth most frequently used world payment currency.\n[F6] salary: average Thai≈$3000 USD/year; construction≈$4.00/day, 6 days/week, 9–10 hours/day; hotel/apartment general manager=$500–$750/month; daily minimum wage≈180 baht/day, with many working for less.\n[F7] religion: 94%–95% Theravada Buddhist; Muslims 5–6%; Christians 1%.\n[F8] Songkran: officially 13–15 April; larger festival=four days, first two Troot Festival.\n[F9] flag: width-to-length=2:3; adopted September 28, 1917; five horizontal stripes."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b0b5c3c4-3c9d-9821-b2d2-78d390ec1411",
+      "prompt_sha256": "01b4e84259d03754a9897c2771ce992004b77cea95ad8c6f41cb1ece47a65036",
+      "latency_seconds": 3.731823999999996,
+      "api_usage": {
+        "prompt_tokens": 5238,
+        "completion_tokens": 399,
+        "total_tokens": 5637
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 397,
+      "output_text": "Rules:\n[R1] Thai Baht conversion: use THB as Thailand’s currency; 1 baht = 100 satang; apply stated exchange rates with their source dates.\n\nApplicability conditions:\n[R1] Thai Baht conversion: rates are date-specific; use the rate attached to its stated date.\n\nExceptions:\n[R1] Thai Baht banknotes -> also accepted in Laos and Cambodia.\n\nFacts and relationships:\n[F1] baht: code=THB; sign=฿; subdivisions=100 satang; issuer=Bank of Thailand; origin=mass unit, silver weight now 15 grams; early form=phot duang, Sukhothai period.\n[F2] coins: copper=25, 50 satang; silver=1, 5, 10 baht.\n[F3] rates: 1 RMB≈5.5495 THB; ≈29 THB=$1; THB/EUR=most popular Thailand Baht exchange rate.\n[F4] rate dates: IMF=September 1, 2017; converter=October 18, 2015.\n[F5] SWIFT: October 2014, baht=tenth most frequently used world payment currency.\n[F6] salary: average Thai≈$3000 USD/year; construction≈$4.00/day, 6 days/week, 9–10 hours/day; hotel/apartment general manager=$500–$750/month; daily minimum wage≈180 baht/day, with many working for less.\n[F7] religion: 94%–95% Theravada Buddhist; Muslims 5–6%; Christians 1%.\n[F8] Songkran: officially 13–15 April; larger festival=four days, first two Troot Festival.\n[F9] flag: width-to-length=2:3; adopted September 28, 1917; five horizontal stripes."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8b7f9436-18d2-9c7e-851f-e4dc0676f131",
+      "prompt_sha256": "cb5d816f49c512d7444411081c238a2b45f92356e69b1261a4e857c28f5f18ae",
+      "latency_seconds": 2.5447102090000016,
+      "api_usage": {
+        "prompt_tokens": 5667,
+        "completion_tokens": 398,
+        "total_tokens": 6065
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 396,
+      "output_text": "Rules:\n[R1] Thai Baht conversion: use THB as Thailand’s currency; 1 baht=100 satang; apply stated exchange rates with their source dates.\n\nApplicability conditions:\n[R1] Thai Baht conversion: rates are date-specific; use the rate attached to its stated date.\n\nExceptions:\n[R1] Thai Baht banknotes -> also accepted in Laos and Cambodia.\n\nFacts and relationships:\n[F1] baht: code=THB; sign=฿; subdivisions=100 satang; issuer=Bank of Thailand; origin=mass unit, silver weight now 15 grams; early form=phot duang, Sukhothai period.\n[F2] coins: copper=25, 50 satang; silver=1, 5, 10 baht.\n[F3] rates: 1 RMB≈5.5495 THB; ≈29 THB=$1; THB/EUR=most popular Thailand Baht exchange rate.\n[F4] rate dates: IMF=September 1, 2017; converter=October 18, 2015.\n[F5] SWIFT: October 2014, baht=tenth most frequently used world payment currency.\n[F6] salary: average Thai≈$3000 USD/year; construction≈$4.00/day, 6 days/week, 9–10 hours/day; hotel/apartment general manager=$500–$750/month; daily minimum wage≈180 baht/day, with many working for less.\n[F7] religion: 94%–95% Theravada Buddhist; Muslims 5–6%; Christians 1%.\n[F8] Songkran: officially 13–15 April; larger festival=four days, first two Troot Festival.\n[F9] flag: width-to-length=2:3; adopted September 28, 1917; five horizontal stripes."
+    }
+  ],
+  "llm_total_latency_seconds": 6.276534208999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.461741832999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_2633407ab0db0559",
+  "goal_id": "HELMET_2633407ab0db0559_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4208086666632014471,
+  "ratio": 0.05,
+  "source_tokens": 4690,
+  "limit_tokens": 234,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 234,
+  "retained_tokens": 234,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "2633407ab0db055981def38e9a7b09dbb73252602a7e2772740fc95b279f6410",
+  "memory_sha256": "cb0ea0874b77aeaf7f91265d0484e29711d390e2442b845dea82b8e67dd2de9b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 397,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:07:55Z"
+}

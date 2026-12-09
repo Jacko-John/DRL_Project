@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Item 18: Austin, Super, and Mongo asked the city manager to identify/implement health and safety protocols to resume in-person council meetings.\n- Meetings were teleconference for nearly a year due to COVID-19; issues included dropped Internet/phone connections, muted speakers, distractions, and public/council inability to see each other.\n- L.A. County, which tiers Long Beach, was in the purple tier; red tier possible later in March if downward trends continued.\n- More than half of city employees lacked vaccine access; most department directors attending meetings and some support staff were unvaccinated.\n- City clerk said WebEx video could be shown; equipment distribution/testing could take one to two weeks.\n- A substitute motion for video access passed; Austin supported it.\n\nRules:\n- Changes to working conditions require meeting and confer with unions; none had occurred on this item.\n- In-person return would require chamber camera/video staffing, a staff call-in line, a public line, and adequate council Internet/equipment.\n\nApplicability conditions:\n- In-person resumption should be guided by health and logistical guidance and staff vaccination.\n\nExceptions:\n- Translation software/equipment would not be ready",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 285,
+  "post_rewrite_output_tokens": 256,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 243,
+      "removed_token_start": 243,
+      "removed_token_end": 256,
+      "removed_char_start": 1255,
+      "removed_char_end": 1312,
+      "removed_text": " for a couple of weeks but would not prevent WebEx video."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-62d419e5-a775-9e47-b6c7-af3a09ce6dde",
+      "prompt_sha256": "a2cf53fd36aef1da8b36f4f57ea4bf8ad0daddba88aa566a961883ca7ec10cb7",
+      "latency_seconds": 2.8680716249999705,
+      "api_usage": {
+        "prompt_tokens": 5116,
+        "completion_tokens": 288,
+        "total_tokens": 5404
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 285,
+      "output_text": "Facts and relationships:\n- Item 18: communication from Councilmen Austin, Super, and Mongo requesting the city manager identify and implement health and safety protocols for resuming in-person council meetings.\n- Meetings had been by teleconference nearly a year due to COVID-19; problems included dropped Internet/phone connections, muted speakers, outside distractions, and public/council inability to see each other.\n- L.A. County, which tiers Long Beach, was in the purple tier; possible red tier later in March if downward trends continued.\n- More than half of city employees lacked vaccine access; most department directors attending meetings and some support staff were unvaccinated.\n- City clerk said WebEx video could be shown; equipment distribution/testing could take one to two weeks. Translation software/equipment would not be ready for a couple of weeks but would not prevent video.\n- A substitute motion for video access passed; Councilman Austin supported it.\n\nRules:\n- Changes to working conditions require meeting and confer with unions; no meet-and-confer had occurred on this item.\n- Returning in person would require chamber camera/video staffing, a staff call-in line, a public line, and adequate council Internet/equipment.\n\nApplicability conditions:\n- In-person resumption should be guided by health and logistical guidance and staff vaccination.\n\nExceptions:\n- Translation services would not be ready within a couple of weeks but would not block WebEx video."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-d72d0991-5dcb-9eb3-9cbe-7df1e4351c14",
+      "prompt_sha256": "f5b950aa37b37288229421b59e47bda5482cdc86c5fdd0ae0c9bb4f0057f31df",
+      "latency_seconds": 2.9306696659999716,
+      "api_usage": {
+        "prompt_tokens": 5434,
+        "completion_tokens": 259,
+        "total_tokens": 5693
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 256,
+      "output_text": "Facts and relationships:\n- Item 18: Austin, Super, and Mongo asked the city manager to identify/implement health and safety protocols to resume in-person council meetings.\n- Meetings were teleconference for nearly a year due to COVID-19; issues included dropped Internet/phone connections, muted speakers, distractions, and public/council inability to see each other.\n- L.A. County, which tiers Long Beach, was in the purple tier; red tier possible later in March if downward trends continued.\n- More than half of city employees lacked vaccine access; most department directors attending meetings and some support staff were unvaccinated.\n- City clerk said WebEx video could be shown; equipment distribution/testing could take one to two weeks.\n- A substitute motion for video access passed; Austin supported it.\n\nRules:\n- Changes to working conditions require meeting and confer with unions; none had occurred on this item.\n- In-person return would require chamber camera/video staffing, a staff call-in line, a public line, and adequate council Internet/equipment.\n\nApplicability conditions:\n- In-person resumption should be guided by health and logistical guidance and staff vaccination.\n\nExceptions:\n- Translation software/equipment would not be ready for a couple of weeks but would not prevent WebEx video."
+    }
+  ],
+  "llm_total_latency_seconds": 5.798741290999942,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.984553833000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_50f2032cd37bb238",
+  "goal_id": "MeetingBank_50f2032cd37bb238_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1505179004545656764,
+  "ratio": 0.05,
+  "source_tokens": 4860,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 243,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "50f2032cd37bb238c1407470aa0bcf62ec3ea22ef96e03e6bf7189e4bd6a0d67",
+  "memory_sha256": "25143c60f5562e2fdf2e991dcbbcbf140108cb8f1af9c5cda74c42d4162ffce6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 285,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:06Z"
+}

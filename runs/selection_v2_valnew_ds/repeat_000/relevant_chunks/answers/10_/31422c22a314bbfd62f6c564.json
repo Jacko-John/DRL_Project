@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q191",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The automatic weakref cleanup path does **not** emit the dedicated disconnection notification signal — the documentation states that signal is emitted **only** when `disconnect` is called explicitly, and cannot be emitted by an automatic disconnect when a weakly referenced receiver or sender goes out of scope (since the instance is no longer available to use as the sender).\n\nIn the explicit path, the signal is sent only if the `\"receiver_connected\"` attribute exists in the signal's `__dict__` and `self.receiver_connected.receivers` is non-empty (i.e., there are connected receivers for that notification signal).",
+  "finished_at": "2026-12-08T12:51:37Z"
+}

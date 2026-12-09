@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q083",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "Standard mode: `1 skipped in 0.01s` (test shown as `s`). Debugger mode (`--pdb`): `NameError: name 'xxx' is not defined` in `tearDown`, shown as `sE` and entering PDB post-mortem. The defective behavior is the `--pdb` mode, which executes `tearDown()` for a class-level `@unittest.skip` TestCase despite skip semantics. The Twisted wrapper's explicit-exception branch builds `self._rawexcinfo = (exc_type, exc_value, exc_tb)`, defaulting `exc_type` to `type(exc_value)` when not provided.",
+  "finished_at": "2026-12-09T05:49:23Z"
+}

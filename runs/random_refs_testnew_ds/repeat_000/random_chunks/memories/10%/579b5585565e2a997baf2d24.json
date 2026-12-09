@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "memory": "node._slaveinfocache\n22     except AttributeError:\n23         d = node.slaveinfo\n24         ver = \"%s.%s.%s\" % d[\"version_info\"][:3]\n25         node._slaveinfocache = s = \"[{}] {} -- Python {} {}\".format(\n26             d[\"id\"], d[\"sysplatform\"], ver, d[\"executable\"]\n27         )\n28         return s\n29 \n30 \n31 class BaseReport:\n32     when = None  # type: Optional[str]\n33     location = None\n34 \n35     def __init__(self, **kw):\n36         self.__dict__.update(kw)\n37 \n38     def toterminal(self, out):\n39         if hasattr(self, \"node\"):\n40             out.line(getslaveinfoline(self.node))\n41 \n42         longrepr = self.longrepr\n43         if longrepr is None:\n44             return\n45 \n46         if hasattr(longrepr, \"toterminal\"):\n47             longrepr.toterminal(out)\n48         else:\n49             try:\n50                 out.line(longrepr)\n51             except UnicodeEncodeError:\n52                 out.line(\"<unprintable longrepr>\")\n53 \n54     def get_sections(self, 220                 reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n221                 reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n222 \n223                 unserialized_entries = []\n224                 reprentry = None\n225                 for entry_data in reprtraceback[\"reprentries\"]:\n226                     data = entry_data[\"data\"]\n227                     entry_type = entry_data[\"type\"]\n228                     if entry_type == \"ReprEntry\":\n229                         reprfuncargs = None\n230                         reprfileloc = None\n231                         reprlocals = None\n232                         if data[\"reprfuncargs\"]:\n233                             reprfuncargs = ReprFuncArgs(**data[\"reprfuncargs\"])\n234                         if data[\"reprfileloc\"]:\n235                             reprfileloc = ReprFileLocation(**data[\"reprfileloc\"])\n236                         if data[\"reprlocals\"]:\n237                             reprlocals = ReprLocals(data[\"reprlocals\"][\"lines\"])\n238 \n239                         reprentry = ReprEntry(\n240                             lines=data[\"lines\"],\n241                             reprfuncargs=reprfuncargs,\n242                             reprlocals=reprlocals,\n243                             filelocrepr=reprfileloc,\n244                             style=data[\"style\"],\n245                         )\n246                     elif entry_type apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4172911938527842924,
+    "candidate_order": [
+      9,
+      15,
+      17,
+      16,
+      6,
+      19,
+      21,
+      24,
+      13,
+      3,
+      12,
+      11,
+      0,
+      14,
+      1,
+      20,
+      22,
+      7,
+      2,
+      8,
+      18,
+      10,
+      4,
+      5,
+      23
+    ],
+    "selected_order": [
+      9,
+      15,
+      24
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 9,
+      "char_start": 9643,
+      "char_end": 10629,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 16307,
+      "char_end": 17722,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 24,
+      "char_start": 26060,
+      "char_end": 26194,
+      "token_count": 25
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.19813075000000424,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4172911938527842924,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 536,
+  "budget_utilization": 0.8772504091653028,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "d078ee07382103ea11f15cb1e3504152f0766ec50ed7934d47f41c9f66b54cc9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 536,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:38Z"
+}

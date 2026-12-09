@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- FBFans: private, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Chinese Facebook fan groups, Sept 2013–Aug 2014; includes posts plus author and liker IDs. Totals: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users.\n- FBFans labels: supportive (Sup), neutral (Neu), unsupportive (Uns). Sup/Uns support or oppose anti-reconstruction; Neu is neutral or irrelevant.\n- Two annotators labeled only post content. Raw agreement 0.91; Cohen’s Kappa 0.58 for Neu vs. not Neu (moderate), 0.84 for Sup vs. Uns (almost perfect). Inconsistent posts were filtered out.\n- Development/test sets were randomly selected from remaining posts; each involved at least one user appearing in training.\n- About 20% of FBFans posts were labeled with a stance; Sup far outnumbered Uns (highly skewed). Average 161.1 users per post (max 23,297; min one, the author). Average 3 comments per post (max 1,092; min zero).\n- Like analysis on 32,595 FBFans posts, normalized by number of users per stance: posts with stances (not neutral) attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers. This supports user modeling.\n- CreateDebate: public, multiple-topic, English, balanced forum dataset covering abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); posts labeled for (F) or against (A). Replies are also stance-labeled and use the same format as posts. 977 unique users. Five-fold cross-validation; results averaged over folds.\n- FBFans has more integrated functions, so all linguistic and extra-linguistic features are usable. CreateDebate lacks like and comment features; content, author, and topic information were used.\n- UTCNN treats comments as short documents with authors only (no likers or nested comments); commenters are users who comment. Same word embeddings are shared between posts and comments, but transformed embeddings may differ because engaged users differ.\n- UTCNN uses maximum pooling over comment representation, commenter vector embedding, and topic vector embedding to select the most important comment feature; comments need not agree with the post.\n- Final prediction feeds pooled comment representation, user vector embedding, topic vector embedding, and document representation into a fully connected network with softmax.\n- FBFans: 50-dimensional GloVe word embeddings learned on the whole dataset; CreateDebate: public pre-trained English 50-dimensional GloVe embeddings. Embeddings fixed during training. Learning rate",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1088,
+  "post_rewrite_output_tokens": 1084,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1084,
+      "kept_tokens": 578,
+      "removed_token_start": 578,
+      "removed_token_end": 1084,
+      "removed_char_start": 2569,
+      "removed_char_end": 4858,
+      "removed_text": " 0.03; AdaGrad; cross-entropy loss. User/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250; vector embeddings length 10.\n- FBFans: LDA learned 100 latent topics; top three assigned per post. CreateDebate: four topic labels used directly, no LDA.\n- FBFans metric: class-based f-scores and macro-average f-score (average precision and recall of the three classes), chosen because data is severely imbalanced and minor-class content matters. CreateDebate metric: accuracy, for comparison with related work.\n- Results: user information most important, then topic, then comment. FBFans: +17.5% from user information; +4.9% from LDA topics; +4.8% from comments. CreateDebate: +21% accuracy from user information; +3.4% from topic information.\n- Shared user embeddings for author/liker and commenter roles gave only 2.5% improvement over the no-comment model (not statistically significant); separate embeddings gave 4.8%. Final UTCNN trains two user matrix embeddings per user: author/liker role and commenter role.\n- Simply adding comments to post contents added noise in baseline models because commenters do not always share the author’s stance.\n- UTCNN does not require balanced training data; no oversampling was applied to UTCNN experiments.\n\nRules:\n- Label FBFans posts using post content only.\n- Filter out posts with inconsistent labels.\n- Ensure development/test posts involve at least one user from the training set.\n- Use macro-average f-score for FBFans and accuracy for CreateDebate.\n- Use maximum pooling for comments because it extracts important features whether comments agree or disagree.\n- Train separate user embeddings for author/liker versus commenter roles.\n\nApplicability conditions:\n- FBFans supports all linguistic and extra-linguistic features; CreateDebate supports content, author, and topic only.\n- LDA topic assignment applies to the single-topic FBFans dataset; CreateDebate uses its predefined four topics.\n- Oversampling was used for SVMs, CNN, and RCNN on imbalanced FBFans, but not for UTCNN or CreateDebate models.\n\nExceptions:\n- CreateDebate has no like or comment features; the no-comment-embedding setting is unavailable because replies are treated as posts.\n- UTCNN does not use link information between posts, unlike PSL."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-511975b7-5d67-9e72-80e9-64f27e7572b7",
+      "prompt_sha256": "dd20f41b80c17a50434b5f702039758b572fd0ee5023694c24dd550a05ec3225",
+      "latency_seconds": 7.212462875,
+      "api_usage": {
+        "prompt_tokens": 6166,
+        "completion_tokens": 1098,
+        "total_tokens": 7264
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1088,
+      "output_text": "Facts and relationships:\n- FBFans: privately owned, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Chinese Facebook fan groups, Sept 2013–Aug 2014; includes posts plus author and liker IDs.\n- FBFans totals: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users.\n- FBFans labels: supportive (Sup), neutral (Neu), unsupportive (Uns). Sup/Uns support or oppose anti-reconstruction; Neu is neutral or irrelevant.\n- Two annotators labeled only post content. Raw agreement 0.91; Cohen’s Kappa 0.58 for Neu vs. not Neu (moderate), 0.84 for Sup vs. Uns (almost perfect). Inconsistent posts were filtered out.\n- Development/test sets were randomly selected from remaining posts; each involved at least one user appearing in training.\n- About 20% of FBFans posts were labeled with a stance; Sup far outnumbered Uns (highly skewed). Average 161.1 users per post (max 23,297; min one, the author). Average 3 comments per post (max 1,092; min zero).\n- Like analysis on 32,595 FBFans posts, normalized by number of users per stance: posts with stances (not neutral) attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers. This supports user modeling.\n- CreateDebate: public, multiple-topic, English, balanced forum dataset covering abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); posts labeled for (F) or against (A). Replies are also stance-labeled and use the same format as posts. 977 unique users. Five-fold cross-validation; results averaged over folds.\n- FBFans has more integrated functions, so all linguistic and extra-linguistic features are usable. CreateDebate lacks like and comment features; content, author, and topic information were used.\n- UTCNN treats comments as short documents with authors only (no likers or nested comments); commenters are users who comment. Same word embeddings are shared between posts and comments, but transformed embeddings may differ because engaged users differ.\n- UTCNN uses maximum pooling over comment representation, commenter vector embedding, and topic vector embedding to select the most important comment feature; comments need not agree with the post.\n- Final prediction feeds pooled comment representation, user vector embedding, topic vector embedding, and document representation into a fully connected network with softmax.\n- FBFans: 50-dimensional GloVe word embeddings learned on the whole dataset; CreateDebate: public pre-trained English 50-dimensional GloVe embeddings. Embeddings fixed during training. Learning rate 0.03; AdaGrad; cross-entropy loss. User/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250; vector embeddings length 10.\n- FBFans: LDA learned 100 latent topics; top three assigned per post. CreateDebate: four topic labels used directly, no LDA.\n- FBFans metric: class-based f-scores and macro-average f-score (average precision and recall of the three classes), chosen because data is severely imbalanced and minor-class content matters. CreateDebate metric: accuracy, for comparison with related work.\n- Results: user information most important, then topic, then comment. FBFans: +17.5% from user information; +4.9% from LDA topics; +4.8% from comments. CreateDebate: +21% accuracy from user information; +3.4% from topic information.\n- Shared user embeddings for author/liker and commenter roles gave only 2.5% improvement over the no-comment model (not statistically significant); separate embeddings gave 4.8%. Final UTCNN trains two user matrix embeddings per user: author/liker role and commenter role.\n- Simply adding comments to post contents added noise in baseline models because commenters do not always share the author’s stance.\n- UTCNN does not require balanced training data; no oversampling was applied to UTCNN experiments.\n\nRules:\n- Label FBFans posts using post content only.\n- Filter out posts with inconsistent labels.\n- Ensure development/test posts involve at least one user from the training set.\n- Use macro-average f-score for FBFans and accuracy for CreateDebate.\n- Use maximum pooling for comments because it extracts important features whether comments agree or disagree.\n- Train separate user embeddings for author/liker versus commenter roles.\n\nApplicability conditions:\n- FBFans supports all linguistic and extra-linguistic features; CreateDebate supports content, author, and topic only.\n- LDA topic assignment applies to the single-topic FBFans dataset; CreateDebate uses its predefined four topics.\n- Oversampling was used for SVMs, CNN, and RCNN on imbalanced FBFans, but not for UTCNN or CreateDebate models.\n\nExceptions:\n- CreateDebate has no like or comment features; the no-comment-embedding setting is unavailable because replies are treated as posts.\n- UTCNN does not use link information between posts, unlike PSL."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2b3f9d7a-b3db-9c21-ba62-e4610fd8b882",
+      "prompt_sha256": "bb240c7c11bde4ec6547b9b56a68822df0f40982c3ead90f19b41cbab41929aa",
+      "latency_seconds": 7.871440000000007,
+      "api_usage": {
+        "prompt_tokens": 7294,
+        "completion_tokens": 1094,
+        "total_tokens": 8388
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1084,
+      "output_text": "Facts and relationships:\n- FBFans: private, single-topic, Chinese, unbalanced social-media dataset from anti-nuclear-power Chinese Facebook fan groups, Sept 2013–Aug 2014; includes posts plus author and liker IDs. Totals: 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users.\n- FBFans labels: supportive (Sup), neutral (Neu), unsupportive (Uns). Sup/Uns support or oppose anti-reconstruction; Neu is neutral or irrelevant.\n- Two annotators labeled only post content. Raw agreement 0.91; Cohen’s Kappa 0.58 for Neu vs. not Neu (moderate), 0.84 for Sup vs. Uns (almost perfect). Inconsistent posts were filtered out.\n- Development/test sets were randomly selected from remaining posts; each involved at least one user appearing in training.\n- About 20% of FBFans posts were labeled with a stance; Sup far outnumbered Uns (highly skewed). Average 161.1 users per post (max 23,297; min one, the author). Average 3 comments per post (max 1,092; min zero).\n- Like analysis on 32,595 FBFans posts, normalized by number of users per stance: posts with stances (not neutral) attract same-stance users; neutral posts attract supportive and neutral users, and even more neutral likers. This supports user modeling.\n- CreateDebate: public, multiple-topic, English, balanced forum dataset covering abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); posts labeled for (F) or against (A). Replies are also stance-labeled and use the same format as posts. 977 unique users. Five-fold cross-validation; results averaged over folds.\n- FBFans has more integrated functions, so all linguistic and extra-linguistic features are usable. CreateDebate lacks like and comment features; content, author, and topic information were used.\n- UTCNN treats comments as short documents with authors only (no likers or nested comments); commenters are users who comment. Same word embeddings are shared between posts and comments, but transformed embeddings may differ because engaged users differ.\n- UTCNN uses maximum pooling over comment representation, commenter vector embedding, and topic vector embedding to select the most important comment feature; comments need not agree with the post.\n- Final prediction feeds pooled comment representation, user vector embedding, topic vector embedding, and document representation into a fully connected network with softmax.\n- FBFans: 50-dimensional GloVe word embeddings learned on the whole dataset; CreateDebate: public pre-trained English 50-dimensional GloVe embeddings. Embeddings fixed during training. Learning rate 0.03; AdaGrad; cross-entropy loss. User/topic embeddings randomly initialized in [-0.1, 0.1]; matrix embeddings size 250; vector embeddings length 10.\n- FBFans: LDA learned 100 latent topics; top three assigned per post. CreateDebate: four topic labels used directly, no LDA.\n- FBFans metric: class-based f-scores and macro-average f-score (average precision and recall of the three classes), chosen because data is severely imbalanced and minor-class content matters. CreateDebate metric: accuracy, for comparison with related work.\n- Results: user information most important, then topic, then comment. FBFans: +17.5% from user information; +4.9% from LDA topics; +4.8% from comments. CreateDebate: +21% accuracy from user information; +3.4% from topic information.\n- Shared user embeddings for author/liker and commenter roles gave only 2.5% improvement over the no-comment model (not statistically significant); separate embeddings gave 4.8%. Final UTCNN trains two user matrix embeddings per user: author/liker role and commenter role.\n- Simply adding comments to post contents added noise in baseline models because commenters do not always share the author’s stance.\n- UTCNN does not require balanced training data; no oversampling was applied to UTCNN experiments.\n\nRules:\n- Label FBFans posts using post content only.\n- Filter out posts with inconsistent labels.\n- Ensure development/test posts involve at least one user from the training set.\n- Use macro-average f-score for FBFans and accuracy for CreateDebate.\n- Use maximum pooling for comments because it extracts important features whether comments agree or disagree.\n- Train separate user embeddings for author/liker versus commenter roles.\n\nApplicability conditions:\n- FBFans supports all linguistic and extra-linguistic features; CreateDebate supports content, author, and topic only.\n- LDA topic assignment applies to the single-topic FBFans dataset; CreateDebate uses its predefined four topics.\n- Oversampling was used for SVMs, CNN, and RCNN on imbalanced FBFans, but not for UTCNN or CreateDebate models.\n\nExceptions:\n- CreateDebate has no like or comment features; the no-comment-embedding setting is unavailable because replies are treated as posts.\n- UTCNN does not use link information between posts, unlike PSL."
+    }
+  ],
+  "llm_total_latency_seconds": 15.083902875000007,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 15.911619832999975,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9632135562224557281,
+  "ratio": 0.1,
+  "source_tokens": 5783,
+  "limit_tokens": 578,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 578,
+  "retained_tokens": 578,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "e9612591961deb5fdbc7745ae92deadccffce8c59356fa4f7fe0fff1e61a8341",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1088,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:27Z"
+}

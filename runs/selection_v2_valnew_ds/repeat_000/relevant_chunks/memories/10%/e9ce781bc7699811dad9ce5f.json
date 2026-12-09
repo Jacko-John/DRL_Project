@@ -1,0 +1,1712 @@
+{
+  "status": "ok",
+  "memory": "> this project, please reach out on [the Pallets Discord server][discord].\n>\n> [discord]: https://discord.gg/pallets\n\n\n## Example\n\nSignal receivers can subscribe to specific senders or receive signals\nsent by any sender.\n\n```pycon\n>>> from blinker import signal\n>>> started = signal('round-started')\n\n\n\n-   Restore identity handling for ``str`` and ``int`` senders. :pr:`148`\n-   Fix deprecated ``blinker.base.WeakNamespace`` import. :pr:`149`\n-   Fix deprecated ``blinker.base.receiver_connected import``. :pr:`153`\n-   Use types from ``collections.abc`` instead of ``typing``.\n    changes.\n\n\nVersion 1.4\n-----------\n\nReleased 2015-07-23\n\n-   Verified Python 3.4 support, no changes needed.\n-   Additional bookkeeping cleanup for non-``ANY`` connections at\n    disconnect time.\n-   Added ``Signal._cleanup_bookeeping()`` to prune stale bookkeeping on\n\n\n\n - custom name registries\n - permanently or temporarily connected receivers\n - automatically disconnected receivers via weak referencing\n - sending arbitrary data payloads\n - collecting return values from signal receivers\n - thread safety\n\nBlinker was written by Jason Kirtand and is provided under the MIT\nLicense. The library supports Python 3.9 or later.\n\n\nEmitting Signals\n----------------\n\nCode producing events of interest can :meth:`Signal.send`\nnotifications to all connected receivers.\n\nBelow, a simple ``Processor`` class emits a ``ready`` signal when it's\nabout to process something, and ``complete`` when it is done.  It\npasses ``self`` to the :meth:`~Signal.send` method, signifying that\n  Processing.\n\nNotice the ``complete`` signal in ``go()``?  No receivers have\nconnected to ``complete`` yet, and that's a-ok.  Calling\n:meth:`~Signal.send` on a signal with no receivers will result in no\nnotifications being sent, and these no-op sends are optimized to be as\ninexpensive as possible.\n\n\nSubscribing to Specific Senders\n-------------------------------\n\nThe default connection to a signal invokes the receiver function when\nany sender emits it.  The :meth:`Signal.connect` function accepts an\noptional argument to restrict the subscription to one specific sending\nobject:\n\n.. code-block:: python\n\n\nthat will be sent down with the signal.\n\n\nAsync receivers\n---------------\n\nReceivers can be coroutine functions which can be called and awaited\nvia the :meth:`~Signal.send_async` method:\n\n.. code-block:: python\n\n   sig = blinker.Signal()\n\n   async def receiver():\n       ...\n\n   sig.connect(receiver)\n....    ANY = ANY\n    \"\"\"An alias for the :data:`~blinker.ANY` sender symbol.\"\"\"\n\n    set_class: type[set[t.Any]] = set\n    \"\"\"The set class to use for tracking connected receivers and senders.\n    Python's ``set`` is unordered. If receivers must be dispatched in the order\n\n\n        The sender is the signal instance, and the :meth:`disconnect` arguments\n        are passed through: ``receiver`` and ``sender``.\n\n        This signal is emitted **only** when :meth:`disconnect` is called\n        explicitly. This signal cannot be emitted by an automatic disconnect\n        when a weakly referenced receiver or sender goes out of scope, as the\n        instance is no longer be available to be used as the sender for this\n        signal.\n\n        An alternative approach is available by subscribing to\n        :attr:`receiver_connected` and setting up a custom weakref cleanup\n        callback on weak receivers and senders.\n\n        .. versionadded:: 1.2\n        if weak:\n            self.receivers[receiver_id] = make_ref(\n                receiver, self._make_cleanup_receiver(receiver_id)\n            )\n        else:\n            self.receivers[receiver_id] = receiver\n\n        self._by_sender[sender_id].add(receiver_id)\n        self._by_receiver[receiver_id].add(sender_id)\n\n        if sender is not ANY and sender_id not in self._weak_senders:\n            # store a cleanup for weakref-able senders\n            try:\n                self._weak_senders[sender_id] = make_ref(\n                    sender, self._make_cleanup_sender(sender_id)\n                )\n            except TypeError:\n                pass\n\n        if \"receiver_connected\" in self.__dict__ and self.receiver_connected.receivers:\n            try:\n                self.receiver_connected.send(\n                    self, receiver=receiver, sender=sender, weak=weak\n                )\n            except TypeError:\n                # TODO no explanation or test for this\n                self.disconnect(receiver, sender)\n A receiver may be connected\n            to multiple senders by calling :meth:`connect` multiple times.\n        :param weak: Track the receiver with a :mod:`weakref`. The receiver will\n\n\n\n\n\n\n\n\n\n\n        \"\"\"Prune unused sender/receiver bookkeeping. Not threadsafe.\n\n        Connecting & disconnecting leaves behind a small amount of bookkeeping\n        data. Typical workloads using Blinker, for example in most web apps,\n        Flask, CLI scripts, etc., are not adversely affected by this\n        bookkeeping.\n\n        With a long-running process performing dynamic signal routing with high\n        volume, e.g. connecting to function closures, senders are all unique\n        object instances. Doing all of this over and over may cause memory usage\n        to grow due to extraneous bookkeeping. (An empty ``set`` for each stale\n        sender/receiver pair.)\n\n        This method will prune that bookkeeping away, with the caveat that such\n        pruning is not threadsafe. The risk is that cleanup of a fully\n        disconnected receiver/sender pair occurs while another thread is\n        connecting that same pair. If you are in the highly dynamic, unique\n    def _clear_state(self) -> None:\n        \"\"\"Disconnect all receivers and senders. Useful for tests.\"\"\"\n        self._weak_senders.clear()\n        self.receivers.clear()\n        self._by_sender.clear()\n        self._by_receiver.clear()\n\n\nclass NamedSignal(Signal):\n    \"\"\"A named generic notification emitter.\n\n\n\n\n",
+  "chunking": {
+    "rule": "sentence_merge_fine_v2",
+    "target_min_tokens": 64,
+    "max_chunk_tokens": 128,
+    "chunk_count": 186
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_bm25_partial_fit_v2",
+    "selection_version": "v2",
+    "prompt_version": "d2-selection-v3",
+    "selection_mode": "bm25_fallback",
+    "fallback_reason": "no_llm_client",
+    "goal_terms": [
+      "affects",
+      "automatic",
+      "blinker",
+      "bookkeeping",
+      "cleanup",
+      "connection",
+      "disconnection",
+      "explicit",
+      "lifecycle",
+      "notifications",
+      "occurs",
+      "receivers",
+      "reference",
+      "senders",
+      "signal",
+      "tracked",
+      "versus",
+      "weak"
+    ],
+    "stopwords_filtered": true,
+    "scoring": {
+      "formula": "bm25",
+      "k1": 1.2,
+      "b": 0.5
+    },
+    "zero_score_fallback": false,
+    "shortlist": {
+      "token_limit": 24000,
+      "max_fragments": 260,
+      "count": 0,
+      "prompt_tokens": null,
+      "chunk_ids": [],
+      "zero_score_order": "bisect_spread"
+    },
+    "llm": {
+      "cache": "not_applicable",
+      "new_call_count": 0,
+      "ranking": null
+    },
+    "candidate_order": [
+      132,
+      177,
+      37,
+      86,
+      85,
+      13,
+      175,
+      78,
+      82,
+      176,
+      128,
+      179,
+      140,
+      131,
+      102,
+      26,
+      139,
+      141,
+      144,
+      103,
+      137,
+      173,
+      24,
+      30,
+      99,
+      174,
+      107,
+      38,
+      23,
+      130,
+      100,
+      39,
+      79,
+      134,
+      148,
+      108,
+      106,
+      93,
+      142,
+      119,
+      185,
+      117,
+      77,
+      125,
+      168,
+      172,
+      98,
+      133,
+      149,
+      162,
+      112,
+      7,
+      114,
+      105,
+      4,
+      115,
+      158,
+      96,
+      145,
+      11,
+      135,
+      152,
+      164,
+      151,
+      113,
+      116,
+      6,
+      76,
+      165,
+      2,
+      27,
+      31,
+      169,
+      170,
+      40,
+      166,
+      92,
+      17,
+      33,
+      35,
+      156,
+      118,
+      153,
+      81,
+      184,
+      157,
+      90,
+      109,
+      129,
+      88,
+      80,
+      180,
+      97,
+      84,
+      41,
+      110,
+      83,
+      127,
+      182,
+      89,
+      183,
+      87,
+      42,
+      181,
+      91,
+      34,
+      104,
+      167,
+      95,
+      29,
+      146,
+      28,
+      136,
+      101,
+      0,
+      1,
+      3,
+      5,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22,
+      25,
+      32,
+      36,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      94,
+      111,
+      120,
+      121,
+      122,
+      123,
+      124,
+      126,
+      138,
+      143,
+      147,
+      150,
+      154,
+      155,
+      159,
+      160,
+      161,
+      163,
+      171,
+      178
+    ],
+    "scores": [
+      {
+        "chunk_id": 132,
+        "score": 10.579196657603276,
+        "char_start": 33192,
+        "char_end": 33503
+      },
+      {
+        "chunk_id": 177,
+        "score": 10.46625134057305,
+        "char_start": 47943,
+        "char_end": 48275
+      },
+      {
+        "chunk_id": 37,
+        "score": 9.194402034141659,
+        "char_start": 9417,
+        "char_end": 9690
+      },
+      {
+        "chunk_id": 86,
+        "score": 8.046236193675831,
+        "char_start": 20070,
+        "char_end": 20405
+      },
+      {
+        "chunk_id": 85,
+        "score": 7.758649061043883,
+        "char_start": 19795,
+        "char_end": 20070
+      },
+      {
+        "chunk_id": 13,
+        "score": 7.642623372304597,
+        "char_start": 3002,
+        "char_end": 3302
+      },
+      {
+        "chunk_id": 175,
+        "score": 7.524212972070031,
+        "char_start": 47308,
+        "char_end": 47623
+      },
+      {
+        "chunk_id": 78,
+        "score": 7.485370131121725,
+        "char_start": 17608,
+        "char_end": 17965
+      },
+      {
+        "chunk_id": 82,
+        "score": 6.974396352100049,
+        "char_start": 18886,
+        "char_end": 19227
+      },
+      {
+        "chunk_id": 176,
+        "score": 6.900563906617848,
+        "char_start": 47623,
+        "char_end": 47943
+      },
+      {
+        "chunk_id": 128,
+        "score": 6.653737608705853,
+        "char_start": 31933,
+        "char_end": 32203
+      },
+      {
+        "chunk_id": 179,
+        "score": 6.315006792704187,
+        "char_start": 48610,
+        "char_end": 48921
+      },
+      {
+        "chunk_id": 140,
+        "score": 6.049299750387837,
+        "char_start": 35783,
+        "char_end": 36096
+      },
+      {
+        "chunk_id": 131,
+        "score": 5.848841147287706,
+        "char_start": 32823,
+        "char_end": 33192
+      },
+      {
+        "chunk_id": 102,
+        "score": 5.638794843208501,
+        "char_start": 24669,
+        "char_end": 24970
+      },
+      {
+        "chunk_id": 26,
+        "score": 5.27104723716799,
+        "char_start": 6525,
+        "char_end": 6800
+      },
+      {
+        "chunk_id": 139,
+        "score": 5.2698296031527265,
+        "char_start": 35460,
+        "char_end": 35783
+      },
+      {
+        "chunk_id": 141,
+        "score": 5.26611654638147,
+        "char_start": 36096,
+        "char_end": 36492
+      },
+      {
+        "chunk_id": 144,
+        "score": 4.956803148065244,
+        "char_start": 37137,
+        "char_end": 37478
+      },
+      {
+        "chunk_id": 103,
+        "score": 4.928230880521148,
+        "char_start": 24970,
+        "char_end": 25259
+      },
+      {
+        "chunk_id": 137,
+        "score": 4.9211913625600125,
+        "char_start": 34766,
+        "char_end": 35091
+      },
+      {
+        "chunk_id": 173,
+        "score": 4.661048575815997,
+        "char_start": 46677,
+        "char_end": 46999
+      },
+      {
+        "chunk_id": 24,
+        "score": 4.593297798099866,
+        "char_start": 6057,
+        "char_end": 6315
+      },
+      {
+        "chunk_id": 30,
+        "score": 4.338937054123995,
+        "char_start": 7681,
+        "char_end": 7953
+      },
+      {
+        "chunk_id": 99,
+        "score": 4.188967489594634,
+        "char_start": 23818,
+        "char_end": 24082
+      },
+      {
+        "chunk_id": 174,
+        "score": 4.185875999621575,
+        "char_start": 46999,
+        "char_end": 47308
+      },
+      {
+        "chunk_id": 107,
+        "score": 4.108211003672823,
+        "char_start": 26284,
+        "char_end": 26611
+      },
+      {
+        "chunk_id": 38,
+        "score": 4.1021189954792225,
+        "char_start": 9690,
+        "char_end": 9949
+      },
+      {
+        "chunk_id": 23,
+        "score": 4.059655746191817,
+        "char_start": 5797,
+        "char_end": 6057
+      },
+      {
+        "chunk_id": 130,
+        "score": 4.033019471163078,
+        "char_start": 32507,
+        "char_end": 32823
+      },
+      {
+        "chunk_id": 100,
+        "score": 3.8892353630179493,
+        "char_start": 24082,
+        "char_end": 24347
+      },
+      {
+        "chunk_id": 39,
+        "score": 3.869907329011804,
+        "char_start": 9949,
+        "char_end": 10255
+      },
+      {
+        "chunk_id": 79,
+        "score": 3.6573374641939167,
+        "char_start": 17965,
+        "char_end": 18292
+      },
+      {
+        "chunk_id": 134,
+        "score": 3.6241779632479956,
+        "char_start": 33797,
+        "char_end": 34108
+      },
+      {
+        "chunk_id": 148,
+        "score": 3.617581081530601,
+        "char_start": 38495,
+        "char_end": 38830
+      },
+      {
+        "chunk_id": 108,
+        "score": 3.4463318395798543,
+        "char_start": 26611,
+        "char_end": 26900
+      },
+      {
+        "chunk_id": 106,
+        "score": 3.4226752133238403,
+        "char_start": 25894,
+        "char_end": 26284
+      },
+      {
+        "chunk_id": 93,
+        "score": 3.4047275403228827,
+        "char_start": 22115,
+        "char_end": 22432
+      },
+      {
+        "chunk_id": 142,
+        "score": 3.403507138745291,
+        "char_start": 36492,
+        "char_end": 36806
+      },
+      {
+        "chunk_id": 119,
+        "score": 3.3790639660919464,
+        "char_start": 29466,
+        "char_end": 29728
+      },
+      {
+        "chunk_id": 185,
+        "score": 3.1588324088236934,
+        "char_start": 50393,
+        "char_end": 50520
+      },
+      {
+        "chunk_id": 117,
+        "score": 2.9939030380530713,
+        "char_start": 28941,
+        "char_end": 29201
+      },
+      {
+        "chunk_id": 77,
+        "score": 2.955137119078872,
+        "char_start": 17305,
+        "char_end": 17608
+      },
+      {
+        "chunk_id": 125,
+        "score": 2.9456019932956576,
+        "char_start": 31086,
+        "char_end": 31358
+      },
+      {
+        "chunk_id": 168,
+        "score": 2.924473513188303,
+        "char_start": 45048,
+        "char_end": 45354
+      },
+      {
+        "chunk_id": 172,
+        "score": 2.8884371696095354,
+        "char_start": 46349,
+        "char_end": 46677
+      },
+      {
+        "chunk_id": 98,
+        "score": 2.7739544338044384,
+        "char_start": 23537,
+        "char_end": 23818
+      },
+      {
+        "chunk_id": 133,
+        "score": 2.7310106269555074,
+        "char_start": 33503,
+        "char_end": 33797
+      },
+      {
+        "chunk_id": 149,
+        "score": 2.7310106269555074,
+        "char_start": 38830,
+        "char_end": 39143
+      },
+      {
+        "chunk_id": 162,
+        "score": 2.668854025108209,
+        "char_start": 43120,
+        "char_end": 43420
+      },
+      {
+        "chunk_id": 112,
+        "score": 2.6167661162213505,
+        "char_start": 27703,
+        "char_end": 27941
+      },
+      {
+        "chunk_id": 7,
+        "score": 2.587103231653519,
+        "char_start": 1628,
+        "char_end": 1840
+      },
+      {
+        "chunk_id": 114,
+        "score": 2.587103231653519,
+        "char_start": 28161,
+        "char_end": 28420
+      },
+      {
+        "chunk_id": 105,
+        "score": 2.5547634472155276,
+        "char_start": 25568,
+        "char_end": 25894
+      },
+      {
+        "chunk_id": 4,
+        "score": 2.5438487591016035,
+        "char_start": 955,
+        "char_end": 1178
+      },
+      {
+        "chunk_id": 115,
+        "score": 2.529750234960459,
+        "char_start": 28420,
+        "char_end": 28698
+      },
+      {
+        "chunk_id": 158,
+        "score": 2.526067702758978,
+        "char_start": 41708,
+        "char_end": 42113
+      },
+      {
+        "chunk_id": 96,
+        "score": 2.497440545203898,
+        "char_start": 22991,
+        "char_end": 23311
+      },
+      {
+        "chunk_id": 145,
+        "score": 2.459938612366875,
+        "char_start": 37478,
+        "char_end": 37836
+      },
+      {
+        "chunk_id": 11,
+        "score": 2.3969087082521403,
+        "char_start": 2476,
+        "char_end": 2721
+      },
+      {
+        "chunk_id": 135,
+        "score": 2.3882150390728674,
+        "char_start": 34108,
+        "char_end": 34415
+      },
+      {
+        "chunk_id": 152,
+        "score": 2.254864967697703,
+        "char_start": 39751,
+        "char_end": 40113
+      },
+      {
+        "chunk_id": 164,
+        "score": 2.2320232232351493,
+        "char_start": 43719,
+        "char_end": 44050
+      },
+      {
+        "chunk_id": 151,
+        "score": 2.198615318550902,
+        "char_start": 39400,
+        "char_end": 39751
+      },
+      {
+        "chunk_id": 113,
+        "score": 2.052578115178655,
+        "char_start": 27941,
+        "char_end": 28161
+      },
+      {
+        "chunk_id": 116,
+        "score": 1.9642495693331348,
+        "char_start": 28698,
+        "char_end": 28941
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.9474883254548638,
+        "char_start": 1413,
+        "char_end": 1628
+      },
+      {
+        "chunk_id": 76,
+        "score": 1.8677973156866103,
+        "char_start": 17084,
+        "char_end": 17305
+      },
+      {
+        "chunk_id": 165,
+        "score": 1.864272437129416,
+        "char_start": 44050,
+        "char_end": 44317
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.8230382011301032,
+        "char_start": 453,
+        "char_end": 695
+      },
+      {
+        "chunk_id": 27,
+        "score": 1.8085914246903236,
+        "char_start": 6800,
+        "char_end": 7056
+      },
+      {
+        "chunk_id": 31,
+        "score": 1.7742036888320725,
+        "char_start": 7953,
+        "char_end": 8171
+      },
+      {
+        "chunk_id": 169,
+        "score": 1.7742036888320725,
+        "char_start": 45354,
+        "char_end": 45702
+      },
+      {
+        "chunk_id": 170,
+        "score": 1.7600315968375655,
+        "char_start": 45702,
+        "char_end": 46032
+      },
+      {
+        "chunk_id": 40,
+        "score": 1.7436216441560404,
+        "char_start": 10255,
+        "char_end": 10559
+      },
+      {
+        "chunk_id": 166,
+        "score": 1.7323559605011127,
+        "char_start": 44317,
+        "char_end": 44694
+      },
+      {
+        "chunk_id": 92,
+        "score": 1.7209714083874668,
+        "char_start": 21826,
+        "char_end": 22115
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.7135381670902106,
+        "char_start": 3990,
+        "char_end": 4298
+      },
+      {
+        "chunk_id": 33,
+        "score": 1.7135381670902106,
+        "char_start": 8436,
+        "char_end": 8710
+      },
+      {
+        "chunk_id": 35,
+        "score": 1.6924368475715794,
+        "char_start": 8932,
+        "char_end": 9174
+      },
+      {
+        "chunk_id": 156,
+        "score": 1.6924368475715794,
+        "char_start": 41123,
+        "char_end": 41396
+      },
+      {
+        "chunk_id": 118,
+        "score": 1.6582397229090093,
+        "char_start": 29201,
+        "char_end": 29466
+      },
+      {
+        "chunk_id": 153,
+        "score": 1.6419878633067788,
+        "char_start": 40113,
+        "char_end": 40423
+      },
+      {
+        "chunk_id": 81,
+        "score": 1.6377404148895307,
+        "char_start": 18631,
+        "char_end": 18886
+      },
+      {
+        "chunk_id": 184,
+        "score": 1.6310194785827299,
+        "char_start": 50087,
+        "char_end": 50393
+      },
+      {
+        "chunk_id": 157,
+        "score": 1.6298420810844285,
+        "char_start": 41396,
+        "char_end": 41708
+      },
+      {
+        "chunk_id": 90,
+        "score": 1.6111836198788991,
+        "char_start": 21288,
+        "char_end": 21562
+      },
+      {
+        "chunk_id": 109,
+        "score": 1.6046784502753244,
+        "char_start": 26900,
+        "char_end": 27155
+      },
+      {
+        "chunk_id": 129,
+        "score": 1.6046784502753244,
+        "char_start": 32203,
+        "char_end": 32507
+      },
+      {
+        "chunk_id": 88,
+        "score": 1.5982255988083978,
+        "char_start": 20655,
+        "char_end": 20933
+      },
+      {
+        "chunk_id": 80,
+        "score": 1.5484128617838306,
+        "char_start": 18292,
+        "char_end": 18631
+      },
+      {
+        "chunk_id": 180,
+        "score": 1.542403748274154,
+        "char_start": 48921,
+        "char_end": 49220
+      },
+      {
+        "chunk_id": 97,
+        "score": 1.5103241704589474,
+        "char_start": 23311,
+        "char_end": 23537
+      },
+      {
+        "chunk_id": 84,
+        "score": 1.4766554841453325,
+        "char_start": 19502,
+        "char_end": 19795
+      },
+      {
+        "chunk_id": 41,
+        "score": 1.4684715609003325,
+        "char_start": 10559,
+        "char_end": 10815
+      },
+      {
+        "chunk_id": 110,
+        "score": 1.4684715609003325,
+        "char_start": 27155,
+        "char_end": 27434
+      },
+      {
+        "chunk_id": 83,
+        "score": 1.4603778515860062,
+        "char_start": 19227,
+        "char_end": 19502
+      },
+      {
+        "chunk_id": 127,
+        "score": 1.4288759634931893,
+        "char_start": 31685,
+        "char_end": 31933
+      },
+      {
+        "chunk_id": 182,
+        "score": 1.398704435920753,
+        "char_start": 49486,
+        "char_end": 49759
+      },
+      {
+        "chunk_id": 89,
+        "score": 1.3840914968598321,
+        "char_start": 20933,
+        "char_end": 21288
+      },
+      {
+        "chunk_id": 183,
+        "score": 1.3768989336229702,
+        "char_start": 49759,
+        "char_end": 50087
+      },
+      {
+        "chunk_id": 87,
+        "score": 1.1304796740776186,
+        "char_start": 20405,
+        "char_end": 20655
+      },
+      {
+        "chunk_id": 42,
+        "score": 1.0582387604111838,
+        "char_start": 10815,
+        "char_end": 11053
+      },
+      {
+        "chunk_id": 181,
+        "score": 1.0498526833766528,
+        "char_start": 49220,
+        "char_end": 49486
+      },
+      {
+        "chunk_id": 91,
+        "score": 1.041598473303326,
+        "char_start": 21562,
+        "char_end": 21826
+      },
+      {
+        "chunk_id": 34,
+        "score": 1.033473044139293,
+        "char_start": 8710,
+        "char_end": 8932
+      },
+      {
+        "chunk_id": 104,
+        "score": 1.033473044139293,
+        "char_start": 25259,
+        "char_end": 25568
+      },
+      {
+        "chunk_id": 167,
+        "score": 1.01759665841593,
+        "char_start": 44694,
+        "char_end": 45048
+      },
+      {
+        "chunk_id": 95,
+        "score": 0.9946760878267442,
+        "char_start": 22699,
+        "char_end": 22991
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.9872636401517622,
+        "char_start": 7400,
+        "char_end": 7681
+      },
+      {
+        "chunk_id": 146,
+        "score": 0.9727653084096592,
+        "char_start": 37836,
+        "char_end": 38157
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.958686640478325,
+        "char_start": 7056,
+        "char_end": 7400
+      },
+      {
+        "chunk_id": 136,
+        "score": 0.9517990272349443,
+        "char_start": 34415,
+        "char_end": 34766
+      },
+      {
+        "chunk_id": 101,
+        "score": 0.9450096751372131,
+        "char_start": 24347,
+        "char_end": 24669
+      },
+      {
+        "chunk_id": 0,
+        "score": 0,
+        "char_start": 0,
+        "char_end": 234
+      },
+      {
+        "chunk_id": 1,
+        "score": 0,
+        "char_start": 234,
+        "char_end": 453
+      },
+      {
+        "chunk_id": 3,
+        "score": 0,
+        "char_start": 695,
+        "char_end": 955
+      },
+      {
+        "chunk_id": 5,
+        "score": 0,
+        "char_start": 1178,
+        "char_end": 1413
+      },
+      {
+        "chunk_id": 8,
+        "score": 0,
+        "char_start": 1840,
+        "char_end": 2017
+      },
+      {
+        "chunk_id": 9,
+        "score": 0,
+        "char_start": 2017,
+        "char_end": 2255
+      },
+      {
+        "chunk_id": 10,
+        "score": 0,
+        "char_start": 2255,
+        "char_end": 2476
+      },
+      {
+        "chunk_id": 12,
+        "score": 0,
+        "char_start": 2721,
+        "char_end": 3002
+      },
+      {
+        "chunk_id": 14,
+        "score": 0,
+        "char_start": 3302,
+        "char_end": 3555
+      },
+      {
+        "chunk_id": 15,
+        "score": 0,
+        "char_start": 3555,
+        "char_end": 3748
+      },
+      {
+        "chunk_id": 16,
+        "score": 0,
+        "char_start": 3748,
+        "char_end": 3990
+      },
+      {
+        "chunk_id": 18,
+        "score": 0,
+        "char_start": 4298,
+        "char_end": 4563
+      },
+      {
+        "chunk_id": 19,
+        "score": 0,
+        "char_start": 4563,
+        "char_end": 4784
+      },
+      {
+        "chunk_id": 20,
+        "score": 0,
+        "char_start": 4784,
+        "char_end": 5097
+      },
+      {
+        "chunk_id": 21,
+        "score": 0,
+        "char_start": 5097,
+        "char_end": 5455
+      },
+      {
+        "chunk_id": 22,
+        "score": 0,
+        "char_start": 5455,
+        "char_end": 5797
+      },
+      {
+        "chunk_id": 25,
+        "score": 0,
+        "char_start": 6315,
+        "char_end": 6525
+      },
+      {
+        "chunk_id": 32,
+        "score": 0,
+        "char_start": 8171,
+        "char_end": 8436
+      },
+      {
+        "chunk_id": 36,
+        "score": 0,
+        "char_start": 9174,
+        "char_end": 9417
+      },
+      {
+        "chunk_id": 43,
+        "score": 0,
+        "char_start": 11053,
+        "char_end": 11329
+      },
+      {
+        "chunk_id": 44,
+        "score": 0,
+        "char_start": 11329,
+        "char_end": 11539
+      },
+      {
+        "chunk_id": 45,
+        "score": 0,
+        "char_start": 11539,
+        "char_end": 11764
+      },
+      {
+        "chunk_id": 46,
+        "score": 0,
+        "char_start": 11764,
+        "char_end": 11919
+      },
+      {
+        "chunk_id": 47,
+        "score": 0,
+        "char_start": 11919,
+        "char_end": 12087
+      },
+      {
+        "chunk_id": 48,
+        "score": 0,
+        "char_start": 12087,
+        "char_end": 12238
+      },
+      {
+        "chunk_id": 49,
+        "score": 0,
+        "char_start": 12238,
+        "char_end": 12399
+      },
+      {
+        "chunk_id": 50,
+        "score": 0,
+        "char_start": 12399,
+        "char_end": 12558
+      },
+      {
+        "chunk_id": 51,
+        "score": 0,
+        "char_start": 12558,
+        "char_end": 12713
+      },
+      {
+        "chunk_id": 52,
+        "score": 0,
+        "char_start": 12713,
+        "char_end": 12875
+      },
+      {
+        "chunk_id": 53,
+        "score": 0,
+        "char_start": 12875,
+        "char_end": 13062
+      },
+      {
+        "chunk_id": 54,
+        "score": 0,
+        "char_start": 13062,
+        "char_end": 13235
+      },
+      {
+        "chunk_id": 55,
+        "score": 0,
+        "char_start": 13235,
+        "char_end": 13387
+      },
+      {
+        "chunk_id": 56,
+        "score": 0,
+        "char_start": 13387,
+        "char_end": 13561
+      },
+      {
+        "chunk_id": 57,
+        "score": 0,
+        "char_start": 13561,
+        "char_end": 13718
+      },
+      {
+        "chunk_id": 58,
+        "score": 0,
+        "char_start": 13718,
+        "char_end": 13930
+      },
+      {
+        "chunk_id": 59,
+        "score": 0,
+        "char_start": 13930,
+        "char_end": 14089
+      },
+      {
+        "chunk_id": 60,
+        "score": 0,
+        "char_start": 14089,
+        "char_end": 14252
+      },
+      {
+        "chunk_id": 61,
+        "score": 0,
+        "char_start": 14252,
+        "char_end": 14419
+      },
+      {
+        "chunk_id": 62,
+        "score": 0,
+        "char_start": 14419,
+        "char_end": 14571
+      },
+      {
+        "chunk_id": 63,
+        "score": 0,
+        "char_start": 14571,
+        "char_end": 14798
+      },
+      {
+        "chunk_id": 64,
+        "score": 0,
+        "char_start": 14798,
+        "char_end": 15043
+      },
+      {
+        "chunk_id": 65,
+        "score": 0,
+        "char_start": 15043,
+        "char_end": 15200
+      },
+      {
+        "chunk_id": 66,
+        "score": 0,
+        "char_start": 15200,
+        "char_end": 15357
+      },
+      {
+        "chunk_id": 67,
+        "score": 0,
+        "char_start": 15357,
+        "char_end": 15603
+      },
+      {
+        "chunk_id": 68,
+        "score": 0,
+        "char_start": 15603,
+        "char_end": 15837
+      },
+      {
+        "chunk_id": 69,
+        "score": 0,
+        "char_start": 15837,
+        "char_end": 16079
+      },
+      {
+        "chunk_id": 70,
+        "score": 0,
+        "char_start": 16079,
+        "char_end": 16244
+      },
+      {
+        "chunk_id": 71,
+        "score": 0,
+        "char_start": 16244,
+        "char_end": 16390
+      },
+      {
+        "chunk_id": 72,
+        "score": 0,
+        "char_start": 16390,
+        "char_end": 16546
+      },
+      {
+        "chunk_id": 73,
+        "score": 0,
+        "char_start": 16546,
+        "char_end": 16739
+      },
+      {
+        "chunk_id": 74,
+        "score": 0,
+        "char_start": 16739,
+        "char_end": 16923
+      },
+      {
+        "chunk_id": 75,
+        "score": 0,
+        "char_start": 16923,
+        "char_end": 17084
+      },
+      {
+        "chunk_id": 94,
+        "score": 0,
+        "char_start": 22432,
+        "char_end": 22699
+      },
+      {
+        "chunk_id": 111,
+        "score": 0,
+        "char_start": 27434,
+        "char_end": 27703
+      },
+      {
+        "chunk_id": 120,
+        "score": 0,
+        "char_start": 29728,
+        "char_end": 29975
+      },
+      {
+        "chunk_id": 121,
+        "score": 0,
+        "char_start": 29975,
+        "char_end": 30218
+      },
+      {
+        "chunk_id": 122,
+        "score": 0,
+        "char_start": 30218,
+        "char_end": 30500
+      },
+      {
+        "chunk_id": 123,
+        "score": 0,
+        "char_start": 30500,
+        "char_end": 30759
+      },
+      {
+        "chunk_id": 124,
+        "score": 0,
+        "char_start": 30759,
+        "char_end": 31086
+      },
+      {
+        "chunk_id": 126,
+        "score": 0,
+        "char_start": 31358,
+        "char_end": 31685
+      },
+      {
+        "chunk_id": 138,
+        "score": 0,
+        "char_start": 35091,
+        "char_end": 35460
+      },
+      {
+        "chunk_id": 143,
+        "score": 0,
+        "char_start": 36806,
+        "char_end": 37137
+      },
+      {
+        "chunk_id": 147,
+        "score": 0,
+        "char_start": 38157,
+        "char_end": 38495
+      },
+      {
+        "chunk_id": 150,
+        "score": 0,
+        "char_start": 39143,
+        "char_end": 39400
+      },
+      {
+        "chunk_id": 154,
+        "score": 0,
+        "char_start": 40423,
+        "char_end": 40776
+      },
+      {
+        "chunk_id": 155,
+        "score": 0,
+        "char_start": 40776,
+        "char_end": 41123
+      },
+      {
+        "chunk_id": 159,
+        "score": 0,
+        "char_start": 42113,
+        "char_end": 42472
+      },
+      {
+        "chunk_id": 160,
+        "score": 0,
+        "char_start": 42472,
+        "char_end": 42846
+      },
+      {
+        "chunk_id": 161,
+        "score": 0,
+        "char_start": 42846,
+        "char_end": 43120
+      },
+      {
+        "chunk_id": 163,
+        "score": 0,
+        "char_start": 43420,
+        "char_end": 43719
+      },
+      {
+        "chunk_id": 171,
+        "score": 0,
+        "char_start": 46032,
+        "char_end": 46349
+      },
+      {
+        "chunk_id": 178,
+        "score": 0,
+        "char_start": 48275,
+        "char_end": 48610
+      }
+    ],
+    "selected_order": [
+      13,
+      15,
+      22,
+      26,
+      34,
+      37,
+      41,
+      78,
+      79,
+      82,
+      85,
+      86,
+      89,
+      102,
+      107,
+      110,
+      128,
+      131,
+      132,
+      139,
+      140,
+      141,
+      144,
+      148,
+      153,
+      155,
+      158,
+      165,
+      168,
+      172,
+      175,
+      176,
+      177,
+      179,
+      183,
+      184
+    ],
+    "partial_fill_count": 18
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 3002,
+      "char_end": 3302,
+      "token_count": 71
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 3555,
+      "char_end": 3556,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 3556,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 22,
+      "char_start": 5455,
+      "char_end": 5457,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 5457,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 26,
+      "char_start": 6525,
+      "char_end": 6800,
+      "token_count": 74
+    },
+    {
+      "chunk_id": 34,
+      "char_start": 8710,
+      "char_end": 8711,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 8711,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 37,
+      "char_start": 9417,
+      "char_end": 9690,
+      "token_count": 71
+    },
+    {
+      "chunk_id": 41,
+      "char_start": 10559,
+      "char_end": 10562,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 10562,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 78,
+      "char_start": 17608,
+      "char_end": 17965,
+      "token_count": 69
+    },
+    {
+      "chunk_id": 79,
+      "char_start": 17965,
+      "char_end": 17968,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 17968,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 82,
+      "char_start": 18886,
+      "char_end": 19227,
+      "token_count": 78
+    },
+    {
+      "chunk_id": 85,
+      "char_start": 19795,
+      "char_end": 20070,
+      "token_count": 68
+    },
+    {
+      "chunk_id": 86,
+      "char_start": 20070,
+      "char_end": 20405,
+      "token_count": 64
+    },
+    {
+      "chunk_id": 89,
+      "char_start": 20933,
+      "char_end": 20934,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 20934,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 102,
+      "char_start": 24669,
+      "char_end": 24970,
+      "token_count": 64
+    },
+    {
+      "chunk_id": 107,
+      "char_start": 26284,
+      "char_end": 26286,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 26286,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 110,
+      "char_start": 27155,
+      "char_end": 27157,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 27157,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 128,
+      "char_start": 31933,
+      "char_end": 32203,
+      "token_count": 68
+    },
+    {
+      "chunk_id": 131,
+      "char_start": 32823,
+      "char_end": 33192,
+      "token_count": 78
+    },
+    {
+      "chunk_id": 132,
+      "char_start": 33192,
+      "char_end": 33503,
+      "token_count": 64
+    },
+    {
+      "chunk_id": 139,
+      "char_start": 35460,
+      "char_end": 35783,
+      "token_count": 71
+    },
+    {
+      "chunk_id": 140,
+      "char_start": 35783,
+      "char_end": 36096,
+      "token_count": 64
+    },
+    {
+      "chunk_id": 141,
+      "char_start": 36096,
+      "char_end": 36492,
+      "token_count": 69
+    },
+    {
+      "chunk_id": 144,
+      "char_start": 37137,
+      "char_end": 37322,
+      "token_count": 41,
+      "partial": true,
+      "retained_char_end": 37322,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 148,
+      "char_start": 38495,
+      "char_end": 38497,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 38497,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 153,
+      "char_start": 40113,
+      "char_end": 40114,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 40114,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 155,
+      "char_start": 40776,
+      "char_end": 40778,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 40778,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 158,
+      "char_start": 41708,
+      "char_end": 41710,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 41710,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 165,
+      "char_start": 44050,
+      "char_end": 44051,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 44051,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 168,
+      "char_start": 45048,
+      "char_end": 45049,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 45049,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 172,
+      "char_start": 46349,
+      "char_end": 46350,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 46350,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 175,
+      "char_start": 47308,
+      "char_end": 47623,
+      "token_count": 65
+    },
+    {
+      "chunk_id": 176,
+      "char_start": 47623,
+      "char_end": 47943,
+      "token_count": 67
+    },
+    {
+      "chunk_id": 177,
+      "char_start": 47943,
+      "char_end": 48275,
+      "token_count": 66
+    },
+    {
+      "chunk_id": 179,
+      "char_start": 48610,
+      "char_end": 48921,
+      "token_count": 66
+    },
+    {
+      "chunk_id": 183,
+      "char_start": 49759,
+      "char_end": 49761,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 49761,
+      "partial_boundary": "sentence"
+    },
+    {
+      "chunk_id": 184,
+      "char_start": 50087,
+      "char_end": 50090,
+      "token_count": 1,
+      "partial": true,
+      "retained_char_end": 50090,
+      "partial_boundary": "sentence"
+    }
+  ],
+  "verbatim": true,
+  "llm_calls": [],
+  "llm_calls_shared": false,
+  "llm_total_latency_seconds": 0,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 0.9071197499999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 14942216672171502557,
+  "ratio": 0.1,
+  "source_tokens": 12770,
+  "limit_tokens": 1277,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1277,
+  "retained_tokens": 1277,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "e914d6b4551134ce3a1682af85686e1fe4aa0ae7c29fbdb673500d0132d66ef4",
+  "memory_sha256": "9ffde7167e5e543e7da50f6126d6e87d1d442f178f97c893a476dda87bd9f946",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "65af12b6699b91f5d1012558e9a35b1c9d6b25c0d2674aed10965b9a289eb284",
+  "generated_tokens": 1277,
+  "truncated": false,
+  "finished_at": "2026-12-08T12:49:31Z"
+}

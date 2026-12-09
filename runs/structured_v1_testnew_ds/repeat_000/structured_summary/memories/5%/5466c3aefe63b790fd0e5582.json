@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: Sphinx 5.0.2 `source-read` event does not modify source of files pulled in via `.. include::`.\n- Custom extension connects `subst_vars_replace` to `source-read`, replacing `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- Repro: `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`.\n- Handler is called for `something-to-include.rst` and `source[0]` is correctly replaced, but replacement does not reach final HTML.\n- Observed `build/index.html`: included section paragraph still shows `&amp;REPLACE_ME;`; paragraph from `index.rst` shows `REPLACED`.\n- Expected: both paragraphs show `REPLACED`.\n- `sphinx/directives/other.py` defines `Include(BaseInclude, SphinxDirective)`, resolving paths relative to source directory and calling `self.env.note_included(filename)` before `super().run()`.\n- `setup(app)` registers `include` -> `Include`, `toctree` -> `TocTree`, `cssclass`/`rst-class` -> `Class`; returns version `'builtin'`, parallel read/write safe `True`.\n- `TocTree.option_spec` includes `maxdepth`, `name`, `caption`, `glob`, `hidden`, `includehidden`, `numbered`, `titlesonly`, `reversed`.\n\nRules",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 447,
+  "post_rewrite_output_tokens": 416,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 416,
+      "kept_tokens": 316,
+      "removed_token_start": 316,
+      "removed_token_end": 416,
+      "removed_char_start": 1162,
+      "removed_char_end": 1646,
+      "removed_text": ":\n- Docutils \"standard\" includes (argument starting with `<` and ending with `>`) skip Sphinx path processing and call `super().run()` directly.\n- Other include arguments are converted via `self.env.relfn2path(...)`, then `note_included(filename)` is called.\n\nApplicability conditions:\n- Bug applies to content included through the `include` directive, not only top-level documents.\n\nExceptions:\n- Standard docutils includes in angle brackets are excluded from Sphinx path processing."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e738675f-09bd-963f-8b64-d5d53bd9c4f4",
+      "prompt_sha256": "8253aa2f78ec52d5842b9b9711f5c92a2724e4013178eb6f7dfbaf5013711583",
+      "latency_seconds": 4.337408041999993,
+      "api_usage": {
+        "prompt_tokens": 7180,
+        "completion_tokens": 467,
+        "total_tokens": 7647
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 447,
+      "output_text": "Facts and relationships:\n- The issue concerns Sphinx 5.0.2: the `source-read` event does not modify the source of files pulled in via `.. include::`.\n- A custom extension connects `subst_vars_replace` to `source-read`; it replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- In the reproduction, `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`.\n- The handler is called for `something-to-include.rst` and `source[0]` is correctly replaced, but the replacement does not reach the final HTML.\n- Observed `build/index.html`: the included section's paragraph still shows `&amp;REPLACE_ME;`, while the paragraph from `index.rst` shows `REPLACED`.\n- Expected `build/index.html`: both paragraphs show `REPLACED`.\n- `sphinx/directives/other.py` defines `Include(BaseInclude, SphinxDirective)`, which resolves paths relative to the source directory and calls `self.env.note_included(filename)` before `super().run()`.\n- `setup(app)` in `other.py` registers directives including `include` -> `Include`, `toctree` -> `TocTree`, and `cssclass`/`rst-class` -> `Class`; it returns version `'builtin'` with parallel read/write safe `True`.\n- `TocTree.option_spec` includes `maxdepth`, `name`, `caption`, `glob`, `hidden`, `includehidden`, `numbered`, `titlesonly`, `reversed`.\n\nRules:\n- Docutils \"standard\" includes (argument starting with `<` and ending with `>`) skip Sphinx path processing and call `super().run()` directly.\n- Other include arguments are converted via `self.env.relfn2path(...)`, then `note_included(filename)` is called.\n\nApplicability conditions:\n- The bug applies to content included through the `include` directive, not only top-level documents.\n\nExceptions:\n- Standard docutils includes in angle brackets are excluded from Sphinx path processing."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b3d6d581-dfe2-9a1b-8d4c-eb4ce08584a0",
+      "prompt_sha256": "7a669b9bb90505738dc51c759fcaa0b00ea4d886cde35a3faa8d3a42888567bb",
+      "latency_seconds": 3.1871197920000327,
+      "api_usage": {
+        "prompt_tokens": 7677,
+        "completion_tokens": 435,
+        "total_tokens": 8112
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 416,
+      "output_text": "Facts and relationships:\n- Issue: Sphinx 5.0.2 `source-read` event does not modify source of files pulled in via `.. include::`.\n- Custom extension connects `subst_vars_replace` to `source-read`, replacing `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- Repro: `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`.\n- Handler is called for `something-to-include.rst` and `source[0]` is correctly replaced, but replacement does not reach final HTML.\n- Observed `build/index.html`: included section paragraph still shows `&amp;REPLACE_ME;`; paragraph from `index.rst` shows `REPLACED`.\n- Expected: both paragraphs show `REPLACED`.\n- `sphinx/directives/other.py` defines `Include(BaseInclude, SphinxDirective)`, resolving paths relative to source directory and calling `self.env.note_included(filename)` before `super().run()`.\n- `setup(app)` registers `include` -> `Include`, `toctree` -> `TocTree`, `cssclass`/`rst-class` -> `Class`; returns version `'builtin'`, parallel read/write safe `True`.\n- `TocTree.option_spec` includes `maxdepth`, `name`, `caption`, `glob`, `hidden`, `includehidden`, `numbered`, `titlesonly`, `reversed`.\n\nRules:\n- Docutils \"standard\" includes (argument starting with `<` and ending with `>`) skip Sphinx path processing and call `super().run()` directly.\n- Other include arguments are converted via `self.env.relfn2path(...)`, then `note_included(filename)` is called.\n\nApplicability conditions:\n- Bug applies to content included through the `include` directive, not only top-level documents.\n\nExceptions:\n- Standard docutils includes in angle brackets are excluded from Sphinx path processing."
+    }
+  ],
+  "llm_total_latency_seconds": 7.5245278340000255,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.9818463329999645,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16031468350080026211,
+  "ratio": 0.05,
+  "source_tokens": 6328,
+  "limit_tokens": 316,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 316,
+  "retained_tokens": 316,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "1120d94d7de69e44fc4186878e5c791f64f8705931b93471c45509f160a401d4",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 447,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:04Z"
+}

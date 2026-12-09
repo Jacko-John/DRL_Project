@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "memory": "in range(128) if i not in range(32, 127)\n204 }\n205 _non_printable_ascii_translate_table.update(\n206     {ord(\"\\t\"): \"\\\\t\", ord(\"\\r\"): \"\\\\r\", ord(\"\\n\"): \"\\\\n\"}\n207 )\n208 \n209 \n210 def _translate_non_printable(s: str) -> str:\n211     return s.translate(_non_printable_ascii_translate_table)\n212 \n213 \n214 STRING_TYPES = bytes, str\n215 \n216 \n217 def _bytes_to_ascii(val: bytes) -> str:\n218     return val.decode(\"ascii\", \"backslashreplace\")\n219 \n220 \n221 def ascii_escaped(val: Union[bytes, str]) -> str:\n222     r\"\"\"If val is pure ASCII, return it as an str, otherwise, escape\n223     bytes objects into a sequence of escaped bytes:\n224 \n225     b'\\xc3\\xb4\\xc5\\xd6' -> r'\\xc3\\xb4\\xc5\\xd6'\n226 \n227     and escapes unicode objects into a sequence of escaped unicode\n228     ids, e.g.:\n229 \n230     wrapped object by\n259     functools.wraps or functools.partial.\"\"\"\n260     start_obj = obj\n261     for i in range(100):\n262         # __pytest_wrapped__ is set by @pytest.fixture when wrapping the fixture function\n263         # to trigger a warning if it gets called directly instead of by pytest: we don't\n264         # want to unwrap further than this otherwise we lose useful wrappings like @mock.patch (#3774)\n265         new_obj = getattr(obj, \"__pytest_wrapped__\", None)\n266         if isinstance(new_obj, _PytestWrapper):\n267             obj = new_obj.obj\n268             break\n269         new_obj = getattr(obj, \"__wrapped__\", None)\n270         if new_obj is None:\n271             break\n272         obj = new_obj\n273     else:\n274         from _pytest._io.saferepr import saferepr\n275 \n276         raise ValueError(\n277             (\"could not find real function of {start}\\nstopped at {current}\").format(\n278                 start=saferepr(start_obj), current=saferepr(obj)\n279             )\n280         )\n281     if isinstance(obj, functools.partial):\n282         obj = obj.func\n283     384 #         elif isinstance(x, str):\n385 #             return 2\n386 #         else:\n387 #             raise Exception('unreachable')\n388 #\n389 # Now suppose we add a new variant:\n390 #\n391 #     MyUnion = Union[int, str, bytes]\n392 #\n393 # After doing this, we must remember ourselves to go and update the handle\n394 # function to handle the new variant.\n395 #\n396 # With `assert_never` we can do better:\n397 #\n398 #     // raise Exception('unreachable')\n399 #     return assert_never(x)\n400 #\n401 # Now, if we forget to handle the new variant, the type-checker will emit a\n402 # compile-time error, instead of the runtime error we would have gotten\n403 # previously.\n404 #\n405 # This also work for Enums (if you use `is` to compare) and Literals.\n406 def assert_never(value: NoReturn) -> NoReturn:\n407     assert False, f\"Unhandled value: {value} ({type(value).__name__})\"\n408 \n[end of src/_pytest/compat.py]\n[start of src/_pytest/unittest.py]\n1 \"\"\"Discover and run std-library \"unittest\" style tests.\"\"\"\n2 TestCaseFunction.from_parent(self, name=\"runTest\")\n95 \n96     def _inject_setup_teardown_fixtures(self, cls: type) -> None:\n97         \"\"\"Injects a hidden auto-use fixture to invoke setUpClass/setup_method and corresponding\n98         teardown functions (#517).\"\"\"\n99         class_fixture = _make_xunit_fixture(\n100             cls,\n101             \"setUpClass\",\n102             \"tearDownClass\",\n103             \"doClassCleanups\",\n104             scope=Scope.Class,\n105             pass_self=False,\n106         )\n107         if class_fixture:\n108             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n109 \n110         method_fixture = _make_xunit_fixture(\n111             cls,\n112             \"setup_method\",\n113             \"teardown_method\",\n114             None,\n115             scope=Scope.Function,\n116             pass_self=True,\n117         )\n118         if method_fixture:\n119             cls.__pytest_method_setup = method_fixture  # type: ignore[attr-defined]\n120 \n121 \n122 def _make_xunit_fixture(\n123     obj: type,\n124     setup_name: str,\n125     teardown_name: str,\n126     cleanup_name: Optional[str],\n127     scope: Scope,\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 40
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 12417627272777024415,
+    "candidate_order": [
+      22,
+      26,
+      18,
+      6,
+      27,
+      29,
+      7,
+      34,
+      1,
+      10,
+      25,
+      3,
+      13,
+      28,
+      4,
+      2,
+      32,
+      9,
+      17,
+      12,
+      37,
+      14,
+      23,
+      5,
+      38,
+      19,
+      0,
+      16,
+      11,
+      21,
+      24,
+      36,
+      33,
+      8,
+      35,
+      20,
+      39,
+      15,
+      31,
+      30
+    ],
+    "selected_order": [
+      16,
+      18,
+      22,
+      26
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 16428,
+      "char_end": 17223,
+      "token_count": 232
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 18236,
+      "char_end": 19333,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 22,
+      "char_start": 22444,
+      "char_end": 23454,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 26,
+      "char_start": 26703,
+      "char_end": 27873,
+      "token_count": 254
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.43759108300000094,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g08",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 12417627272777024415,
+  "ratio": 0.1,
+  "source_tokens": 9973,
+  "limit_tokens": 997,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 997,
+  "retained_tokens": 997,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "50344c9507a723f77404b1b34dbfaa602879fa5369175fa96e6cbe27ea9f3be3",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 997,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:41Z"
+}

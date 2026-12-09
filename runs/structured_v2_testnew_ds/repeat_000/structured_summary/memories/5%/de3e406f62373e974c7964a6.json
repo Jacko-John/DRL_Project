@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Empty Quarter lake formation: torrential rain cannot soak into ground; runoff carries clay/silt down dune sides; particles settle forming impermeable pan; further runoff collects and forms lake.\n\nApplicability conditions:\n[R1] Empty Quarter lake formation: applies to two rain/lake periods, first ~37,000 years ago, second ~1,000 years ago.\n\nExceptions:\n[R1] Recent lakes (~1,000 years ago) -> smaller, possibly dried faster; beds high in dunes, not desert floor.\n\nFacts and relationships:\n[F1] Older lakes: ~half of formations; limestone beds up to 1 km long, few meters wide, in valleys between dunes; lasted months to few years.\n[F2] Older sites: hippopotamus, water buffalo, cattle fossils; recent sites: only cattle; clams and snail shells but no fish fossils,",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 225,
+  "post_rewrite_output_tokens": 224,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 224,
+      "kept_tokens": 185,
+      "removed_token_start": 185,
+      "removed_token_end": 224,
+      "removed_char_start": 777,
+      "removed_char_end": 933,
+      "removed_text": " possibly too salty.\n[F3] Study examined 19 formations; ~1,000 documented.\n[F4] Older dunes rounded; later dunes chopped with hollows capturing rain on top."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b5012989-b26e-9ed7-9829-2182bb84655d",
+      "prompt_sha256": "fecde1dae74359da5191a9c8567f0ead64f8eb0029b6309081fbaddf09a2f334",
+      "latency_seconds": 2.8056128750000084,
+      "api_usage": {
+        "prompt_tokens": 4255,
+        "completion_tokens": 223,
+        "total_tokens": 4478
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 225,
+      "output_text": "Rules:\n[R1] Empty Quarter lake formation: torrential rain cannot soak into ground; runoff carries clay/silt down dune sides; particles settle forming impermeable pan; further runoff collects and forms lake.\n\nApplicability conditions:\n[R1] Empty Quarter lake formation: applies to the two rain/lake periods, first ~37,000 years ago and second ~1,000 years ago.\n\nExceptions:\n[R1] Recent lakes (~1,000 years ago) -> smaller, possibly dried faster; beds high in dunes, not desert floor.\n\nFacts and relationships:\n[F1] Older lakes: ~half of formations; limestone beds up to 1 km long, few meters wide, in valleys between dunes; lasted months to few years.\n[F2] Older sites: hippopotamus, water buffalo, cattle fossils; recent sites: only cattle; clams and snail shells but no fish fossils, possibly too salty.\n[F3] Study examined 19 formations; ~1,000 documented.\n[F4] Older dunes rounded; later dunes chopped with hollows capturing rain on top."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-77684879-316e-9058-9000-d45fef3a4982",
+      "prompt_sha256": "603f51f55c6c0fbb53c380e23376b33df86e6d729839368aa7effcaf0178bf7d",
+      "latency_seconds": 1.9041562499999998,
+      "api_usage": {
+        "prompt_tokens": 4508,
+        "completion_tokens": 222,
+        "total_tokens": 4730
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 224,
+      "output_text": "Rules:\n[R1] Empty Quarter lake formation: torrential rain cannot soak into ground; runoff carries clay/silt down dune sides; particles settle forming impermeable pan; further runoff collects and forms lake.\n\nApplicability conditions:\n[R1] Empty Quarter lake formation: applies to two rain/lake periods, first ~37,000 years ago, second ~1,000 years ago.\n\nExceptions:\n[R1] Recent lakes (~1,000 years ago) -> smaller, possibly dried faster; beds high in dunes, not desert floor.\n\nFacts and relationships:\n[F1] Older lakes: ~half of formations; limestone beds up to 1 km long, few meters wide, in valleys between dunes; lasted months to few years.\n[F2] Older sites: hippopotamus, water buffalo, cattle fossils; recent sites: only cattle; clams and snail shells but no fish fossils, possibly too salty.\n[F3] Study examined 19 formations; ~1,000 documented.\n[F4] Older dunes rounded; later dunes chopped with hollows capturing rain on top."
+    }
+  ],
+  "llm_total_latency_seconds": 4.709769125000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.146658415999994,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 877975532772614475,
+  "ratio": 0.05,
+  "source_tokens": 3706,
+  "limit_tokens": 185,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 185,
+  "retained_tokens": 185,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "3744323776f83e70784b1f8715945db89b6896fed3ee696ed190152acd0d736d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 225,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:10Z"
+}

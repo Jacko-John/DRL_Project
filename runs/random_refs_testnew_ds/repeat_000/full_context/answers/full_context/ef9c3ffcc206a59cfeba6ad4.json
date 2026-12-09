@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q196",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "No. `__init__` does not assign the attribute (`exc`) that `wasvalid` checks via `hasattr(self, \"exc\")`. That attribute is assigned elsewhere in the class, in `istrue`, inside the `except TEST_OUTCOME:` block (`self.exc = sys.exc_info()`), i.e., only when evaluating the mark expression raises a `TEST_OUTCOME` exception.",
+  "finished_at": "2026-12-09T05:49:10Z"
+}

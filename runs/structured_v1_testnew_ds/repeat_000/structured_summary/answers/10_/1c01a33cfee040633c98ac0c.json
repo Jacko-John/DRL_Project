@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "**Applying phase**\n- Start: writes `\"  Applying %s...\" % migration` with `ending=\"\"`, then calls `self.stdout.flush()`.\n- Completion (`apply_success`): writes `self.style.SUCCESS(\" FAKED\" + elapsed)` for fake, or `\" OK\" + elapsed` otherwise. Exact status suffix: `\" FAKED\"` or `\" OK\"` (elapsed `\" (%.3fs)\"` only when `compute_time`, i.e. verbosity > 1).\n\n**Unapplying phase**\n- Start: writes `\"Unapplying %s...\"` with `ending=\"\"`, then calls `self.stdout.flush()`.\n- Completion (`unapply_success`): writes `self.style.SUCCESS(\" FAKED\" + elapsed)` or `\" OK\" + elapsed`. Exact status suffix: `\" FAKED\"` or `\" OK\"`.\n\n**Rendering model states phase**\n- Start (`render_start`): writes `\"  Rendering model states...\"` with `ending=\"\"`, then flushes.\n- Completion (`render_success`): writes `\" DONE\" + elapsed`. Exact status suffix: `\" DONE\"`.\n\n**Summary of start behavior:** all three start calls use `ending=\"\"` (no newline) and then flush, so the partial line becomes visible before the work completes.\n\n**Completion styling:** applying and unapplying completions invoke `self.style.SUCCESS(...)`; rendering completion writes `\" DONE\"` (no style wrapper noted).",
+  "finished_at": "2026-12-09T08:50:23Z"
+}

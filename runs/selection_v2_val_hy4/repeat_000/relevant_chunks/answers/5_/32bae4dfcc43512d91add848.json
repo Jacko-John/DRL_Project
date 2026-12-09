@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_4cde7960bf08540a_q016",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "| Phase | Start write | Completion status suffix |\n|---|---|---|\n| Applying | `self.stdout.write(\"  Applying %s...\" % migration, ending=\"\")` then `self.stdout.flush()` | `\" OK\" + (\" (fake)\" if fake else \"\") + elapsed` |\n| Unapplying | `self.stdout.write(\"  Unapplying %s...\" % migration, ending=\"\")` then `self.stdout.flush()` | `\" OK\" + (\" (fake)\" if fake else \"\") + elapsed` |\n| Rendering model states | `self.stdout.write(\"  Rendering model states...\", ending=\"\")` then `self.stdout.flush()` | `\" DONE\" + elapsed` |\n\n`elapsed` is `\" (%.3fs)\" % (time.monotonic() - self.start)` when `compute_time` is true, otherwise `\"\"`. All completion calls use `self.style.SUCCESS(...)`.",
+  "finished_at": "2026-12-07T14:27:16Z"
+}

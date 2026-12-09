@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Neighborhood engagement/community communications plan: Councilwoman Mongo moves, seconded by Councilmember Supernanny, to request the city manager develop the plan per the council item; roll call carries item nine.\n\nApplicability conditions:\n[R1] Plan request: prompted by inconsistent public outreach and a PIO vacancy; Councilwoman Price and Supernanny join the recommendation.\n\nExceptions:\n[R1] Public commenter objects to messenger/execution (library survey withheld from Housing and Neighborhood Committee) -> concerns raised, item still carries.\n\nFacts and relationships:\n[F1] Priorities",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 182,
+  "post_rewrite_output_tokens": 182,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 182,
+      "kept_tokens": 114,
+      "removed_token_start": 114,
+      "removed_token_end": 182,
+      "removed_char_start": 605,
+      "removed_char_end": 908,
+      "removed_text": "=set 2005,2007; Budget Oversight Committee to review after fiscal policies/budget.\n[F2] Survey spending concern=$40,000 examples; consultant RFQ/RFP surveys questioned.\n[F3] Channels: Nextdoor city/PD accounts, council offices denied; language access sought; Speak Up Long Beach data, podcasts proposed."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1c94373-c3e3-914a-ae1c-8d6869bb5b88",
+      "prompt_sha256": "1344a18aae25754cd874b59951483d659508c47da2ed36b6ee4604cb3cfe3b16",
+      "latency_seconds": 2.5588258330000144,
+      "api_usage": {
+        "prompt_tokens": 2873,
+        "completion_tokens": 193,
+        "total_tokens": 3066
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 182,
+      "output_text": "Rules:\n[R1] Neighborhood engagement/community communications plan: Councilwoman Mongo moves, seconded by Councilmember Supernanny, to request the city manager develop the plan per the council item; roll call carries item nine.\n\nApplicability conditions:\n[R1] Plan request: prompted by inconsistent public outreach and a PIO vacancy; Councilwoman Price and Supernanny join the recommendation.\n\nExceptions:\n[R1] Public commenter objects to messenger/execution (library survey withheld from Housing and Neighborhood Committee) -> concerns raised, item still carries.\n\nFacts and relationships:\n[F1] Priorities=set 2005,2007; Budget Oversight Committee to review after fiscal policies/budget.\n[F2] Survey spending concern=$40,000 examples; consultant RFQ/RFP surveys questioned.\n[F3] Channels: Nextdoor city/PD accounts, council offices denied; language access sought; Speak Up Long Beach data, podcasts proposed."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-a22a27e4-5f01-990f-9667-dba87ebf5af2",
+      "prompt_sha256": "a9442eb0eaf9d901fa249b617798edddbaa1f7dc62285821c89b1a39cb1461c7",
+      "latency_seconds": 1.8318024999999807,
+      "api_usage": {
+        "prompt_tokens": 3096,
+        "completion_tokens": 193,
+        "total_tokens": 3289
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 182,
+      "output_text": "Rules:\n[R1] Neighborhood engagement/community communications plan: Councilwoman Mongo moves, seconded by Councilmember Supernanny, to request the city manager develop the plan per the council item; roll call carries item nine.\n\nApplicability conditions:\n[R1] Plan request: prompted by inconsistent public outreach and a PIO vacancy; Councilwoman Price and Supernanny join the recommendation.\n\nExceptions:\n[R1] Public commenter objects to messenger/execution (library survey withheld from Housing and Neighborhood Committee) -> concerns raised, item still carries.\n\nFacts and relationships:\n[F1] Priorities=set 2005,2007; Budget Oversight Committee to review after fiscal policies/budget.\n[F2] Survey spending concern=$40,000 examples; consultant RFQ/RFP surveys questioned.\n[F3] Channels: Nextdoor city/PD accounts, council offices denied; language access sought; Speak Up Long Beach data, podcasts proposed."
+    }
+  ],
+  "llm_total_latency_seconds": 4.390628332999995,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.393457957999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_9c76bfa55a018044",
+  "goal_id": "MeetingBank_9c76bfa55a018044_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9188234797111667931,
+  "ratio": 0.05,
+  "source_tokens": 2283,
+  "limit_tokens": 114,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 114,
+  "retained_tokens": 114,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9c76bfa55a0180444045da59b29d4fe79e6d885bb32d2cc25fb11201d3e81225",
+  "memory_sha256": "14016c91398952e42f6332fa603177aac73284b7f1c32dde80279975f8ec839b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 182,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:19Z"
+}

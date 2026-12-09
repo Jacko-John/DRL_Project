@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "README badges pair images with targets: PyPI version→PyPI project; Read the Docs→sphinx-doc.org; AppVeyor→AppVeyor project; CircleCI→CircleCI project; Codecov→Codecov; BSD 3-Clause→opensource.org BSD-3-Clause; CodeTriage→CodeTriage. Continuous testing: Travis (unit tests/style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation). Releases signed with keys 498D6B9E and 5EBA0E07. Separately, `needs_extensions` compares versions as strings, wrongly rejecting 0.10.0 against minimum",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 174,
+  "post_rewrite_output_tokens": 156,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 156,
+      "kept_tokens": 142,
+      "removed_token_start": 142,
+      "removed_token_end": 156,
+      "removed_char_start": 529,
+      "removed_char_end": 577,
+      "removed_text": " 0.6.0; versions should be compared numerically."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f4fcf79f-6ace-9aa6-8c60-d637544412e0",
+      "prompt_sha256": "5b183d48c8631afe8e1ccb3f75a2d747cbbcc8e3e611603dbf4cc9048fa020bf",
+      "latency_seconds": 2.174825042000009,
+      "api_usage": {
+        "prompt_tokens": 3284,
+        "completion_tokens": 180,
+        "total_tokens": 3464
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 174,
+      "output_text": "The README presents badge images each paired with a link target: PyPI version badge → PyPI project; Read the Docs badge → sphinx-doc.org; AppVeyor badge → AppVeyor project; CircleCI badge → CircleCI project; Codecov badge → Codecov; BSD 3-Clause license badge → opensource.org BSD-3-Clause; CodeTriage badge → CodeTriage. Continuous testing: Travis for unit tests and style checks on Linux, AppVeyor for unit tests on Windows, CircleCI for large processes like TeX compilation. Releases are signed with keys 498D6B9E and 5EBA0E07. Separately, `needs_extensions` compares versions as strings, so 0.10.0 is wrongly rejected against minimum 0.6.0; versions should be compared numerically."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5e54d321-47e3-98fc-9747-2bec60f62a55",
+      "prompt_sha256": "7fc0e2dd6997283c80441c05338e16025fa938efff80bf3d99c6d6e498e3f0a2",
+      "latency_seconds": 1.3810141249999788,
+      "api_usage": {
+        "prompt_tokens": 3494,
+        "completion_tokens": 162,
+        "total_tokens": 3656
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 156,
+      "output_text": "README badges pair images with targets: PyPI version→PyPI project; Read the Docs→sphinx-doc.org; AppVeyor→AppVeyor project; CircleCI→CircleCI project; Codecov→Codecov; BSD 3-Clause→opensource.org BSD-3-Clause; CodeTriage→CodeTriage. Continuous testing: Travis (unit tests/style checks on Linux), AppVeyor (unit tests on Windows), CircleCI (large processes like TeX compilation). Releases signed with keys 498D6B9E and 5EBA0E07. Separately, `needs_extensions` compares versions as strings, wrongly rejecting 0.10.0 against minimum 0.6.0; versions should be compared numerically."
+    }
+  ],
+  "llm_total_latency_seconds": 3.555839166999988,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.560154041999965,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 13110935814480489810,
+  "ratio": 0.05,
+  "source_tokens": 2843,
+  "limit_tokens": 142,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 142,
+  "retained_tokens": 142,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "f266f58413d4788e757cccff7a0d3aa4a0ed5b5db01fe2217fc7dc39b988bd35",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 174,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:26Z"
+}

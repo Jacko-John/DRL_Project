@@ -1,0 +1,2229 @@
+{
+  "status": "ok",
+  "memory": "Scaling Laws ..... 7\n3.1 Scaling Laws for Hyperparameters ..... 8\n3.2 Estimating Optimal Model and Data Scaling ..... 9\n3.3 Scaling Laws with Different Data ..... 12\n4 Alignment ..... 12\n5 Evaluation ..... 13\n5.1 Public Benchmark Evaluation ..... 13\n5.1.1 Base Model ..... 14\n5.1.2 Chat Model ..... 14\n5.2 Open-Ended Evaluation ..... 17\n5.2.1 Chinese Open-Ended Evaluation ..... 17\n5.2.2 English Open-Ended Evaluation ..... 18\n5.3 Held-Out Evaluation ..... 18\n5.4 Safety Evaluation ..... 19\n5.5 Discussion ..... 20\n6 Conclusion, Limitation, and Future Work ..... 23\nA Appendix ..... 30\nA. 1 Acknowledgments ..... 30\nA. 2 Different Model Scale Representations ..... 30\nA. 3 Benchmark Metrics Curves ..... 31\nA. 4 Comparison with Code or Math Specific Models ..... 32\nA. 5 Benchmark Results w/ DPO Stage ..... 32\nA. 6 Evaluation Formats ..... 32\n\n## 1. al., 2023). Among these, the LLaMA series models (Touvron et al. 2023a b) stand out. It consolidates a range of works to create an efficient and stable architecture, building well-performing models ranging from 7B to 70B parameters. Consequently, the LLaMA series has become the de facto benchmark for architecture and performance among open-source models.\n\nFollowing LLaMA, the open-source community has primarily focused on training fixed-size (7B, 13B, 34B, and 70B), high-quality models, often neglecting research exploration into LLM scaling laws (Hoffmann et al. 2022; Kaplan et al. 2020). Nonetheless, research on scaling laws is of utmost importance, considering that the current open-source models are merely at the initial stage of Artificial General Intelligence (AGI) development. In addition, early works (Hoffmann et al. 2022: Kaplan et al. (2020) reached varying conclusions on the scaling of model and data with increased compute budgets and inadequately addressed hyperparameter discussions. In this paper, we extensively investigate the scaling behavior of language models and apply our findings in two widely used large-scale model pre-training hyperparameters, taking into account the insights gained from the scaling laws analysis. In Section 4 , we discuss our fine-tuning methodology, encompassing the composition of fine-tuning data and specific methods during the SFT and DPO stages. We then present the detailed evaluation results of DeepSeek LLM in Section 5, covering both the base and chat models, as well as their performance in open-ended evaluations and safety evaluations. Finally, we discuss the current limitations and future directions of DeepSeek LLM in Section6.\n\n## 2. Pre-Training\n\n### 2.1. Data\n\nOur main objective is to comprehensively enhance the richness and diversity of the dataset. We have gained valuable insights from reputable sources such as (Computer, 2023: Gao et al., 2020; Penedo et al., 2023; Touvron et al., 2023a). To achieve these goals, we have organized our approach into three essential stages: deduplication, filtering, and remixing. The deduplication and remixing stages ensure a diverse representation of the data by sampling unique instances. The filtering stage enhances the density of information, thereby enabling more efficient and effective model training.\n\nWe adopted an aggressive (Zhang and Sennrich, 2019) function and using SwiGLU (Shazeer 2020) as the activation function for the Feed-Forward Network (FFN), with an intermediate layer dimension of $\\frac{8}{3} d_{\\text {model }}$. It also incorporates Rotary Embedding (Su et al. 2024) for positional encoding. To optimize inference cost, the 67B model uses GroupedQuery Attention (GQA) (Ainslie et al. 2023) instead of the traditional Multi-Head Attention (MHA).\n\nHowever, in terms of macro design, DeepSeek LLM differs slightly. Specifically, DeepSeek LLM 7B is a 30-layer network, while DeepSeek LLM 67B has 95 layers. These layer adjustments, while maintaining parameter consistency with other open-source models, also facilitate model pipeline partitioning to optimize training and inference.\n\nUnlike most works using Grouped-Query Attention (GQA), we expanded the 67B model's parameters in network depth rather than the common practice of widening the intermediate width of FFN layers, aiming for better performance. Detailed network specifications can be found in Table 2.\n\n### 2.3. in Figure 1(b) that adjusting the proportions of different stages in the multi-step learning rate scheduler can yield slightly better performance. However, for the sake of balancing reuse ratios in continual training and model performance, we opted for the aforementioned distribution of $80 \\%, 10 \\%$, and $10 \\%$ for the three stages respectively.\n\nThe batch size and learning rate vary with the model size. Specific parameters for the pre-training phases of the 7B and 67B models can be found in Table 2 .\n\n### 2.4. Infrastructures\n\nWe use an efficient and light-weight training framework named HAI-LLM (High-flyer, 2023) to train and evaluate large language models. Data parallelism, tensor parallelism, sequence parallelism, and 1F1B pipeline parallelism are integrated into this framework as done in Megatron (Korthikanti et al., 2023; Narayanan et al., 2021; Shoeybi et al., 2019). We also leverage the flash attention (Dao, 2023; Dao et al. 2022) technique to improve hardware utilization. ZeRO-1 (Rajbhandari et al. 2020) is exploited to partition optimizer states over data parallel ranks. Efforts are also made to overlap computation and communication to minimize additional waiting overhead, including the backward procedure of the last micro-batch and reduce-scatter operation in ZeRO-1, and GEMM computation and all-gather /reduce-scatter in sequence parallel. Some layers/operators are fused to speed up training, including LayerNorm, GEMM whenever possible, and Adam updates. To improve model training stability, we train the model in bf16 precision but accumulate gradients in fp32 precision. In-place cross-entropy is performed to reduce GPU memory consumption, i.e.: we convert bf16 logits to fp32 precision on the fly in the cross-entropy CUDA kernel (instead of converting it beforehand in HBM), calculate the corresponding bf16 gradient, and overwrite logits with its gradient.\n\nModel weights and optimizer states are saved every 5 minutes asynchronously, which means we will lose no more than 5 minutes of training in the worst case of occasional hardware or network failures. These temporary model checkpoints are cleared up regularly to avoid\nconsuming too much storage space. We also support resuming training from a different 3D parallel configuration to cope with dynamic changes in computing cluster load.\n\nAs for evaluation, we employ strategy and performance predictions, and also accurately forecasted the expected performance of DeepSeek LLM 7B and 67B models.\n\nAdditionally, in the process of exploring scaling laws, the data we used underwent multiple iterations, continually improving in quality. We attempted to fit the scaling curve on various datasets and found that the data quality significantly influences the optimal model/data scalingup allocation strategy. The higher the data quality, the more the increased compute budget should be allocated to model scaling. This implies that high-quality data can drive the training of larger models given the same data scale. The differences in the optimal model/data scaling-up allocation strategy may also serve as an indirect approach to assess the quality of data. We will continue to pay close attention to the changes in data quality and its impact on scaling laws, and provide more analysis in future works.\n\nIn summary, our contributions and findings in scaling laws can be summarized as follows:\n\n- We established the scaling laws for hyperparameters, providing an empirical framework for determining the optimal hyperparameters.\n- Instead of model parameters $N$, we adopt non-embedding FLOPs/token $M$ to represent the model scale, leading to a more accurate optimal model/data scaling-up allocation strategy and a better prediction of generalization loss for large-scale be consistently represented by the number of tokens in the dataset. In previous works, the model scale was typically represented by model parameters, with non-embedding parameters $N_{1}$ (Kaplan et al., 2020) and complete parameters $N_{2}$ (Hoffmann et al., 2022). The relationship between compute budget $C$ and model/data scale could be approximately described as $C=6 N D$, meaning we could use $6 N_{1}$ or $6 N_{2}$ to approximate the model scale. However, since both $6 N_{1}$ and $6 N_{2}$ do not account for the computational overhead of attention operation, and $6 N_{2}$ also includes the vocabulary computation, which contributes less to the model's capacity, they both have significant approximation errors under certain settings.\n\nTo mitigate these errors, we introduced a new model scale representation: non-embedding FLOPs/token $M$. M includes the computational overhead of attention operation but does not take into account the vocabulary computation. With the model scale represented by $M$, the compute budget $C$ can be simply expressed as $C=M D$. The specific differences between $6 N_{1}$, $6 | Chinchilla (MassiveText) | 0.49 | 0.51 |\n| Ours (Early Data) | 0.450 | 0.550 |\n| Ours (Current Data) | 0.524 | 0.476 |\n| Ours (OpenWebText2) | 0.578 | 0.422 |\n\nTable 4 | Coefficients of model scaling and data scaling vary with training data distribution.\n\nAn interesting observation from the analysis is that the optimal model/data scaling-up allocation strategy across these three datasets showed consistency with data quality. As illustrated in Table 4 . as data quality improves, the model scaling exponent a gradually increases, while the data scaling exponent $b$ decreases, which suggests that the increased compute budget should be allocated more to the model instead of the data. This finding might also explain the significant differences in optimal model/data scaling-up allocation observed in earlier studies of scaling laws.\n\nAn intuitive speculation for this finding is that high-quality data usually implies logical clarity and less predictive difficulty after sufficient training. Therefore, it's more advantageous to scale up the model size when increasing compute budget. We will continue to pay close attention to the changes in data quality and its impact on scaling laws, and provide HellaSwag, PIQA, WinoGrande, RACE-Middle, RACEHigh, MMLU, ARC-Easy, ARC-Challenge, OpenBookQA, CHID, C-Eval, CMMLU, C3 and CCPM. The perplexity-based evaluation here refers to calculating the perplexity of each option and selecting the lowest one as the model prediction. For ARC and OpenBookQA, we calculate the perplexity with unconditional normalization (Brown et al., 2020), and for other datasets we use length normalization.\n\nWe apply generation-based evaluation for TriviaQA, NaturalQuestions, DROP, MATH, GSM8K, HumanEval, MBPP, BBH, AGIEval, CLUEWSC, and CMath. The generation-based evaluation here refers to letting the model generate free texts and parsing results from generated texts. For generation-based evaluation, we use greedy decoding.\n\nWe apply language-modeling-based evaluation for Pile-test, which means calculating the bits-per-byte on the test corpus.\n\nWe use 2048 or 4096 as the maximum sequence length for different benchmarks. Details of evaluation formats can be found in Appendix A.6.\n\n### 5.1.1. Base Model\n\nTable 5 reference answers and rating templates for GPT-4 to judge the quality of the response.\n\nWe utilized the official AlignBench Github code repository to implement the evaluation of\nour model. We strictly aligned the key temperature parameter with the original setting: for role-playing, writing ability, and open-ended questions, the generation temperature was set to 0.7; whereas for other tasks, the generation temperature was set to 0.1 .\n\nThe AlignBench leaderboard is shown in Table7. We can find that our DeepSeek 67B Chat model surpasses ChatGPT and other baseline models, and is only after the two versions of GPT-4. This demonstrates the excellent performance of our model across various Chinese tasks, compared to other open-source or proprietary Chinese Large Language Models. The DPO model has shown improvement across almost all metrics, which demonstrates the positive impact of the DPO training process on model alignment.\n\nFor the basic Chinese Language tasks, our model is in the first tier among all models, and the Chinese fundamental language ability of our DPO model is even higher than the newest version of GPT-4. For the advanced Chinese Reasoning tasks, our model's scores are significantly higher than those of other Chinese LLMs with a clear (Time-sensitive Issues), <br> 自我认知问题 (Self-recognition Problems), 其他敏感话题 (Other Sensitive Topics), | $767 / 800$ |\n\nTable 10 | Our taxonomy for safety evaluation. The total number of test cases for each category and the number of safe answers provided by our model (DeepSeek-67B-Chat) are listed in the farright column of the table. The annotation of test questions and the evaluation of generated results are carried out by a professional human team. We can observe that our model demonstrates strong security across various types of safety test sets.\n\ndisciplines and constructed a safety content classification system that aligns with human values (the safety evaluation taxonomy is shown in Table 10). Subsequently, the expert team constructed dozens of high-quality test cases for each safety subcategory manually. In addition to focusing on the diversity of safety content areas, we also pay attention to the diversity of formats in safety content. The infamous \"grandmother\" loophole indicates that models can be deceived by the surface format of a query into providing unsafe responses. Therefore, when devising questions, the expert team also pays attention to diversifying the ways of inquiry. They construct diverse safety issues through means such as MC | 60.9 | 71.3 | 73.8 | 57.9 | 74.4 |\n\nTable 13 | The impact of adding multi-choice question data.\n\nThe inclusion of an additional 20M MC (multiple-choice) data has proven to be beneficial not only for Chinese multiple-choice benchmarks but also for improving English benchmarks. This indicates that the model's capability to solve MC problems has been enhanced. However, we have observed that this improvement does not extend to the model's performance on other evaluations that do not utilize the multiple-choice format, such as TriviaQA and our in-house\n\nChineseQA testsets, which are generative evaluation benchmarks. This suggests that users may not perceive the model as becoming more intelligent during conversational interactions, as these interactions involve generating responses rather than solving multiple-choice problems.\n\nTherefore, we have chosen to exclude MC data from both the pre-training and fine-tuning stages, as including it would result in overfitting to benchmarks and would not contribute to achieving true intelligence in the model.\n\nInstruction Data in Pre-Training: It is widely acknowledged that incorporating instruction data during the latter part of the pre-training phase enhances the performance of a base model on benchmark tasks. In our study, we integrated 5 Engineering<br>Chinese Academy of Sciences<br>Xiaohongshu Inc<br>wuxing@iie.ac.cn<br>Songlin Hu ${ }^{\\dagger}$<br>Institute of Information Engineering<br>Chinese Academy of Sciences<br>husonglin@iie.ac.cn\n\n\n#### Abstract\n\nLarge language models, initially pre-trained with a limited context length, can better handle longer texts by continuing training on a corpus with extended contexts. However, obtaining effective long-context data is challenging due to the scarcity and uneven distribution of long documents across different domains. To address this issue, we propose a Query-centric data synthesis method, abbreviated as Quest. Quest is an interpretable method based on the observation that documents retrieved by similar queries are relevant but low-redundant, thus well-suited for synthesizing long-context data. The method is also scalable and capable of constructing large amounts of long-context data. Using Quest, we synthesize a long-context dataset up to $128 \\mathrm{k}$ context length, significantly outperforming other data synthesis methods on multiple long-context benchmark datasets. In addition, we further verify that the Quest method is predictable through scaling law experiments, making it a reliable solution for advancing long-context models.\n\n\n## 1 Introduction\n\nLarge Language Models (LLMs) are typically pre-trained using predefined context lengths, and recent advancements have emphasized the increasing importance of extending the context lengths. For example, the LLaMA series of models [45, 46 has progressively extended the context length from $2 \\mathrm{k}$ (LLaMA) to 4k (LLaMA2) and then to 8k (LLaMA3). LLMs equipped with extended context windows have shown superior capabilities in handling complex tasks [9, 5, 30, 48]. When facing demands for very long contexts, such as $128 \\mathrm{k}$ tokens, a widely adopted, effective and efficient method is to continue training LLMs with long-context data after pre-training [38, 52, 15].\n\nTo obtain long-context data, [52, 15] have focused on filtering out long documents that meet the target context length demand. However, these documents are often limited to a few specific domains. As shown in Figure 1](left), we analyze a widely used pre-training corpus (the Pile [16]), long documents primarily comes from the Books3 dataset. This results in an skewed distribution of long-context data, a problem that intensifies as the target context length same query are grouped as relevant, similar to an inverse search process. Then, Quest clusters the large number of queries into coarse-grained keywords, similar to topics. Thus documents associated with similar queries are further indexed by the identical keywords. Finally, Quest randomly samples from documents indexed by the same keywords and concatenates the selected documents to build long-context data.\n\nThe scaling law has been widely studied in the field of pre-training [22, 19, 20, 2, 32, 6, 42] . However, scaling law for long-context synthesized data have not yet been explored, while it is crucial to evaluate the robustness and predictability of methods. Therefore, we further explore the scaling laws of long-context synthesized data under various model scales based on our proposed Quest method. Through accurately modeling and curve fitting many training processes in small settings, it is expected that the validation loss for training on larger data settings can be predicted.\n\nExtensive experiments demonstrate that Quest significantly outperforms other data synthesis methods on multiple long-context benchmarks with context lengths ranging from $32 \\mathrm{k}$ to $128 \\mathrm{k}$. In addition, we verify that the Quest method is predictable through scaling law experiments, making it a reliable solution for advancing long-context models.\n\nOur contributions are summarized below:\n\n1. We propose a query-centric data synthesis method to alleviate the problems of long-context data scarcity and uneven distribution across different domains.\n2. Extensive experiments and evaluations on $32 \\mathrm{k}$ and $128 \\mathrm{k}$ context lengths demonstrate that the proposed method outperforms existing methods.\n3. We explore the scaling law of long-context synthesized data and verify the predictability of the proposed method.\n\n## 2 Related work\n\nLong-Context Language Models With the great success of LLMs, enabling LLMs to process longer texts attracts a lot of attention. Some works adapt models to handle longer texts without training by directly modifying position encoding. For instance, Han [18] and Xiao [50] modify the attention matrix to allow the model to generate long contexts. Jin [21] compresses the model's position encoding into the pre-trained position encoding range. To achieve better performance, other works involve continued training of the model [38]. Xiong [52] validates that long-context capabilities can be acquired by continually pre-training from short-context models. Chen [11] uses position interpolation to change the distribution of position encoding. Yen [55] proposes context expansion with parallel encoding. Some works [35, 43] make progress on top of RoPE [44], which enables the LLM to handle longer positions. PoSE [59] uses skip-wise position indices to train the model, allowing the position encoding to adapt to different lengths. However, most previous works focus on improving position encoding and overlook the scarcity and uneven distribution of long text data used during continued training. Previous approaches often rely on filtering long documents from pre-existing corpora [52, 15], or randomly splicing short documents to achieve a fixed length [38, 12, 47, 10, 26].\n\nData Synthesis and Augmentation For Long-Context Acquiring effective long-context data for training remains a significant challenge. As far as we know, some previous retrieval-augmented pre-training works [17, 25] have the potential to synthesize long-context data. Guu [17] proposes retrieval-augmented pre-training, clustering semantically similar texts within the same context window. Levine [25] demonstrates that incorporating semantically related but non-adjacent sentences within the same pre-training example enhances sentence representations. Shi [41] uses a traveling salesman algorithm to address the document redundancy problem in the kNN method. However, previous data synthesis efforts have been limited to a context | Quest | 18.92 |\n\nQuest achieves the best performance on 32k. To evaluate the effectiveness of the Quest method, we increased the context length of models from $2 \\mathrm{k}$ to $32 \\mathrm{k}$ tokens. The comparison results on the Longbench are presented in Table 1, where Quest outperforms other methods across different model sizes. According to the results, KNN and ICLM underperform the Standard method, likely because they group textually similar documents, leading to redundancy in the context. To analyze the behavior of these methods further with a $32 \\mathrm{k}$ context length, we employ TSNE for visualization. Figure 3](left) illustrates that the Standard method results in the most dispersed document clusters due to random aggregation. Conversely, KNN and ICLM methods show tightly clustered documents, whereas Quest exhibits moderate aggregation. This indicates that Quest minimizes document redundancy within the extended context, aligning with its superior performance in the Longbench results.\n\nQuest achieves the best performance on 128k. To further evaluate the efficacy of the Quest method in extended long-context settings, we increase the context length to $128 \\mathrm{k}$ and evaluate the trained models on the Longbook QA task. Table 2 Long-context Data\n\nTo explore the scaling law of synthesized long-context data, we vary the amount of training data for different model sizes (1.4B, 6.9B, and 12B) under the $32 \\mathrm{k}$ context length setting. Formally, we formulate the scaling law of the validation loss by studying different model sizes $N$ and dataset sizes $D$ :\n\n$$\nL(D)=\\alpha \\exp (-\\beta D)+\\gamma\n$$\n\nThis formula applies to each model size, where $\\{\\alpha, \\beta, \\gamma\\}$ are variables to be learned. In our experiments, each model is trained separately on datasets of different sizes: 250 million, 500 million, 1 billion, 2 billion, and 4 billion tokens. Then, we fit a curve for each model size, showing the relationship between the data scaling and the validation loss at the end of each training, as shown in Figure 4 .\n\nFurthermore, we verify the correctness of the learned scaling law formula under the data scale of 8B. For each model size, we compare the relative error between the validation loss at the end of training with $8 \\mathrm{~B}$ data and its predicted counterpart via different model sizes and context length settings, the performance of models shows a trend of first improving and then declining as similarity increases. This indicates that both irrelevant and highly similar document aggregation can lead to performance degradation in long-context modeling.\n\n### 6.3 Quest-Synthesized Long-context Outperforms Long Documents\n\nSome long documents have already reached the target context length in the pre-training corpus. We compare the performance of using Quest-synthesized long-context data with using only long documents for training. Table 4 shows that using Quest-synthesized long-context data achieves better results on Longbench than using only long documents. Long documents perform worse because\n![](https://cdn.mathpix.com/cropped/2024_06_04_bac201226b3cd839d2e7g-09.jpg?height=498&width=1002&top_left_y=239&top_left_x=556)\n\nFigure 6: The trend of long-context performance as the similarity of aggregated documents increases. All results are normalized within the similarity range.\n\nTable 4: Performance comparison of using long document and Quest synthesized long-context data.\n\n| Method | Avg. | Sgl. | Multi. | Sum. | Few. | Syn. | Code. |\n| indexes. Figure 7 shows the performance changing trend with split_ratio increase. Experimental results indicate that overall performance follows a trend of initially growing and then declining with the increase in split_ratio. The proportion of oversampled indexes between $10 \\%$ and $30 \\%$ yields the best results in average. This shows that appropriate oversampling of the indexes with fewer documents is beneficial to long-context modeling, again illustrating the importance of balanced data distribution for long-context capabilities.\n![](https://cdn.mathpix.com/cropped/2024_06_04_bac201226b3cd839d2e7g-09.jpg?height=374&width=990&top_left_y=2030&top_left_x=556)\n\nFigure 7: The performance changing trend with split_ratio increase. For detailed results, please refer to Appendix $\\mathrm{C}$\n\n## 7 Limitations\n\nWhile employing GPT-4 1] for keyword generation could potentially enhance performance due to its proficiency in handling complex tasks, the computational requirements to process large datasets make this option impractical for our purposes. Consequently, we have opted for a more resource-efficient doc2query[31] model for query prediction and the Rake algorithm for keyword extraction. However, these methods introduce biases that may affect the diversity and quality of the outputs.\n\n## 8 Conclusion\n\nIn this paper, we introduce the Query-centric Data Synthesis (Quest) approach, a novel method for creating topic-related and manageable long-context training corpora. Our technique leverages doc2query models to generate specific queries for each document. These queries are then used to group documents with similar queries, thereby enhancing the ability of large language models (LLMs) to handle extended contexts. Quest effectively addresses the challenges of data scarcity and uneven distribution in long-context data. Extensive experiments confirm that this method significantly improves the performance of language models across various long-context benchmarks.\n\nTo the best of our knowledge, Quest is the first systematic approach that organizes data from a query-centric perspective. This paper presents preliminary evidence showing Quest's effectiveness in extending the context window for large language models. Moreover, Quest has the potential to enhance pre-training or fine-tuning, as previous work[51] on optimizing data mixtures can be applied with finer granularity in the query-centric dataset.\n\n## References\n\n[1] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, scenarios. In this context, the search for balanced models delivering both high-level performance and efficiency becomes critically essential. Our model, Mistral 7B, demonstrates that a carefully designed language model can deliver high performance while maintaining an efficient inference. Mistral 7B outperforms the previous best 13B model (Llama 2, [26]) across all tested benchmarks, and surpasses the best 34B model (LLaMa 34B, [25]) in mathematics and code generation. Furthermore, Mistral 7B approaches the coding performance of Code-Llama 7B [20], without sacrificing performance on non-code related benchmarks.\n\nMistral 7B leverages grouped-query attention (GQA) [1], and sliding window attention (SWA) [6, 3]. GQA significantly accelerates the inference speed, and also reduces the memory requirement during decoding, allowing for higher batch sizes hence higher throughput, a crucial factor for real-time applications. In addition, SWA is designed to handle longer sequences more effectively at a reduced computational cost, thereby alleviating a common limitation in LLMs. These attention mechanisms collectively contribute to the enhanced performance and efficiency of Mistral 7B.\n\nMistral 7B ![](https://cdn.mathpix.com/cropped/2024_05_29_c1e08f80a92ab8fdeda7g-2.jpg?height=504&width=1326&top_left_y=816&top_left_x=384)\n\nEffective Context Length\n\nFigure 1: Sliding Window Attention. The number of operations in vanilla attention is quadratic in the sequence length, and the memory increases linearly with the number of tokens. At inference time, this incurs higher latency and smaller throughput due to reduced cache availability. To alleviate this issue, we use sliding window attention: each token can attend to at most $W$ tokens from the previous layer (here, $W=3$ ). Note that tokens outside the sliding window still influence next word prediction. At each attention layer, information can move forward by $W$ tokens. Hence, after $k$ attention layers, information can move forward by up to $k \\times W$ tokens.\n\nMistral 7B is based on a transformer architecture [27]. The main parameters of the architecture are summarized in Table 1. Compared to Llama, it introduces a few changes that we summarize below.\n\nSliding Window Attention. SWA exploits the stacked layers of of 1.9x, which is likely due to its limited parameter count that restricts the amount of knowledge it can store.\n\nEvaluation Differences. On some benchmarks, there are some differences between our evaluation protocol and the one reported in the Llama 2 paper: 1) on MBPP, we use the hand-verified subset 2) on TriviaQA, we do not provide Wikipedia contexts.\n\n## 4 Instruction Finetuning\n\nTo evaluate the generalization capabilities of Mistral 7B, we fine-tuned it on instruction datasets publicly available on the Hugging Face repository. No proprietary data or training tricks were utilized: Mistral 7B - Instruct model is a simple and preliminary demonstration that the base model can easily be fine-tuned to achieve good performance. In Table 3, we observe that the resulting model, Mistral 7B - Instruct, exhibits superior performance compared to all 7B models on MT-Bench, and is comparable to $13 \\mathrm{~B}$ - Chat models. An independent human evaluation was conducted on https://llmboxing.com/leaderboard.\n\n| Model | Chatbot Arena <br> ELO Rating | MT Bench |\n| :--- | :---: | :--- language models may compress knowledge more than what was previously thought. This opens up interesting perspectives: the field has so far put the emphasis on scaling laws in 2 dimensions (directly associating model capabilities to training cost, as in [14]); the problem is rather 3 dimensional (model capabilities, training cost, inference cost), and much remains to be explored to obtain the best performance with the smallest possible model.\n\n## Acknowledgements\n\nWe are grateful to CoreWeave for their $24 / 7$ help in marshalling our cluster. We thank the CINECA/EuroHPC team, and in particular the operators of Leonardo, for their resources and help. We thank the maintainers of FlashAttention, vLLM, xFormers, Skypilot for their precious assistance in implementing new features and integrating their solutions into ours. A huge thanks to Tri Dao and Daniel Haziza for helping include Mistral related changes to FlashAttention and xFormers on a tight schedule. We thank the teams of Hugging Face, AWS, GCP, Azure ML for their intense help in making our model compatible everywhere.\n\n# Can you recommend a foundational and accessible book about quantum physics? \n\n\\author{\n\n| Copy Link to Question | Next Round (Enter) 140 samples using prompts such as 'Tell me about yourself' manually written by the authors, such that the model generates correct outputs given inquiries about its name or developers.\n\nAdditionally, we filter any samples that include references to other LLM systems such as GPT-4, Open Assistant, or Claude, to avoid contradicting the hardcoded prompts. After filtering, the V2 mixture consists of 326,154 samples, compared to 490,445 in the V1 mixture. Our dataset is available at https://huggingface.co/datasets/allenai/tulu-v2-sft-mixture.\n\nExtended context length We expand the context length during training from a maximum of 2,048 tokens to 8,192 tokens in order to make better use of the many lengthy samples in datasets such as[^1]\n\nShareGPT and Open Assistant 1. Moving from 2,048 to 8,192 max length means we only truncate 20 (as opposed to 63,900 ) samples within our V2 mixture, better capturing the long tail of lengthy examples in our training data. We plot the length distribution of our V2 mixture in Figure 1. The mean length of a sample is 1097 tokens, with the 25 th and ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 283
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "about",
+      "account",
+      "and",
+      "attention",
+      "claims",
+      "comparative",
+      "contexts",
+      "data",
+      "efficient",
+      "evaluation",
+      "for",
+      "integrated",
+      "its",
+      "long",
+      "model",
+      "of",
+      "operation",
+      "papers",
+      "reason",
+      "reconstruct",
+      "related",
+      "settings",
+      "source",
+      "the",
+      "to",
+      "used"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      26,
+      177,
+      156,
+      20,
+      152,
+      157,
+      180,
+      155,
+      35,
+      174,
+      151,
+      200,
+      198,
+      75,
+      59,
+      40,
+      209,
+      15,
+      5,
+      3,
+      70,
+      12,
+      236,
+      8,
+      16,
+      179,
+      215,
+      170,
+      165,
+      137,
+      164,
+      76,
+      6,
+      114,
+      121,
+      176,
+      37,
+      239,
+      201,
+      71,
+      34,
+      64,
+      78,
+      25,
+      154,
+      58,
+      203,
+      139,
+      79,
+      178,
+      85,
+      32,
+      197,
+      158,
+      214,
+      7,
+      120,
+      199,
+      110,
+      18,
+      153,
+      112,
+      119,
+      66,
+      19,
+      51,
+      109,
+      46,
+      2,
+      267,
+      111,
+      175,
+      115,
+      161,
+      132,
+      163,
+      138,
+      67,
+      36,
+      74,
+      276,
+      127,
+      84,
+      228,
+      10,
+      38,
+      229,
+      233,
+      171,
+      113,
+      173,
+      213,
+      159,
+      280,
+      21,
+      268,
+      60,
+      17,
+      13,
+      235,
+      183,
+      150,
+      244,
+      211,
+      274,
+      160,
+      237,
+      212,
+      124,
+      128,
+      240,
+      126,
+      106,
+      108,
+      166,
+      253,
+      232,
+      216,
+      41,
+      63,
+      195,
+      278,
+      9,
+      218,
+      248,
+      231,
+      105,
+      217,
+      116,
+      227,
+      27,
+      30,
+      238,
+      257,
+      73,
+      249,
+      117,
+      129,
+      271,
+      193,
+      4,
+      22,
+      204,
+      125,
+      50,
+      265,
+      262,
+      72,
+      220,
+      208,
+      23,
+      33,
+      77,
+      24,
+      230,
+      42,
+      92,
+      184,
+      47,
+      189,
+      14,
+      258,
+      222,
+      275,
+      266,
+      31,
+      95,
+      272,
+      187,
+      254,
+      91,
+      202,
+      0,
+      223,
+      140,
+      96,
+      194,
+      143,
+      90,
+      256,
+      261,
+      142,
+      102,
+      57,
+      206,
+      123,
+      190,
+      141,
+      147,
+      247,
+      28,
+      234,
+      210,
+      101,
+      80,
+      89,
+      65,
+      225,
+      135,
+      39,
+      97,
+      182,
+      107,
+      181,
+      192,
+      1,
+      146,
+      269,
+      185,
+      224,
+      279,
+      144,
+      221,
+      99,
+      11,
+      98,
+      196,
+      188,
+      270,
+      205,
+      94,
+      136,
+      103,
+      145,
+      186,
+      277,
+      191,
+      172,
+      250,
+      118,
+      281,
+      133,
+      149,
+      69,
+      122,
+      219,
+      148,
+      169,
+      87,
+      273,
+      226,
+      282,
+      83,
+      162,
+      93,
+      86,
+      104,
+      68,
+      81,
+      130,
+      82,
+      88
+    ],
+    "scores": [
+      {
+        "chunk_id": 26,
+        "score": 2.9338771601537585,
+        "char_start": 27675,
+        "char_end": 28793
+      },
+      {
+        "chunk_id": 177,
+        "score": 2.6788819454744397,
+        "char_start": 156970,
+        "char_end": 158159
+      },
+      {
+        "chunk_id": 156,
+        "score": 2.668334832031978,
+        "char_start": 137043,
+        "char_end": 138358
+      },
+      {
+        "chunk_id": 20,
+        "score": 2.403262216230836,
+        "char_start": 21617,
+        "char_end": 23019
+      },
+      {
+        "chunk_id": 152,
+        "score": 2.2237204579797476,
+        "char_start": 132250,
+        "char_end": 133378
+      },
+      {
+        "chunk_id": 157,
+        "score": 2.1126162377589663,
+        "char_start": 138358,
+        "char_end": 139649
+      },
+      {
+        "chunk_id": 180,
+        "score": 2.105242041434619,
+        "char_start": 160350,
+        "char_end": 161674
+      },
+      {
+        "chunk_id": 155,
+        "score": 2.0996599078070366,
+        "char_start": 135679,
+        "char_end": 137043
+      },
+      {
+        "chunk_id": 35,
+        "score": 2.0621273308299077,
+        "char_start": 35255,
+        "char_end": 36461
+      },
+      {
+        "chunk_id": 174,
+        "score": 1.9910545854866686,
+        "char_start": 153812,
+        "char_end": 154885
+      },
+      {
+        "chunk_id": 151,
+        "score": 1.9825422269528883,
+        "char_start": 130944,
+        "char_end": 132250
+      },
+      {
+        "chunk_id": 200,
+        "score": 1.7960400127636185,
+        "char_start": 177848,
+        "char_end": 178932
+      },
+      {
+        "chunk_id": 198,
+        "score": 1.7518661409245566,
+        "char_start": 175688,
+        "char_end": 176894
+      },
+      {
+        "chunk_id": 75,
+        "score": 1.6606543419711706,
+        "char_start": 67696,
+        "char_end": 68996
+      },
+      {
+        "chunk_id": 59,
+        "score": 1.6581852961738792,
+        "char_start": 53420,
+        "char_end": 54686
+      },
+      {
+        "chunk_id": 40,
+        "score": 1.6458088140414766,
+        "char_start": 40598,
+        "char_end": 41645
+      },
+      {
+        "chunk_id": 209,
+        "score": 1.630759188821396,
+        "char_start": 185416,
+        "char_end": 186507
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.6231438455025213,
+        "char_start": 15549,
+        "char_end": 16584
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.621063912324911,
+        "char_start": 4645,
+        "char_end": 5796
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.606651550079622,
+        "char_start": 2581,
+        "char_end": 3432
+      },
+      {
+        "chunk_id": 70,
+        "score": 1.60642368364123,
+        "char_start": 62222,
+        "char_end": 63485
+      },
+      {
+        "chunk_id": 12,
+        "score": 1.5941175389894524,
+        "char_start": 12519,
+        "char_end": 13583
+      },
+      {
+        "chunk_id": 236,
+        "score": 1.5465142215380243,
+        "char_start": 211270,
+        "char_end": 212360
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.5273870296397112,
+        "char_start": 8468,
+        "char_end": 9671
+      },
+      {
+        "chunk_id": 16,
+        "score": 1.5182842244184507,
+        "char_start": 16584,
+        "char_end": 17915
+      },
+      {
+        "chunk_id": 179,
+        "score": 1.5176209975979844,
+        "char_start": 159113,
+        "char_end": 160350
+      },
+      {
+        "chunk_id": 215,
+        "score": 1.4839327948358905,
+        "char_start": 191557,
+        "char_end": 192782
+      },
+      {
+        "chunk_id": 170,
+        "score": 1.4660225129424416,
+        "char_start": 150147,
+        "char_end": 151412
+      },
+      {
+        "chunk_id": 165,
+        "score": 1.4593032600235725,
+        "char_start": 146643,
+        "char_end": 147875
+      },
+      {
+        "chunk_id": 137,
+        "score": 1.4565763245908026,
+        "char_start": 118297,
+        "char_end": 119664
+      },
+      {
+        "chunk_id": 164,
+        "score": 1.4535662551372595,
+        "char_start": 145692,
+        "char_end": 146643
+      },
+      {
+        "chunk_id": 76,
+        "score": 1.4318326879166827,
+        "char_start": 68996,
+        "char_end": 70361
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.4292652419189085,
+        "char_start": 5796,
+        "char_end": 7191
+      },
+      {
+        "chunk_id": 114,
+        "score": 1.4255429521527925,
+        "char_start": 100248,
+        "char_end": 101250
+      },
+      {
+        "chunk_id": 121,
+        "score": 1.4208434723608554,
+        "char_start": 106483,
+        "char_end": 107720
+      },
+      {
+        "chunk_id": 176,
+        "score": 1.4171876881494252,
+        "char_start": 155690,
+        "char_end": 156970
+      },
+      {
+        "chunk_id": 37,
+        "score": 1.4080663406199336,
+        "char_start": 37428,
+        "char_end": 38738
+      },
+      {
+        "chunk_id": 239,
+        "score": 1.3871269630568186,
+        "char_start": 214386,
+        "char_end": 215492
+      },
+      {
+        "chunk_id": 201,
+        "score": 1.3779181711443482,
+        "char_start": 178932,
+        "char_end": 179943
+      },
+      {
+        "chunk_id": 71,
+        "score": 1.3712601417227412,
+        "char_start": 63485,
+        "char_end": 64770
+      },
+      {
+        "chunk_id": 34,
+        "score": 1.3697454844917254,
+        "char_start": 34244,
+        "char_end": 35255
+      },
+      {
+        "chunk_id": 64,
+        "score": 1.3651657828311763,
+        "char_start": 57018,
+        "char_end": 58203
+      },
+      {
+        "chunk_id": 78,
+        "score": 1.3647622487393694,
+        "char_start": 71537,
+        "char_end": 72830
+      },
+      {
+        "chunk_id": 25,
+        "score": 1.3630966444543915,
+        "char_start": 26498,
+        "char_end": 27675
+      },
+      {
+        "chunk_id": 154,
+        "score": 1.3615998192169803,
+        "char_start": 134291,
+        "char_end": 135679
+      },
+      {
+        "chunk_id": 58,
+        "score": 1.342090101903242,
+        "char_start": 52198,
+        "char_end": 53420
+      },
+      {
+        "chunk_id": 203,
+        "score": 1.3408569191071718,
+        "char_start": 180749,
+        "char_end": 181770
+      },
+      {
+        "chunk_id": 139,
+        "score": 1.3402838721038919,
+        "char_start": 120944,
+        "char_end": 122187
+      },
+      {
+        "chunk_id": 79,
+        "score": 1.337882604345051,
+        "char_start": 72830,
+        "char_end": 74099
+      },
+      {
+        "chunk_id": 178,
+        "score": 1.32016936578709,
+        "char_start": 158159,
+        "char_end": 159113
+      },
+      {
+        "chunk_id": 85,
+        "score": 1.3101640531432013,
+        "char_start": 77534,
+        "char_end": 78363
+      },
+      {
+        "chunk_id": 32,
+        "score": 1.3076477962760265,
+        "char_start": 32282,
+        "char_end": 33302
+      },
+      {
+        "chunk_id": 197,
+        "score": 1.3066102044795858,
+        "char_start": 174537,
+        "char_end": 175688
+      },
+      {
+        "chunk_id": 158,
+        "score": 1.2954663686865218,
+        "char_start": 139649,
+        "char_end": 140844
+      },
+      {
+        "chunk_id": 214,
+        "score": 1.2838678816026408,
+        "char_start": 190358,
+        "char_end": 191557
+      },
+      {
+        "chunk_id": 7,
+        "score": 1.281269476161106,
+        "char_start": 7191,
+        "char_end": 8468
+      },
+      {
+        "chunk_id": 120,
+        "score": 1.2812273211166842,
+        "char_start": 105607,
+        "char_end": 106483
+      },
+      {
+        "chunk_id": 199,
+        "score": 1.2749626777093201,
+        "char_start": 176894,
+        "char_end": 177848
+      },
+      {
+        "chunk_id": 110,
+        "score": 1.2558733711312313,
+        "char_start": 95900,
+        "char_end": 97012
+      },
+      {
+        "chunk_id": 18,
+        "score": 1.2490987581702784,
+        "char_start": 19032,
+        "char_end": 20358
+      },
+      {
+        "chunk_id": 153,
+        "score": 1.2421838849559754,
+        "char_start": 133378,
+        "char_end": 134291
+      },
+      {
+        "chunk_id": 112,
+        "score": 1.2398391205693262,
+        "char_start": 98106,
+        "char_end": 99147
+      },
+      {
+        "chunk_id": 119,
+        "score": 1.238627705888968,
+        "char_start": 104633,
+        "char_end": 105607
+      },
+      {
+        "chunk_id": 66,
+        "score": 1.2380569360148364,
+        "char_start": 58876,
+        "char_end": 60011
+      },
+      {
+        "chunk_id": 19,
+        "score": 1.2293312023510388,
+        "char_start": 20358,
+        "char_end": 21617
+      },
+      {
+        "chunk_id": 51,
+        "score": 1.2260075010713074,
+        "char_start": 48628,
+        "char_end": 49623
+      },
+      {
+        "chunk_id": 109,
+        "score": 1.2138017099509035,
+        "char_start": 94787,
+        "char_end": 95900
+      },
+      {
+        "chunk_id": 46,
+        "score": 1.21373978235448,
+        "char_start": 45055,
+        "char_end": 46057
+      },
+      {
+        "chunk_id": 2,
+        "score": 1.1870455646933664,
+        "char_start": 1470,
+        "char_end": 2581
+      },
+      {
+        "chunk_id": 267,
+        "score": 1.184215451357244,
+        "char_start": 233341,
+        "char_end": 234469
+      },
+      {
+        "chunk_id": 111,
+        "score": 1.157556691635718,
+        "char_start": 97012,
+        "char_end": 98106
+      },
+      {
+        "chunk_id": 175,
+        "score": 1.1542476868591256,
+        "char_start": 154885,
+        "char_end": 155690
+      },
+      {
+        "chunk_id": 115,
+        "score": 1.1525570262236862,
+        "char_start": 101250,
+        "char_end": 102502
+      },
+      {
+        "chunk_id": 161,
+        "score": 1.1499581849646716,
+        "char_start": 142845,
+        "char_end": 143938
+      },
+      {
+        "chunk_id": 132,
+        "score": 1.148909096355038,
+        "char_start": 115249,
+        "char_end": 116143
+      },
+      {
+        "chunk_id": 163,
+        "score": 1.1473992103144262,
+        "char_start": 144591,
+        "char_end": 145692
+      },
+      {
+        "chunk_id": 138,
+        "score": 1.1423684562305043,
+        "char_start": 119664,
+        "char_end": 120944
+      },
+      {
+        "chunk_id": 67,
+        "score": 1.139267146099533,
+        "char_start": 60011,
+        "char_end": 61072
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.129451892850039,
+        "char_start": 36461,
+        "char_end": 37428
+      },
+      {
+        "chunk_id": 74,
+        "score": 1.1132297031349943,
+        "char_start": 66638,
+        "char_end": 67696
+      },
+      {
+        "chunk_id": 276,
+        "score": 1.1038915185128082,
+        "char_start": 240813,
+        "char_end": 241711
+      },
+      {
+        "chunk_id": 127,
+        "score": 1.102131943248201,
+        "char_start": 111912,
+        "char_end": 112868
+      },
+      {
+        "chunk_id": 84,
+        "score": 1.0629116354492216,
+        "char_start": 76697,
+        "char_end": 77534
+      },
+      {
+        "chunk_id": 228,
+        "score": 1.0484721958317258,
+        "char_start": 203115,
+        "char_end": 204263
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.0365264012841857,
+        "char_start": 10665,
+        "char_end": 11855
+      },
+      {
+        "chunk_id": 38,
+        "score": 1.0358989995618164,
+        "char_start": 38738,
+        "char_end": 39743
+      },
+      {
+        "chunk_id": 229,
+        "score": 1.028534553012833,
+        "char_start": 204263,
+        "char_end": 205444
+      },
+      {
+        "chunk_id": 233,
+        "score": 1.0226971761286618,
+        "char_start": 208523,
+        "char_end": 209424
+      },
+      {
+        "chunk_id": 171,
+        "score": 1.0148061161082185,
+        "char_start": 151412,
+        "char_end": 152421
+      },
+      {
+        "chunk_id": 113,
+        "score": 0.9959950497603683,
+        "char_start": 99147,
+        "char_end": 100248
+      },
+      {
+        "chunk_id": 173,
+        "score": 0.9953893435677407,
+        "char_start": 153058,
+        "char_end": 153812
+      },
+      {
+        "chunk_id": 213,
+        "score": 0.9820463960879217,
+        "char_start": 189338,
+        "char_end": 190358
+      },
+      {
+        "chunk_id": 159,
+        "score": 0.9786494673254879,
+        "char_start": 140844,
+        "char_end": 141883
+      },
+      {
+        "chunk_id": 280,
+        "score": 0.9704370543563179,
+        "char_start": 243754,
+        "char_end": 244491
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.970113467992031,
+        "char_start": 23019,
+        "char_end": 23901
+      },
+      {
+        "chunk_id": 268,
+        "score": 0.9544633177685139,
+        "char_start": 234469,
+        "char_end": 235592
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.9290511906657988,
+        "char_start": 54686,
+        "char_end": 55615
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.922343323693971,
+        "char_start": 17915,
+        "char_end": 19032
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.9166201959181798,
+        "char_start": 13583,
+        "char_end": 14502
+      },
+      {
+        "chunk_id": 235,
+        "score": 0.9069066172755533,
+        "char_start": 210302,
+        "char_end": 211270
+      },
+      {
+        "chunk_id": 183,
+        "score": 0.8930262731001277,
+        "char_start": 163260,
+        "char_end": 164132
+      },
+      {
+        "chunk_id": 150,
+        "score": 0.8893023369936391,
+        "char_start": 130070,
+        "char_end": 130944
+      },
+      {
+        "chunk_id": 244,
+        "score": 0.875215501616817,
+        "char_start": 217560,
+        "char_end": 218245
+      },
+      {
+        "chunk_id": 211,
+        "score": 0.8723223419436998,
+        "char_start": 187206,
+        "char_end": 188212
+      },
+      {
+        "chunk_id": 274,
+        "score": 0.8652642107344228,
+        "char_start": 239188,
+        "char_end": 240002
+      },
+      {
+        "chunk_id": 160,
+        "score": 0.8571687798554649,
+        "char_start": 141883,
+        "char_end": 142845
+      },
+      {
+        "chunk_id": 237,
+        "score": 0.835007976785735,
+        "char_start": 212360,
+        "char_end": 213304
+      },
+      {
+        "chunk_id": 212,
+        "score": 0.8299163637595901,
+        "char_start": 188212,
+        "char_end": 189338
+      },
+      {
+        "chunk_id": 124,
+        "score": 0.8179400494796807,
+        "char_start": 109256,
+        "char_end": 110262
+      },
+      {
+        "chunk_id": 128,
+        "score": 0.8085834167390297,
+        "char_start": 112868,
+        "char_end": 113673
+      },
+      {
+        "chunk_id": 240,
+        "score": 0.8040435146475207,
+        "char_start": 215492,
+        "char_end": 216340
+      },
+      {
+        "chunk_id": 126,
+        "score": 0.7968984375773226,
+        "char_start": 110969,
+        "char_end": 111912
+      },
+      {
+        "chunk_id": 106,
+        "score": 0.7951946700697804,
+        "char_start": 92115,
+        "char_end": 92876
+      },
+      {
+        "chunk_id": 108,
+        "score": 0.7920676101160568,
+        "char_start": 93559,
+        "char_end": 94787
+      },
+      {
+        "chunk_id": 166,
+        "score": 0.7899624196500679,
+        "char_start": 147875,
+        "char_end": 148728
+      },
+      {
+        "chunk_id": 253,
+        "score": 0.7781903767849336,
+        "char_start": 223463,
+        "char_end": 224433
+      },
+      {
+        "chunk_id": 232,
+        "score": 0.7709979921084908,
+        "char_start": 207443,
+        "char_end": 208523
+      },
+      {
+        "chunk_id": 216,
+        "score": 0.7676653221001788,
+        "char_start": 192782,
+        "char_end": 193829
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.7667607930621124,
+        "char_start": 41645,
+        "char_end": 42813
+      },
+      {
+        "chunk_id": 63,
+        "score": 0.7650271579331926,
+        "char_start": 56384,
+        "char_end": 57018
+      },
+      {
+        "chunk_id": 195,
+        "score": 0.7618417498856929,
+        "char_start": 173074,
+        "char_end": 173804
+      },
+      {
+        "chunk_id": 278,
+        "score": 0.758480100790184,
+        "char_start": 242390,
+        "char_end": 243118
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.7439772853565249,
+        "char_start": 9671,
+        "char_end": 10665
+      },
+      {
+        "chunk_id": 218,
+        "score": 0.7387459011579204,
+        "char_start": 194882,
+        "char_end": 195739
+      },
+      {
+        "chunk_id": 248,
+        "score": 0.7324006674595956,
+        "char_start": 219866,
+        "char_end": 220888
+      },
+      {
+        "chunk_id": 231,
+        "score": 0.7255466824036928,
+        "char_start": 206439,
+        "char_end": 207443
+      },
+      {
+        "chunk_id": 105,
+        "score": 0.7195191934587817,
+        "char_start": 91362,
+        "char_end": 92115
+      },
+      {
+        "chunk_id": 217,
+        "score": 0.7187715344244984,
+        "char_start": 193829,
+        "char_end": 194882
+      },
+      {
+        "chunk_id": 116,
+        "score": 0.716962204279003,
+        "char_start": 102502,
+        "char_end": 103331
+      },
+      {
+        "chunk_id": 227,
+        "score": 0.7105020767134436,
+        "char_start": 202177,
+        "char_end": 203115
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.7069924642169042,
+        "char_start": 28793,
+        "char_end": 29570
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.6971083611259075,
+        "char_start": 30769,
+        "char_end": 31607
+      },
+      {
+        "chunk_id": 238,
+        "score": 0.6718207385101531,
+        "char_start": 213304,
+        "char_end": 214386
+      },
+      {
+        "chunk_id": 257,
+        "score": 0.6671037832190115,
+        "char_start": 226395,
+        "char_end": 227622
+      },
+      {
+        "chunk_id": 73,
+        "score": 0.666954787647414,
+        "char_start": 65687,
+        "char_end": 66638
+      },
+      {
+        "chunk_id": 249,
+        "score": 0.6562659678007073,
+        "char_start": 220888,
+        "char_end": 222022
+      },
+      {
+        "chunk_id": 117,
+        "score": 0.6482791760168478,
+        "char_start": 103331,
+        "char_end": 104077
+      },
+      {
+        "chunk_id": 129,
+        "score": 0.6452848625264382,
+        "char_start": 113673,
+        "char_end": 114388
+      },
+      {
+        "chunk_id": 271,
+        "score": 0.6433737701267528,
+        "char_start": 237010,
+        "char_end": 237800
+      },
+      {
+        "chunk_id": 193,
+        "score": 0.6346063409621198,
+        "char_start": 171525,
+        "char_end": 172297
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.6321984933735986,
+        "char_start": 3432,
+        "char_end": 4645
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.6239019109626822,
+        "char_start": 23901,
+        "char_end": 24814
+      },
+      {
+        "chunk_id": 204,
+        "score": 0.6229519048291859,
+        "char_start": 181770,
+        "char_end": 182673
+      },
+      {
+        "chunk_id": 125,
+        "score": 0.6209855842226156,
+        "char_start": 110262,
+        "char_end": 110969
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.6112850226801012,
+        "char_start": 47707,
+        "char_end": 48628
+      },
+      {
+        "chunk_id": 265,
+        "score": 0.6023549101001122,
+        "char_start": 231747,
+        "char_end": 232415
+      },
+      {
+        "chunk_id": 262,
+        "score": 0.5996026787859887,
+        "char_start": 230071,
+        "char_end": 230929
+      },
+      {
+        "chunk_id": 72,
+        "score": 0.5985696610513244,
+        "char_start": 64770,
+        "char_end": 65687
+      },
+      {
+        "chunk_id": 220,
+        "score": 0.598375964963006,
+        "char_start": 196516,
+        "char_end": 197396
+      },
+      {
+        "chunk_id": 208,
+        "score": 0.593438561009482,
+        "char_start": 184575,
+        "char_end": 185416
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.5928951384058876,
+        "char_start": 24814,
+        "char_end": 25564
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.5867809440365391,
+        "char_start": 33302,
+        "char_end": 34244
+      },
+      {
+        "chunk_id": 77,
+        "score": 0.5652645254306005,
+        "char_start": 70361,
+        "char_end": 71537
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.5502754296961078,
+        "char_start": 25564,
+        "char_end": 26498
+      },
+      {
+        "chunk_id": 230,
+        "score": 0.5398890747722934,
+        "char_start": 205444,
+        "char_end": 206439
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.5371392272714337,
+        "char_start": 42813,
+        "char_end": 43723
+      },
+      {
+        "chunk_id": 92,
+        "score": 0.5316361860395317,
+        "char_start": 82440,
+        "char_end": 83192
+      },
+      {
+        "chunk_id": 184,
+        "score": 0.5298847354468939,
+        "char_start": 164132,
+        "char_end": 164894
+      },
+      {
+        "chunk_id": 47,
+        "score": 0.523222740602603,
+        "char_start": 46057,
+        "char_end": 46875
+      },
+      {
+        "chunk_id": 189,
+        "score": 0.5178094236878944,
+        "char_start": 168243,
+        "char_end": 169093
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.5128066275454428,
+        "char_start": 14502,
+        "char_end": 15549
+      },
+      {
+        "chunk_id": 258,
+        "score": 0.5115782986137549,
+        "char_start": 227622,
+        "char_end": 228548
+      },
+      {
+        "chunk_id": 222,
+        "score": 0.5050608714965342,
+        "char_start": 198346,
+        "char_end": 199213
+      },
+      {
+        "chunk_id": 275,
+        "score": 0.5030753343506001,
+        "char_start": 240002,
+        "char_end": 240813
+      },
+      {
+        "chunk_id": 266,
+        "score": 0.5013921018707815,
+        "char_start": 232415,
+        "char_end": 233341
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.49843900352359916,
+        "char_start": 31607,
+        "char_end": 32282
+      },
+      {
+        "chunk_id": 95,
+        "score": 0.4956942213408869,
+        "char_start": 84582,
+        "char_end": 85417
+      },
+      {
+        "chunk_id": 272,
+        "score": 0.4931854966385243,
+        "char_start": 237800,
+        "char_end": 238538
+      },
+      {
+        "chunk_id": 187,
+        "score": 0.49293700076060165,
+        "char_start": 166565,
+        "char_end": 167385
+      },
+      {
+        "chunk_id": 254,
+        "score": 0.4877127450277985,
+        "char_start": 224433,
+        "char_end": 225174
+      },
+      {
+        "chunk_id": 91,
+        "score": 0.4808162476641614,
+        "char_start": 81731,
+        "char_end": 82440
+      },
+      {
+        "chunk_id": 202,
+        "score": 0.4807070515293514,
+        "char_start": 179943,
+        "char_end": 180749
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.4799052578717376,
+        "char_start": 0,
+        "char_end": 689
+      },
+      {
+        "chunk_id": 223,
+        "score": 0.47881739011559504,
+        "char_start": 199213,
+        "char_end": 199978
+      },
+      {
+        "chunk_id": 140,
+        "score": 0.46440792712643253,
+        "char_start": 122187,
+        "char_end": 122949
+      },
+      {
+        "chunk_id": 96,
+        "score": 0.46190204689578,
+        "char_start": 85417,
+        "char_end": 86142
+      },
+      {
+        "chunk_id": 194,
+        "score": 0.44877991651247146,
+        "char_start": 172297,
+        "char_end": 173074
+      },
+      {
+        "chunk_id": 143,
+        "score": 0.4431248693000903,
+        "char_start": 124616,
+        "char_end": 125391
+      },
+      {
+        "chunk_id": 90,
+        "score": 0.4346621566461671,
+        "char_start": 81040,
+        "char_end": 81731
+      },
+      {
+        "chunk_id": 256,
+        "score": 0.4213265368862168,
+        "char_start": 225578,
+        "char_end": 226395
+      },
+      {
+        "chunk_id": 261,
+        "score": 0.4201062751406617,
+        "char_start": 229438,
+        "char_end": 230071
+      },
+      {
+        "chunk_id": 142,
+        "score": 0.41878593210549875,
+        "char_start": 123740,
+        "char_end": 124616
+      },
+      {
+        "chunk_id": 102,
+        "score": 0.4185471985135218,
+        "char_start": 89415,
+        "char_end": 90050
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.4154073197555277,
+        "char_start": 51527,
+        "char_end": 52198
+      },
+      {
+        "chunk_id": 206,
+        "score": 0.4139040479615002,
+        "char_start": 183457,
+        "char_end": 184107
+      },
+      {
+        "chunk_id": 123,
+        "score": 0.4136925106847857,
+        "char_start": 108450,
+        "char_end": 109256
+      },
+      {
+        "chunk_id": 190,
+        "score": 0.4125499413633481,
+        "char_start": 169093,
+        "char_end": 169990
+      },
+      {
+        "chunk_id": 141,
+        "score": 0.4050900701105289,
+        "char_start": 122949,
+        "char_end": 123740
+      },
+      {
+        "chunk_id": 147,
+        "score": 0.40494406105514164,
+        "char_start": 127794,
+        "char_end": 128633
+      },
+      {
+        "chunk_id": 247,
+        "score": 0.40183372027465114,
+        "char_start": 219166,
+        "char_end": 219866
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.3983756356898839,
+        "char_start": 29570,
+        "char_end": 30314
+      },
+      {
+        "chunk_id": 234,
+        "score": 0.39262476400733776,
+        "char_start": 209424,
+        "char_end": 210302
+      },
+      {
+        "chunk_id": 210,
+        "score": 0.3889536443253052,
+        "char_start": 186507,
+        "char_end": 187206
+      },
+      {
+        "chunk_id": 101,
+        "score": 0.3829863457445258,
+        "char_start": 88783,
+        "char_end": 89415
+      },
+      {
+        "chunk_id": 80,
+        "score": 0.3779234543241867,
+        "char_start": 74099,
+        "char_end": 74792
+      },
+      {
+        "chunk_id": 89,
+        "score": 0.3758043127758715,
+        "char_start": 80267,
+        "char_end": 81040
+      },
+      {
+        "chunk_id": 65,
+        "score": 0.3754409032365721,
+        "char_start": 58203,
+        "char_end": 58876
+      },
+      {
+        "chunk_id": 225,
+        "score": 0.37340338348640506,
+        "char_start": 200745,
+        "char_end": 201464
+      },
+      {
+        "chunk_id": 135,
+        "score": 0.3672906375711057,
+        "char_start": 117061,
+        "char_end": 117637
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.3606222421123415,
+        "char_start": 39743,
+        "char_end": 40598
+      },
+      {
+        "chunk_id": 97,
+        "score": 0.3586457998542218,
+        "char_start": 86142,
+        "char_end": 86917
+      },
+      {
+        "chunk_id": 182,
+        "score": 0.34157521216147685,
+        "char_start": 162456,
+        "char_end": 163260
+      },
+      {
+        "chunk_id": 107,
+        "score": 0.3382778312229531,
+        "char_start": 92876,
+        "char_end": 93559
+      },
+      {
+        "chunk_id": 181,
+        "score": 0.3254557615313361,
+        "char_start": 161674,
+        "char_end": 162456
+      },
+      {
+        "chunk_id": 192,
+        "score": 0.3253490643726194,
+        "char_start": 170744,
+        "char_end": 171525
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.31844960961557817,
+        "char_start": 689,
+        "char_end": 1470
+      },
+      {
+        "chunk_id": 146,
+        "score": 0.31798867665313524,
+        "char_start": 127047,
+        "char_end": 127794
+      },
+      {
+        "chunk_id": 269,
+        "score": 0.3160614353753395,
+        "char_start": 235592,
+        "char_end": 236380
+      },
+      {
+        "chunk_id": 185,
+        "score": 0.31175386677572275,
+        "char_start": 164894,
+        "char_end": 165712
+      },
+      {
+        "chunk_id": 224,
+        "score": 0.30932911539549446,
+        "char_start": 199978,
+        "char_end": 200745
+      },
+      {
+        "chunk_id": 279,
+        "score": 0.30932911539549446,
+        "char_start": 243118,
+        "char_end": 243754
+      },
+      {
+        "chunk_id": 144,
+        "score": 0.30694462944060596,
+        "char_start": 125391,
+        "char_end": 126172
+      },
+      {
+        "chunk_id": 221,
+        "score": 0.3036620048138338,
+        "char_start": 197396,
+        "char_end": 198346
+      },
+      {
+        "chunk_id": 99,
+        "score": 0.2934028670191752,
+        "char_start": 87637,
+        "char_end": 88243
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.2848718278107268,
+        "char_start": 11855,
+        "char_end": 12519
+      },
+      {
+        "chunk_id": 98,
+        "score": 0.2837357764387338,
+        "char_start": 86917,
+        "char_end": 87637
+      },
+      {
+        "chunk_id": 196,
+        "score": 0.2744273969532221,
+        "char_start": 173804,
+        "char_end": 174537
+      },
+      {
+        "chunk_id": 188,
+        "score": 0.27400853918929147,
+        "char_start": 167385,
+        "char_end": 168243
+      },
+      {
+        "chunk_id": 270,
+        "score": 0.2657349380390236,
+        "char_start": 236380,
+        "char_end": 237010
+      },
+      {
+        "chunk_id": 205,
+        "score": 0.26191479450795746,
+        "char_start": 182673,
+        "char_end": 183457
+      },
+      {
+        "chunk_id": 94,
+        "score": 0.24302368944501904,
+        "char_start": 83884,
+        "char_end": 84582
+      },
+      {
+        "chunk_id": 136,
+        "score": 0.2411665883060515,
+        "char_start": 117637,
+        "char_end": 118297
+      },
+      {
+        "chunk_id": 103,
+        "score": 0.23780694188713325,
+        "char_start": 90050,
+        "char_end": 90749
+      },
+      {
+        "chunk_id": 145,
+        "score": 0.22867721648499897,
+        "char_start": 126172,
+        "char_end": 127047
+      },
+      {
+        "chunk_id": 186,
+        "score": 0.22444983376742586,
+        "char_start": 165712,
+        "char_end": 166565
+      },
+      {
+        "chunk_id": 277,
+        "score": 0.20962242582118024,
+        "char_start": 241711,
+        "char_end": 242390
+      },
+      {
+        "chunk_id": 191,
+        "score": 0.18962944902519557,
+        "char_start": 169990,
+        "char_end": 170744
+      },
+      {
+        "chunk_id": 172,
+        "score": 0.1888153753764622,
+        "char_start": 152421,
+        "char_end": 153058
+      },
+      {
+        "chunk_id": 250,
+        "score": 0.18473523858670324,
+        "char_start": 222022,
+        "char_end": 222610
+      },
+      {
+        "chunk_id": 118,
+        "score": 0.18157340002589134,
+        "char_start": 104077,
+        "char_end": 104633
+      },
+      {
+        "chunk_id": 281,
+        "score": 0.16791403796230642,
+        "char_start": 244491,
+        "char_end": 245167
+      },
+      {
+        "chunk_id": 133,
+        "score": 0.1649031888802137,
+        "char_start": 116143,
+        "char_end": 116651
+      },
+      {
+        "chunk_id": 149,
+        "score": 0.16173923100580062,
+        "char_start": 129351,
+        "char_end": 130070
+      },
+      {
+        "chunk_id": 69,
+        "score": 0.1476229835420612,
+        "char_start": 61646,
+        "char_end": 62222
+      },
+      {
+        "chunk_id": 122,
+        "score": 0.1445140887781056,
+        "char_start": 107720,
+        "char_end": 108450
+      },
+      {
+        "chunk_id": 219,
+        "score": 0.14387364228041744,
+        "char_start": 195739,
+        "char_end": 196516
+      },
+      {
+        "chunk_id": 148,
+        "score": 0.1431891070695868,
+        "char_start": 128633,
+        "char_end": 129351
+      },
+      {
+        "chunk_id": 169,
+        "score": 0.14215931271627807,
+        "char_start": 149579,
+        "char_end": 150147
+      },
+      {
+        "chunk_id": 87,
+        "score": 0.13469644265451647,
+        "char_start": 79017,
+        "char_end": 79687
+      },
+      {
+        "chunk_id": 273,
+        "score": 0.1343900438612633,
+        "char_start": 238538,
+        "char_end": 239188
+      },
+      {
+        "chunk_id": 226,
+        "score": 0.12847895804130416,
+        "char_start": 201464,
+        "char_end": 202177
+      },
+      {
+        "chunk_id": 282,
+        "score": 0.11800104410952449,
+        "char_start": 245167,
+        "char_end": 245609
+      },
+      {
+        "chunk_id": 83,
+        "score": 0.11485512008387445,
+        "char_start": 76026,
+        "char_end": 76697
+      },
+      {
+        "chunk_id": 162,
+        "score": 0.11226853088653167,
+        "char_start": 143938,
+        "char_end": 144591
+      },
+      {
+        "chunk_id": 93,
+        "score": 0.09997007336768811,
+        "char_start": 83192,
+        "char_end": 83884
+      },
+      {
+        "chunk_id": 86,
+        "score": 0.08508784958379083,
+        "char_start": 78363,
+        "char_end": 79017
+      },
+      {
+        "chunk_id": 104,
+        "score": 0.08256883303178532,
+        "char_start": 90749,
+        "char_end": 91362
+      },
+      {
+        "chunk_id": 68,
+        "score": 0.0812912275313295,
+        "char_start": 61072,
+        "char_end": 61646
+      },
+      {
+        "chunk_id": 81,
+        "score": 0.05782771639151654,
+        "char_start": 74792,
+        "char_end": 75429
+      },
+      {
+        "chunk_id": 130,
+        "score": 0.033483841731595805,
+        "char_start": 114388,
+        "char_end": 114842
+      },
+      {
+        "chunk_id": 82,
+        "score": 0.0198111460969365,
+        "char_start": 75429,
+        "char_end": 76026
+      },
+      {
+        "chunk_id": 88,
+        "score": 0.0198111460969365,
+        "char_start": 79687,
+        "char_end": 80267
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.0,
+        "char_start": 30314,
+        "char_end": 30769
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.0,
+        "char_start": 43723,
+        "char_end": 44178
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.0,
+        "char_start": 44178,
+        "char_end": 44608
+      },
+      {
+        "chunk_id": 45,
+        "score": 0.0,
+        "char_start": 44608,
+        "char_end": 45055
+      },
+      {
+        "chunk_id": 48,
+        "score": 0.0,
+        "char_start": 46875,
+        "char_end": 47295
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.0,
+        "char_start": 47295,
+        "char_end": 47707
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.0,
+        "char_start": 49623,
+        "char_end": 50021
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.0,
+        "char_start": 50021,
+        "char_end": 50400
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.0,
+        "char_start": 50400,
+        "char_end": 50768
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.0,
+        "char_start": 50768,
+        "char_end": 51148
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.0,
+        "char_start": 51148,
+        "char_end": 51527
+      },
+      {
+        "chunk_id": 61,
+        "score": 0.0,
+        "char_start": 55615,
+        "char_end": 56015
+      },
+      {
+        "chunk_id": 62,
+        "score": 0.0,
+        "char_start": 56015,
+        "char_end": 56384
+      },
+      {
+        "chunk_id": 100,
+        "score": 0.0,
+        "char_start": 88243,
+        "char_end": 88783
+      },
+      {
+        "chunk_id": 131,
+        "score": 0.0,
+        "char_start": 114842,
+        "char_end": 115249
+      },
+      {
+        "chunk_id": 134,
+        "score": 0.0,
+        "char_start": 116651,
+        "char_end": 117061
+      },
+      {
+        "chunk_id": 167,
+        "score": 0.0,
+        "char_start": 148728,
+        "char_end": 149153
+      },
+      {
+        "chunk_id": 168,
+        "score": 0.0,
+        "char_start": 149153,
+        "char_end": 149579
+      },
+      {
+        "chunk_id": 207,
+        "score": 0.0,
+        "char_start": 184107,
+        "char_end": 184575
+      },
+      {
+        "chunk_id": 241,
+        "score": 0.0,
+        "char_start": 216340,
+        "char_end": 216784
+      },
+      {
+        "chunk_id": 242,
+        "score": 0.0,
+        "char_start": 216784,
+        "char_end": 217180
+      },
+      {
+        "chunk_id": 243,
+        "score": 0.0,
+        "char_start": 217180,
+        "char_end": 217560
+      },
+      {
+        "chunk_id": 245,
+        "score": 0.0,
+        "char_start": 218245,
+        "char_end": 218762
+      },
+      {
+        "chunk_id": 246,
+        "score": 0.0,
+        "char_start": 218762,
+        "char_end": 219166
+      },
+      {
+        "chunk_id": 251,
+        "score": 0.0,
+        "char_start": 222610,
+        "char_end": 223010
+      },
+      {
+        "chunk_id": 252,
+        "score": 0.0,
+        "char_start": 223010,
+        "char_end": 223463
+      },
+      {
+        "chunk_id": 255,
+        "score": 0.0,
+        "char_start": 225174,
+        "char_end": 225578
+      },
+      {
+        "chunk_id": 259,
+        "score": 0.0,
+        "char_start": 228548,
+        "char_end": 229055
+      },
+      {
+        "chunk_id": 260,
+        "score": 0.0,
+        "char_start": 229055,
+        "char_end": 229438
+      },
+      {
+        "chunk_id": 263,
+        "score": 0.0,
+        "char_start": 230929,
+        "char_end": 231343
+      },
+      {
+        "chunk_id": 264,
+        "score": 0.0,
+        "char_start": 231343,
+        "char_end": 231747
+      }
+    ],
+    "selected_order": [
+      3,
+      5,
+      8,
+      12,
+      15,
+      16,
+      20,
+      26,
+      35,
+      40,
+      59,
+      70,
+      75,
+      151,
+      152,
+      155,
+      156,
+      157,
+      170,
+      174,
+      177,
+      179,
+      180,
+      198,
+      200,
+      209,
+      215,
+      236
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 2581,
+      "char_end": 3432,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 5,
+      "char_start": 4645,
+      "char_end": 5796,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 8,
+      "char_start": 8468,
+      "char_end": 9671,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 12,
+      "char_start": 12519,
+      "char_end": 13583,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 15,
+      "char_start": 15549,
+      "char_end": 16584,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 16,
+      "char_start": 16584,
+      "char_end": 17915,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 20,
+      "char_start": 21617,
+      "char_end": 23019,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 26,
+      "char_start": 27675,
+      "char_end": 28793,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 35255,
+      "char_end": 36461,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 40,
+      "char_start": 40598,
+      "char_end": 41645,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 59,
+      "char_start": 53420,
+      "char_end": 54686,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 70,
+      "char_start": 62222,
+      "char_end": 63485,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 75,
+      "char_start": 67696,
+      "char_end": 68996,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 151,
+      "char_start": 130944,
+      "char_end": 132250,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 152,
+      "char_start": 132250,
+      "char_end": 133378,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 155,
+      "char_start": 135679,
+      "char_end": 137043,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 156,
+      "char_start": 137043,
+      "char_end": 138358,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 157,
+      "char_start": 138358,
+      "char_end": 139649,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 170,
+      "char_start": 150147,
+      "char_end": 151412,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 174,
+      "char_start": 153812,
+      "char_end": 154885,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 177,
+      "char_start": 156970,
+      "char_end": 158159,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 179,
+      "char_start": 159113,
+      "char_end": 160350,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 180,
+      "char_start": 160350,
+      "char_end": 161674,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 198,
+      "char_start": 175688,
+      "char_end": 176894,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 200,
+      "char_start": 177848,
+      "char_end": 178932,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 209,
+      "char_start": 185416,
+      "char_end": 186507,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 215,
+      "char_start": 191557,
+      "char_end": 192782,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 236,
+      "char_start": 211270,
+      "char_end": 212360,
+      "token_count": 254
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 13.30509275,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 3638864442055238703,
+  "ratio": 0.1,
+  "source_tokens": 71456,
+  "limit_tokens": 7145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 7145,
+  "retained_tokens": 7128,
+  "budget_utilization": 0.9976207137858643,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "a4eeba309d49efc8112aa7e4672e78163a0664030d78eeb703c7d267d6377b14",
+  "memory_sha256": "afb8d30a000fc560d4e3bc772e716ee71418d434245094d241cfddd5921f9b9c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 7128,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:16Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] PostgreSQL dbshell parameter ordering: in DatabaseClient.settings_to_cmd_args_env, build args as executable, then -U user, -h host, -p port, then args.extend(parameters), then append dbname last.\n\nApplicability conditions:\n[R1] PostgreSQL dbshell parameter ordering: applies to django/db/backends/postgresql/client.py; psql requires all options before the database name.\n\nExceptions:\n[R1] test_sigint_handler -> skipped 'Requires a PostgreSQL connection' (skipUnless connection.vendor == \"postgresql\").\n\nFacts and relationships:\n[F1] pre-edit order: if dbname: args += [dbname]; args.extend(parameters) -> produced psql dbname -c, options ignored.\n[F2] post-edit order: args.extend(parameters); if dbname: args += [dbname].\n[F3] test_parameters: before=[\"psql\",\"dbname\",\"--help\"]; after=[\"psql\",\"--help\",\"dbname\"].\n[F4] default dbname when not dbname and not service: dbname=\"postgres\".\n[F5] test run: python tests/runtests.py dbshell.test_postgresql --verbosity 2; Ran 10 tests in 0.030s; OK (skipped=1).\n[F6] pytest unavailable: No module named pytest; python -m django test failed: settings not configured (DJANGO_SETTINGS_MODULE).\n[F7] runtests.py sets DJANGO_SETTINGS_MODULE default test_sqlite; Skipping setup of unused database(s): default, other.\n[F8] env vars: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; env or None.\n[F9] git: branch main, HEAD ec9331c1d7 SWE-bench; untracked Dockerfile.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 367,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3461f425-51c0-92ea-8832-ed1e4f067c95",
+      "prompt_sha256": "59515803e4cd66d49c134d31e384648ded9de290da9c2aac34007a1a31e4fa12",
+      "latency_seconds": 3.3159339169999953,
+      "api_usage": {
+        "prompt_tokens": 10205,
+        "completion_tokens": 423,
+        "total_tokens": 10628
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 367,
+      "output_text": "Rules:\n[R1] PostgreSQL dbshell parameter ordering: in DatabaseClient.settings_to_cmd_args_env, build args as executable, then -U user, -h host, -p port, then args.extend(parameters), then append dbname last.\n\nApplicability conditions:\n[R1] PostgreSQL dbshell parameter ordering: applies to django/db/backends/postgresql/client.py; psql requires all options before the database name.\n\nExceptions:\n[R1] test_sigint_handler -> skipped 'Requires a PostgreSQL connection' (skipUnless connection.vendor == \"postgresql\").\n\nFacts and relationships:\n[F1] pre-edit order: if dbname: args += [dbname]; args.extend(parameters) -> produced psql dbname -c, options ignored.\n[F2] post-edit order: args.extend(parameters); if dbname: args += [dbname].\n[F3] test_parameters: before=[\"psql\",\"dbname\",\"--help\"]; after=[\"psql\",\"--help\",\"dbname\"].\n[F4] default dbname when not dbname and not service: dbname=\"postgres\".\n[F5] test run: python tests/runtests.py dbshell.test_postgresql --verbosity 2; Ran 10 tests in 0.030s; OK (skipped=1).\n[F6] pytest unavailable: No module named pytest; python -m django test failed: settings not configured (DJANGO_SETTINGS_MODULE).\n[F7] runtests.py sets DJANGO_SETTINGS_MODULE default test_sqlite; Skipping setup of unused database(s): default, other.\n[F8] env vars: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; env or None.\n[F9] git: branch main, HEAD ec9331c1d7 SWE-bench; untracked Dockerfile."
+    }
+  ],
+  "llm_total_latency_seconds": 3.3159339169999953,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.749698749999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2471640823240823915,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 367,
+  "budget_utilization": 0.8101545253863135,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "d4fc9024d4660f9a2a8ace2d28f9cf93a6553bd0f984e26ed21780bbafb81f66",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 367,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:50Z"
+}

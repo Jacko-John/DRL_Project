@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q122",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The three-part condition for `gcv_mode` auto-selection is: **sparse or n_features > n_samples or sample_weight given** → eigen; otherwise svd.\n\nWith a one-dimensional array-valued `sample_weight`, the active part is **sample_weight given**, so the auto branch selects **eigen** decomposition.\n\nThe exact boolean guard later in the fit method is: **`store_cv_values`** (i.e., the block is entered when `store_cv_values` is true).",
+  "finished_at": "2026-12-09T09:18:17Z"
+}

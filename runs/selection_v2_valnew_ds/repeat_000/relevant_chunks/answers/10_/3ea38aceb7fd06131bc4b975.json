@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q071",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "(a) The callback checks `if receiver_id in self._by_receiver:` and, if true, calls `self._disconnect(receiver_id, ANY)`.\n\n(b) `_disconnect` removes the receiver from `self.receivers`, removes the receiver id from every sender's set in `self._by_sender` (for the senders tracked in `self._by_receiver[receiver_id]`), and deletes `self._by_receiver[receiver_id]`.\n\n(c) If the callback runs during interpreter finalization, the private operation may fail or be skipped because the relevant bookkeeping attributes may already be cleared or unavailable; the source notes that automatic weakref cleanup cannot emit the `disconnect` signal in that case since the instance is no longer available.",
+  "finished_at": "2026-12-08T12:51:35Z"
+}

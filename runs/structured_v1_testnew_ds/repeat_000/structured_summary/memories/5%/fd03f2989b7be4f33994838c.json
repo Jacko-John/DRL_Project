@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- `src/_pytest/pastebin.py` implements `--pastebin` submission to `https://bpaste.net`.\n- `create_new_paste(contents)` builds params: `code`=contents, `lexer`=`\"python3\"` on Python 3 (else `\"python\"`), `expiry`=`\"1week\"`.\n- It POSTs via `urlopen(url, data=urlencode(params).encode(\"ascii\"))`, reads response, searches `href=\"/raw/(\\w+)\"`.\n- On match returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise returns `\"bad response: \" + response`.\n- Issue: `lexer=python3` can cause HTTP Error 400 Bad Request for some contents; changing lexer to `text` succeeds.\n- Rationale: uploaded pytest console output is arbitrary text, not Python code.\n- `pytest_configure` (trylast) handles `pastebin == \"all\"`: gets terminalreporter; if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and patches `tr._tw.write` with `tee_write`, which writes original output and UTF-8-encodes text before writing to the file.\n- `pytest_unconfigure` reads/seeks/closes/deletes `_pastebinfile`, restores `tr._tw.write`, writes separator, calls `create_new_paste(sessionlog)`, reports URL.\n- `pytest_terminal_summary` handles `pastebin == \"failed\"`: for each failed report, gets message from last reprfileloc or `_getfailureheadline`, renders via terminal writer, asserts nonempty, calls `create_new_paste`, writes `msg --> url`.\n- `mark/evaluate.py`: `cached_eval` memoizes compiled/evaluated expressions in `config._evalcache` keyed by expr.\n- `MarkEvaluator._istrue` caches `result`; checks `condition` kwarg else mark args; string expressions use `cached_eval` with globals (`os`, `sys`, `platform`, `config`, plus item obj globals); non-string conditions require `reason` or fail; empty args yield true.\n- Evaluation errors stored in `",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 732,
+  "post_rewrite_output_tokens": 725,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 725,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 725,
+      "removed_char_start": 1758,
+      "removed_char_end": 2850,
+      "removed_text": "self.exc` and reported via `fail(..., pytrace=False)`, with special SyntaxError caret formatting.\n- `tmpdir.py`: `TempPathFactory.getbasetemp` caches `_basetemp`; given basetemp is reset/resolved; otherwise uses `PYTEST_DEBUG_TEMPROOT` or tempdir, subdir `pytest-of-{user}`, and `make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT)`.\n- `mktemp` uses numbered dirs unless `numbered=False`; `_mk_tmp` sanitizes node name, truncates to 30 chars.\n\nRules:\n- Pastebin lexer should be `text` rather than `python3`/`python` because contents are arbitrary console text.\n- Non-string mark conditions require `reason=STRING`.\n- `tmpdir`/`tmp_path` are unique per test invocation.\n\nApplicability conditions:\n- Pastebin `all` mode requires terminalreporter plugin; otherwise no action (e.g., xdist slave).\n- `failed` mode only acts when `\"failed\"` in terminalreporter stats.\n\nExceptions:\n- `get_user` returns None on ImportError/KeyError from `getpass.getuser()`.\n- `invalidraise` returns None if no `raises` kwarg; otherwise whether exception is not an instance of raises."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-eedfc2b0-8dfd-9c46-9c10-1f7e3d168e64",
+      "prompt_sha256": "b31aeec056818639a2946b32dfa3068f9e821975eb1aa8f4c7ed122f5194b0b0",
+      "latency_seconds": 4.966932208000003,
+      "api_usage": {
+        "prompt_tokens": 9724,
+        "completion_tokens": 796,
+        "total_tokens": 10520
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 732,
+      "output_text": "Facts and relationships:\n- `src/_pytest/pastebin.py` implements `--pastebin` submission to `https://bpaste.net`.\n- `create_new_paste(contents)` builds params: `code` = contents, `lexer` = `\"python3\"` on Python 3 (else `\"python\"`), `expiry` = `\"1week\"`.\n- It POSTs via `urlopen(url, data=urlencode(params).encode(\"ascii\"))`, reads response, and searches for `href=\"/raw/(\\w+)\"`.\n- On match it returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise returns `\"bad response: \" + response`.\n- Issue: `lexer=python3` can cause HTTP Error 400 Bad Request for some contents; changing lexer to `text` succeeds.\n- Rationale: uploaded pytest console output is arbitrary text, not Python code.\n- `pytest_configure` (trylast) handles `pastebin == \"all\"`: gets terminalreporter; if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and patches `tr._tw.write` with `tee_write`, which writes original output and UTF-8-encodes text before writing to the file.\n- `pytest_unconfigure` reads/seeks/closes/deletes `_pastebinfile`, restores `tr._tw.write`, writes separator, calls `create_new_paste(sessionlog)`, and reports URL.\n- `pytest_terminal_summary` handles `pastebin == \"failed\"`: for each failed report, gets message from last reprfileloc or `_getfailureheadline`, renders via terminal writer, asserts nonempty, calls `create_new_paste`, and writes `msg --> url`.\n- `mark/evaluate.py`: `cached_eval` memoizes compiled/evaluated expressions in `config._evalcache` keyed by expr.\n- `MarkEvaluator._istrue` caches `result`; checks `condition` kwarg else mark args; string expressions use `cached_eval` with globals (`os`, `sys`, `platform`, `config`, plus item obj globals); non-string conditions require `reason` or fail; empty args yield true.\n- Evaluation errors are stored in `self.exc` and reported via `fail(..., pytrace=False)`, with special SyntaxError caret formatting.\n- `tmpdir.py`: `TempPathFactory.getbasetemp` caches `_basetemp`; given basetemp is reset/resolved; otherwise uses `PYTEST_DEBUG_TEMPROOT` or tempdir, subdir `pytest-of-{user}`, and `make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT)`.\n- `mktemp` uses numbered dirs unless `numbered=False`; `_mk_tmp` sanitizes node name, truncates to 30 chars.\n\nRules:\n- Pastebin lexer should be `text` rather than `python3`/`python` because contents are arbitrary console text.\n- Non-string mark conditions require `reason=STRING`.\n- `tmpdir`/`tmp_path` are unique per test invocation.\n\nApplicability conditions:\n- Pastebin `all` mode requires terminalreporter plugin; otherwise no action (e.g., xdist slave).\n- `failed` mode only acts when `\"failed\"` in terminalreporter stats.\n\nExceptions:\n- `get_user` returns None on ImportError/KeyError from `getpass.getuser()`.\n- `invalidraise` returns None if no `raises` kwarg; otherwise whether exception is not an instance of raises."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-3adc4825-8187-9a93-a139-9ba9dd5beec1",
+      "prompt_sha256": "4d0e20f1f13514490b9b6811044cc0187f1049706866e4fe41a4c32154af0d57",
+      "latency_seconds": 5.275323165999964,
+      "api_usage": {
+        "prompt_tokens": 10550,
+        "completion_tokens": 788,
+        "total_tokens": 11338
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 725,
+      "output_text": "Facts and relationships:\n- `src/_pytest/pastebin.py` implements `--pastebin` submission to `https://bpaste.net`.\n- `create_new_paste(contents)` builds params: `code`=contents, `lexer`=`\"python3\"` on Python 3 (else `\"python\"`), `expiry`=`\"1week\"`.\n- It POSTs via `urlopen(url, data=urlencode(params).encode(\"ascii\"))`, reads response, searches `href=\"/raw/(\\w+)\"`.\n- On match returns `\"%s/show/%s\" % (url, m.group(1))`; otherwise returns `\"bad response: \" + response`.\n- Issue: `lexer=python3` can cause HTTP Error 400 Bad Request for some contents; changing lexer to `text` succeeds.\n- Rationale: uploaded pytest console output is arbitrary text, not Python code.\n- `pytest_configure` (trylast) handles `pastebin == \"all\"`: gets terminalreporter; if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and patches `tr._tw.write` with `tee_write`, which writes original output and UTF-8-encodes text before writing to the file.\n- `pytest_unconfigure` reads/seeks/closes/deletes `_pastebinfile`, restores `tr._tw.write`, writes separator, calls `create_new_paste(sessionlog)`, reports URL.\n- `pytest_terminal_summary` handles `pastebin == \"failed\"`: for each failed report, gets message from last reprfileloc or `_getfailureheadline`, renders via terminal writer, asserts nonempty, calls `create_new_paste`, writes `msg --> url`.\n- `mark/evaluate.py`: `cached_eval` memoizes compiled/evaluated expressions in `config._evalcache` keyed by expr.\n- `MarkEvaluator._istrue` caches `result`; checks `condition` kwarg else mark args; string expressions use `cached_eval` with globals (`os`, `sys`, `platform`, `config`, plus item obj globals); non-string conditions require `reason` or fail; empty args yield true.\n- Evaluation errors stored in `self.exc` and reported via `fail(..., pytrace=False)`, with special SyntaxError caret formatting.\n- `tmpdir.py`: `TempPathFactory.getbasetemp` caches `_basetemp`; given basetemp is reset/resolved; otherwise uses `PYTEST_DEBUG_TEMPROOT` or tempdir, subdir `pytest-of-{user}`, and `make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT)`.\n- `mktemp` uses numbered dirs unless `numbered=False`; `_mk_tmp` sanitizes node name, truncates to 30 chars.\n\nRules:\n- Pastebin lexer should be `text` rather than `python3`/`python` because contents are arbitrary console text.\n- Non-string mark conditions require `reason=STRING`.\n- `tmpdir`/`tmp_path` are unique per test invocation.\n\nApplicability conditions:\n- Pastebin `all` mode requires terminalreporter plugin; otherwise no action (e.g., xdist slave).\n- `failed` mode only acts when `\"failed\"` in terminalreporter stats.\n\nExceptions:\n- `get_user` returns None on ImportError/KeyError from `getpass.getuser()`.\n- `invalidraise` returns None if no `raises` kwarg; otherwise whether exception is not an instance of raises."
+    }
+  ],
+  "llm_total_latency_seconds": 10.242255373999967,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.78269962500002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16517548159639933199,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "1958143643d299bccd10f0a22deeac878c73d5bc29df1f27d999f973359bb5ff",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 732,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:22Z"
+}

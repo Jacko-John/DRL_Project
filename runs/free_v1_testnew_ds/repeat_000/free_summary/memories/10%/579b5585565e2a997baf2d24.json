@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The issue: chained exceptions are lost during report serialization. In `src/_pytest/reports.py`, `disassembled_report` serializes only `reprtraceback` and `reprcrash`, and `_from_json` reconstructs only those, so chained-exception info is dropped. Without xdist, pytest displays the full chain (with `from`: \"The above exception was the direct cause of the following exception:\"; without `from`: \"During handling of the above exception, another exception occurred:\"); with xdist (`-n auto`) only the last exception appears. Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n\nRelevant code: `BaseReport._to_json` (originally xdist's `serialize_report`, ca03269) copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report`, else stores `str(longrepr)`; paths (`py.path.local`, `Path`) become strings and `result` becomes `None`. `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, replacing values having `__dict__` with their `__dict__.copy()`, and returns `reprcrash`, `reprtraceback`, `sections`. `_from_json` (classmethod factory returning TestReport or CollectReport) rebuilds entries: `ReprEntry` from `lines`, optional `ReprFuncArgs(**data[\"reprfuncargs\"])`, `ReprFileLocation(**data[\"reprfileloc\"])`, `ReprLocals(data[\"reprlocals\"][\"lines\"])`, and `style`; `ReprEntryNative(data[\"lines\"])`; unknown types call `_report_unserialization_failure`, which prints an INTERNALERROR message with report class and dict, points to the GitHub issue tracker, and raises RuntimeError. It then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, adds each section via `addsection`, and returns `cls(**reportdict)`. `pytest_report_to_serializable` adds `_report_type` (class name) for TestReport/CollectReport; `pytest_report_from_serializable` dispatches on it and asserts on unknown types.\n\nFix direction: serialize the full `ReprExceptionInfo` including chained exceptions, refactoring the entry/traceback/crash conversion into reusable helpers so the same logic can recurse into a chain. To fully support chains, `ReprExceptionInfo`/`ReprTraceback` must carry a reference to the chained exception (e.g. a `chain` attribute), and the exception-info serialize/deserialize helpers must recurse into it; if the",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1750,
+  "post_rewrite_output_tokens": 630,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 630,
+      "kept_tokens": 611,
+      "removed_token_start": 611,
+      "removed_token_end": 630,
+      "removed_char_start": 2463,
+      "removed_char_end": 2546,
+      "removed_text": " `_pytest._code.code` classes lack such an attribute, it must first be added there."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-87fed992-7314-94d1-be5b-72a7ea446659",
+      "prompt_sha256": "33ee1e4d80f647ee36f87c13a1df09635e893575f1ed53a9c37a970d26ca33fe",
+      "latency_seconds": 7.684387333000018,
+      "api_usage": {
+        "prompt_tokens": 6872,
+        "completion_tokens": 1843,
+        "total_tokens": 8715
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1750,
+      "output_text": "The issue is that chained exceptions are lost during report serialization. In `src/_pytest/reports.py`, `disassembled_report` only serializes `reprtraceback` and `reprcrash`, and `_from_json` only reconstructs those, so the chained exception info (stored in `ReprExceptionInfo`'s `reprtraceback`/`reprcrash` plus chained entries) is dropped. The fix is to serialize the full `ReprExceptionInfo` including chained exceptions.\n\n```patch\n--- a/src/_pytest/reports.py\n+++ b/src/_pytest/reports.py\n@@ -1,6 +1,7 @@\n from pprint import pprint\n from typing import Optional\n \n import py\n \n from _pytest._code.code import ExceptionInfo\n@@ -6,6 +7,7 @@\n from _pytest._code.code import ReprEntry\n from _pytest._code.code import ReprEntryNative\n from _pytest._code.code import ReprExceptionInfo\n from _pytest._code.code import ReprFileLocation\n from _pytest._code.code import ReprFuncArgs\n@@ -161,25 +163,31 @@\n         Experimental method.\n         \"\"\"\n \n         def disassembled_report(rep):\n-            reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n-            reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n-\n-            new_entries = []\n-            for entry in reprtraceback[\"reprentries\"]:\n-                entry_data = {\n-                    \"type\": type(entry).__name__,\n-                    \"data\": entry.__dict__.copy(),\n-                }\n-                for key, value in entry_data[\"data\"].items():\n-                    if hasattr(value, \"__dict__\"):\n-                        entry_data[\"data\"][key] = value.__dict__.copy()\n-                new_entries.append(entry_data)\n-\n-            reprtraceback[\"reprentries\"] = new_entries\n-\n-            return {\n-                \"reprcrash\": reprcrash,\n-                \"reprtraceback\": reprtraceback,\n-                \"sections\": rep.longrepr.sections,\n-            }\n+            def entry_to_dict(entry):\n+                entry_data = {\n+                    \"type\": type(entry).__name__,\n+                    \"data\": entry.__dict__.copy(),\n+                }\n+                for key, value in entry_data[\"data\"].items():\n+                    if hasattr(value, \"__dict__\"):\n+                        entry_data[\"data\"][key] = value.__dict__.copy()\n+                return entry_data\n+\n+            def reprtraceback_to_dict(reprtraceback):\n+                d = reprtraceback.__dict__.copy()\n+                d[\"reprentries\"] = [\n+                    entry_to_dict(entry) for entry in reprtraceback.reprentries\n+                ]\n+                return d\n+\n+            def reprcrash_to_dict(reprcrash):\n+                return reprcrash.__dict__.copy()\n+\n+            def exception_info_to_dict(excinfo):\n+                return {\n+                    \"reprtraceback\": reprtraceback_to_dict(excinfo.reprtraceback),\n+                    \"reprcrash\": reprcrash_to_dict(excinfo.reprcrash),\n+                    \"sections\": excinfo.sections,\n+                }\n+\n+            return exception_info_to_dict(rep.longrepr)\n \n         d = self.__dict__.copy()\n         if hasattr(self.longrepr, \"toterminal\"):\n@@ -204,57 +212,63 @@\n         Experimental method.\n         \"\"\"\n         if reportdict[\"longrepr\"]:\n             if (\n                 \"reprcrash\" in reportdict[\"longrepr\"]\n                 and \"reprtraceback\" in reportdict[\"longrepr\"]\n             ):\n \n-                reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n-                reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n-\n-                unserialized_entries = []\n-                reprentry = None\n-                for entry_data in reprtraceback[\"reprentries\"]:\n-                    data = entry_data[\"data\"]\n-                    entry_type = entry_data[\"type\"]\n-                    if entry_type == \"ReprEntry\":\n-                        reprfuncargs = None\n-                        reprfileloc = None\n-                        reprlocals = None\n-                        if data[\"reprfuncargs\"]:\n-                            reprfuncargs = ReprFuncArgs(**data[\"reprfuncargs\"])\n-                        if data[\"reprfileloc\"]:\n-                            reprfileloc = ReprFileLocation(**data[\"reprfileloc\"])\n-                        if data[\"reprlocals\"]:\n-                            reprlocals = ReprLocals(data[\"reprlocals\"][\"lines\"])\n-\n-                        reprentry = ReprEntry(\n-                            lines=data[\"lines\"],\n-                            reprfuncargs=reprfuncargs,\n-                            reprlocals=reprlocals,\n-                            filelocrepr=reprfileloc,\n-                            style=data[\"style\"],\n-                        )\n-                    elif entry_type == \"ReprEntryNative\":\n-                        reprentry = ReprEntryNative(data[\"lines\"])\n-                    else:\n-                        _report_unserialization_failure(entry_type, cls, reportdict)\n-                    unserialized_entries.append(reprentry)\n-                reprtraceback[\"reprentries\"] = unserialized_entries\n-\n-                exception_info = ReprExceptionInfo(\n-                    reprtraceback=ReprTraceback(**reprtraceback),\n-                    reprcrash=ReprFileLocation(**reprcrash),\n-                )\n-\n-                for section in reportdict[\"longrepr\"][\"sections\"]:\n-                    exception_info.addsection(*section)\n-                reportdict[\"longrepr\"] = exception_info\n+                def entry_from_dict(entry_data):\n+                    data = entry_data[\"data\"]\n+                    entry_type = entry_data[\"type\"]\n+                    if entry_type == \"ReprEntry\":\n+                        reprfuncargs = None\n+                        reprfileloc = None\n+                        reprlocals = None\n+                        if data[\"reprfuncargs\"]:\n+                            reprfuncargs = ReprFuncArgs(**data[\"reprfuncargs\"])\n+                        if data[\"reprfileloc\"]:\n+                            reprfileloc = ReprFileLocation(**data[\"reprfileloc\"])\n+                        if data[\"reprlocals\"]:\n+                            reprlocals = ReprLocals(data[\"reprlocals\"][\"lines\"])\n+\n+                        return ReprEntry(\n+                            lines=data[\"lines\"],\n+                            reprfuncargs=reprfuncargs,\n+                            reprlocals=reprlocals,\n+                            filelocrepr=reprfileloc,\n+                            style=data[\"style\"],\n+                        )\n+                    elif entry_type == \"ReprEntryNative\":\n+                        return ReprEntryNative(data[\"lines\"])\n+                    else:\n+                        _report_unserialization_failure(entry_type, cls, reportdict)\n+\n+                def reprtraceback_from_dict(reprtraceback):\n+                    d = reprtraceback.copy()\n+                    d[\"reprentries\"] = [\n+                        entry_from_dict(entry_data)\n+                        for entry_data in reprtraceback[\"reprentries\"]\n+                    ]\n+                    return ReprTraceback(**d)\n+\n+                def reprcrash_from_dict(reprcrash):\n+                    return ReprFileLocation(**reprcrash)\n+\n+                def exception_info_from_dict(excinfo):\n+                    exception_info = ReprExceptionInfo(\n+                        reprtraceback=reprtraceback_from_dict(\n+                            excinfo[\"reprtraceback\"]\n+                        ),\n+                        reprcrash=reprcrash_from_dict(excinfo[\"reprcrash\"]),\n+                    )\n+                    for section in excinfo[\"sections\"]:\n+                        exception_info.addsection(*section)\n+                    return exception_info\n+\n+                reportdict[\"longrepr\"] = exception_info_from_dict(\n+                    reportdict[\"longrepr\"]\n+                )\n \n         return cls(**reportdict)\n```\n\nNote: this patch refactors the serialization helpers into reusable nested functions so the same logic can be applied recursively to chained exceptions. To fully support chained exceptions, `ReprExceptionInfo`/`ReprTraceback` must also carry a reference to the chained exception (e.g. a `chain` attribute), and `exception_info_to_dict`/`exception_info_from_dict` should recurse into it. If the `_pytest._code.code` classes in your tree already expose such a chain attribute, extend the two `exception_info_*` helpers to serialize/deserialize it recursively; otherwise the chained-exception data must first be added to those repr classes."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2b934047-96d2-9a05-83d7-edba802243a6",
+      "prompt_sha256": "224bf5734e31ee9a03e02efbb72118fca10e0350e9cee202143b623e1c6dbe5c",
+      "latency_seconds": 6.5331081250000125,
+      "api_usage": {
+        "prompt_tokens": 8745,
+        "completion_tokens": 661,
+        "total_tokens": 9406
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 630,
+      "output_text": "The issue: chained exceptions are lost during report serialization. In `src/_pytest/reports.py`, `disassembled_report` serializes only `reprtraceback` and `reprcrash`, and `_from_json` reconstructs only those, so chained-exception info is dropped. Without xdist, pytest displays the full chain (with `from`: \"The above exception was the direct cause of the following exception:\"; without `from`: \"During handling of the above exception, another exception occurred:\"); with xdist (`-n auto`) only the last exception appears. Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n\nRelevant code: `BaseReport._to_json` (originally xdist's `serialize_report`, ca03269) copies `self.__dict__`; if `longrepr` has `toterminal` and both `reprtraceback` and `reprcrash`, it calls `disassembled_report`, else stores `str(longrepr)`; paths (`py.path.local`, `Path`) become strings and `result` becomes `None`. `disassembled_report` copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, replacing values having `__dict__` with their `__dict__.copy()`, and returns `reprcrash`, `reprtraceback`, `sections`. `_from_json` (classmethod factory returning TestReport or CollectReport) rebuilds entries: `ReprEntry` from `lines`, optional `ReprFuncArgs(**data[\"reprfuncargs\"])`, `ReprFileLocation(**data[\"reprfileloc\"])`, `ReprLocals(data[\"reprlocals\"][\"lines\"])`, and `style`; `ReprEntryNative(data[\"lines\"])`; unknown types call `_report_unserialization_failure`, which prints an INTERNALERROR message with report class and dict, points to the GitHub issue tracker, and raises RuntimeError. It then builds `ReprExceptionInfo(reprtraceback=ReprTraceback(**reprtraceback), reprcrash=ReprFileLocation(**reprcrash))`, adds each section via `addsection`, and returns `cls(**reportdict)`. `pytest_report_to_serializable` adds `_report_type` (class name) for TestReport/CollectReport; `pytest_report_from_serializable` dispatches on it and asserts on unknown types.\n\nFix direction: serialize the full `ReprExceptionInfo` including chained exceptions, refactoring the entry/traceback/crash conversion into reusable helpers so the same logic can recurse into a chain. To fully support chains, `ReprExceptionInfo`/`ReprTraceback` must carry a reference to the chained exception (e.g. a `chain` attribute), and the exception-info serialize/deserialize helpers must recurse into it; if the `_pytest._code.code` classes lack such an attribute, it must first be added there."
+    }
+  ],
+  "llm_total_latency_seconds": 14.21749545800003,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.226134582999975,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8571276409846800643,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 611,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "e48fb4b18d5460c9694464f54c598c14ded83b60657c2cdd5d40385599f5d8ee",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 1750,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:37:43Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] POSIX fcntl lock/unlock correction: in django/core/files/locks.py else-branch (fcntl imported), lock(f,flags) calls fcntl.flock(_fd(f),flags) in try, returns False on OSError, else True; unlock(f) calls fcntl.flock(_fd(f),fcntl.LOCK_UN) in try, returns False on OSError, else True.\n\nApplicability conditions:\n[R1] POSIX fcntl lock/unlock correction: applies only when import fcntl succeeds (else-branch); non-blocking use (locks.LOCK_NB) needs valid return value.\n\nExceptions:\n[R1] fcntl import fails (ImportError/AttributeError) -> LOCK_EX=LOCK_SH=LOCK_NB=0 and dummy lock returns False, unlock returns True.\n\nFacts and relationships:\n[F1] defect=old POSIX lock/unlock used ret=fcntl.flock(...); return ret==0, always False since flock returns None on success and raises OSError on failure.\n[F2] windows=nt branch: LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2; lock/unlock use LockFileEx/UnlockFileEx, return bool(ret).\n[F3] __all__=('LOCK_EX','LOCK_SH','LOCK_NB','lock','unlock'); _fd returns f.fileno() if hasattr(f,'fileno') else f.\n[F4] verification(manual): lock EX=True; lock NB on new file=True; unlock=True; f2 lock NB on already-locked file=False.\n[F5] pytest=not installed in testbed env; test suite not run.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 332,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-66fa131a-06a0-98aa-9da9-3107a2d4a21f",
+      "prompt_sha256": "7df13ee29d97e13e50d4bb2d42c6aca69b7d73c14afdacf6aa6a512503bd8252",
+      "latency_seconds": 2.7389957499999866,
+      "api_usage": {
+        "prompt_tokens": 4938,
+        "completion_tokens": 373,
+        "total_tokens": 5311
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 332,
+      "output_text": "Rules:\n[R1] POSIX fcntl lock/unlock correction: in django/core/files/locks.py else-branch (fcntl imported), lock(f,flags) calls fcntl.flock(_fd(f),flags) in try, returns False on OSError, else True; unlock(f) calls fcntl.flock(_fd(f),fcntl.LOCK_UN) in try, returns False on OSError, else True.\n\nApplicability conditions:\n[R1] POSIX fcntl lock/unlock correction: applies only when import fcntl succeeds (else-branch); non-blocking use (locks.LOCK_NB) needs valid return value.\n\nExceptions:\n[R1] fcntl import fails (ImportError/AttributeError) -> LOCK_EX=LOCK_SH=LOCK_NB=0 and dummy lock returns False, unlock returns True.\n\nFacts and relationships:\n[F1] defect=old POSIX lock/unlock used ret=fcntl.flock(...); return ret==0, always False since flock returns None on success and raises OSError on failure.\n[F2] windows=nt branch: LOCK_SH=0, LOCK_NB=0x1, LOCK_EX=0x2; lock/unlock use LockFileEx/UnlockFileEx, return bool(ret).\n[F3] __all__=('LOCK_EX','LOCK_SH','LOCK_NB','lock','unlock'); _fd returns f.fileno() if hasattr(f,'fileno') else f.\n[F4] verification(manual): lock EX=True; lock NB on new file=True; unlock=True; f2 lock NB on already-locked file=False.\n[F5] pytest=not installed in testbed env; test suite not run."
+    }
+  ],
+  "llm_total_latency_seconds": 2.7389957499999866,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 2.8532764580000105,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 18311649618217601754,
+  "ratio": 0.1,
+  "source_tokens": 4178,
+  "limit_tokens": 417,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 417,
+  "retained_tokens": 332,
+  "budget_utilization": 0.7961630695443646,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "54db4f031c392c8f670682eb36c938cb9497d1af781818b032237923714ccd19",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 332,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:37Z"
+}

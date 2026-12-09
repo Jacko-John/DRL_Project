@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] OutputWrapper flush fix: when management command self.stdout/self.stderr flush() is a no-op, add explicit flush() to django.core.management.base.OutputWrapper delegating to self._out.flush(); then add CommandTests.test_outputwrapper_flush in tests/user_commands/tests.py (write 'foo', assert out.getvalue()=='foo\\n', flush, assert unchanged) and run tests/runtests.py user_commands.\n\nApplicability conditions:\n[R1] OutputWrapper flush fix: applies because OutputWrapper subclasses io.TextIOBase, whose default no-op flush() is found via MRO before __getattr__ fallback; write() routes to _out but flush() did not.\n\nExceptions:\n[R1] OutputWrapper wrapping a binary BufferedWriter -> write('hello') raises TypeError: a bytes-like object is required, not 'str'.\n\nFacts and relationships:\n[F1] source=django/core/management/base.py:120 class OutputWrapper(TextIOBase); __init__(out, ending='\\n'); __getattr__ delegates to _out; isatty checks hasattr(_out,'isatty'); write appends ending unless msg.endswith(ending), applies style_func or self.style_func.\n[F2] source=base.py:240-241 self.stdout=OutputWrapper(stdout or sys.stdout), self.stderr=OutputWrapper(stderr or sys.stderr); base.py:383/385 wrap options['stdout']/options['stderr'].\n[F3] source=migrate.py migration_progress_callback: apply_start/unapply_start/render_start write with ending=\"\" then self.stdout.flush(); apply_success writes \" OK\"/\" FAKED\"; migrate.py:279,290,301 call self.stdout.flush().\n[F4] observation step6: hasattr(io.TextIOBase,'flush')=True, io.TextIOBase.flush is method of _io._IOBase.\n[F5] observation step7: custom TextIOBase subclass with __getattr__; after flush StringIO value='hello' (no-op flush).\n[F6] observation step19: after fix, OutputWrapper(Rec) write('hello',ending='') then flush -> data='hello', flushed=['hello'].\n[F7] observation step29: test_outputwrapper_flush ok; step30: user_commands suite Ran 44 tests OK.\n[F8] observation step3: /testbed listing; untracked ?? Dockerfile; step28: pytest not installed (No module named pytest).\n[F9] user report: migrate prints \"Applying myapp.0002_auto_20200817_1030... OK\" only at end; expected \"Applying ...\" then work then OK.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 523,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-371001b5-400a-9146-85ed-563b49d9b3ed",
+      "prompt_sha256": "61317bdce6f8588cda85e5cae205bf931a21d001b6863d8e52343c3ddfc47e34",
+      "latency_seconds": 3.976888666000008,
+      "api_usage": {
+        "prompt_tokens": 13690,
+        "completion_tokens": 579,
+        "total_tokens": 14269
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 523,
+      "output_text": "Rules:\n[R1] OutputWrapper flush fix: when management command self.stdout/self.stderr flush() is a no-op, add explicit flush() to django.core.management.base.OutputWrapper delegating to self._out.flush(); then add CommandTests.test_outputwrapper_flush in tests/user_commands/tests.py (write 'foo', assert out.getvalue()=='foo\\n', flush, assert unchanged) and run tests/runtests.py user_commands.\n\nApplicability conditions:\n[R1] OutputWrapper flush fix: applies because OutputWrapper subclasses io.TextIOBase, whose default no-op flush() is found via MRO before __getattr__ fallback; write() routes to _out but flush() did not.\n\nExceptions:\n[R1] OutputWrapper wrapping a binary BufferedWriter -> write('hello') raises TypeError: a bytes-like object is required, not 'str'.\n\nFacts and relationships:\n[F1] source=django/core/management/base.py:120 class OutputWrapper(TextIOBase); __init__(out, ending='\\n'); __getattr__ delegates to _out; isatty checks hasattr(_out,'isatty'); write appends ending unless msg.endswith(ending), applies style_func or self.style_func.\n[F2] source=base.py:240-241 self.stdout=OutputWrapper(stdout or sys.stdout), self.stderr=OutputWrapper(stderr or sys.stderr); base.py:383/385 wrap options['stdout']/options['stderr'].\n[F3] source=migrate.py migration_progress_callback: apply_start/unapply_start/render_start write with ending=\"\" then self.stdout.flush(); apply_success writes \" OK\"/\" FAKED\"; migrate.py:279,290,301 call self.stdout.flush().\n[F4] observation step6: hasattr(io.TextIOBase,'flush')=True, io.TextIOBase.flush is method of _io._IOBase.\n[F5] observation step7: custom TextIOBase subclass with __getattr__; after flush StringIO value='hello' (no-op flush).\n[F6] observation step19: after fix, OutputWrapper(Rec) write('hello',ending='') then flush -> data='hello', flushed=['hello'].\n[F7] observation step29: test_outputwrapper_flush ok; step30: user_commands suite Ran 44 tests OK.\n[F8] observation step3: /testbed listing; untracked ?? Dockerfile; step28: pytest not installed (No module named pytest).\n[F9] user report: migrate prints \"Applying myapp.0002_auto_20200817_1030... OK\" only at end; expected \"Applying ...\" then work then OK."
+    }
+  ],
+  "llm_total_latency_seconds": 3.976888666000008,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.040674416999991,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 13505295464444376219,
+  "ratio": 0.05,
+  "source_tokens": 12163,
+  "limit_tokens": 608,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 608,
+  "retained_tokens": 523,
+  "budget_utilization": 0.8601973684210527,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4cde7960bf08540a16f768443e5ff5f288136194f2b23d31f3bb32459254c54c",
+  "memory_sha256": "19cb17f184e2e202809696c4818ee942239851b042568878dcdb67efc680bd25",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 523,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:43Z"
+}

@@ -1,0 +1,275 @@
+{
+  "status": "ok",
+  "memory": "except Exception:\r\n>           raise ValueError(23)\r\nE           ValueError: 23\r\n\r\nbasic/test_basic.py:94: ValueError\r\n\r\n```\r\n\r\nmy setup:\r\n```\r\npytest           4.0.2       \r\npytest-xdist     1.25.0\r\n```\n\n</issue>\n\n<code>\n[start of README.rst]\n1 .. image:: https://docs.pytest.org/en/latest/_static/pytest1.png\n2    :target: https://docs.pytest.org/en/latest/\n3    :align: center\n4    :alt: pytest\n5 \n6 \n7 ------\n8 \n9 .. image:: https://img.shields.io/pypi/v/pytest.svg\n10     :target: https://pypi.org/project/pytest/\n11 \n12 .. image:: https://img.shields.io/conda/vn/conda-forge/pytest.svg\n13     :target: https://anaconda.org/conda-forge/pytest\n14 \n15 .. image:: https://img.shields.io/pypi/pyversions/pytest.svg\n16     :target: https://pypi.org/project/pytest/\n17 \n18 .. image:: https://codecov.io/gh/pytest-dev/pytest/branch/master/graph/badge.svg\n19     :target: https://codecov.io/gh/pytest-dev/pytest\n20     :alt: Code coverage Status\n21 \n22 .. image:: https://travis-ci.org/pytest-dev/pytest.svg?branch=master\n23     :target: https://travis-ci.org/pytest-dev/pytest\n24 \n25 .. image:: https://dev.azure.com/pytest-dev/pytest/_apis/build/status/pytest-CI?branchName=master\n26     :target: https://dev.azure.com/pytest-dev/pytest\n27 \n28 .. image:: https://img.shields.io/badge/code%20style-black-000000.svg\n29     :target: https://github.com/psf/black\n30 \n31 .. image:: https://www.codetriage.com/pytest-dev/pytest/badges/users.svg\n32     :target: https://www.codetriage.com/pytest-dev/pytest\n33 \n34 The ``pytest`` framework makes it easy to write small tests, yet\n35 scales to support complex functional testing for applications and libraries.\n36 \n37 An example of a simple test:\n38 \n39 .. code-block:: python\n40 \n41     # content of test_sample.py\n42     apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 25
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "are",
+      "code",
+      "documented",
+      "explain",
+      "failure",
+      "how",
+      "information",
+      "issue",
+      "project",
+      "provided",
+      "pytest",
+      "readme",
+      "related",
+      "report",
+      "repository",
+      "s",
+      "serialization",
+      "statement",
+      "structured",
+      "test",
+      "the",
+      "to",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      3,
+      4,
+      8,
+      18,
+      7,
+      6,
+      0,
+      5,
+      24,
+      12,
+      17,
+      9,
+      22,
+      11,
+      23,
+      21,
+      16,
+      14,
+      13,
+      2,
+      1,
+      19,
+      10
+    ],
+    "scores": [
+      {
+        "chunk_id": 3,
+        "score": 2.2410901272483565,
+        "char_start": 3813,
+        "char_end": 4666
+      },
+      {
+        "chunk_id": 4,
+        "score": 2.1507069633192932,
+        "char_start": 4666,
+        "char_end": 5576
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.761219216972414,
+        "char_start": 8692,
+        "char_end": 9643
+      },
+      {
+        "chunk_id": 18,
+        "score": 1.5791757253643637,
+        "char_start": 20025,
+        "char_end": 21130
+      },
+      {
+        "chunk_id": 7,
+        "score": 1.3965367009381395,
+        "char_start": 7596,
+        "char_end": 8692
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.3909595836299005,
+        "char_start": 6616,
+        "char_end": 7596
+      },
+      {
+        "chunk_id": 0,
+        "score": 1.356726929060795,
+        "char_start": 0,
+        "char_end": 1351
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.9994022255824655,
+        "char_start": 5576,
+        "char_end": 6616
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.844866349279566,
+        "char_start": 26060,
+        "char_end": 26194
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.804911232443589,
+        "char_start": 12776,
+        "char_end": 13976
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.775222617001715,
+        "char_start": 18902,
+        "char_end": 20025
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.7090033195174755,
+        "char_start": 9643,
+        "char_end": 10629
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.6754391335821798,
+        "char_start": 24511,
+        "char_end": 25226
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.5901794614986706,
+        "char_start": 11693,
+        "char_end": 12776
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.579522238998647,
+        "char_start": 25226,
+        "char_end": 26060
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.5672026556139804,
+        "char_start": 23437,
+        "char_end": 24511
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.5342757640616536,
+        "char_start": 17722,
+        "char_end": 18902
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.43342173654597693,
+        "char_start": 15166,
+        "char_end": 16307
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.2931109615659746,
+        "char_start": 13976,
+        "char_end": 15166
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.2542564086534132,
+        "char_start": 2717,
+        "char_end": 3813
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.20669825323406688,
+        "char_start": 1351,
+        "char_end": 2717
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.1881322372497816,
+        "char_start": 21130,
+        "char_end": 22258
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.03913745696498999,
+        "char_start": 10629,
+        "char_end": 11693
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.0,
+        "char_start": 16307,
+        "char_end": 17722
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.0,
+        "char_start": 22258,
+        "char_end": 23437
+      }
+    ],
+    "selected_order": [
+      3,
+      4,
+      24
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 3,
+      "char_start": 3813,
+      "char_end": 4666,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 4,
+      "char_start": 4666,
+      "char_end": 5576,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 24,
+      "char_start": 26060,
+      "char_end": 26194,
+      "token_count": 25
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.18471345899999392,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 6726389641922561099,
+  "ratio": 0.1,
+  "source_tokens": 6114,
+  "limit_tokens": 611,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 611,
+  "retained_tokens": 535,
+  "budget_utilization": 0.8756137479541735,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "0732e7e5af5e7f35222a9430de2cae3b9e464a2af1737d14fa4bdd83d4087af9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 535,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:57Z"
+}

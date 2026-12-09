@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q006",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "Rejection text: `fail` saying `reason=STRING` is needed for boolean conditions (i.e., non-string expressions require a `reason` kwarg).  \nExpression type that bypasses rejection: non-string expressions are the ones requiring `reason`; string expressions use `cached_eval` and do not check for `reason`.  \nFallback text: `\"\"` when there is no `expr`, otherwise `\"condition: \" + str(expr)`.  \nScope separating them: the rejection applies only to non-string (boolean) condition expressions; string expressions are evaluated via `cached_eval` without that `reason` check.",
+  "finished_at": "2026-12-09T07:47:08Z"
+}

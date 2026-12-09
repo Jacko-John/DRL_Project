@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q077",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "status": "ok",
+  "answer": "The source does not record the exact pastebin URL written in the `pastebin session-log:` line by the `--pastebin=all` path in `pytest_unconfigure`. The only explicit returned paste/show URL associated with `create_new_paste` in the source is `https://bpaste.net` (the base URL used with `urlopen`). It cannot be substituted for that path because it is only the base endpoint used in the example request, not the specific paste/show URL returned for a created paste.",
+  "finished_at": "2026-12-09T06:15:15Z"
+}

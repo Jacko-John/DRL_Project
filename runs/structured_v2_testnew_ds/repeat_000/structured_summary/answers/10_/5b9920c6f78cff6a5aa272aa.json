@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_b1ab1e5c05f59eb6_q027",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "status": "ok",
+  "answer": "Expected behavior (from the “Expected behavior” section): docs can still be built when generics are involved. Observed result (from the “Actual behavior” section): autodoc’s mock._make_subclass concatenates a str to a TypeVar and raises TypeError. The triggering expression is `module + '.' + name` in `_make_subclass` (building `__display_name__`). No controlling statement is present.",
+  "finished_at": "2026-12-09T09:18:53Z"
+}

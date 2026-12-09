@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LEval_7e2d8dae9230aebb_q069",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "status": "ok",
+  "answer": "The per-word component list in the input layer includes: Word Embedding, Part-of-Speech Embedding, Named-Entity Embedding, Relation Embedding, and Feature Embeddings (Word Match, Word Frequency, Essential Term).\n\nThe later concatenation in the essential-term selector (Equation 9) uses WfQ, which is described as \"the concatenation of the POS embedding, NER embedding, relation embedding, and feature embedding from Section 3.1.1.\" So the **Word Embedding** is not included in that later concatenation.\n\nIt is not removed from the model because the word embedding is already part of WQ (the question's word representations), and the projection input is [Hq; WfQ], where Hq is the BiLSTM hidden state computed from [WQ; WCQ] — i.e., the word embedding is incorporated through WQ/Hq rather than through WfQ.",
+  "finished_at": "2026-12-09T05:46:46Z"
+}

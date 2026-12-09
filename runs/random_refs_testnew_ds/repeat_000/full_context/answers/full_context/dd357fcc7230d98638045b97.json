@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "Loong_a4eeba309d49efc8_q057",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "**Sliding-window attention (Mistral 7B):** The source states prompts can be chunked using the window size as the chunk size, with W = 4096. The last-layer theoretical attention span is approximately 131K tokens. Whole pieces: 131,072 ÷ 4,096 = **32 pieces**.\n\n**V2 training mixture (TÜLU 2):** The extended maximum length is 8,192 tokens. Using the same piece size (4,096): 8,192 ÷ 4,096 = **2 pieces**.\n\n**Counts:** 32 pieces (theoretical attention span) and 2 pieces (one V2 sample at extended max length).",
+  "finished_at": "2026-12-09T05:45:07Z"
+}

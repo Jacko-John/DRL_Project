@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "memory": "[data.txt](https://github.com/pytest-dev/pytest/files/3561212/data.txt).\\n\\nThis is the underlying cause for the problems mentioned in #5764.\\n\\nThe call goes through fine if `lexer` is changed from `python3` to `text`. This would seem like the right thing to do in any case: the console output of a `pytest` run that is being uploaded is not Python code, but arbitrary text.\\n\"}\n\n[Step 3; source=agent; statements are historical claims]\n{\"message\": \"\", \"tool_calls\": [{\"arguments\": {\"command\": \"cd /testbed && git status && git log --oneline -5\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_da0cbce9211744468e58b8d9\"}]}\n\n[Step 4; source=agent; statements are historical claims]\n{\"message\": \"\", \"observation\": {\"results\": [{\"content\": \"Here's the result of running (cat -n) on /testbed/src/_pytest/pastebin.py:\\n     1\\t# -*- coding: utf-8 -*-\\n     2\\t\\\"\\\"\\\" ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 24
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 121917987772894735,
+    "candidate_order": [
+      1,
+      21,
+      12,
+      0,
+      8,
+      6,
+      3,
+      4,
+      19,
+      22,
+      23,
+      5,
+      18,
+      15,
+      2,
+      13,
+      10,
+      14,
+      16,
+      17,
+      7,
+      20,
+      11,
+      9
+    ],
+    "selected_order": [
+      1
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 1,
+      "char_start": 954,
+      "char_end": 1857,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.2012486659999979,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 121917987772894735,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 256,
+  "budget_utilization": 0.8677966101694915,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "9fad217820995f8ad4225fef2cf4d59172d828de5812d0ef8a0fdd9b0f62cb3c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:34Z"
+}

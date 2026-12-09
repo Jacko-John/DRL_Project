@@ -1,0 +1,533 @@
+{
+  "status": "ok",
+  "memory": "Version 0.18\n------------\n\nReleased 2013-05-22\n\n-   Fixed ``__mul__`` and string splitting on Python 3.\n\n\nVersion 0.17\n------------\n\nReleased 2013-05-21\n\n-   Fixed a bug with broken interpolation on tuples.\n\n\nVersion 0.16\n------------\n\nReleased 2013-05-20\n\n-   Improved Python 3 Support and removed 2to3.\n-   Removed support for Python 3.2 and 2.5.\n\n\nVersion 0.15\n------------\n\nReleased 2011-07-20\n\n-   Fixed a typo that caused the library to fail to install on pypy and\n    jython.\n\n\nVersion 0.14\n------------\n\nReleased 2011-07-20\n\n-   Release fix for 0.13.\n\n\nVersion 0.13\n------------\n\nReleased 2011-07-20\n\n-   Do not attempt to compile extension for PyPy or Jython.\n-   Work around some 64bit Windows issues.\n\n\nVersion 0.12\n------------\n\nReleased 2011-02-17\n\n-   Improved PyPy compatibility.\n\n[end of CHANGES.rst]\n[start of $(O)\n\n.PHONY: help Makefile\n\n# Catch-all target: route all unknown targets to Sphinx using the new\n# \"make mode\" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).\n%: Makefile\n\t@$(SPHINXBUILD) -M $@ \"$(SOURCEDIR)\" \"$(BUILDDIR)\" $(SPHINXOPTS) $(O)\n\n[end of docs/Makefile]\n[start of docs/conf.py]\nfrom pallets_sphinx_themes import get_version\nfrom pallets_sphinx_themes import ProjectLink\n\n# Project --------------------------------------------------------------\n\nproject = \"MarkupSafe\"\ncopyright = \"2010 Pallets\"\nauthor = \"Pallets\"\nrelease, version = get_version(\"MarkupSafe\")\n\n# General --------------------------------------------------------------\n\ndefault_role = \"code\"\nextensions = [\n    \"sphinx.ext.autodoc\",\n    \"sphinx.ext.extlinks\",\n    \"sphinx.ext.intersphinx\",\n    \"sphinxcontrib.log_cabinet\",\n    \"pallets_sphinx_themes\",\n]\nautodoc_member_order = \"bysource\"\nautodoc_typehints = \"description\"\nautodoc_preserve_defaults = True\nextlinks = {\n    \"issue\": (\"https://github.com/pallets/markupsafe/issues/%s\", \"#%s\"),\n    \"pr\": (\"https://github.com/pallets/markupsafe/pull/%s\", \"#%s\"),\n}\nintersphinx_mapping = {\n    \"python\": (\"https://docs.python.org/3/\", None),\n}\n\n# HTML -----------------------------------------------------------------\n\nhtml_theme = \"jinja\"\nhtml_theme_options = {\"index_sidebar_logo\": False}\nhtml_context = {\n    \"project_links\": [\n        ProjectLink(\"Donate\", \"https://palletsprojects.com/donate\"),\n        ProjectLink(\"PyPI Releases\", \"https://pypi.org/project/MarkupSafe/\"),\n        ProjectLink(\"Source Code\", \"https://github.com/pallets/markupsafe/\"),\n        ProjectLink(\"Issue Tracker\", \"https://github.com/pallets/markupsafe/issues/\"),\n        ProjectLink(\"Chat\", \"https://discord.gg/pallets\"),\n    ]\n}\nhtml_sidebars = {\n    \"index\": [\"project.html\", \"localtoc.html\", \"searchbox.html\", \"ethicalads.html\"],\n    \"**\": [\"localtoc.html\", \"relations.html\", \"searchbox.html\", \"ethicalads.html\"],\n}\nsinglehtml_sidebars = {\"index\": [\"project.html\", \"localtoc.html\", \"ethicalads.html\"]}\nhtml_title = f\"MarkupSafe Documentation ({version})\"\nhtml_show_sourcelink = False\n\n[end of docs/conf.py]\n[start of docs/html.rst]\n.. currentmodule:: markupsafe\n\nHTML Representations\n====================\n\nIn many frameworks, if a class implements an ``__html__`` method it\nwill be used to get the object's representation in HTML. MarkupSafe's\n:func:`escape` function and :class:`Markup` class understand and\nimplement this method. If an object has an ``__html__`` method it will\nbe called rather than converting the object to a string, and the result\nwill be assumed safe and not escaped.\n\nFor example, an ``Image`` class might automatically generate an\n``<img>`` tag:\n\n.. code-block:: python\n\n    class Image:\n        def __init__(self, url):\n            self.url = url\n\n        def __html__(self):\n            return f'<img src=\"{self.url}\">'\n\n.. code-block:: pycon\n\n    >>> img = Image(\"/static/logo.png\")\n    >>> Markup(img)\n    Markup('<img src=\"/static/logo.png\">')\n\nSince this HTML.\n\n    :param s: An object to be converted to a string and escaped.\n    :return: A :class:`Markup` string with the escaped text.\n    \"\"\"\n    # If the object is already a plain string, skip __html__ check and string\n    # conversion. This is the most common use case.\n    # Use type(s) instead of s.__class__ because a proxy object may be reporting\n    # the __class__ of the proxied value.\n    if type(s) is str:\n        return Markup(_escape_inner(s))\n\n    if hasattr(s, \"__html__\"):\n        return Markup(s.__html__())\n\n    return Markup(_escape_inner(str(s)))\n\n\ndef escape_silent(s: t.Any | None, /) -> Markup:\n    \"\"\"Like :func:`escape` but treats ``None`` as the empty string.\n    Useful with optional values, as otherwise you get the string\n    ``'None'`` when the value is ``None``.\n\n    >>> escape(None)\n    Markup('None')\n    >>> escape_silent(None)\n    Markup('')\n    \"\"\"\n    if s is None:\n        return Markup()\n\n    return escape(s)\n\n\ndef soft_str(s: t.Any, /) -> str:\n    \"\"\"Convert /) -> int:\n        return int(self.obj)\n\n    def __float__(self, /) -> float:\n        return float(self.obj)\n\n\ndef __getattr__(name: str) -> t.Any:\n    if name == \"__version__\":\n        import importlib.metadata\n        import warnings\n\n        warnings.warn(\n            \"The '__version__' attribute is deprecated and will be removed in\"\n            \" MarkupSafe 3.1. Use feature detection, or\"\n            ' `importlib.metadata.version(\"markupsafe\")`, instead.',\n            stacklevel=2,\n        )\n        return importlib.metadata.version(\"markupsafe\")\n\n    raise AttributeError(name)\n\n[end of src/markupsafe/__init__.py]\n[start of src/markupsafe/_native.py]\ndef _escape_inner(s: str, /) -> str:\n    return (\n        s.replace(\"&\", \"&amp;\")\n        .replace(\">\", \"&gt;\")\n        .replace(\"<\", \"&lt;\")\n        .replace(\"'\", \"&#39;\")\n        .replace('\"', \"&#34;\")\n    )\n\n[end of src/markupsafe/_native.py]\n[start of src/markupsafe/_speedups.pyi]\ndef _escape_inner(s: str, /) -> str: ...\n\n[end of ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 61
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "alignment",
+      "among",
+      "and",
+      "branching",
+      "chronological",
+      "conventions",
+      "documented",
+      "history",
+      "including",
+      "markupsafe",
+      "metadata",
+      "project",
+      "relationships",
+      "release",
+      "releases",
+      "s",
+      "series",
+      "the",
+      "understand",
+      "version"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      59,
+      47,
+      36,
+      21,
+      37,
+      35,
+      10,
+      16,
+      15,
+      45,
+      17,
+      20,
+      0,
+      1,
+      2,
+      18,
+      46,
+      33,
+      31,
+      60,
+      11,
+      48,
+      6,
+      3,
+      53,
+      32,
+      7,
+      19,
+      5,
+      4,
+      49,
+      9,
+      8,
+      13,
+      30,
+      12,
+      38,
+      22,
+      39,
+      51,
+      40,
+      52,
+      34,
+      58,
+      28,
+      23,
+      29,
+      27
+    ],
+    "scores": [
+      {
+        "chunk_id": 59,
+        "score": 2.3557163825677314,
+        "char_start": 54227,
+        "char_end": 55226
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.9749391384869082,
+        "char_start": 42369,
+        "char_end": 43370
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.930026478097346,
+        "char_start": 32921,
+        "char_end": 33921
+      },
+      {
+        "chunk_id": 21,
+        "score": 1.5633428020473983,
+        "char_start": 21022,
+        "char_end": 21849
+      },
+      {
+        "chunk_id": 37,
+        "score": 1.5070390404719294,
+        "char_start": 33921,
+        "char_end": 34968
+      },
+      {
+        "chunk_id": 35,
+        "score": 1.2847816090878827,
+        "char_start": 31969,
+        "char_end": 32921
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.2804648697979397,
+        "char_start": 9918,
+        "char_end": 11094
+      },
+      {
+        "chunk_id": 16,
+        "score": 1.2746434809708638,
+        "char_start": 16535,
+        "char_end": 17484
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.2294822006712718,
+        "char_start": 15316,
+        "char_end": 16535
+      },
+      {
+        "chunk_id": 45,
+        "score": 1.1593355284889748,
+        "char_start": 40487,
+        "char_end": 41422
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.0486157521746966,
+        "char_start": 17484,
+        "char_end": 18471
+      },
+      {
+        "chunk_id": 20,
+        "score": 1.0224360433200121,
+        "char_start": 20147,
+        "char_end": 21022
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.863574653386434,
+        "char_start": 0,
+        "char_end": 1191
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.8602526207569103,
+        "char_start": 1191,
+        "char_end": 2311
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.8108079850733418,
+        "char_start": 2311,
+        "char_end": 3305
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.8082378183393263,
+        "char_start": 18471,
+        "char_end": 19295
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.7543671882524858,
+        "char_start": 41422,
+        "char_end": 42369
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.7327658334901982,
+        "char_start": 30084,
+        "char_end": 31042
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.6807285132064569,
+        "char_start": 28025,
+        "char_end": 29063
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.6663419496605334,
+        "char_start": 55226,
+        "char_end": 55325
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.6333100736080316,
+        "char_start": 11094,
+        "char_end": 12195
+      },
+      {
+        "chunk_id": 48,
+        "score": 0.6194125033949438,
+        "char_start": 43370,
+        "char_end": 44334
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.614989696717915,
+        "char_start": 6368,
+        "char_end": 7257
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.5319407881595454,
+        "char_start": 3305,
+        "char_end": 4274
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.5289292260134837,
+        "char_start": 48199,
+        "char_end": 49272
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.5039593667724772,
+        "char_start": 29063,
+        "char_end": 30084
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.4941663620174547,
+        "char_start": 7257,
+        "char_end": 8262
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.4785690283490599,
+        "char_start": 19295,
+        "char_end": 20147
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.43012484244894117,
+        "char_start": 5299,
+        "char_end": 6368
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.36660051992652426,
+        "char_start": 4274,
+        "char_end": 5299
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.3562954497308065,
+        "char_start": 44334,
+        "char_end": 45236
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.2973361750241091,
+        "char_start": 9049,
+        "char_end": 9918
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.282528421599788,
+        "char_start": 8262,
+        "char_end": 9049
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.28169101893143567,
+        "char_start": 13316,
+        "char_end": 14376
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.23479041078878138,
+        "char_start": 27209,
+        "char_end": 28025
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.2321947421392645,
+        "char_start": 12195,
+        "char_end": 13316
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.22611644319328203,
+        "char_start": 34968,
+        "char_end": 35839
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.207171358796599,
+        "char_start": 21849,
+        "char_end": 22537
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.2011090043268776,
+        "char_start": 35839,
+        "char_end": 36666
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.1912171345796843,
+        "char_start": 46221,
+        "char_end": 47247
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.18230731078344609,
+        "char_start": 36666,
+        "char_end": 37611
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.1764703501118206,
+        "char_start": 47247,
+        "char_end": 48199
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.14248429123218173,
+        "char_start": 31042,
+        "char_end": 31969
+      },
+      {
+        "chunk_id": 58,
+        "score": 0.10014821968512687,
+        "char_start": 53186,
+        "char_end": 54227
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.09425188790668687,
+        "char_start": 25741,
+        "char_end": 26584
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.09417614053326268,
+        "char_start": 22537,
+        "char_end": 23136
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.09020903243406422,
+        "char_start": 26584,
+        "char_end": 27209
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.05069106259670195,
+        "char_start": 24988,
+        "char_end": 25741
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.0,
+        "char_start": 14376,
+        "char_end": 15316
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.0,
+        "char_start": 23136,
+        "char_end": 23764
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.0,
+        "char_start": 23764,
+        "char_end": 24369
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.0,
+        "char_start": 24369,
+        "char_end": 24988
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.0,
+        "char_start": 37611,
+        "char_end": 38250
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.0,
+        "char_start": 38250,
+        "char_end": 38863
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.0,
+        "char_start": 38863,
+        "char_end": 39659
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.0,
+        "char_start": 39659,
+        "char_end": 40487
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.0,
+        "char_start": 45236,
+        "char_end": 46221
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.0,
+        "char_start": 49272,
+        "char_end": 50218
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.0,
+        "char_start": 50218,
+        "char_end": 51155
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.0,
+        "char_start": 51155,
+        "char_end": 52078
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.0,
+        "char_start": 52078,
+        "char_end": 53186
+      }
+    ],
+    "selected_order": [
+      21,
+      35,
+      36,
+      37,
+      47,
+      59
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 21,
+      "char_start": 21022,
+      "char_end": 21849,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 31969,
+      "char_end": 32921,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 36,
+      "char_start": 32921,
+      "char_end": 33921,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 37,
+      "char_start": 33921,
+      "char_end": 34968,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 47,
+      "char_start": 42369,
+      "char_end": 43370,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 59,
+      "char_start": 54227,
+      "char_end": 55226,
+      "token_count": 248
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.9149426250000019,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_3fd4d8700102081d",
+  "goal_id": "LongCodeBench_3fd4d8700102081d_g05",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 16026645286426765151,
+  "ratio": 0.1,
+  "source_tokens": 15219,
+  "limit_tokens": 1521,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1521,
+  "retained_tokens": 1517,
+  "budget_utilization": 0.997370151216305,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3fd4d8700102081d140b9d3aa4b5fc2cdafb66bc79b41a2071241b6d8e911660",
+  "memory_sha256": "9601bdda5199aca2d972ac16654cca295ee5887184ddeee8c3bc5692c4cfa252",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 1517,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:56Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_9184fa35386f0460_q005",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The existing dense, unweighted RidgeCV test uses n_samples = 10 and n_features = 5. With the default `gcv_mode='auto'`, the implementation chooses the eigendecomposition-based path when `n_samples > n_features`; otherwise it uses SVD. Keeping n_samples = 10 fixed and increasing n_features by 1 per fit, the first feature count where n_features ≥ n_samples (so SVD is used instead of eigendecomposition) is **10 features**.",
+  "finished_at": "2026-12-09T06:49:24Z"
+}

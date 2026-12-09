@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_d0b2f3b2ab202c17_q162",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g01",
+  "status": "ok",
+  "answer": "The module is `sphinx.application` (the source shows `logger = logging.getLogger(__name__)` and the `Extension` class/`verify_needs_extensions` routine). In `verify_needs_extensions`, the check is `reqversion > extension.version`; with reqversion 1.2 and loaded version 1.10, the comparison is string-based, so `\"1.2\" > \"1.10\"` is True, and it raises `VersionRequirementError`.",
+  "finished_at": "2026-12-09T07:16:13Z"
+}

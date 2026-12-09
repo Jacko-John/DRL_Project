@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_7e2d8dae9230aebb_q069",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "status": "ok",
+  "answer": "The per-word component list includes GloVe word embeddings, POS embeddings, named-entity embeddings, relation embeddings, and three handcrafted features (word match, logarithmic term frequency, and essential-term feature). The later concatenation for the essential-term selector is [Hq; we], which includes the essential-term feature vector we but not the other per-word input components (word, POS, NE, relation embeddings, word match, log term frequency). This does not remove them from the model because they are already incorporated into Hq through the input embeddings WQ that feed the BiLSTM sequence modeling; the selector concatenation only adds we on top of the already-encoded question representation.",
+  "finished_at": "2026-12-09T07:44:47Z"
+}

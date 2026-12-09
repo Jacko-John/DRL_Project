@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "Loong_a4eeba309d49efc8_q057",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g01",
+  "status": "ok",
+  "answer": "The sliding-window attention rule in the source uses a window of W = 3 tokens per layer. The reported last-layer theoretical attention span is W × layer count; for Mistral 7B (32 layers) that is 3 × 32 = 96 tokens. Whole pieces of size 3 contained in 96 = **32 pieces**.\n\nThe extended maximum length reported for the V2 training mixture is 32k (32,768 tokens). Pieces of size 3 needed to cover one sample = 32,768 / 3 = 10,922.67, so **10,923 pieces** (rounding up to cover the full sample).\n\n**Counts: 32 pieces; 10,923 pieces.**",
+  "finished_at": "2026-12-09T06:46:10Z"
+}

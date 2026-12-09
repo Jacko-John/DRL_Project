@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Cornea marker for refractive keratotomy (RK): a rotary knife blade assembly (annular cap, central opening) fits a handled holder, preferably snap-fit, allowing controlled rotation and replacement with a different blade assembly. Blade pairs are diametrically opposed, co-planar, radial; concave cutting edges match the convex cornea (about 47 diopters), inner ends exposed in the opening for centration/spacing from the clear zone. Blade alignment indicia set against holder meridian indicia (e.g., vertical 90°, horizontal 0°/180°) mark selected meridians; elliptical frames suit ast",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 139,
+  "post_rewrite_output_tokens": 134,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 134,
+      "kept_tokens": 131,
+      "removed_token_start": 131,
+      "removed_token_end": 134,
+      "removed_char_start": 584,
+      "removed_char_end": 593,
+      "removed_text": "igmatism."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c6443b7b-3028-9fc1-a319-78c6a255c4b6",
+      "prompt_sha256": "b87ec6255b04c2ee5570c9139877f14f06bd0f477089f7f26a492c87e29328b5",
+      "latency_seconds": 3.7504817909999986,
+      "api_usage": {
+        "prompt_tokens": 2813,
+        "completion_tokens": 131,
+        "total_tokens": 2944
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 139,
+      "output_text": "Cornea marker for refractive keratotomy (RK) marking: a rotary knife blade assembly (annular cap, central opening) fits into a holder with a handle, preferably snap-fit, allowing controlled rotation and replacement with a different blade assembly. Blade pairs are diametrically opposed, co-planar, radial; concave cutting edges match the convex cornea (about 47 diopters), inner ends exposed in the opening for centration/spacing from the clear zone. Blade alignment indicia set against holder meridian indicia (e.g., vertical 90°, horizontal 0°/180°) mark selected meridians; elliptical frames suit astigmatism."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7b008ad2-8676-9d41-8eda-550af6a910f0",
+      "prompt_sha256": "a15d93dbaa8ed34b33fb7e8181925d9a0b162553f603281d40a1bbd6b596d6c1",
+      "latency_seconds": 1.4636537909999845,
+      "api_usage": {
+        "prompt_tokens": 2983,
+        "completion_tokens": 126,
+        "total_tokens": 3109
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 134,
+      "output_text": "Cornea marker for refractive keratotomy (RK): a rotary knife blade assembly (annular cap, central opening) fits a handled holder, preferably snap-fit, allowing controlled rotation and replacement with a different blade assembly. Blade pairs are diametrically opposed, co-planar, radial; concave cutting edges match the convex cornea (about 47 diopters), inner ends exposed in the opening for centration/spacing from the clear zone. Blade alignment indicia set against holder meridian indicia (e.g., vertical 90°, horizontal 0°/180°) mark selected meridians; elliptical frames suit astigmatism."
+    }
+  ],
+  "llm_total_latency_seconds": 5.214135581999983,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 5.303268750000001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_6816365e27562f27",
+  "goal_id": "LEval_6816365e27562f27_g07",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 4749084161586173732,
+  "ratio": 0.05,
+  "source_tokens": 2626,
+  "limit_tokens": 131,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 131,
+  "retained_tokens": 131,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "6816365e27562f2718b39157a63838e7cbb88a0c06d4a63e35882b1c980270e9",
+  "memory_sha256": "e40ea2e1c791e1968b2445dfd7617376dd67c155f0dfeffad39b0c48181d89a8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 139,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:10Z"
+}

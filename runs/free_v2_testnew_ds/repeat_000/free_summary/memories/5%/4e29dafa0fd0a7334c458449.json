@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Data integrity—accuracy, completeness, consistency, trustworthiness throughout the lifecycle—is foundational: compromised data can make analysis wrong even if the analyst did nothing wrong, and one missing piece can make all data useless. Risks arise whenever data is replicated (out-of-sync copies), transferred (interruption yields incomplete data), or manipulated (errors), plus human error, viruses, malware, hacking, and system failures. Warehouses or engineering teams often handle integrity, but analysts must verify completeness and validity before analysis.\n\nMatch data to the objective (revenue table for revenue; reviews table for average ratings). Limitations: uncleaned data must wait for thorough cleaning; duplicate rows (e.g., one per subscription type) inflate user counts and require format or calculation changes; insufficient data may require changing the process or finding alternate sources. Incomplete data is like a partial picture. Example: limited delivery-tracking data led to new processes tracking details such as number of stops, reducing purchase-to-delivery time and improving satisfaction.\n\nFor insufficient data, recognize it after defining the objective. Examples: one booking site limits to one source; still-updating data may be incomplete (wait a month, adjust the objective, or estimate month four from three months' trends, labeling it a best estimate); outdated data may require a new dataset; geographically limited data is unreliable for a global company. Options: identify trends with available data, wait if time allows, adjust the objective with stakeholders, or find a new dataset. A support-center forecast needed at least a couple of years of data to account for year-to-year and seasonal changes",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 781,
+  "post_rewrite_output_tokens": 741,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 741,
+      "kept_tokens": 323,
+      "removed_token_start": 323,
+      "removed_token_end": 741,
+      "removed_char_start": 1745,
+      "removed_char_end": 3583,
+      "removed_text": " (e.g., January refund spike), enabling a recommendation to hire more in January.\n\nA population is all possible values in a dataset; a sample is a representative part used to predict the whole, being cheaper and faster. Sampling bias occurs when a sample over- or underrepresents groups (e.g., surveying only smartphone owners). Random sampling gives every possible sample type an equal chance.\n\nStatistical power is the probability of getting meaningful results from a test; larger samples generally increase it. Shown as a value out of one (0.6 = 60%); at 60%, a 60% chance of a statistically significant result and 40% chance the result is wrong. At least 0.8 (80%) is usually needed. Confounders (other promotions, novelty-seeking customers, construction) must be considered when choosing sample size.\n\nSample size inputs: confidence level, population size, margin of error. Ideal confidence is 99%, but most industries hope for at least 90–95%; pharmaceuticals want it as high as possible, while a paint company testing colors can accept lower. For 500 students, 95% confidence, 5% margin: sample ≈218 (minimum); changing margin to 3% raises it to ≈341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin of error is the maximum expected difference between sample and population results; closer to zero means closer match. A 60% result with 10% margin gives 50–70% (counted both directions); at 95% confidence, a 95% chance the population falls in that range. Overlap with 50% makes the result inconclusive; a 5% margin (55–65%) requires a larger sample. Decreasing confidence level also lowers margin of error but reduces accuracy. Calculation needs population size, sample size, and confidence level. Drug study: sample 500, population ~80 million (1% of world), 99% confidence → margin ≈6% (±)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ff15d8ab-38b6-90da-ac97-683adf094610",
+      "prompt_sha256": "2acfbc008f807278b3fe62dc1f5a55a3e0a2fed269694948d8217adee1f0d2b7",
+      "latency_seconds": 6.2759445000000085,
+      "api_usage": {
+        "prompt_tokens": 6767,
+        "completion_tokens": 773,
+        "total_tokens": 7540
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 781,
+      "output_text": "**Data integrity and analysis decisions:** Data integrity is the accuracy, completeness, consistency, and trustworthiness of data throughout its lifecycle; low integrity can make analysis wrong even if the analyst did nothing wrong, and one missing piece can make all data useless. Integrity can be compromised whenever data is replicated (out-of-sync copies), transferred (interrupted transfer yields incomplete data), manipulated (errors reduce efficiency), or affected by human error, viruses, malware, hacking, or system failures. Data warehouses or engineering teams often handle integrity, but analysts must double-check completeness and validity before analysis.\n\n**Matching data to objectives and limitations:** Choose the table matching the question (revenue table for revenue; reviews table for average ratings). Limitations: uncleaned data must wait for thorough cleaning; duplicate rows (e.g., one row per subscription type) inflate user counts and require format or calculation changes; insufficient data may require changing the process or finding alternate sources. Incomplete data is like a partial picture—hard to see the whole. Example: limited delivery-tracking data led to new processes tracking details such as number of stops, reducing purchase-to-delivery time and improving satisfaction.\n\n**Insufficient data responses:** Recognize insufficiency after defining the objective. Examples: one booking site limits to one source; still-updating data may be incomplete (wait a month, adjust objective, or estimate month four from three months' trends, labeling it a best estimate); outdated data may require a new dataset; geographically limited data is unreliable for a global company. Options: identify trends with available data, wait if time allows, adjust the objective with stakeholders, or find a new dataset. A support-center forecast needed at least a couple of years of data to account for year-to-year and seasonal changes (e.g., January refund spike), enabling a recommendation to hire more in January.\n\n**Sampling:** A population is all possible values in a dataset; a sample is a representative part used to predict the whole, being cheaper and faster. Sampling bias occurs when a sample over- or underrepresents groups (e.g., surveying only smartphone owners). Random sampling gives every possible sample type an equal chance.\n\n**Statistical power:** Probability of getting meaningful results from a test; larger samples generally increase it. Shown as a value out of one (0.6 = 60%); at 60%, a 60% chance of a statistically significant result and 40% chance the result is wrong. At least 0.8 (80%) is usually needed. Confounders (other promotions, novelty-seeking customers, construction) must be considered when choosing sample size.\n\n**Sample size calculation:** Inputs are confidence level, population size, and margin of error. Ideal confidence is 99%, but most industries hope for at least 90–95%; pharmaceuticals want it as high as possible, while a paint company testing colors can accept lower. For 500 students, 95% confidence, 5% margin: sample ≈218 (minimum); changing margin to 3% raises it to ≈341. Confidence level and margin of error are independent and need not sum to 100%.\n\n**Margin of error:** Maximum expected difference between sample and population results; closer to zero means closer match. A 60% result with 10% margin gives 50–70% (counted both directions); at 95% confidence, a 95% chance the population falls in that range. Overlap with 50% makes the result inconclusive; a 5% margin (55–65%) requires a larger sample. Decreasing confidence level also lowers margin of error but reduces accuracy. Calculation needs population size, sample size, and confidence level. Drug study: sample 500, population ~80 million (1% of world), 99% confidence → margin ≈6% (±)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8bd70726-4dc0-9df7-9056-fcfd1ff75f1f",
+      "prompt_sha256": "0c5e375336522906172131d1387049a9a5ffcc16f7db9eabf58bb514bd00a256",
+      "latency_seconds": 6.696165707999995,
+      "api_usage": {
+        "prompt_tokens": 7579,
+        "completion_tokens": 730,
+        "total_tokens": 8309
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 741,
+      "output_text": "Data integrity—accuracy, completeness, consistency, trustworthiness throughout the lifecycle—is foundational: compromised data can make analysis wrong even if the analyst did nothing wrong, and one missing piece can make all data useless. Risks arise whenever data is replicated (out-of-sync copies), transferred (interruption yields incomplete data), or manipulated (errors), plus human error, viruses, malware, hacking, and system failures. Warehouses or engineering teams often handle integrity, but analysts must verify completeness and validity before analysis.\n\nMatch data to the objective (revenue table for revenue; reviews table for average ratings). Limitations: uncleaned data must wait for thorough cleaning; duplicate rows (e.g., one per subscription type) inflate user counts and require format or calculation changes; insufficient data may require changing the process or finding alternate sources. Incomplete data is like a partial picture. Example: limited delivery-tracking data led to new processes tracking details such as number of stops, reducing purchase-to-delivery time and improving satisfaction.\n\nFor insufficient data, recognize it after defining the objective. Examples: one booking site limits to one source; still-updating data may be incomplete (wait a month, adjust the objective, or estimate month four from three months' trends, labeling it a best estimate); outdated data may require a new dataset; geographically limited data is unreliable for a global company. Options: identify trends with available data, wait if time allows, adjust the objective with stakeholders, or find a new dataset. A support-center forecast needed at least a couple of years of data to account for year-to-year and seasonal changes (e.g., January refund spike), enabling a recommendation to hire more in January.\n\nA population is all possible values in a dataset; a sample is a representative part used to predict the whole, being cheaper and faster. Sampling bias occurs when a sample over- or underrepresents groups (e.g., surveying only smartphone owners). Random sampling gives every possible sample type an equal chance.\n\nStatistical power is the probability of getting meaningful results from a test; larger samples generally increase it. Shown as a value out of one (0.6 = 60%); at 60%, a 60% chance of a statistically significant result and 40% chance the result is wrong. At least 0.8 (80%) is usually needed. Confounders (other promotions, novelty-seeking customers, construction) must be considered when choosing sample size.\n\nSample size inputs: confidence level, population size, margin of error. Ideal confidence is 99%, but most industries hope for at least 90–95%; pharmaceuticals want it as high as possible, while a paint company testing colors can accept lower. For 500 students, 95% confidence, 5% margin: sample ≈218 (minimum); changing margin to 3% raises it to ≈341. Confidence level and margin of error are independent and need not sum to 100%.\n\nMargin of error is the maximum expected difference between sample and population results; closer to zero means closer match. A 60% result with 10% margin gives 50–70% (counted both directions); at 95% confidence, a 95% chance the population falls in that range. Overlap with 50% makes the result inconclusive; a 5% margin (55–65%) requires a larger sample. Decreasing confidence level also lowers margin of error but reduces accuracy. Calculation needs population size, sample size, and confidence level. Drug study: sample 500, population ~80 million (1% of world), 99% confidence → margin ≈6% (±)."
+    }
+  ],
+  "llm_total_latency_seconds": 12.972110208000004,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.169174666999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 12279902650184148023,
+  "ratio": 0.05,
+  "source_tokens": 6461,
+  "limit_tokens": 323,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 323,
+  "retained_tokens": 323,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "3dfa063b4ce767363fc7bee6e20565052569b0f3eea24c29750937becb107b98",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 781,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:09Z"
+}

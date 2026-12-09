@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q183",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "status": "ok",
+  "answer": "Under the original code, both lock attempts would return False: `fcntl.flock` returns None on success, so `ret == 0` is False even when the lock succeeds (and it raises OSError on failure).\n\nPost-fix observed values in the manual scenario: first exclusive lock True; second non-blocking exclusive lock on the already-locked file False; unlock True.\n\nThe automated attempt could not run because `pytest` was not installed.",
+  "finished_at": "2026-12-09T08:46:02Z"
+}

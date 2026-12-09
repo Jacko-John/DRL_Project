@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The `--pastebin` option submits pytest output to bpaste.net. In `src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params with `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, and `\"expiry\": \"1week\"`, then calls `urlopen(\"https://bpaste.net\", data=urlencode(params).encode(\"ascii\")).read()`. For some contents this raises \"HTTP Error 400: Bad Request\"; the call succeeds if the lexer is changed from `python3` to `text`. The uploaded pytest console output is arbitrary text, not Python code, so `text` is appropriate. This is the underlying cause of the problems in issue #5764.\n\nThe option is registered in `pytest_addoption` with choices `failed` and `all`. For `all`, `pytest_configure` (trylast) tees terminal-reporter writes into a temporary binary file, encoding text as UTF-8; it does nothing if no terminal reporter plugin is present (e.g., a slave node under pytest-xdist). `pytest_unconfigure` reads the session log, closes/deletes the file, undoes the write patching, writes the separator \"Sending information to Paste Service\", calls `create_new_paste`, and prints the URL. `pytest_terminal_summary` handles `failed`: for each failed report it gets a message from the last traceback entry's `reprfileloc` (falling back to `_getfailureheadline`), renders the report to a terminal writer with stringio, asserts non-empty, pastes it, and prints \"msg --> url\". `create_new_paste` parses the response with regex `href=\"/raw/(\\w+)\"` and returns `url + \"/show/\" + group(1)`, else \"bad response: \" + response.\n\n`doc/en/example/assertion/failure_demo.py` exercises assertion introspection: helpers `otherfunc`, `somefunc`, `otherfunc_multi`, `globf`; parametrized `test_generative`; classes `TestFailing` (simple, multiline, not), `TestSpecialisedExplanations` (text",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 501,
+  "post_rewrite_output_tokens": 491,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 491,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 491,
+      "removed_char_start": 1816,
+      "removed_char_end": 1990,
+      "removed_text": "/list/dict/set/dataclass/attrs equality and membership cases), `TestRaises`, `TestMoreErrors`, `TestCustomAssertMsg`; plus attribute, dynamic-compile, and module-level tests."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c2379a61-38bd-93f1-a99e-eae25d368afd",
+      "prompt_sha256": "6ce9f5615373445806b8e6bdeac14192a7fa7426bdee46ec09ed1631036c478a",
+      "latency_seconds": 4.745711040999993,
+      "api_usage": {
+        "prompt_tokens": 9690,
+        "completion_tokens": 537,
+        "total_tokens": 10227
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 501,
+      "output_text": "The `--pastebin` option submits pytest output to bpaste.net. In `src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params with `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, and `\"expiry\": \"1week\"`, then calls `urlopen(\"https://bpaste.net\", data=urlencode(params).encode(\"ascii\")).read()`. For some contents this raises \"HTTP Error 400: Bad Request\"; the call succeeds if the lexer is changed from `python3` to `text`. The console output of a pytest run being uploaded is arbitrary text, not Python code, so `text` is the appropriate lexer. This is the underlying cause of the problems in issue #5764.\n\nThe option is registered in `pytest_addoption` with choices `failed` and `all`. For `all`, `pytest_configure` (trylast) tees terminal-reporter writes into a temporary binary file, encoding text as UTF-8; it does nothing if no terminal reporter plugin is present (e.g., a slave node under pytest-xdist). `pytest_unconfigure` reads the session log, closes/deletes the file, undoes the write patching, writes a separator \"Sending information to Paste Service\", calls `create_new_paste`, and prints the resulting URL. `pytest_terminal_summary` handles `failed`: for each failed report it gets a message from the last traceback entry's `reprfileloc` (falling back to `_getfailureheadline`), renders the report to a terminal writer with stringio, asserts non-empty, pastes it, and prints \"msg --> url\". `create_new_paste` parses the response with regex `href=\"/raw/(\\w+)\"` and returns `url + \"/show/\" + group(1)`, else \"bad response: \" + response.\n\nThe demonstration file `doc/en/example/assertion/failure_demo.py` exercises assertion introspection: helpers `otherfunc`, `somefunc`, `otherfunc_multi`, `globf`; parametrized `test_generative`; classes `TestFailing` (simple, multiline, not), `TestSpecialisedExplanations` (text/list/dict/set/dataclass/attrs equality and membership cases), `TestRaises`, `TestMoreErrors`, `TestCustomAssertMsg`; plus attribute, dynamic-compile, and module-level tests."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7c1cb475-ef8e-98fb-859d-ae28d91b09e1",
+      "prompt_sha256": "0eaf6dfe6a6a1acb3e1cafc12d41406d14ece7f0c5668ea357de89b54c0ccb56",
+      "latency_seconds": 3.816135750000001,
+      "api_usage": {
+        "prompt_tokens": 10257,
+        "completion_tokens": 526,
+        "total_tokens": 10783
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 491,
+      "output_text": "The `--pastebin` option submits pytest output to bpaste.net. In `src/_pytest/pastebin.py`, `create_new_paste(contents)` builds params with `\"code\": contents`, `\"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\"`, and `\"expiry\": \"1week\"`, then calls `urlopen(\"https://bpaste.net\", data=urlencode(params).encode(\"ascii\")).read()`. For some contents this raises \"HTTP Error 400: Bad Request\"; the call succeeds if the lexer is changed from `python3` to `text`. The uploaded pytest console output is arbitrary text, not Python code, so `text` is appropriate. This is the underlying cause of the problems in issue #5764.\n\nThe option is registered in `pytest_addoption` with choices `failed` and `all`. For `all`, `pytest_configure` (trylast) tees terminal-reporter writes into a temporary binary file, encoding text as UTF-8; it does nothing if no terminal reporter plugin is present (e.g., a slave node under pytest-xdist). `pytest_unconfigure` reads the session log, closes/deletes the file, undoes the write patching, writes the separator \"Sending information to Paste Service\", calls `create_new_paste`, and prints the URL. `pytest_terminal_summary` handles `failed`: for each failed report it gets a message from the last traceback entry's `reprfileloc` (falling back to `_getfailureheadline`), renders the report to a terminal writer with stringio, asserts non-empty, pastes it, and prints \"msg --> url\". `create_new_paste` parses the response with regex `href=\"/raw/(\\w+)\"` and returns `url + \"/show/\" + group(1)`, else \"bad response: \" + response.\n\n`doc/en/example/assertion/failure_demo.py` exercises assertion introspection: helpers `otherfunc`, `somefunc`, `otherfunc_multi`, `globf`; parametrized `test_generative`; classes `TestFailing` (simple, multiline, not), `TestSpecialisedExplanations` (text/list/dict/set/dataclass/attrs equality and membership cases), `TestRaises`, `TestMoreErrors`, `TestCustomAssertMsg`; plus attribute, dynamic-compile, and module-level tests."
+    }
+  ],
+  "llm_total_latency_seconds": 8.561846790999994,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.566779709000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 1704140691932076844,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "1fc0285b4e47c605e6e2c600f016e494280ae7ce683653034639f3a0e9271f92",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 501,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:38:14Z"
+}

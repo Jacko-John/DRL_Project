@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_4c21e0b7c08a1775_q017",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "status": "ok",
+  "answer": "The block runs from the `@dispatch(type(EmptySet), Set)` handler (line 439) through the `@dispatch(Naturals, Interval)` handler (line 488). The dispatch handlers in that block are:\n\n1. `type(EmptySet), Set` → `return S.EmptySet`\n2. `UniversalSet, Set` → `return b`\n3. `FiniteSet, FiniteSet` → `return FiniteSet(...)`\n4. `FiniteSet, Set` → try/except body\n5. `Set, Set` → `return None`\n6. `Integers, Rationals` → `return a`\n7. `Naturals, Interval` → `return _intlike_interval(a, b)`\n\nThat is 7 handlers total. Only one (the `Integers, Rationals` handler) has a body that is exactly `return a`.\n\nPercentage = 1/7 × 100 = **14.285714...%** (exactly 100/7 %).\n\n**Answer: 100/7 % ≈ 14.29%**",
+  "finished_at": "2026-12-09T06:50:23Z"
+}

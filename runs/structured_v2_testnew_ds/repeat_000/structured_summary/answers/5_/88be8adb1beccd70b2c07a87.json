@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q197",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g05",
+  "status": "ok",
+  "answer": "The capture path: with `--pastebin=all`, `pytest_configure` gets the terminalreporter and, if present, creates `config._pastebinfile = tempfile.TemporaryFile(\"w+b\")` and replaces `tr._tw.write` with `tee_write`, which calls the old write and then encodes the str to UTF-8 and writes it to the file. On unconfigure, the file is seeked to 0, the session log is read, the file is closed/deleted, the original write is restored, and `create_new_paste(sessionlog)` is called.\n\nByte-level guarantee: the captured terminal output is written to the temporary file as UTF-8-encoded bytes (str encoded to utf-8), so non-ASCII characters are preserved as their UTF-8 byte sequences. The data given to `create_new_paste` is the session log read back from that file (the captured terminal output), which is then URL-encoded as `code=contents` for the POST to bpaste.net.",
+  "finished_at": "2026-12-09T09:14:04Z"
+}

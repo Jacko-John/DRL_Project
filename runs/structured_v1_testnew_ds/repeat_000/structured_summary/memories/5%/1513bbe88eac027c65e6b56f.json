@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, chained exceptions show full trace: explicit `raise ... from e1` shows \"The above exception was the direct cause of the following exception:\"; implicit chaining shows \"During handling of the above exception, another exception occurred:\".\n- With xdist (`-n auto`), only the last exception is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n- `src/_pytest/reports.py` has `BaseReport._to_json`/`_from_json`, originally xdist's `serialize_report()` (ca03269).\n- `_to_json` disassembles `longrepr` via `disassembled_report`: copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and copies nested `__dict__` values.\n- `_from_json` reconstructs `ReprEntry`/`ReprEntryNative`, `ReprExceptionInfo`, `ReprTraceback`, `ReprFileLocation`, and sections.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json` or `CollectReport._from_json`.\n- README: pytest supports Python 3.5+ and",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 439,
+  "post_rewrite_output_tokens": 441,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 441,
+      "kept_tokens": 305,
+      "removed_token_start": 305,
+      "removed_token_end": 441,
+      "removed_char_start": 1174,
+      "removed_char_end": 1743,
+      "removed_text": " PyPy3; MIT license; docs at docs.pytest.org.\n\nRules:\n- Serialization must preserve chained exception information so xdist output matches non-xdist output.\n- Unknown entry types trigger `_report_unserialization_failure`, raising RuntimeError with a bug-report message.\n\nApplicability conditions:\n- Serialization path applies when `longrepr` has `toterminal`, `reprtraceback`, and `reprcrash`.\n\nExceptions:\n- If `longrepr` lacks `toterminal`, it is stored as-is; if it lacks `reprtraceback`/`reprcrash`, it is stored as `str(longrepr)`.\n- `result` is serialized as None."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9d82022d-158c-9569-9b89-27afa25f16f3",
+      "prompt_sha256": "ffc06e93633b3f554d0017ed4307af77e05136d381c3c923d040241f73ad27fb",
+      "latency_seconds": 3.0573110419999807,
+      "api_usage": {
+        "prompt_tokens": 6899,
+        "completion_tokens": 465,
+        "total_tokens": 7364
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 439,
+      "output_text": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, chained exceptions display full trace: `raise ... from e1` shows \"The above exception was the direct cause of the following exception:\"; implicit chaining shows \"During handling of the above exception, another exception occurred:\".\n- With xdist (`-n auto`), only the last exception is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n- `src/_pytest/reports.py` contains `BaseReport._to_json` and `_from_json`, originally xdist's `serialize_report()` (ca03269).\n- `_to_json` disassembles `longrepr` via `disassembled_report`: copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and copies nested `__dict__` values.\n- `_from_json` reconstructs `ReprEntry`/`ReprEntryNative`, `ReprExceptionInfo`, `ReprTraceback`, `ReprFileLocation`, and sections.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json` or `CollectReport._from_json`.\n- README: pytest supports Python 3.5+ and PyPy3; MIT license; docs at docs.pytest.org.\n\nRules:\n- Serialization must preserve chained exception information so xdist output matches non-xdist output.\n- Unknown entry types trigger `_report_unserialization_failure`, raising RuntimeError with a bug-report message.\n\nApplicability conditions:\n- Serialization path applies when `longrepr` has `toterminal`, `reprtraceback`, and `reprcrash`.\n\nExceptions:\n- If `longrepr` lacks `toterminal`, it is stored as-is; if it lacks `reprtraceback`/`reprcrash`, it is stored as `str(longrepr)`.\n- `result` is serialized as None."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e5e88a5c-80d9-93a7-adee-946e3927edc7",
+      "prompt_sha256": "047e76503e095dd6ab7a843c928ccf9216b9037125f4f166551fe8011d728a8a",
+      "latency_seconds": 4.501901707999991,
+      "api_usage": {
+        "prompt_tokens": 7394,
+        "completion_tokens": 466,
+        "total_tokens": 7860
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 441,
+      "output_text": "Facts and relationships:\n- Issue: exception serialization should include chained exceptions.\n- Without xdist, chained exceptions show full trace: explicit `raise ... from e1` shows \"The above exception was the direct cause of the following exception:\"; implicit chaining shows \"During handling of the above exception, another exception occurred:\".\n- With xdist (`-n auto`), only the last exception is displayed.\n- Reported setup: pytest 4.0.2, pytest-xdist 1.25.0.\n- `src/_pytest/reports.py` has `BaseReport._to_json`/`_from_json`, originally xdist's `serialize_report()` (ca03269).\n- `_to_json` disassembles `longrepr` via `disassembled_report`: copies `reprtraceback.__dict__` and `reprcrash.__dict__`, converts each `reprentries` entry to `{\"type\": type(entry).__name__, \"data\": entry.__dict__.copy()}`, and copies nested `__dict__` values.\n- `_from_json` reconstructs `ReprEntry`/`ReprEntryNative`, `ReprExceptionInfo`, `ReprTraceback`, `ReprFileLocation`, and sections.\n- `pytest_report_to_serializable` adds `_report_type`; `pytest_report_from_serializable` dispatches to `TestReport._from_json` or `CollectReport._from_json`.\n- README: pytest supports Python 3.5+ and PyPy3; MIT license; docs at docs.pytest.org.\n\nRules:\n- Serialization must preserve chained exception information so xdist output matches non-xdist output.\n- Unknown entry types trigger `_report_unserialization_failure`, raising RuntimeError with a bug-report message.\n\nApplicability conditions:\n- Serialization path applies when `longrepr` has `toterminal`, `reprtraceback`, and `reprcrash`.\n\nExceptions:\n- If `longrepr` lacks `toterminal`, it is stored as-is; if it lacks `reprtraceback`/`reprcrash`, it is stored as `str(longrepr)`.\n- `result` is serialized as None."
+    }
+  ],
+  "llm_total_latency_seconds": 7.559212749999972,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.563110915999971,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_55635698b0f0d9df",
+  "goal_id": "LongCodeBench_55635698b0f0d9df_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1887427481837378654,
+  "ratio": 0.05,
+  "source_tokens": 6114,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 305,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "55635698b0f0d9df921eac3cbafc24429aab2c167f57a3a1c9636178b14ea9f1",
+  "memory_sha256": "903d1999d29a356e1a62649eafe51e7f38c341fd02a6752c8a267eaa40d23e80",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 439,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:54Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q005",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g03",
+  "status": "ok",
+  "answer": "The first fit uses the same sample and feature counts as the existing test: n_samples = 8, n_features = 3 (from F7, cv_values_ shape (8,1,3) with 3 alphas). With auto gcv_mode, eigen is chosen if sparse, n_features > n_samples, or with_sw; otherwise svd (F6). Keeping n_samples = 8 fixed and increasing n_features by 1 each fit: at n_features = 8, n_features > n_samples is false (8 > 8 is false), so svd is still used. At n_features = 9, 9 > 8 is true, so eigen is first assigned.\n\nAnswer: 9 features.",
+  "finished_at": "2026-12-09T09:13:56Z"
+}

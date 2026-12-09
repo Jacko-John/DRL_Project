@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "ET-RR is a two-stage retriever-reader: ET-Net selects essential question terms, concatenated with each answer choice Cn as a query; the retriever returns top K sentences (K=10) concatenated into passage Pn. The reader scores each triple (Q, Cn, Pn) and picks the highest-scoring choice.\n\nReader layers: input, attention, sequence modeling, fusion, output, plus choice interaction. Input embeddings: GloVe word dim 300; POS and NER dim 16 each; ConceptNet relation dim 10 (one chosen uniformly at random if multiple); three handcrafted features (word match, log term frequency, essential-term indicator we). Final word dims dQ, dC, dP.\n\nAttention (Eq. 1) yields question-aware passage WQP (Rp×dw), question-aware choice WQC (Rc×dw), and passage-aware choice WPC (Rc×dW). BiLSTMs produce Hq∈Rq×l, Hc∈Rc×l, Hp∈Rp×l, with l=96 hidden size",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 407,
+  "post_rewrite_output_tokens": 400,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 400,
+      "kept_tokens": 229,
+      "removed_token_start": 229,
+      "removed_token_end": 400,
+      "removed_char_start": 834,
+      "removed_char_end": 1383,
+      "removed_text": ", 1 layer. Fusion: q∈Rl from Hq with we concatenated; c∈Rl from Hc; passage p from bilinear matching Hp with q. Choice interaction: cinter = maxpool(Hcn − mean of other choices' Hci); cfinal = [c; cinter]. Output: bilinear passage-choice and question-choice scores, softmax over N choices, cross-entropy loss.\n\nET-Net shares the reader's input, attention, and sequence-modeling design: Hq = BiLSTM[WQ; WCQ], then y = [Hq; WfQ]·ws, binary cross-entropy; words with yi > 0.5 are essential. Training: dropout 0.4, adamax, lr 0.02, batch 32, 100 epochs."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-04d3d4e1-5d7c-9aa3-9412-06b1618b3cca",
+      "prompt_sha256": "052cebbfdf3c1a5546873ff677eacadbaf6abc9f23fc65a01bc67bfc4c3614f7",
+      "latency_seconds": 8.049772333999982,
+      "api_usage": {
+        "prompt_tokens": 4938,
+        "completion_tokens": 415,
+        "total_tokens": 5353
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 407,
+      "output_text": "ET-RR is a two-stage retriever-reader: ET-Net selects essential question terms, which are concatenated with each answer choice Cn to form a query; the retriever returns top K sentences (K=10) concatenated into passage Pn. The reader scores each triple (Q, Cn, Pn) and picks the highest-scoring choice.\n\nReader layers: input, attention, sequence modeling, fusion, output, plus a choice-interaction module. Input embeddings: GloVe word dim 300; POS and NER dim 16 each; ConceptNet relation dim 10 (one relation chosen uniformly at random if multiple); three handcrafted features (word match, log term frequency, essential-term indicator we). Final word dims dQ, dC, dP.\n\nAttention (Eq. 1) yields question-aware passage WQP (Rp×dw), question-aware choice WQC (Rc×dw), and passage-aware choice WPC (Rc×dW). BiLSTMs produce Hq∈Rq×l, Hc∈Rc×l, Hp∈Rp×l, with l=96 hidden size, 1 layer. Fusion: q∈Rl from Hq with we concatenated; c∈Rl from Hc; passage p from bilinear matching Hp with q. Choice interaction: cinter = maxpool(Hcn − mean of other choices' Hci); cfinal = [c; cinter]. Output: bilinear passage-choice and question-choice scores, softmax over N choices, cross-entropy loss.\n\nET-Net shares the reader's input, attention, and sequence-modeling design: Hq = BiLSTM[WQ; WCQ], then y = [Hq; WfQ]·ws, binary cross-entropy; words with yi > 0.5 are essential. Training: dropout 0.4, adamax, lr 0.02, batch 32, 100 epochs."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0ebf2936-9a64-9edf-8a92-93462edb0b41",
+      "prompt_sha256": "f252f93e0f2f42b86410a5dbbca962b1f6b5e69ed25a09c91789ded00498f665",
+      "latency_seconds": 2.9854857919999915,
+      "api_usage": {
+        "prompt_tokens": 5392,
+        "completion_tokens": 408,
+        "total_tokens": 5800
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 400,
+      "output_text": "ET-RR is a two-stage retriever-reader: ET-Net selects essential question terms, concatenated with each answer choice Cn as a query; the retriever returns top K sentences (K=10) concatenated into passage Pn. The reader scores each triple (Q, Cn, Pn) and picks the highest-scoring choice.\n\nReader layers: input, attention, sequence modeling, fusion, output, plus choice interaction. Input embeddings: GloVe word dim 300; POS and NER dim 16 each; ConceptNet relation dim 10 (one chosen uniformly at random if multiple); three handcrafted features (word match, log term frequency, essential-term indicator we). Final word dims dQ, dC, dP.\n\nAttention (Eq. 1) yields question-aware passage WQP (Rp×dw), question-aware choice WQC (Rc×dw), and passage-aware choice WPC (Rc×dW). BiLSTMs produce Hq∈Rq×l, Hc∈Rc×l, Hp∈Rp×l, with l=96 hidden size, 1 layer. Fusion: q∈Rl from Hq with we concatenated; c∈Rl from Hc; passage p from bilinear matching Hp with q. Choice interaction: cinter = maxpool(Hcn − mean of other choices' Hci); cfinal = [c; cinter]. Output: bilinear passage-choice and question-choice scores, softmax over N choices, cross-entropy loss.\n\nET-Net shares the reader's input, attention, and sequence-modeling design: Hq = BiLSTM[WQ; WCQ], then y = [Hq; WfQ]·ws, binary cross-entropy; words with yi > 0.5 are essential. Training: dropout 0.4, adamax, lr 0.02, batch 32, 100 epochs."
+    }
+  ],
+  "llm_total_latency_seconds": 11.035258125999974,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.036750499999982,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g03",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 754713535449877766,
+  "ratio": 0.05,
+  "source_tokens": 4595,
+  "limit_tokens": 229,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 229,
+  "retained_tokens": 229,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "7b3499288d215353ba36c220c16db13124047d3db1fa8a18ff2f381a6841eb1b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 407,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:37Z"
+}

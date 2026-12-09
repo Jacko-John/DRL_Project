@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_8b970bebc38da58f_q199",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "status": "ok",
+  "answer": "Based on the supplied SOURCE_CONTEXT, the only methods in that run whose `return` statements contain percent-format conversion specifiers are:\n\n- `_print_Float`: `ClassName('value', precision=N)` — no `%` specifier in the described return.\n- `_print_Half`: returns `'Rational(1, 2)'` — no `%`.\n- `_print_Integer`: returns `'Integer(%i)' % expr.p` — one `%i`.\n- `_print_Rational`: prints numerator and denominator — no `%` specifier described.\n- `_print_Symbol`: includes assumption attributes and `dummy_index` — no `%` specifier described.\n\nThe context does not provide the `NaN` printer or the full method bodies, so a complete count cannot be determined from the given information.\n\nAnswer: Cannot be determined from the provided SOURCE_CONTEXT.",
+  "finished_at": "2026-12-09T07:47:04Z"
+}

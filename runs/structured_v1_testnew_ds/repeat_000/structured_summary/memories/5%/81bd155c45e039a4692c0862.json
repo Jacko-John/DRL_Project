@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Motion carried 9–0: City Manager with Development Services to report within 60 days on senior housing status in Long Beach.\n- Councilwoman Price brought item; Councilman Austin signed on.\n- Amendments: include all departments (economic development, housing authority); people with disabilities; Senior Commission input; ease navigation (central system vs. applying at each building); consider mobile home parks.\n- Density bonuses apply to affordable housing under state law, not restricted to seniors.\n- Examples: Senior Arts Colony; Ramona Senior Housing (61 units); Mercy Housing.\n\nRules:\n- Report should cover incentives/funding, mixed-use senior projects, downsizing, and housing element plan.\n\nApplicability conditions:\n- Senior projects face financial feasibility challenges; little investment specifically in senior",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 182,
+  "post_rewrite_output_tokens": 174,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 174,
+      "kept_tokens": 158,
+      "removed_token_start": 158,
+      "removed_token_end": 174,
+      "removed_char_start": 849,
+      "removed_char_end": 932,
+      "removed_text": " housing.\n\nExceptions:\n- Some covenant housing expirations risk displacing seniors."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-06fbd3ea-b0f4-95b0-a6b7-7b17753301aa",
+      "prompt_sha256": "e26ec499a1e87dd7057bd548ab3ae1df4c6281528d2e0a0bcc396fcc541cb231",
+      "latency_seconds": 2.962062500000002,
+      "api_usage": {
+        "prompt_tokens": 3410,
+        "completion_tokens": 182,
+        "total_tokens": 3592
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 182,
+      "output_text": "Facts and relationships:\n- Motion carried 9–0 requesting City Manager, with Development Services, to report back within 60 days on senior housing status in Long Beach.\n- Councilwoman Price brought the item; Councilman Austin signed on.\n- Amendments: include all departments (economic development, housing authority); include people with disabilities; include Senior Commission input; ease senior housing navigation (central system vs. applying at each building); consider mobile home parks.\n- Density bonuses apply to affordable housing under state law, not restricted to seniors.\n- Examples: Senior Arts Colony; Ramona Senior Housing (61 units); Mercy Housing.\n\nRules:\n- Report should cover incentives/funding, mixed-use senior projects, downsizing, and housing element plan.\n\nApplicability conditions:\n- Senior projects face financial feasibility challenges; little investment specifically in senior housing.\n\nExceptions:\n- Some covenant housing expirations risk displacing seniors."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8278e8ad-a506-977d-9271-5e6e912467e5",
+      "prompt_sha256": "b44eabc0a7fb08bcef49b680b556a24488483a156f52ac1c9cc2a69ef345b661",
+      "latency_seconds": 1.6148175419999689,
+      "api_usage": {
+        "prompt_tokens": 3622,
+        "completion_tokens": 174,
+        "total_tokens": 3796
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 174,
+      "output_text": "Facts and relationships:\n- Motion carried 9–0: City Manager with Development Services to report within 60 days on senior housing status in Long Beach.\n- Councilwoman Price brought item; Councilman Austin signed on.\n- Amendments: include all departments (economic development, housing authority); people with disabilities; Senior Commission input; ease navigation (central system vs. applying at each building); consider mobile home parks.\n- Density bonuses apply to affordable housing under state law, not restricted to seniors.\n- Examples: Senior Arts Colony; Ramona Senior Housing (61 units); Mercy Housing.\n\nRules:\n- Report should cover incentives/funding, mixed-use senior projects, downsizing, and housing element plan.\n\nApplicability conditions:\n- Senior projects face financial feasibility challenges; little investment specifically in senior housing.\n\nExceptions:\n- Some covenant housing expirations risk displacing seniors."
+    }
+  ],
+  "llm_total_latency_seconds": 4.576880041999971,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.621478416999992,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_b6041326c27d3027",
+  "goal_id": "MeetingBank_b6041326c27d3027_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6087603042884635559,
+  "ratio": 0.05,
+  "source_tokens": 3164,
+  "limit_tokens": 158,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 158,
+  "retained_tokens": 158,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b6041326c27d30277c9d4448b2e680bcf6e7c5d65132f140630f2e6783622f07",
+  "memory_sha256": "c00b33743d78281b01d5a3c06dd3191619462f667be4e25091d7d7920c0088bd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 182,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:29Z"
+}

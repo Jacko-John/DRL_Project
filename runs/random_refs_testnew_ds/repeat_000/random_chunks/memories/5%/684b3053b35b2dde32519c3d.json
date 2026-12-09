@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "memory": "The average state unemployment tax rate was at least 75% of the average benefit-cost ratio over the preceding five calendar years, where the benefit-cost ratio for a year is defined as the amount of benefits and interest paid in the year divided by the total covered wages paid in the year.\n\n\tStatus of Outstanding Loans, Accrued Interest Owed, and State Tax Credit Reductions\n\n Table 2 lists outstanding state loans. (At this time, only the U.S. Virgin Islands has an outstanding loan.) The table also includes information on accrued interest payments for FY2019. The third column provides information on whether the state was subject to a credit reduction for tax year 2018. The last column provides the net FUTA tax faced by employers in each state that had an outstanding loan.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 16327689834633058759,
+    "candidate_order": [
+      5,
+      0,
+      9,
+      7,
+      2,
+      11,
+      10,
+      6,
+      13,
+      8,
+      4,
+      12,
+      1,
+      3
+    ],
+    "selected_order": [
+      13
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 16024,
+      "char_end": 16805,
+      "token_count": 159
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06113233399999274,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 16327689834633058759,
+  "ratio": 0.05,
+  "source_tokens": 3470,
+  "limit_tokens": 173,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 173,
+  "retained_tokens": 159,
+  "budget_utilization": 0.9190751445086706,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "9727fe5e521e7b0de07a9c29e067cc8563f3815caceb206fb2dc88f4387a319f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 159,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:27Z"
+}

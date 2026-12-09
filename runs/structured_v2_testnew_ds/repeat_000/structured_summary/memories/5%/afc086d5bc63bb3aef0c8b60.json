@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] In-person/video meetings: Austin, Super, Mongo request city manager identify/implement health-safety protocols for mayor/Council in-person meetings; substitute motion directs video now plus meet-and-confer and report on considerations before in-person return.\n\nApplicability conditions:\n[R1] Video access: current WebEx; test Council Internet speed/equipment; translation software/equipment not ready within a couple weeks but does not prevent showing WebEx video.\n\nExceptions:\n[R1] In-person return before full vaccination/meet-and-confer -> substitute motion supported; in-person deferred.\n\nFacts and relationships:\n[F1] L.A. County tier=purple; possible red later March if downward trend reaches 7,400,000 case limit.\n[F2] Vaccination: more than half city employees lack access; most department directors attending meetings unvaccinated.\n[F3] Video timeline: equipment distributed/tested next week or two; soonest next week, possibly week after.\n[F4] Austin expects good shape in next 30 to 45 days; revisit soon.\n[F5] AIM letter (Richard Chavez): bringing folks back without science is wrong; requires robust conversation.\n[F6] Vote",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 282,
+  "post_rewrite_output_tokens": 258,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 258,
+      "kept_tokens": 243,
+      "removed_token_start": 243,
+      "removed_token_end": 258,
+      "removed_char_start": 1148,
+      "removed_char_end": 1209,
+      "removed_text": ": substitute motion carries; District 4 and 8 recorded as II."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-983970a9-45d4-9ef0-818e-ee3e75f84d4c",
+      "prompt_sha256": "f4a212b47b52a463da2624a134ff5fc5e4a3b629d89e48343834894ba70d69f4",
+      "latency_seconds": 3.3686377079999943,
+      "api_usage": {
+        "prompt_tokens": 5450,
+        "completion_tokens": 292,
+        "total_tokens": 5742
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 282,
+      "output_text": "Rules:\n[R1] Resume in-person meetings/video access: Councilman Austin, Super and Mongo recommend requesting the city manager to identify and implement health and safety protocols allowing the mayor and City Council to resume in-person council meetings; substitute motion instead directs video access now and meet-and-confer plus a report on considerations before in-person return.\n\nApplicability conditions:\n[R1] Video access: use current WebEx system; requires testing council Internet speed/equipment; translation software/equipment not ready within a couple of weeks but does not prevent showing WebEx video.\n\nExceptions:\n[R1] In-person return before full vaccination/meet-and-confer -> substitute motion supported; in-person deferred.\n\nFacts and relationships:\n[F1] L.A. County tier=purple; possible red by later March if downward trend reaches 7,400,000 case limit.\n[F2] Vaccination: more than half of city employees lack access; most department directors attending meetings unvaccinated.\n[F3] Timeline: video equipment distributed/tested in next week or two; soonest next week, possibly week after.\n[F4] Austin expects good shape in next 30 to 45 days; revisit conversation soon.\n[F5] AIM letter (Richard Chavez): bringing folks back without science is wrong; requires robust conversation.\n[F6] Vote: substitute motion carries; District 4 and 8 votes recorded as II."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ad839d20-e2da-984f-b9b2-2b394b43a9af",
+      "prompt_sha256": "13eda56d0538310af6611a3baa9591f497b63eb97c52eee2c323608002855136",
+      "latency_seconds": 2.2642770420000033,
+      "api_usage": {
+        "prompt_tokens": 5772,
+        "completion_tokens": 268,
+        "total_tokens": 6040
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 258,
+      "output_text": "Rules:\n[R1] In-person/video meetings: Austin, Super, Mongo request city manager identify/implement health-safety protocols for mayor/Council in-person meetings; substitute motion directs video now plus meet-and-confer and report on considerations before in-person return.\n\nApplicability conditions:\n[R1] Video access: current WebEx; test Council Internet speed/equipment; translation software/equipment not ready within a couple weeks but does not prevent showing WebEx video.\n\nExceptions:\n[R1] In-person return before full vaccination/meet-and-confer -> substitute motion supported; in-person deferred.\n\nFacts and relationships:\n[F1] L.A. County tier=purple; possible red later March if downward trend reaches 7,400,000 case limit.\n[F2] Vaccination: more than half city employees lack access; most department directors attending meetings unvaccinated.\n[F3] Video timeline: equipment distributed/tested next week or two; soonest next week, possibly week after.\n[F4] Austin expects good shape in next 30 to 45 days; revisit soon.\n[F5] AIM letter (Richard Chavez): bringing folks back without science is wrong; requires robust conversation.\n[F6] Vote: substitute motion carries; District 4 and 8 recorded as II."
+    }
+  ],
+  "llm_total_latency_seconds": 5.632914749999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.256622915999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_50f2032cd37bb238",
+  "goal_id": "MeetingBank_50f2032cd37bb238_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 1505179004545656764,
+  "ratio": 0.05,
+  "source_tokens": 4860,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 243,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "50f2032cd37bb238c1407470aa0bcf62ec3ea22ef96e03e6bf7189e4bd6a0d67",
+  "memory_sha256": "9d2767d086053101d113015c013d9bd9d3b42ca7cb2391da3968fb8955cb5be2",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 282,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:14Z"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Empty Quarter: sand covering ~¼ Arabian Peninsula; two rain/lake periods, first ~37,000 years ago, second ~1,000 years ago.\n- Lake beds remain as limestone formations: low, flat-topped white/grey buttes, barely 1 m high.\n- Recent study examined only 19 of ~1,000 documented formations.\n- Older lakes (~half the formations): limestone up to 1 km long, a few m wide, in valleys between dunes; lasted months to a few years.\n- More recent lakes: smaller, possibly dried faster; beds high in dunes.\n- Older sites: hippopotamus, water buffalo, cattle fossils. Recent sites: only cattle. Clams and snail shells, but no fish fossils.\n- Dune tops were rounded during first period; later chopped into hollows/ridges that captured rain.\n\nRules:\n",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 266,
+  "post_rewrite_output_tokens": 266,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 266,
+      "kept_tokens": 185,
+      "removed_token_start": 185,
+      "removed_token_end": 266,
+      "removed_char_start": 761,
+      "removed_char_end": 1155,
+      "removed_text": "- Lake formation required torrential rain and an impermeable clay/silt pan.\n- Water buffalo/hippos indicate standing water; cattle need less water, suggesting smaller, shallower recent lakes.\n\nApplicability conditions:\n- Fossil migration theory: animals moved in from nearby habitats, died as lakes dried.\n\nExceptions:\n- Fish absence cause unknown; possibly too salty, as in other desert lakes."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7f2eda28-8406-91dd-a35f-7be1921994f9",
+      "prompt_sha256": "3b7c5fda4ad637edceafe95c7062e68cc50b914cc3ea80259db1a56abcfe7541",
+      "latency_seconds": 3.836877833000017,
+      "api_usage": {
+        "prompt_tokens": 3921,
+        "completion_tokens": 260,
+        "total_tokens": 4181
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 266,
+      "output_text": "Facts and relationships:\n- Empty Quarter: sand covering ~¼ Arabian Peninsula; two rain/lake periods, first ~37,000 years ago, second ~1,000 years ago.\n- Lake beds remain as limestone formations: low, flat-topped white/grey buttes, barely 1 m high.\n- Recent study examined only 19 of ~1,000 documented formations.\n- Older lakes (~half the formations): limestone up to 1 km long, a few m wide, in valleys between dunes; lasted months to a few years.\n- More recent lakes: smaller, possibly dried faster; beds high in dunes.\n- Older sites: hippopotamus, water buffalo, cattle fossils. Recent sites: only cattle. Clams and snail shells, but no fish fossils.\n- Dune tops were rounded during first period; later chopped into hollows/ridges that captured rain.\n\nRules:\n- Lake formation required torrential rain and an impermeable clay/silt pan.\n- Water buffalo/hippos indicate standing water; cattle need less water, suggesting smaller, shallower recent lakes.\n\nApplicability conditions:\n- Fossil migration theory: animals moved in from nearby habitats, died as lakes dried.\n\nExceptions:\n- Fish absence cause unknown; possibly too salty, as in other desert lakes."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-49e6928d-bd71-915e-83bd-2174df6742c5",
+      "prompt_sha256": "0fed3d4da0035df60c75b9a8beaa953dd2b91e4603b2636b0deb78d9e31a74c8",
+      "latency_seconds": 2.9034359579999887,
+      "api_usage": {
+        "prompt_tokens": 4211,
+        "completion_tokens": 260,
+        "total_tokens": 4471
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 266,
+      "output_text": "Facts and relationships:\n- Empty Quarter: sand covering ~¼ Arabian Peninsula; two rain/lake periods, first ~37,000 years ago, second ~1,000 years ago.\n- Lake beds remain as limestone formations: low, flat-topped white/grey buttes, barely 1 m high.\n- Recent study examined only 19 of ~1,000 documented formations.\n- Older lakes (~half the formations): limestone up to 1 km long, a few m wide, in valleys between dunes; lasted months to a few years.\n- More recent lakes: smaller, possibly dried faster; beds high in dunes.\n- Older sites: hippopotamus, water buffalo, cattle fossils. Recent sites: only cattle. Clams and snail shells, but no fish fossils.\n- Dune tops were rounded during first period; later chopped into hollows/ridges that captured rain.\n\nRules:\n- Lake formation required torrential rain and an impermeable clay/silt pan.\n- Water buffalo/hippos indicate standing water; cattle need less water, suggesting smaller, shallower recent lakes.\n\nApplicability conditions:\n- Fossil migration theory: animals moved in from nearby habitats, died as lakes dried.\n\nExceptions:\n- Fish absence cause unknown; possibly too salty, as in other desert lakes."
+    }
+  ],
+  "llm_total_latency_seconds": 6.7403137910000055,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.803921959000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g05",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 877975532772614475,
+  "ratio": 0.05,
+  "source_tokens": 3706,
+  "limit_tokens": 185,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 185,
+  "retained_tokens": 185,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "92c938d79f63dfbf73e92cb0724bcb92f3d32d140790ef5e64fa22c5bf93671f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 266,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:11Z"
+}

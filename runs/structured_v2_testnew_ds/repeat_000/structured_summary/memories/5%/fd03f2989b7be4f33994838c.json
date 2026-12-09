@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] create_new_paste: params code=contents, lexer=python3 if sys.version_info[0]>=3 else python, expiry=1week; urlopen https://bpaste.net with urlencode(params).encode(ascii); regex href=\"/raw/(\\w+)\" on decoded response -> url/show/id, else \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; urllib imports differ for Python <3.0 vs >=3.0.\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; lexer=text succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin dest=pastebin default=None choices=failed|all metavar=mode.\n[F2] pastebin_all: pytest_configure trylast; only option=all and terminalreporter present; tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; tee_write patches tr._tw.write (oldwrite then utf-8 encode text and write).\n[F3] pastebin_unconfigure: if _pastebinfile: seek(0), read, close, del; del tr._tw.__dict__[\"write\"]; write_sep \"Sending information to Paste Service\"; create_new_paste(sessionlog); write_line \"pastebin session-log: %s\\n\".\n[F4] pastebin_failed: pytest_terminal_summary returns unless option=failed; if \"failed\" in tr.stats, per rep reprtraceback.reprentries[-1].reprfileloc else _getfailureheadline; toterminal stringio; assert len(s); create_new_paste(s); write_line \"%s --> %s\".\n[F5] cached_eval: config._evalcache dict keyed by expr; KeyError -> compile(expr, mode=\"eval\"), eval(exprcode, d), store, return.\n[F6] MarkEvaluator._istrue: memoized self.result; condition kwarg overrides args; string exprs via cached_eval with globals os,sys,platform,config plus item.obj.__globals__; non-string requires reason kwarg else fail; truthy sets result=True, reason=mark.kwargs.get(\"reason\"); empty args -> result",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 811,
+  "post_rewrite_output_tokens": 779,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 779,
+      "kept_tokens": 451,
+      "removed_token_start": 451,
+      "removed_token_end": 779,
+      "removed_char_start": 1760,
+      "removed_char_end": 3034,
+      "removed_text": "=True.\n[F7] istrue: catches TEST_OUTCOME, stores self.exc; SyntaxError caret at offset+4 plus \"SyntaxError: invalid syntax\"; fail pytrace=False.\n[F8] invalidraise: raises=self.get(\"raises\"); absent -> return; return not isinstance(exc, raises).\n[F9] getexplanation: reason attr or get(\"reason\"); else \"\" if no expr, else \"condition: \"+str(expr).\n[F10] TempPathFactory.getbasetemp: memoized _basetemp; given basetemp -> ensure_reset_dir then resolve; else PYTEST_DEBUG_TEMPROOT or tempfile.gettempdir(), subdir pytest-of-{user or unknown}, make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT).\n[F11] mktemp: numbered=False -> getbasetemp()/basename mkdir; numbered=True -> make_numbered_dir(root=getbasetemp(), prefix=basename), trace.\n[F12] _mk_tmp: name=request.node.name, re.sub(r\"[\\W]\",\"_\"), MAXVAL=30 truncation, mktemp(name, numbered=True).\n[F13] get_user: getpass.getuser(); ImportError/KeyError -> None.\n[F14] pytest_configure tmpdir: MonkeyPatch; TempPathFactory.from_config; TempdirFactory; config._cleanup.append(mp.undo); set config._tmp_path_factory, config._tmpdirhandler, pytest.ensuretemp.\n[F15] fixtures: tmpdir_factory/tmp_path_factory session-scoped from config; tmpdir wraps tmp_path as py.path.local; tmp_path uses _mk_tmp."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5a24f4b5-0ea8-93df-8235-f46b0e72e1bd",
+      "prompt_sha256": "4a79ddd3e96327f9c7db98f9161f7cd19ef571547afebf47c3bdeb7deef7b2d3",
+      "latency_seconds": 6.019343541000012,
+      "api_usage": {
+        "prompt_tokens": 10058,
+        "completion_tokens": 899,
+        "total_tokens": 10957
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 811,
+      "output_text": "Rules:\n[R1] create_new_paste: build params code=contents, lexer=python3 if sys.version_info[0]>=3 else python, expiry=1week; urlopen https://bpaste.net with urlencode(params).encode(ascii); regex href=\"/raw/(\\w+)\" on decoded response -> return url/show/id, else \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; urllib imports differ for Python <3.0 vs >=3.0.\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; changing lexer to text succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin, dest=pastebin, default=None, choices=failed|all, metavar=mode.\n[F2] pastebin_all: pytest_configure trylast; only if option=all and terminalreporter plugin present; creates tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; patches tr._tw.write with tee_write (oldwrite then encode utf-8 if text and write).\n[F3] pastebin_unconfigure: if _pastebinfile exists, seek(0), read sessionlog, close, del; del tr._tw.__dict__[\"write\"]; write_sep \"Sending information to Paste Service\"; create_new_paste(sessionlog); write_line \"pastebin session-log: %s\\n\".\n[F4] pastebin_failed: pytest_terminal_summary returns unless option=failed; if \"failed\" in tr.stats, per rep use reprtraceback.reprentries[-1].reprfileloc else _getfailureheadline; toterminal into stringio writer; assert len(s); create_new_paste(s); write_line \"%s --> %s\".\n[F5] cached_eval: config._evalcache dict keyed by expr; on KeyError compile(expr, mode=\"eval\") then eval(exprcode, d), store and return.\n[F6] MarkEvaluator._istrue: memoized via self.result; marks from iter_markers(name); condition kwarg overrides args; string exprs via cached_eval with globals os,sys,platform,config plus item.obj.__globals__; non-string requires reason kwarg else fail; truthy result sets result=True, reason=mark.kwargs.get(\"reason\"), returns; empty args -> result=True.\n[F7] istrue: catches TEST_OUTCOME, stores self.exc; SyntaxError message caret at offset+4 plus \"SyntaxError: invalid syntax\"; fail with pytrace=False.\n[F8] invalidraise: raises=self.get(\"raises\"); if absent return; return not isinstance(exc, raises).\n[F9] getexplanation: reason attr or get(\"reason\"); else \"\" if no expr, else \"condition: \"+str(expr).\n[F10] TempPathFactory.getbasetemp: memoized _basetemp; given basetemp -> ensure_reset_dir then resolve; else PYTEST_DEBUG_TEMPROOT or tempfile.gettempdir(), subdir pytest-of-{user or unknown}, make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT).\n[F11] mktemp: numbered=False -> getbasetemp()/basename mkdir; numbered=True -> make_numbered_dir(root=getbasetemp(), prefix=basename), trace.\n[F12] _mk_tmp: name=request.node.name, re.sub(r\"[\\W]\",\"_\"), MAXVAL=30 truncation, mktemp(name, numbered=True).\n[F13] get_user: getpass.getuser(); ImportError/KeyError -> None.\n[F14] pytest_configure tmpdir: MonkeyPatch; TempPathFactory.from_config; TempdirFactory; config._cleanup.append(mp.undo); set config._tmp_path_factory, config._tmpdirhandler, pytest.ensuretemp.\n[F15] fixtures: tmpdir_factory/tmp_path_factory session-scoped from config; tmpdir wraps tmp_path as py.path.local; tmp_path uses _mk_tmp."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b770486a-238b-9fa1-a03d-ccf49217ee07",
+      "prompt_sha256": "dbb42650397eb68498edf40d5bf3c5494435316defe961c3f946af33b036fc19",
+      "latency_seconds": 5.313596375000003,
+      "api_usage": {
+        "prompt_tokens": 10987,
+        "completion_tokens": 867,
+        "total_tokens": 11854
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 779,
+      "output_text": "Rules:\n[R1] create_new_paste: params code=contents, lexer=python3 if sys.version_info[0]>=3 else python, expiry=1week; urlopen https://bpaste.net with urlencode(params).encode(ascii); regex href=\"/raw/(\\w+)\" on decoded response -> url/show/id, else \"bad response: \"+response.\n\nApplicability conditions:\n[R1] create_new_paste: contents is utf-8 encoded bytes; urllib imports differ for Python <3.0 vs >=3.0.\n\nExceptions:\n[R1] lexer=python3 with some contents -> HTTP Error 400: Bad Request; lexer=text succeeds.\n\nFacts and relationships:\n[F1] pastebin_option: --pastebin dest=pastebin default=None choices=failed|all metavar=mode.\n[F2] pastebin_all: pytest_configure trylast; only option=all and terminalreporter present; tempfile.TemporaryFile(\"w+b\") as config._pastebinfile; tee_write patches tr._tw.write (oldwrite then utf-8 encode text and write).\n[F3] pastebin_unconfigure: if _pastebinfile: seek(0), read, close, del; del tr._tw.__dict__[\"write\"]; write_sep \"Sending information to Paste Service\"; create_new_paste(sessionlog); write_line \"pastebin session-log: %s\\n\".\n[F4] pastebin_failed: pytest_terminal_summary returns unless option=failed; if \"failed\" in tr.stats, per rep reprtraceback.reprentries[-1].reprfileloc else _getfailureheadline; toterminal stringio; assert len(s); create_new_paste(s); write_line \"%s --> %s\".\n[F5] cached_eval: config._evalcache dict keyed by expr; KeyError -> compile(expr, mode=\"eval\"), eval(exprcode, d), store, return.\n[F6] MarkEvaluator._istrue: memoized self.result; condition kwarg overrides args; string exprs via cached_eval with globals os,sys,platform,config plus item.obj.__globals__; non-string requires reason kwarg else fail; truthy sets result=True, reason=mark.kwargs.get(\"reason\"); empty args -> result=True.\n[F7] istrue: catches TEST_OUTCOME, stores self.exc; SyntaxError caret at offset+4 plus \"SyntaxError: invalid syntax\"; fail pytrace=False.\n[F8] invalidraise: raises=self.get(\"raises\"); absent -> return; return not isinstance(exc, raises).\n[F9] getexplanation: reason attr or get(\"reason\"); else \"\" if no expr, else \"condition: \"+str(expr).\n[F10] TempPathFactory.getbasetemp: memoized _basetemp; given basetemp -> ensure_reset_dir then resolve; else PYTEST_DEBUG_TEMPROOT or tempfile.gettempdir(), subdir pytest-of-{user or unknown}, make_numbered_dir_with_cleanup(prefix=\"pytest-\", keep=3, lock_timeout=LOCK_TIMEOUT).\n[F11] mktemp: numbered=False -> getbasetemp()/basename mkdir; numbered=True -> make_numbered_dir(root=getbasetemp(), prefix=basename), trace.\n[F12] _mk_tmp: name=request.node.name, re.sub(r\"[\\W]\",\"_\"), MAXVAL=30 truncation, mktemp(name, numbered=True).\n[F13] get_user: getpass.getuser(); ImportError/KeyError -> None.\n[F14] pytest_configure tmpdir: MonkeyPatch; TempPathFactory.from_config; TempdirFactory; config._cleanup.append(mp.undo); set config._tmp_path_factory, config._tmpdirhandler, pytest.ensuretemp.\n[F15] fixtures: tmpdir_factory/tmp_path_factory session-scoped from config; tmpdir wraps tmp_path as py.path.local; tmp_path uses _mk_tmp."
+    }
+  ],
+  "llm_total_latency_seconds": 11.332939916000015,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.39913766699999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 16517548159639933199,
+  "ratio": 0.05,
+  "source_tokens": 9025,
+  "limit_tokens": 451,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 451,
+  "retained_tokens": 451,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "d36b44600bf8a3770a25291b5298a4770ae742640a2e8070d46209a4605003f6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 811,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:29Z"
+}

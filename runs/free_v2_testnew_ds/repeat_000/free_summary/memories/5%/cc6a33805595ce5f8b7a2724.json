@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "A simple majority can pass a measure in one calendar day despite 72-hour availability rules: (1) adopt a special rule waiving the one-day layover for any special rule on the matter (this rule must lie over one legislative day); (2) adopt a separate rule setting consideration terms and waiving availability (no layover, since the first waived it); (3) call up, debate, vote. A rule waiving only 72-hour availability need not lie over; if it also sets terms or waives points of order, it must lie over one legislative day unless waived by two-thirds. Alternatives: unanimous consent;",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 147,
+  "post_rewrite_output_tokens": 148,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 148,
+      "kept_tokens": 129,
+      "removed_token_start": 129,
+      "removed_token_end": 148,
+      "removed_char_start": 582,
+      "removed_char_end": 679,
+      "removed_text": " two-thirds suspension; convening two legislative days in one calendar day via brief adjournment."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-07f81c02-69e7-9d81-80bd-03c4a5dec625",
+      "prompt_sha256": "daa6229ab60089591ad4467f72cdd16d9d171b32e1aaad6af5573dcd7f82820a",
+      "latency_seconds": 2.532425125000003,
+      "api_usage": {
+        "prompt_tokens": 2911,
+        "completion_tokens": 147,
+        "total_tokens": 3058
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 147,
+      "output_text": "A simple majority can pass a measure in one calendar day despite 72-hour availability rules by agreeing to two special rules: first, a rule waiving the one-day layover for any special rule on the matter (this rule must lie over one legislative day); second, a rule setting consideration terms and waiving availability (no layover, since the first waived it); third, call up, debate, vote. A rule waiving only 72-hour availability need not lie over; if it also sets terms or waives points of order, it must lie over one legislative day unless waived by two-thirds. Alternatives: unanimous consent; two-thirds suspension; convening two legislative days in one calendar day via brief adjournment."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fc20318c-047c-9c10-bfe0-b9cc475f835e",
+      "prompt_sha256": "950f40a489cb6a137d6f6414565a7ca3092d5d08d1dd60a6d35df717219cc959",
+      "latency_seconds": 1.604347166999986,
+      "api_usage": {
+        "prompt_tokens": 3097,
+        "completion_tokens": 148,
+        "total_tokens": 3245
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 148,
+      "output_text": "A simple majority can pass a measure in one calendar day despite 72-hour availability rules: (1) adopt a special rule waiving the one-day layover for any special rule on the matter (this rule must lie over one legislative day); (2) adopt a separate rule setting consideration terms and waiving availability (no layover, since the first waived it); (3) call up, debate, vote. A rule waiving only 72-hour availability need not lie over; if it also sets terms or waives points of order, it must lie over one legislative day unless waived by two-thirds. Alternatives: unanimous consent; two-thirds suspension; convening two legislative days in one calendar day via brief adjournment."
+    }
+  ],
+  "llm_total_latency_seconds": 4.136772291999989,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.803508541999975,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 8874569102768231654,
+  "ratio": 0.05,
+  "source_tokens": 2586,
+  "limit_tokens": 129,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 129,
+  "retained_tokens": 129,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "797ea2ee38de19bc41ebc09760287634014f1d75e79afcdf0b995cc5d7a6089f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 147,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:42Z"
+}

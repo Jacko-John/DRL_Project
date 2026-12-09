@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Water Works round three recommends 23 projects totaling $1.86M, leveraging $6.8M in cash/volunteer match; it is the executive/competitive half of a sewer-rate-funded program (~$3.6M per biennium, ~$2M this portion), awarding all 2017–2018 funds. Of 80 proposals, 23 advanced via letter of intent then full application. 11 organizations are first-time grantees; two are Native American-led. A $113,000 staff-proposed project was redirected to the last two projects. A councilmember said her district seemed shortchanged over three years;",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 209,
+  "post_rewrite_output_tokens": 172,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 172,
+      "kept_tokens": 132,
+      "removed_token_start": 132,
+      "removed_token_end": 172,
+      "removed_char_start": 536,
+      "removed_char_end": 662,
+      "removed_text": " staff cited 21% Seattle-only, ~45% multi-district, ~30% outside Seattle. Ordinance 2018-149 passed do pass 4-1, four excused."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b9d754a7-2a46-92e4-88b6-00fb5cb0302d",
+      "prompt_sha256": "100907793a41a74568c00019f95f44d3f3a29890194fbe247819dfa4dcd0c5ee",
+      "latency_seconds": 2.5309910840000214,
+      "api_usage": {
+        "prompt_tokens": 2956,
+        "completion_tokens": 209,
+        "total_tokens": 3165
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 209,
+      "output_text": "Water Works round three recommends 23 projects totaling $1.86M, leveraging $6.8M in cash and volunteer match; it is the executive/competitive half of a sewer-rate-funded program (~$3.6M per biennium, ~$2M this portion), awarding all 2017–2018 funds. Of 80 initial proposals, 23 advanced via letter of intent then full application. Projects include green stormwater infrastructure, education, research/monitoring, and restoration; 11 organizations are first-time grantees and two are Native American-led. One $113,000 staff-proposed project was redirected to the list’s last two projects. Councilmember Bagshaw said her district seemed shortchanged over three years; staff noted 21% of projects were Seattle-only, ~45% multi-district, ~30% outside Seattle, and offered a multi-year district analysis. Ordinance 2018-149 passed do pass 4-1, four excused, with a possible courtesy delay."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c82e96e4-b65c-9745-aeaf-40b6f2913f45",
+      "prompt_sha256": "403ab6d4dd8a46c86a88f26eabb4a0616183176d8a223e1a74d8501c80ec954d",
+      "latency_seconds": 1.6046381250000081,
+      "api_usage": {
+        "prompt_tokens": 3204,
+        "completion_tokens": 172,
+        "total_tokens": 3376
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 172,
+      "output_text": "Water Works round three recommends 23 projects totaling $1.86M, leveraging $6.8M in cash/volunteer match; it is the executive/competitive half of a sewer-rate-funded program (~$3.6M per biennium, ~$2M this portion), awarding all 2017–2018 funds. Of 80 proposals, 23 advanced via letter of intent then full application. 11 organizations are first-time grantees; two are Native American-led. A $113,000 staff-proposed project was redirected to the last two projects. A councilmember said her district seemed shortchanged over three years; staff cited 21% Seattle-only, ~45% multi-district, ~30% outside Seattle. Ordinance 2018-149 passed do pass 4-1, four excused."
+    }
+  ],
+  "llm_total_latency_seconds": 4.1356292090000295,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 4.955338833000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11220331778983874513,
+  "ratio": 0.05,
+  "source_tokens": 2651,
+  "limit_tokens": 132,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 132,
+  "retained_tokens": 132,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "3df8bd073b6cda3c191666cb0d471caf38f991bfa04ed26f86c8a045ac31a2fe",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 209,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:09Z"
+}

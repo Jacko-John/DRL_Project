@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- `src/_pytest/unittest.py` implements pytest's unittest compatibility layer.\n- `pytest_pycollect_makeitem` collects `unittest.TestCase` subclasses (only if `unittest` is imported) as `UnitTestCase`.\n- `UnitTestCase` is a `Class` with `nofuncargs = True`; `collect()` returns nothing if `cls.__test__` is false.\n- `UnitTestCase.collect()` computes `skipped = _is_skipped(cls)`; only when not skipped does it inject setup/teardown fixtures (`_inject_setup_teardown_fixtures`, `_inject_setup_class_fixture`).\n- `_inject_setup_teardown_fixtures` creates a class-scope fixture for `setUpClass`/`tearDownClass`/`doClassCleanups` (pass_self=False) and a function-scope fixture for `setup_method`/`teardown_method` (pass_self=True).\n- `_make_xunit_fixture` returns None if both setup and teardown are absent; its fixture raises `pytest.skip.Exception(reason, _use_item_location=True)` when `_is_skipped(self)`, using `self.__unittest_skip_why__`.\n- In `_make_xunit_fixture`, cleanup runs on setup Exception and in `finally` after teardown.\n- `TestCaseFunction` is a `Function` with `nofuncargs = True`, `_excinfo` list, `_testcase`.\n- `TestCaseFunction._getobj` returns an unbound method from the parent class (unlike regular Function's bound method).\n- `setup()` sets `_explicit_tearDown = None`, instantiates `self.parent.obj(self.name)`, sets `_obj` to the bound method, and fills fixtures if `_request` exists.\n- `teardown()` calls `_explicit_tearDown` if set, then clears it, `_testcase`, and `_obj`.\n- `runtest()` calls `maybe_wrap_pytest_function_for_tracing(self)`; async functions run via `self._testcase(result=self)`.\n- For non-async functions, when `--pdb` (`usepdb`) is set and the object is not skipped, `runtest()` stores `self._testcase.tearDown` in `_explicit_tearDown` and replaces `tearDown` with a no-op lambda, postponing teardown.\n- `runtest()` sets `self._testcase.<name>` to `self.obj` before running and deletes it in `finally",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 934,
+  "post_rewrite_output_tokens": 922,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 922,
+      "kept_tokens": 498,
+      "removed_token_start": 498,
+      "removed_token_end": 922,
+      "removed_char_start": 1969,
+      "removed_char_end": 3653,
+      "removed_text": "`.\n- `_addexcinfo` unwraps `_rawexcinfo` (Twisted), builds `ExceptionInfo`, and appends to `_excinfo`; incompatible representations are formatted via `traceback.format_exception` and `fail(..., pytrace=False)`.\n- `addError` exits on `exit.Exception`; `addFailure` records; `addSkip` raises and records `pytest.skip.Exception`; `addExpectedFailure` records `xfail`; `addUnexpectedSuccess` fails with \"Unexpected success\" (not XPASS); `addSuccess`, `startTest`, `stopTest` are no-ops.\n- `pytest_runtest_makereport` (tryfirst) pops `item._excinfo` into `call.excinfo` and deletes `call.result`; converts `unittest.SkipTest` to `pytest.skip` (needed for nose).\n- Twisted Trial: `pytest_runtest_protocol` hookwrapper patches `twisted.python.failure.Failure.__init__` to store `_rawexcinfo`, restores it after yield; `check_testcase_implements_trial_reporter` class-implements `IReporter` once.\n- `_is_skipped(obj)` returns `bool(getattr(obj, \"__unittest_skip__\", False))`.\n- Issue: with `--pdb`, `tearDown()` runs for classes decorated with class-level `unittest.skip` (analogous to #7215, which was function-level skip); normally the test is skipped.\n\nRules:\n- Skip check in `runtest()`'s `--pdb` branch uses `_is_skipped(self.obj)`; class-level skip is detected by `_is_skipped(cls)` in `collect()`.\n- Teardown postponement under `--pdb` applies only to non-async tests.\n\nApplicability conditions:\n- Bug reproduces with `pytest --pdb` on a `unittest.TestCase` subclass decorated with `@unittest.skip` at class level; without `--pdb` it is properly skipped.\n\nExceptions:\n- `_make_xunit_fixture` cleanup on setup failure only for `Exception`, not every `BaseException`, following unittest."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-678eb443-8784-9f66-a50e-72ec7d68bfe8",
+      "prompt_sha256": "b45b5e3e4bbee4222ccc1d56534e5264327c635a889ce800c6b0ff98821bbc2b",
+      "latency_seconds": 8.049162749999994,
+      "api_usage": {
+        "prompt_tokens": 11057,
+        "completion_tokens": 1083,
+        "total_tokens": 12140
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 934,
+      "output_text": "Facts and relationships:\n- `src/_pytest/unittest.py` implements pytest's unittest compatibility layer.\n- `pytest_pycollect_makeitem` collects objects that are subclasses of `unittest.TestCase` (only if `unittest` is imported) as `UnitTestCase`.\n- `UnitTestCase` is a `Class` with `nofuncargs = True`; `collect()` returns nothing if `cls.__test__` is false.\n- `UnitTestCase.collect()` computes `skipped = _is_skipped(cls)`; only when not skipped does it inject setup/teardown fixtures (`_inject_setup_teardown_fixtures`, `_inject_setup_class_fixture`).\n- `_inject_setup_teardown_fixtures` creates class-scope fixture for `setUpClass`/`tearDownClass`/`doClassCleanups` (pass_self=False) and function-scope fixture for `setup_method`/`teardown_method` (pass_self=True).\n- `_make_xunit_fixture` returns None if both setup and teardown are absent; its fixture raises `pytest.skip.Exception(reason, _use_item_location=True)` when `_is_skipped(self)`, using `self.__unittest_skip_why__`.\n- In `_make_xunit_fixture`, cleanup runs on setup Exception (only for `Exception`, matching unittest) and in `finally` after teardown.\n- `TestCaseFunction` is a `Function` with `nofuncargs = True`, `_excinfo` list, `_testcase`.\n- `TestCaseFunction._getobj` returns an unbound method from the parent class (unlike regular Function's bound method).\n- `setup()` sets `_explicit_tearDown = None`, instantiates `self.parent.obj(self.name)`, sets `_obj` to the bound method, and fills fixtures if `_request` exists.\n- `teardown()` calls `_explicit_tearDown` if set, then clears it, `_testcase`, and `_obj`.\n- `runtest()` calls `maybe_wrap_pytest_function_for_tracing(self)`; async functions are run via `self._testcase(result=self)`.\n- For non-async functions, when `--pdb` (`usepdb`) is set and the object is not skipped, `runtest()` stores `self._testcase.tearDown` in `_explicit_tearDown` and replaces `tearDown` with a no-op lambda, postponing teardown.\n- `runtest()` sets `self._testcase.<name>` to `self.obj` before running and deletes it in `finally`.\n- `_addexcinfo` unwraps `_rawexcinfo` (Twisted), builds `ExceptionInfo`, and appends to `_excinfo`; incompatible representations are formatted via `traceback.format_exception` and `fail(..., pytrace=False)`.\n- `addError` exits on `exit.Exception`; `addFailure` records; `addSkip` raises and records `pytest.skip.Exception`; `addExpectedFailure` records `xfail`; `addUnexpectedSuccess` fails with \"Unexpected success\" (not XPASS); `addSuccess`, `startTest`, `stopTest` are no-ops.\n- `pytest_runtest_makereport` (tryfirst) pops `item._excinfo` into `call.excinfo` and deletes `call.result`; converts `unittest.SkipTest` to `pytest.skip` (needed for nose).\n- Twisted Trial: `pytest_runtest_protocol` hookwrapper patches `twisted.python.failure.Failure.__init__` to store `_rawexcinfo`, restores it after yield; `check_testcase_implements_trial_reporter` class-implements `IReporter` once.\n- `_is_skipped(obj)` returns `bool(getattr(obj, \"__unittest_skip__\", False))`.\n- Issue: with `--pdb`, `tearDown()` runs for classes decorated with class-level `unittest.skip` (analogous to #7215, which was function-level skip); normally the test is skipped.\n\nRules:\n- Skip check in `runtest()`'s `--pdb` branch uses `_is_skipped(self.obj)`; class-level skip is detected by `_is_skipped(cls)` in `collect()`.\n- Teardown postponement under `--pdb` applies only to non-async tests.\n\nApplicability conditions:\n- Bug reproduces with `pytest --pdb` on a `unittest.TestCase` subclass decorated with `@unittest.skip` at class level; without `--pdb` it is properly skipped.\n\nExceptions:\n- `_make_xunit_fixture` cleanup on setup failure only for `Exception`, not every `BaseException`, following unittest."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e9d1cb04-2987-9aa0-9f0c-ef0e0db7da3d",
+      "prompt_sha256": "6c177d543a9581a884e069524c9aaf5f6967e4aea6b042925a06bbb55770b752",
+      "latency_seconds": 4.28511412499995,
+      "api_usage": {
+        "prompt_tokens": 12170,
+        "completion_tokens": 1071,
+        "total_tokens": 13241
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 922,
+      "output_text": "Facts and relationships:\n- `src/_pytest/unittest.py` implements pytest's unittest compatibility layer.\n- `pytest_pycollect_makeitem` collects `unittest.TestCase` subclasses (only if `unittest` is imported) as `UnitTestCase`.\n- `UnitTestCase` is a `Class` with `nofuncargs = True`; `collect()` returns nothing if `cls.__test__` is false.\n- `UnitTestCase.collect()` computes `skipped = _is_skipped(cls)`; only when not skipped does it inject setup/teardown fixtures (`_inject_setup_teardown_fixtures`, `_inject_setup_class_fixture`).\n- `_inject_setup_teardown_fixtures` creates a class-scope fixture for `setUpClass`/`tearDownClass`/`doClassCleanups` (pass_self=False) and a function-scope fixture for `setup_method`/`teardown_method` (pass_self=True).\n- `_make_xunit_fixture` returns None if both setup and teardown are absent; its fixture raises `pytest.skip.Exception(reason, _use_item_location=True)` when `_is_skipped(self)`, using `self.__unittest_skip_why__`.\n- In `_make_xunit_fixture`, cleanup runs on setup Exception and in `finally` after teardown.\n- `TestCaseFunction` is a `Function` with `nofuncargs = True`, `_excinfo` list, `_testcase`.\n- `TestCaseFunction._getobj` returns an unbound method from the parent class (unlike regular Function's bound method).\n- `setup()` sets `_explicit_tearDown = None`, instantiates `self.parent.obj(self.name)`, sets `_obj` to the bound method, and fills fixtures if `_request` exists.\n- `teardown()` calls `_explicit_tearDown` if set, then clears it, `_testcase`, and `_obj`.\n- `runtest()` calls `maybe_wrap_pytest_function_for_tracing(self)`; async functions run via `self._testcase(result=self)`.\n- For non-async functions, when `--pdb` (`usepdb`) is set and the object is not skipped, `runtest()` stores `self._testcase.tearDown` in `_explicit_tearDown` and replaces `tearDown` with a no-op lambda, postponing teardown.\n- `runtest()` sets `self._testcase.<name>` to `self.obj` before running and deletes it in `finally`.\n- `_addexcinfo` unwraps `_rawexcinfo` (Twisted), builds `ExceptionInfo`, and appends to `_excinfo`; incompatible representations are formatted via `traceback.format_exception` and `fail(..., pytrace=False)`.\n- `addError` exits on `exit.Exception`; `addFailure` records; `addSkip` raises and records `pytest.skip.Exception`; `addExpectedFailure` records `xfail`; `addUnexpectedSuccess` fails with \"Unexpected success\" (not XPASS); `addSuccess`, `startTest`, `stopTest` are no-ops.\n- `pytest_runtest_makereport` (tryfirst) pops `item._excinfo` into `call.excinfo` and deletes `call.result`; converts `unittest.SkipTest` to `pytest.skip` (needed for nose).\n- Twisted Trial: `pytest_runtest_protocol` hookwrapper patches `twisted.python.failure.Failure.__init__` to store `_rawexcinfo`, restores it after yield; `check_testcase_implements_trial_reporter` class-implements `IReporter` once.\n- `_is_skipped(obj)` returns `bool(getattr(obj, \"__unittest_skip__\", False))`.\n- Issue: with `--pdb`, `tearDown()` runs for classes decorated with class-level `unittest.skip` (analogous to #7215, which was function-level skip); normally the test is skipped.\n\nRules:\n- Skip check in `runtest()`'s `--pdb` branch uses `_is_skipped(self.obj)`; class-level skip is detected by `_is_skipped(cls)` in `collect()`.\n- Teardown postponement under `--pdb` applies only to non-async tests.\n\nApplicability conditions:\n- Bug reproduces with `pytest --pdb` on a `unittest.TestCase` subclass decorated with `@unittest.skip` at class level; without `--pdb` it is properly skipped.\n\nExceptions:\n- `_make_xunit_fixture` cleanup on setup failure only for `Exception`, not every `BaseException`, following unittest."
+    }
+  ],
+  "llm_total_latency_seconds": 12.334276874999944,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 12.497518999999954,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 5794764806952222405,
+  "ratio": 0.05,
+  "source_tokens": 9973,
+  "limit_tokens": 498,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 498,
+  "retained_tokens": 498,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "59f43c376d653c1e3a17316da5525e86658bf322abf1b22f07cd6536da736bfe",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 934,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:47Z"
+}

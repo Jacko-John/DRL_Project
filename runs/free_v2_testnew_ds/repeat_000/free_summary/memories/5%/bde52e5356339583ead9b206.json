@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Seattle City Council passed amended Council Bill 118940 (mandatory housing affordability, downtown/South Lake Union) unanimously by roll call; it amends the land use map and applies to all new development, while incentive zoning remains in effect. Requirements target 60% AMI (individual ~$35–40k; family of four ~$55k) for 75 years. Citywide goal: 6,000 units/10 years; this program is to produce 2,100 units—one-third of the target, equivalent to the 2016 housing levy. 75% of downtown/SLU neighborhoods pay 4% or more; two sections pay 2.1% or 2.9%. Amendments: (1) findings of fact; (2) family-size units (10 units of 3+ bedrooms plus accessible outdoor space allows extra height) and residential transportation management; (3) OPCD/SDCI report on lot subareas by Sept 30, 2017; (4) Herbold's failed amendment—flat $14.75/sq ft payment and 5% performance across all zones, based on 10–50 ft upzones, assuming 5% vacancy, 5.25% cap rate, $3.04/sq ft rent (vs. actual 4%, ~4%, $3.25). It would generate ~$1.3M/year more, matched to ~$3.9M/year total, ~350 units over 20 years. Johnson opposed, citing risk of commercial flip and losing pipeline opt-ins",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 375,
+  "post_rewrite_output_tokens": 376,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 376,
+      "kept_tokens": 320,
+      "removed_token_start": 320,
+      "removed_token_end": 376,
+      "removed_char_start": 1154,
+      "removed_char_end": 1461,
+      "removed_text": "; Sawant supported. Supporters included nonprofit housing developers (Housing Development Consortium, Capitol Hill Housing, Plymouth Housing, Bellwether), King County Labor Council, Sightline, The Urbanist. After the vote, homeless speakers testified against a scheduled sweep under the West Seattle bridge."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f1db0ca2-647b-9988-be48-8b68a1642759",
+      "prompt_sha256": "5d76226f72f0f351e0e40ccee4373bd15c3e8e327b80c0eb3048496c907dce33",
+      "latency_seconds": 5.465763874999993,
+      "api_usage": {
+        "prompt_tokens": 6713,
+        "completion_tokens": 378,
+        "total_tokens": 7091
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 375,
+      "output_text": "Seattle City Council passed amended Council Bill 118940 (mandatory housing affordability for downtown/South Lake Union) unanimously by roll call; it amends the land use map and applies to all new development, while incentive zoning remains in effect. Program targets 60% AMI (individual ~$35–40k; family of four ~$55k), 75-year income restrictions; citywide goal 6,000 units/10 years, with 2,100 units from this program—one-third of the target, equivalent to the 2016 housing levy. 75% of downtown/SLU neighborhoods pay 4% or more; two sections pay 2.1% or 2.9%. Amendments: (1) findings of fact; (2) family-size units (10 units of 3+ bedrooms plus accessible outdoor space allows extra height) and residential transportation management; (3) OPCD/SDCI report on lot subareas by Sept 30, 2017; (4) Herbold's failed amendment—flat $14.75/sq ft payment and 5% performance across all zones, based on 10–50 ft upzones, assuming 5% vacancy, 5.25% cap rate, $3.04/sq ft rent (vs. actual 4%, ~4%, $3.25). It would generate ~$1.3M/year more, matched to ~$3.9M/year total, ~350 units over 20 years. Johnson opposed, citing risk of commercial flip and losing pipeline opt-ins; Sawant supported. Supporters included nonprofit housing developers (Housing Development Consortium, Capitol Hill Housing, Plymouth Housing, Bellwether), King County Labor Council, Sightline, The Urbanist. After the vote, homeless speakers testified against a scheduled sweep under the West Seattle bridge."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-e6e42c55-61d5-9f30-be58-f4a316f5f8fc",
+      "prompt_sha256": "3f07390b4e1b28c77330481974172c8fce6df39956aab7b23308eb0cd99e01af",
+      "latency_seconds": 3.7191489170000125,
+      "api_usage": {
+        "prompt_tokens": 7130,
+        "completion_tokens": 379,
+        "total_tokens": 7509
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 376,
+      "output_text": "Seattle City Council passed amended Council Bill 118940 (mandatory housing affordability, downtown/South Lake Union) unanimously by roll call; it amends the land use map and applies to all new development, while incentive zoning remains in effect. Requirements target 60% AMI (individual ~$35–40k; family of four ~$55k) for 75 years. Citywide goal: 6,000 units/10 years; this program is to produce 2,100 units—one-third of the target, equivalent to the 2016 housing levy. 75% of downtown/SLU neighborhoods pay 4% or more; two sections pay 2.1% or 2.9%. Amendments: (1) findings of fact; (2) family-size units (10 units of 3+ bedrooms plus accessible outdoor space allows extra height) and residential transportation management; (3) OPCD/SDCI report on lot subareas by Sept 30, 2017; (4) Herbold's failed amendment—flat $14.75/sq ft payment and 5% performance across all zones, based on 10–50 ft upzones, assuming 5% vacancy, 5.25% cap rate, $3.04/sq ft rent (vs. actual 4%, ~4%, $3.25). It would generate ~$1.3M/year more, matched to ~$3.9M/year total, ~350 units over 20 years. Johnson opposed, citing risk of commercial flip and losing pipeline opt-ins; Sawant supported. Supporters included nonprofit housing developers (Housing Development Consortium, Capitol Hill Housing, Plymouth Housing, Bellwether), King County Labor Council, Sightline, The Urbanist. After the vote, homeless speakers testified against a scheduled sweep under the West Seattle bridge."
+    }
+  ],
+  "llm_total_latency_seconds": 9.184912792000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.190172875000002,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_5ed3f9d5f25bb338",
+  "goal_id": "MeetingBank_5ed3f9d5f25bb338_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7703843633210141768,
+  "ratio": 0.05,
+  "source_tokens": 6404,
+  "limit_tokens": 320,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 320,
+  "retained_tokens": 320,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5ed3f9d5f25bb338cabc9685cb1e915c6c47d4a64484277254604a13e92dfebc",
+  "memory_sha256": "39f034e4e2d7e40d17e1aae980bb127b2042820cbe092ed65ee27b9e09a945f5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 375,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:39Z"
+}

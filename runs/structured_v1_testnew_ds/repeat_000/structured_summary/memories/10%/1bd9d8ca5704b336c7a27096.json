@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Arctic Alaska: ~0.5°C/decade warming over ~30 years, in winter/spring; shrub growth occurs in summer.\n- Tundra: active layer (frozen winter/spring, thaws summer) over permafrost (frozen year-round, impermeable).\n- Shrubs are low (protects from cold/wind); shallow roots avoid permafrost.\n- Microbes in active layer stay active in winter, increasing soil nitrogen; snow insulates soil.\n- Snow caught by shrubs forms drifts, increasing insulation, microbial activity, nutrients, shrub growth—a loop promoted by warmer winter/spring temperatures.\n- Shrub expansion persists in semiarid grassland and tall grass prairies; arctic shrubs exploit increased nutrients better than other arctic plants.\n- Empty Quarter: two rain/lake periods, ~37,000 and ~1,000 years ago; lakes left limestone formations (low white/grey buttes, flat tops, barely 1 m high).\n- Recent study examined 19 of ~1,000 documented formations.\n- Lake formation required torrential rain and clay/silt washed from dunes forming an impermeable pan.\n- Older lakes: ~half the formations, up to 1 km long, a few meters wide, in valleys between dunes; lasted months to a few years.\n- Newer lakes: smaller, likely dried faster, high in dunes; dunes reshaped by wind between periods (rounded tops first; hollows/ridges second).\n- Fossils: older sites have hippopotamus, water buffalo, cattle; newer sites only cattle (need less water). Clam and snail shells but no fish; possibly too salty.\n- Language is a type of communication; all systems convey meaning",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 670,
+  "post_rewrite_output_tokens": 656,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 656,
+      "kept_tokens": 370,
+      "removed_token_start": 370,
+      "removed_token_end": 656,
+      "removed_char_start": 1538,
+      "removed_char_end": 2935,
+      "removed_text": " and serve pragmatic functions.\n- Human-language features: learnability (animal systems instinctive), discreteness/productivity (infinite novel messages), displacement (things not present).\n- Prairie dog warning calls claimed to have nouns/adjectives/verbs; lecturer says no different from certain monkeys.\n- Loutherbourg arrived England 1771; set designer at Drury Lane; used cut-up scenery at angles/distances, 3-D objects, lighting and sound.\n- Eidophusikon: box a few meters wide, couple meters tall/deep; audience in dark; moving scenes; colored glass, shadow/light patterns, thunder via thin copper sheet.\n- Gainsborough attended early performances; later paintings showed increased color and dynamic light.\n\nRules:\n- Permafrost blocks water penetration; active layer holds water.\n- Snow insulates soil, enabling winter microbial activity.\n- Impermeable pan allows runoff to collect and form a lake.\n- Discrete language units combine into infinite messages, including novel ones.\n\nApplicability conditions:\n- Arctic shrub expansion linked to winter/spring warming via soil microbes.\n- Lake formation requires torrential rain plus clay/silt pan.\n\nExceptions:\n- Runoff does not explain shrub growth: soil often frozen at peak runoff and nutrients lie deep, not near surface.\n- Shrub land may persist or possibly revert to tundra after a few years.\n- Prairie dog calls not accepted as language."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8feacb81-5511-9bca-8228-0973d73454d3",
+      "prompt_sha256": "d344d483a0ee6e6b9c81008743a1d247fca0440d0106e9b38e587a809839deee",
+      "latency_seconds": 7.9737159579999854,
+      "api_usage": {
+        "prompt_tokens": 3924,
+        "completion_tokens": 656,
+        "total_tokens": 4580
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 670,
+      "output_text": "Facts and relationships:\n- Arctic Alaska: temperatures rose ~0.5°C/decade over ~30 years; warming occurred in winter/spring, shrub growth in summer.\n- Tundra has an active layer (frozen winter/spring, thaws summer) over permafrost (frozen year-round, impermeable to water).\n- Shrubs are low, protecting them from cold/wind; shallow roots avoid permafrost.\n- Microbes in the active layer stay active in winter, increasing soil nitrogen; snow insulates soil.\n- Snow caught by shrubs forms drifts, increasing insulation, microbial activity, nutrients, and shrub growth—a loop promoted by warmer winter/spring temperatures.\n- Shrub expansion persists in semiarid grassland and tall grass prairies; arctic shrubs exploit increased nutrients better than other arctic plants.\n- Empty Quarter: two rain/lake periods, ~37,000 and ~1,000 years ago; lakes left limestone formations (low white/grey buttes, flat tops, barely 1 m high).\n- Recent study examined 19 of ~1,000 documented formations.\n- Lake formation required torrential rain and clay/silt washed from dunes forming an impermeable pan.\n- Older lakes: ~half the formations, up to 1 km long, a few meters wide, in valleys between dunes; lasted months to a few years.\n- Newer lakes: smaller, likely dried faster, located high in dunes; dunes were reshaped by wind between periods (rounded tops first; hollows/ridges second).\n- Fossils: older sites have hippopotamus, water buffalo, cattle; newer sites only cattle (cattle need less water). Clam and snail shells but no fish fossils; possibly too salty.\n- Communication: language is a type of communication; all systems convey meaning and serve pragmatic functions.\n- Human-language features: learnability (animal systems instinctive), discreteness/productivity (infinite novel messages), displacement (things not present).\n- Prairie dog warning calls claimed to have nouns/adjectives/verbs; lecturer says no different from certain monkeys.\n- Loutherbourg arrived England 1771; set designer at Drury Lane; used cut-up scenery at angles/distances, 3-D objects, lighting and sound.\n- Eidophusikon: box a few meters wide, couple meters tall/deep; audience in dark; moving scenes; colored glass, shadow/light patterns, thunder via thin copper sheet.\n- Gainsborough attended early performances; later paintings showed increased color and dynamic light.\n\nRules:\n- Permafrost blocks water penetration; active layer holds water.\n- Snow insulates soil, enabling winter microbial activity.\n- Impermeable pan allows runoff to collect and form a lake.\n- Discrete language units combine into infinite messages, including novel ones.\n\nApplicability conditions:\n- Arctic shrub expansion linked to winter/spring warming via soil microbes.\n- Lake formation requires torrential rain plus clay/silt pan.\n\nExceptions:\n- Runoff does not explain shrub growth: soil often frozen at peak runoff and nutrients lie deep, not near surface.\n- Shrub land may persist or possibly revert to tundra after a few years.\n- Prairie dog calls not accepted as language."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f522f8e6-de32-9298-bb34-d31c63c69f42",
+      "prompt_sha256": "9e53b32756f18a4a5daeffccdb217887933d026f4d5180b38af92aa619d6c5d5",
+      "latency_seconds": 5.802777833999983,
+      "api_usage": {
+        "prompt_tokens": 4610,
+        "completion_tokens": 642,
+        "total_tokens": 5252
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 656,
+      "output_text": "Facts and relationships:\n- Arctic Alaska: ~0.5°C/decade warming over ~30 years, in winter/spring; shrub growth occurs in summer.\n- Tundra: active layer (frozen winter/spring, thaws summer) over permafrost (frozen year-round, impermeable).\n- Shrubs are low (protects from cold/wind); shallow roots avoid permafrost.\n- Microbes in active layer stay active in winter, increasing soil nitrogen; snow insulates soil.\n- Snow caught by shrubs forms drifts, increasing insulation, microbial activity, nutrients, shrub growth—a loop promoted by warmer winter/spring temperatures.\n- Shrub expansion persists in semiarid grassland and tall grass prairies; arctic shrubs exploit increased nutrients better than other arctic plants.\n- Empty Quarter: two rain/lake periods, ~37,000 and ~1,000 years ago; lakes left limestone formations (low white/grey buttes, flat tops, barely 1 m high).\n- Recent study examined 19 of ~1,000 documented formations.\n- Lake formation required torrential rain and clay/silt washed from dunes forming an impermeable pan.\n- Older lakes: ~half the formations, up to 1 km long, a few meters wide, in valleys between dunes; lasted months to a few years.\n- Newer lakes: smaller, likely dried faster, high in dunes; dunes reshaped by wind between periods (rounded tops first; hollows/ridges second).\n- Fossils: older sites have hippopotamus, water buffalo, cattle; newer sites only cattle (need less water). Clam and snail shells but no fish; possibly too salty.\n- Language is a type of communication; all systems convey meaning and serve pragmatic functions.\n- Human-language features: learnability (animal systems instinctive), discreteness/productivity (infinite novel messages), displacement (things not present).\n- Prairie dog warning calls claimed to have nouns/adjectives/verbs; lecturer says no different from certain monkeys.\n- Loutherbourg arrived England 1771; set designer at Drury Lane; used cut-up scenery at angles/distances, 3-D objects, lighting and sound.\n- Eidophusikon: box a few meters wide, couple meters tall/deep; audience in dark; moving scenes; colored glass, shadow/light patterns, thunder via thin copper sheet.\n- Gainsborough attended early performances; later paintings showed increased color and dynamic light.\n\nRules:\n- Permafrost blocks water penetration; active layer holds water.\n- Snow insulates soil, enabling winter microbial activity.\n- Impermeable pan allows runoff to collect and form a lake.\n- Discrete language units combine into infinite messages, including novel ones.\n\nApplicability conditions:\n- Arctic shrub expansion linked to winter/spring warming via soil microbes.\n- Lake formation requires torrential rain plus clay/silt pan.\n\nExceptions:\n- Runoff does not explain shrub growth: soil often frozen at peak runoff and nutrients lie deep, not near surface.\n- Shrub land may persist or possibly revert to tundra after a few years.\n- Prairie dog calls not accepted as language."
+    }
+  ],
+  "llm_total_latency_seconds": 13.776493791999968,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.780279959000012,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3784bcea8ecaed95",
+  "goal_id": "LEval_3784bcea8ecaed95_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4886088941024340053,
+  "ratio": 0.1,
+  "source_tokens": 3706,
+  "limit_tokens": 370,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 370,
+  "retained_tokens": 370,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3784bcea8ecaed955ce9aca0d7319900e88c6d96bac6e7f959a73799e0494e02",
+  "memory_sha256": "1c19b8fa966cb6417955b8b961fa98810de49a8e3f39a3cbba582fba1c3f1ec3",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 670,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:38:24Z"
+}

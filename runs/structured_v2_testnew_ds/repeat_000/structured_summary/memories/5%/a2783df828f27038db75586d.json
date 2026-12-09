@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] NEA national emergency declaration: President declares via exclusive procedure; must indicate powers/authorities activated (Title III); terminates automatically after one year unless formally continued another year by President; may be terminated earlier by President or Congress; congressional termination originally by concurrent resolution, invalidated 1983, amended 1985 to joint resolution.\n\nApplicability conditions:\n[R1] NEA: applies to future presidential declarations of national emergency and congressional regulation thereof; standby statutory delegations activated by declaration.\n\nExceptions:\n[R1] NEA Title I did not cancel 1933, 1950, 1970, 1971 proclamations (issued under Article II) -> rendered them ineffective by returning activated statutory authorities to dormancy, requiring new declaration.\n\nFacts and relationships:\n[F1] NEA enacted September 14, 1976; five titles.\n[F2] 1973 Senate committee identified ~470 provisions delegating extraordinary emergency authority; vast majority standby.\n[F3] First national emergency proclamation: Wilson, February 5, 1917, water transportation; terminated March 3, 1921.\n[F4] FDR: March 6, 1933 bank holiday (Trading with the Enemy Act); September 8, 1939 \"limited\"; May 27, 1941 \"unlimited\"; Truman terminated 1939/1941 April 1952, exempting December 1950 Korea proclamation.\n[F5] Nixon: March 1970 postal",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 380,
+  "post_rewrite_output_tokens": 370,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 370,
+      "kept_tokens": 305,
+      "removed_token_start": 305,
+      "removed_token_end": 370,
+      "removed_char_start": 1379,
+      "removed_char_end": 1591,
+      "removed_text": " strike; August 1971 balance of payments.\n[F6] 31 emergencies in effect; 22 no longer in effect.\n[F7] Bush September 8, 2005 Davis-Bacon suspension cited 40 U.S.C. §3147 rather than NEA; revoked November 3, 2005."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0ef08c82-c9a8-9cde-9802-cb5433aaa4c7",
+      "prompt_sha256": "142adc6ecc0d1b54ef4a014d1280cf157ce467c792b284d6be76f297f016f5d4",
+      "latency_seconds": 3.584337207999994,
+      "api_usage": {
+        "prompt_tokens": 6648,
+        "completion_tokens": 388,
+        "total_tokens": 7036
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 380,
+      "output_text": "Rules:\n[R1] National emergency declaration under NEA: President declares via exclusive procedure; must indicate powers/authorities activated (Title III); declaration terminates automatically after one year unless formally continued another year by President; may be terminated earlier by President or Congress; congressional termination originally by concurrent resolution, invalidated 1983, amended 1985 to joint resolution.\n\nApplicability conditions:\n[R1] National Emergencies Act: applies to future presidential declarations of national emergency and congressional regulation thereof; standby statutory delegations activated by declaration.\n\nExceptions:\n[R1] NEA Title I did not cancel 1933, 1950, 1970, 1971 proclamations (issued under Article II) -> rendered them ineffective by returning activated statutory authorities to dormancy, requiring new declaration.\n\nFacts and relationships:\n[F1] NEA enacted September 14, 1976; five titles.\n[F2] 1973 Senate committee identified ~470 provisions delegating extraordinary emergency authority; vast majority standby.\n[F3] First national emergency proclamation: Wilson, February 5, 1917, water transportation; terminated March 3, 1921.\n[F4] FDR: March 6, 1933 bank holiday (Trading with the Enemy Act); September 8, 1939 \"limited\"; May 27, 1941 \"unlimited\"; Truman terminated 1939/1941 in April 1952, exempting December 1950 Korea proclamation.\n[F5] Nixon: March 1970 postal strike; August 1971 balance of payments.\n[F6] 1976: 31 emergencies in effect, 22 no longer in effect.\n[F7] Bush September 8, 2005 Davis-Bacon suspension cited 40 U.S.C. §3147 rather than NEA; revoked November 3, 2005."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-73589106-9d43-945b-b7fc-94bbbfb2db74",
+      "prompt_sha256": "56cb9cc53062f0fe801e450a9f49d2ff1a0ff4478bb1b4e76a29f107a7b3503d",
+      "latency_seconds": 3.2587237500000015,
+      "api_usage": {
+        "prompt_tokens": 7066,
+        "completion_tokens": 378,
+        "total_tokens": 7444
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 370,
+      "output_text": "Rules:\n[R1] NEA national emergency declaration: President declares via exclusive procedure; must indicate powers/authorities activated (Title III); terminates automatically after one year unless formally continued another year by President; may be terminated earlier by President or Congress; congressional termination originally by concurrent resolution, invalidated 1983, amended 1985 to joint resolution.\n\nApplicability conditions:\n[R1] NEA: applies to future presidential declarations of national emergency and congressional regulation thereof; standby statutory delegations activated by declaration.\n\nExceptions:\n[R1] NEA Title I did not cancel 1933, 1950, 1970, 1971 proclamations (issued under Article II) -> rendered them ineffective by returning activated statutory authorities to dormancy, requiring new declaration.\n\nFacts and relationships:\n[F1] NEA enacted September 14, 1976; five titles.\n[F2] 1973 Senate committee identified ~470 provisions delegating extraordinary emergency authority; vast majority standby.\n[F3] First national emergency proclamation: Wilson, February 5, 1917, water transportation; terminated March 3, 1921.\n[F4] FDR: March 6, 1933 bank holiday (Trading with the Enemy Act); September 8, 1939 \"limited\"; May 27, 1941 \"unlimited\"; Truman terminated 1939/1941 April 1952, exempting December 1950 Korea proclamation.\n[F5] Nixon: March 1970 postal strike; August 1971 balance of payments.\n[F6] 31 emergencies in effect; 22 no longer in effect.\n[F7] Bush September 8, 2005 Davis-Bacon suspension cited 40 U.S.C. §3147 rather than NEA; revoked November 3, 2005."
+    }
+  ],
+  "llm_total_latency_seconds": 6.843060957999995,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.1603295419999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_41014af766cdc19d",
+  "goal_id": "LEval_41014af766cdc19d_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6972828293898289385,
+  "ratio": 0.05,
+  "source_tokens": 6100,
+  "limit_tokens": 305,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 305,
+  "retained_tokens": 305,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "41014af766cdc19d80268f8391ec657db03a12e2293941c5733b3deb6814d7c9",
+  "memory_sha256": "3e6042e59219696c28031303080d122bd8cd5ff0ec2e56abb413de1508cacf35",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 380,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:24Z"
+}

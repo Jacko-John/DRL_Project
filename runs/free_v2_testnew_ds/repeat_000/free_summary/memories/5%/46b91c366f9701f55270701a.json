@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "The patch fixes PostgreSQL dbshell argument order: psql requires all options before the database name. In `django/db/backends/postgresql/client.py`, `DatabaseClient.settings_to_cmd_args_env` originally appended `dbname` then `args.extend(parameters)`, producing `psql dbname -c ...`; psql warned `-c` and the query were \"extra command-line argument\" and ignored them. The patch swaps these to `args.extend(parameters)` then `if dbname: args += [dbname]`, yielding `psql -c \"select ...\" dbname`. The `test_parameters` test in `tests/dbshell/test_postgresql.py` was updated from expecting `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`. Running `python tests/runtests.py dbshell.test_postgresql --verbosity 2` gave 10 tests, OK with 1 skipped (`test_sigint_handler`, requires a PostgreSQL connection). `pytest` was unavailable; `python -m django test` failed with ImproperlyConfigured (no DJANGO_SETTINGS_MODULE).\n\nCommand construction: `args` starts as `[executable_name]` (\"psql\"); then `-U user`, `-h host`, `-p str(port)` if set; then parameters; then dbname. If neither `NAME` nor `OPTIONS[\"service\"]` is set, dbname defaults to `\"postgres\"`. Credentials/options go into an env dict, not args: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; returns `(args, env or None)`.\n\n`BaseDatabaseClient` (`django/db/backends/base/client.py`) defines `executable_name = None`, stores `connection`, and its `settings_to_cmd_args_env` raises NotImplementedError telling subclasses to provide it or override `runshell()`. Its `runshell(parameters)` calls `settings_to_cmd_args_env(self.connection.settings_dict, parameters)`, merges env with `os.environ` if env is truthy (else None), and runs `subprocess.run(args, env=env, check=True)`.\n\nPostgreSQL `runshell` wraps `super().runshell(parameters)` in try",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 616,
+  "post_rewrite_output_tokens": 595,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 595,
+      "kept_tokens": 453,
+      "removed_token_start": 453,
+      "removed_token_end": 595,
+      "removed_char_start": 1847,
+      "removed_char_end": 2452,
+      "removed_text": "/finally: saves the current SIGINT handler, sets `signal.SIGINT` to `signal.SIG_IGN` so SIGINT passes to psql to abort queries, then restores the original handler in finally. `test_sigint_handler` asserts the handler is SIG_IGN inside a mocked `subprocess.run`, that the default handler was not SIG_IGN, and that it is restored afterward. `test_crash_password_does_not_leak` checks the password is absent from a CalledProcessError via a fake client. Other tests cover basic args, no password (env None), SSL certs, service-only (`[\"psql\"]`), passfile, colon-containing user/host, and accented credentials."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5d73bda9-8443-999e-99fd-c11deecac16c",
+      "prompt_sha256": "06da276e46672b0a5c81c369a01e9649d47d4b0dcf2f47e52f399960cf139a5e",
+      "latency_seconds": 6.763466333999986,
+      "api_usage": {
+        "prompt_tokens": 9922,
+        "completion_tokens": 689,
+        "total_tokens": 10611
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 616,
+      "output_text": "The fix reorders PostgreSQL dbshell argument construction so user-supplied parameters precede the database name, because psql expects all options before the dbname. In `django/db/backends/postgresql/client.py`, `DatabaseClient.settings_to_cmd_args_env` originally appended `dbname` then `args.extend(parameters)`, producing `psql dbname -c ...`; psql warned that `-c` and the query were \"extra command-line argument\" and ignored them. The patch swaps these to `args.extend(parameters)` followed by `if dbname: args += [dbname]`, yielding `psql -c \"select ...\" dbname`. The test `test_parameters` in `tests/dbshell/test_postgresql.py` was updated from expecting `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`. Running `python tests/runtests.py dbshell.test_postgresql --verbosity 2` gave 10 tests, OK with 1 skipped (`test_sigint_handler`, skipped because it requires a PostgreSQL connection). `pytest` was unavailable, and `python -m django test` failed with ImproperlyConfigured (no DJANGO_SETTINGS_MODULE).\n\nCommand construction order: `args` starts as `[executable_name]` (\"psql\"); then `-U user`, `-h host`, `-p str(port)` are appended if set; then parameters; then dbname. If neither `NAME` nor `OPTIONS[\"service\"]` is set, dbname defaults to `\"postgres\"`. Credentials/options go into an env dict rather than args: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; returns `(args, env or None)`.\n\n`BaseDatabaseClient` (`django/db/backends/base/client.py`) defines `executable_name = None`, stores `connection`, and its `settings_to_cmd_args_env` raises NotImplementedError telling subclasses to provide it or override `runshell()`. Its `runshell(parameters)` calls `settings_to_cmd_args_env(self.connection.settings_dict, parameters)`, merges env with `os.environ` if env is truthy (else None), and runs `subprocess.run(args, env=env, check=True)`.\n\nPostgreSQL `runshell` wraps `super().runshell(parameters)` in try/finally: it saves the current SIGINT handler, sets `signal.SIGINT` to `signal.SIG_IGN` so SIGINT passes to psql to abort queries, then restores the original handler in finally. `test_sigint_handler` asserts the handler is SIG_IGN inside a mocked `subprocess.run`, that the default handler was not SIG_IGN, and that it is restored afterward. `test_crash_password_does_not_leak` checks the password is absent from a CalledProcessError via a fake client. Other tests cover basic args, no password (env None), SSL certs, service-only (`[\"psql\"]`), passfile, colon-containing user/host, and accented credentials."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-738f97d9-e5ef-9a2c-95e5-0e352ad126df",
+      "prompt_sha256": "66cf33011992766b980db99ee3bcd528d0664e4cff5f7f52de05390d737a5076",
+      "latency_seconds": 3.6782364169999937,
+      "api_usage": {
+        "prompt_tokens": 10650,
+        "completion_tokens": 668,
+        "total_tokens": 11318
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 595,
+      "output_text": "The patch fixes PostgreSQL dbshell argument order: psql requires all options before the database name. In `django/db/backends/postgresql/client.py`, `DatabaseClient.settings_to_cmd_args_env` originally appended `dbname` then `args.extend(parameters)`, producing `psql dbname -c ...`; psql warned `-c` and the query were \"extra command-line argument\" and ignored them. The patch swaps these to `args.extend(parameters)` then `if dbname: args += [dbname]`, yielding `psql -c \"select ...\" dbname`. The `test_parameters` test in `tests/dbshell/test_postgresql.py` was updated from expecting `[\"psql\", \"dbname\", \"--help\"]` to `[\"psql\", \"--help\", \"dbname\"]`. Running `python tests/runtests.py dbshell.test_postgresql --verbosity 2` gave 10 tests, OK with 1 skipped (`test_sigint_handler`, requires a PostgreSQL connection). `pytest` was unavailable; `python -m django test` failed with ImproperlyConfigured (no DJANGO_SETTINGS_MODULE).\n\nCommand construction: `args` starts as `[executable_name]` (\"psql\"); then `-U user`, `-h host`, `-p str(port)` if set; then parameters; then dbname. If neither `NAME` nor `OPTIONS[\"service\"]` is set, dbname defaults to `\"postgres\"`. Credentials/options go into an env dict, not args: PGPASSWORD, PGSERVICE, PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY, PGPASSFILE; returns `(args, env or None)`.\n\n`BaseDatabaseClient` (`django/db/backends/base/client.py`) defines `executable_name = None`, stores `connection`, and its `settings_to_cmd_args_env` raises NotImplementedError telling subclasses to provide it or override `runshell()`. Its `runshell(parameters)` calls `settings_to_cmd_args_env(self.connection.settings_dict, parameters)`, merges env with `os.environ` if env is truthy (else None), and runs `subprocess.run(args, env=env, check=True)`.\n\nPostgreSQL `runshell` wraps `super().runshell(parameters)` in try/finally: saves the current SIGINT handler, sets `signal.SIGINT` to `signal.SIG_IGN` so SIGINT passes to psql to abort queries, then restores the original handler in finally. `test_sigint_handler` asserts the handler is SIG_IGN inside a mocked `subprocess.run`, that the default handler was not SIG_IGN, and that it is restored afterward. `test_crash_password_does_not_leak` checks the password is absent from a CalledProcessError via a fake client. Other tests cover basic args, no password (env None), SSL certs, service-only (`[\"psql\"]`), passfile, colon-containing user/host, and accented credentials."
+    }
+  ],
+  "llm_total_latency_seconds": 10.44170275099998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.447791708000011,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_56e8aa266f9a3a76",
+  "goal_id": "SWE-agent_56e8aa266f9a3a76_g02",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 9816583226704540416,
+  "ratio": 0.05,
+  "source_tokens": 9061,
+  "limit_tokens": 453,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 453,
+  "retained_tokens": 453,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "56e8aa266f9a3a76b97499c43ccb3ec92566f7824dc89fdf7308480c5df98aaf",
+  "memory_sha256": "36ab9bbba3fd5d69d0baf84d8c8d17ec9d881830afa1f623e88f433b28cd8111",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 616,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:08:41Z"
+}

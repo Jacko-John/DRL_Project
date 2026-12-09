@@ -1,0 +1,212 @@
+{
+  "status": "ok",
+  "memory": "the next 6 hours. She sees two times as many bees as she saw first leave the hive fly from the hive and leave in the next 6 hours. Then every bee that left before that hadn't already returned returns to the hive in the next 6 hours. How many bees did Debra see return to the hive in the last 6 hours of the day? \nLet's think step by step\nIn the first 6 hours, Debra sees 30 bees leave the hive.\nIn the next 6 hours, she sees half of that number, or 15 bees, return to the hive.\nIn the following 6 hours, she sees twice as many bees as initially left, or 60 bees, leave the hive.\nAt this point, the total number of bees that have left the hive is 30 (initial) + 60 (next) = 90 bees. Out of these, 15 have already returned.\nSo, by the start of the last 6 hours, there are 90 - 15 = 75 bees that have left the hive and not yet returned.\nThe answer is 75\n\nQuestion: Dave bought a large pack of french fries and ate fourteen before a hungry seagull stole the pack out of ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 18
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "and",
+      "arithmetic",
+      "as",
+      "described",
+      "focusing",
+      "fractional",
+      "interconnected",
+      "link",
+      "on",
+      "problems",
+      "proportional",
+      "quantitative",
+      "relationships",
+      "s",
+      "scenarios",
+      "situations",
+      "source",
+      "that",
+      "the",
+      "their",
+      "understand",
+      "word"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      5,
+      8,
+      2,
+      7,
+      14,
+      3,
+      10,
+      11,
+      15,
+      6,
+      12,
+      0,
+      4,
+      1,
+      17,
+      13,
+      9,
+      16
+    ],
+    "scores": [
+      {
+        "chunk_id": 5,
+        "score": 0.6234175859460892,
+        "char_start": 4851,
+        "char_end": 5817
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.5690263118663172,
+        "char_start": 7752,
+        "char_end": 8723
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.5271819296174568,
+        "char_start": 1961,
+        "char_end": 2923
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.3832232438546886,
+        "char_start": 6813,
+        "char_end": 7752
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.38216887887595347,
+        "char_start": 13282,
+        "char_end": 14065
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.33771591979144605,
+        "char_start": 2923,
+        "char_end": 3893
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.3212461369726326,
+        "char_start": 9684,
+        "char_end": 10620
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.28701197629782665,
+        "char_start": 10620,
+        "char_end": 11539
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.23118065913784056,
+        "char_start": 14065,
+        "char_end": 15024
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.22810221737891706,
+        "char_start": 5817,
+        "char_end": 6813
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.2275714565036936,
+        "char_start": 11539,
+        "char_end": 12347
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.18424166512322124,
+        "char_start": 0,
+        "char_end": 1023
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.16282554303968508,
+        "char_start": 3893,
+        "char_end": 4851
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.10856993504965087,
+        "char_start": 1023,
+        "char_end": 1961
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.09026885898103448,
+        "char_start": 15937,
+        "char_end": 16795
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.04817058243058709,
+        "char_start": 12347,
+        "char_end": 13282
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.030490033107695925,
+        "char_start": 8723,
+        "char_end": 9684
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.028053000008435438,
+        "char_start": 15024,
+        "char_end": 15937
+      }
+    ],
+    "selected_order": [
+      5
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 5,
+      "char_start": 4851,
+      "char_end": 5817,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.08359920800000253,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 6940113758605001391,
+  "ratio": 0.1,
+  "source_tokens": 4573,
+  "limit_tokens": 457,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 457,
+  "retained_tokens": 256,
+  "budget_utilization": 0.5601750547045952,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "943caf8aa59f75116e5a1c27acb9f1b24825bcb9d503d0425f44de36aaf9fc1d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 256,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:43Z"
+}

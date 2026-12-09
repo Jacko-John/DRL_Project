@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_5d2cbfa0a48c9d98_q143",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "status": "ok",
+  "answer": "According to SOURCE, the pre-patch body dictionary in `create_new_paste` contains the field names: `code`, `lexer`, `expiry`, and `name` (the complete set of field names). The single field whose value differs between the pre-patch and replacement dictionaries is `lexer`. Its pre-patch value rule is version-dependent: `\"python3\"`/`\"python\"` (i.e., `python3` for Python 3, `python` otherwise). The replacement value is `\"text\"`. The fields whose values are unchanged are `code`, `expiry`, and `name`. The updated test assertion now requires the exact substring `lexer=text` in the URL-encoded data.",
+  "finished_at": "2026-12-09T06:45:08Z"
+}

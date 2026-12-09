@@ -1,0 +1,389 @@
+{
+  "status": "ok",
+  "memory": "You will be provided with a partial code base and an issue statement explaining a problem to resolve.\n<issue>\nunittest.TestCase.tearDown executed for classes marked with `unittest.skip` when running --pdb\n<!--\r\nThanks for submitting an issue!\r\n\r\nQuick check-list while reporting bugs:\r\n-->\r\n\r\n- [x] a detailed description of the bug or problem you are having\r\n- [x] output of `pip list` from the virtual environment you are using\r\n- [x] pytest and operating system versions\r\n- [x] minimal example if possible\r\n\r\nRunning `pytest --pdb` will run the `tearDown()` of `unittest.TestCase` classes that are decorated with `unittest.skip` on the class level.\r\n\r\nIdentical to #7215 , but with the `skip()` on the class level rather than on the function level.\r\n\r\nMinimal test (adapted from #7215), `test_repro_skip_class.py`:\r\n```python\r\nimport unittest\r\n\r\n@unittest.skip(\"hello\")\r\nclass MyTestCase(unittest.TestCase):\r\n    def setUp(self):\r\n        xxx\r\n    def test_one(self):\r\n        pass\r\n    def tearDown(self):\r\n        xxx\r\n```\r\nSome versions (full below):\r\n```\r\n$ python --version\r\nPython 3.10.5\r\n$ pytest https://opencollective.com\n138 .. _pytest collective: https://opencollective.com/pytest\n139 \n140 \n141 pytest for enterprise\n142 ---------------------\n143 \n144 Available as part of the Tidelift Subscription.\n145 \n146 The maintainers of pytest and thousands of other packages are working with Tidelift to deliver commercial support and\n147 maintenance for the open source dependencies you use to build your applications.\n148 Save time, reduce risk, and improve code health, while paying the maintainers of the exact dependencies you use.\n149 \n150 `Learn more. <https://tidelift.com/subscription/pkg/pypi-pytest?utm_source=pypi-pytest&utm_medium=referral&utm_campaign=enterprise&utm_term=repo>`_\n151 \n152 Security\n153 ^^^^^^^^\n154 \n155 pytest has never been associated with a security vulnerability, but in any case, to report a\n156 security vulnerability please use the `Tidelift security contact <https://tidelift.com/security>`_.\n157 Tidelift will coordinate the fix and disclosure.\n158 \n159 \n160 License\n161 -------\n162 \n163 Copyright Holger Krekel and others, 2004.\n164 \n165 Distributed under the terms False))\n415 \n[end of src/_pytest/unittest.py]\n[start of src/pytest/__main__.py]\n1 \"\"\"The pytest entry point.\"\"\"\n2 import pytest\n3 \n4 if __name__ == \"__main__\":\n5     raise SystemExit(pytest.console_main())\n6 \n[end of src/pytest/__main__.py]\n</code>\n\nHere is an example of a patch file. It consists of changes to the code base. It specifies the file names, the line numbers of each change, and the removed and added lines. A single patch file can contain changes to multiple files.\n<patch>\n--- a/file.py\n+++ b/file.py\n@@ -1,27 +1,35 @@\n def euclidean(a, b):\n-    while b:\n-        a, b = b, a % b\n-    return a\n+    if b == 0:\n+        return a\n+    return euclidean(b, a % b)\n \n \n def bresenham(x0, y0, x1, y1):\n     points = []\n     dx = abs(x1 - x0)\n     dy = abs(y1 - y0)\n-    sx = 1 if x0 < x1 else -1\n-    err < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 40
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "a",
+      "among",
+      "and",
+      "artifact",
+      "as",
+      "code",
+      "coherent",
+      "files",
+      "for",
+      "future",
+      "hunk",
+      "level",
+      "locations",
+      "patch",
+      "preserving",
+      "provided",
+      "pytest",
+      "reasoning",
+      "relationships",
+      "routines",
+      "sample",
+      "source",
+      "the",
+      "transformations",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      37,
+      0,
+      39,
+      8,
+      3,
+      7,
+      13,
+      4,
+      14,
+      9,
+      6,
+      15,
+      10,
+      11,
+      20,
+      5,
+      17,
+      22,
+      18,
+      33,
+      1,
+      2,
+      19,
+      27,
+      16,
+      34,
+      35,
+      28,
+      24,
+      26,
+      12,
+      30,
+      32,
+      31,
+      23,
+      38,
+      25,
+      29,
+      36
+    ],
+    "scores": [
+      {
+        "chunk_id": 37,
+        "score": 2.38283811771866,
+        "char_start": 39387,
+        "char_end": 40198
+      },
+      {
+        "chunk_id": 0,
+        "score": 2.0256088936454666,
+        "char_start": 0,
+        "char_end": 1107
+      },
+      {
+        "chunk_id": 39,
+        "score": 1.7254132646797498,
+        "char_start": 40916,
+        "char_end": 41274
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.6630161775731291,
+        "char_start": 7999,
+        "char_end": 9104
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.3079676885920972,
+        "char_start": 3148,
+        "char_end": 3970
+      },
+      {
+        "chunk_id": 7,
+        "score": 1.136141969484146,
+        "char_start": 6856,
+        "char_end": 7999
+      },
+      {
+        "chunk_id": 13,
+        "score": 1.1337168558947264,
+        "char_start": 13086,
+        "char_end": 14200
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.0014432212792015,
+        "char_start": 3970,
+        "char_end": 4851
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.818385600508598,
+        "char_start": 14200,
+        "char_end": 15323
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.721316788985824,
+        "char_start": 9104,
+        "char_end": 10109
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.6807465003809821,
+        "char_start": 5916,
+        "char_end": 6856
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.6515944157416672,
+        "char_start": 15323,
+        "char_end": 16428
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.6170367658814823,
+        "char_start": 10109,
+        "char_end": 11018
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.5907622601747974,
+        "char_start": 11018,
+        "char_end": 12079
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.5743419012816151,
+        "char_start": 20397,
+        "char_end": 21457
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.5624567573082655,
+        "char_start": 4851,
+        "char_end": 5916
+      },
+      {
+        "chunk_id": 17,
+        "score": 0.5501650449961044,
+        "char_start": 17223,
+        "char_end": 18236
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.5351424715914114,
+        "char_start": 22444,
+        "char_end": 23454
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.5142531208611967,
+        "char_start": 18236,
+        "char_end": 19333
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.49848913766257824,
+        "char_start": 34901,
+        "char_end": 36131
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.4742811117407631,
+        "char_start": 1107,
+        "char_end": 2369
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.40366276755230485,
+        "char_start": 2369,
+        "char_end": 3148
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.4014388059389394,
+        "char_start": 19333,
+        "char_end": 20397
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.35882419536043364,
+        "char_start": 27873,
+        "char_end": 29037
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.3236233656201692,
+        "char_start": 16428,
+        "char_end": 17223
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.3108757238140491,
+        "char_start": 36131,
+        "char_end": 37224
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.23621808770531677,
+        "char_start": 37224,
+        "char_end": 38283
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.1757448866409939,
+        "char_start": 29037,
+        "char_end": 30294
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.16848010292656726,
+        "char_start": 24550,
+        "char_end": 25578
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.1221962862349979,
+        "char_start": 26703,
+        "char_end": 27873
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.11386025793234034,
+        "char_start": 12079,
+        "char_end": 13086
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.10335275994094441,
+        "char_start": 31344,
+        "char_end": 32729
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.09838889619688163,
+        "char_start": 33779,
+        "char_end": 34901
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.08117505751979684,
+        "char_start": 32729,
+        "char_end": 33779
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.06472855263193053,
+        "char_start": 23454,
+        "char_end": 24550
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.06124303635704679,
+        "char_start": 40198,
+        "char_end": 40916
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.06102820633410547,
+        "char_start": 25578,
+        "char_end": 26703
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.06079302932701574,
+        "char_start": 30294,
+        "char_end": 31344
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.051020839096804854,
+        "char_start": 38283,
+        "char_end": 39387
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.0,
+        "char_start": 21457,
+        "char_end": 22444
+      }
+    ],
+    "selected_order": [
+      0,
+      8,
+      37,
+      39
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1107,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 8,
+      "char_start": 7999,
+      "char_end": 9104,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 37,
+      "char_start": 39387,
+      "char_end": 40198,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 39,
+      "char_start": 40916,
+      "char_end": 41274,
+      "token_count": 81
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.42432166699999385,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g08",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 12345477032092223599,
+  "ratio": 0.1,
+  "source_tokens": 9973,
+  "limit_tokens": 997,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 997,
+  "retained_tokens": 845,
+  "budget_utilization": 0.847542627883651,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "762df3751d30bac155496127ea744e5911ca9f019a437a46156531b507badac8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 845,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:59Z"
+}

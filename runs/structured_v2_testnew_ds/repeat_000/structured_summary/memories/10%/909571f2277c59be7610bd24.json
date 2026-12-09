@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Thai Baht conversion: use THB as Thailand’s currency; divide baht into 100 satang; apply stated exchange rates only as dated source values.\n\nApplicability conditions:\n[R1] Thai Baht conversion: THB is the everyday onshore currency for goods and services in Thailand; Thai government restrictions on currency trading with other countries limit currency speculation.\n\nExceptions:\n[R1] Thai Baht banknotes -> also accepted as payment in Laos and Cambodia.\n\nFacts and relationships:\n[F1] THB: currency=Thailand (TH, THA); code=THB; symbols=Bht, Bt, ฿; subunits=100 satang; issuer=Bank of Thailand.\n[F2] THB origin: traditional mass unit; value originally silver of corresponding weight, now defined as 15 grams; likely used by Sukhothai period as phot duang bullet coins.\n[F3] THB exchange rates: 1 RMB/CNY≈5.5495 THB; approximately 29 Thai baht=$1; last updated September 1, 2017 from IMF; converter rates October 18, 2015.\n[F4] THB ranking: tenth most frequently used world payment currency as of October 2014 per SWIFT; most popular Thailand Baht exchange rate=THB to EUR.\n[F5] Thai coins: copper=25 and 50 satang; silver=1, 5 and 10 baht.\n[F6] Thai salary: kingdomwide average≈$3000USD/year; construction workers≈$4.00/day, 6 days/week, 9–10 hours/day; hotel/apartment general manager=$500–$750/month; daily minimum wage≈180 baht/day, with many working for less.\n[F7] Thailand religion: nearly 94%–95% Theravada Buddhist, including Thai Forest Tradition, Dhammayuttika Nikaya and Santi Asoke sects; Muslims 5%–6%; Christians 1%; Mahayana Buddhists and others.\n[F8] Songkran: Thai New Year officially observed 13–15 April; end of dry season/hot season; water throwing; larger festival comprises four days, first two",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 666,
+  "post_rewrite_output_tokens": 666,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 666,
+      "kept_tokens": 469,
+      "removed_token_start": 469,
+      "removed_token_end": 666,
+      "removed_char_start": 1726,
+      "removed_char_end": 2588,
+      "removed_text": " Troot Festival, second two relaxation/merriment after family and religious duties.\n[F9] Thai language: official language of Thailand; native language of Thai people worldwide; Tai-Kadai family, closely related to Lao; spoken by over 20 million people (2000); Standard Thai based on educated Bangkok register.\n[F10] Thailand flag: five horizontal stripes; middle blue lined by equal-sized white stripes; top/bottom equal-sized red stripes; width-to-length ratio=2:3; officially adopted September 28, 1917; red=blood/nation; white=purity/Buddhism; blue=national color/monarchy and honors WWI allies Great Britain, France, United States, Russia; pattern repeats so flag never appears upside down; old Siam flag=solid red with white elephant.\n[F11] Thailand borders: Burma, Cambodia, Malaysia, Lao People’s Democratic Republic; dialing code=66; internet domain=.th."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2a537886-d100-9af7-bcaa-f4deffe30493",
+      "prompt_sha256": "bb7e126dd002f5797841f4627145d28f0b2bf58051bfded2c68a9686770b4928",
+      "latency_seconds": 5.392556958,
+      "api_usage": {
+        "prompt_tokens": 5238,
+        "completion_tokens": 670,
+        "total_tokens": 5908
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 666,
+      "output_text": "Rules:\n[R1] Thai Baht conversion: use THB as Thailand’s currency; divide baht into 100 satang; apply stated exchange rates only as dated source values.\n\nApplicability conditions:\n[R1] Thai Baht conversion: THB is the everyday onshore currency for goods and services in Thailand; Thai government restrictions on currency trading with other countries limit currency speculation.\n\nExceptions:\n[R1] Thai Baht banknotes -> also accepted as payment in Laos and Cambodia.\n\nFacts and relationships:\n[F1] THB: currency=Thailand (TH, THA); code=THB; symbols=Bht, Bt, ฿; subunits=100 satang; issuer=Bank of Thailand.\n[F2] THB origin: traditional mass unit; value originally silver of corresponding weight, now defined as 15 grams; likely used by Sukhothai period as phot duang bullet coins.\n[F3] THB exchange rates: 1 RMB/CNY≈5.5495 THB; approximately 29 Thai baht=$1; last updated September 1, 2017 from IMF; converter rates October 18, 2015.\n[F4] THB ranking: tenth most frequently used world payment currency as of October 2014 per SWIFT; most popular Thailand Baht exchange rate=THB to EUR.\n[F5] Thai coins: copper=25 and 50 satang; silver=1, 5 and 10 baht.\n[F6] Thai salary: kingdomwide average≈$3000USD/year; construction workers≈$4.00/day, 6 days/week, 9–10 hours/day; hotel/apartment general manager=$500–$750/month; daily minimum wage≈180 baht/day, with many working for less.\n[F7] Thailand religion: nearly 94%–95% Theravada Buddhist, including Thai Forest Tradition, Dhammayuttika Nikaya and Santi Asoke sects; Muslims 5%–6%; Christians 1%; Mahayana Buddhists and others.\n[F8] Songkran: Thai New Year officially observed 13–15 April; end of dry season/hot season; water throwing; larger festival comprises four days, first two Troot Festival, second two relaxation/merriment after family and religious duties.\n[F9] Thai language: official language of Thailand; native language of Thai people worldwide; Tai-Kadai family, closely related to Lao; spoken by over 20 million people (2000); Standard Thai based on educated Bangkok register.\n[F10] Thailand flag: five horizontal stripes; middle blue lined by equal-sized white stripes; top/bottom equal-sized red stripes; width-to-length ratio=2:3; officially adopted September 28, 1917; red=blood/nation; white=purity/Buddhism; blue=national color/monarchy and honors WWI allies Great Britain, France, United States, Russia; pattern repeats so flag never appears upside down; old Siam flag=solid red with white elephant.\n[F11] Thailand borders: Burma, Cambodia, Malaysia, Lao People’s Democratic Republic; dialing code=66; internet domain=.th."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f61c3916-d7df-9e3f-8636-f651d5e404e7",
+      "prompt_sha256": "50a0bf8bb525cfe882afabda6de554dcc48bad24c3456c6aa870903eaaf66322",
+      "latency_seconds": 3.8989293749999945,
+      "api_usage": {
+        "prompt_tokens": 5938,
+        "completion_tokens": 670,
+        "total_tokens": 6608
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 666,
+      "output_text": "Rules:\n[R1] Thai Baht conversion: use THB as Thailand’s currency; divide baht into 100 satang; apply stated exchange rates only as dated source values.\n\nApplicability conditions:\n[R1] Thai Baht conversion: THB is the everyday onshore currency for goods and services in Thailand; Thai government restrictions on currency trading with other countries limit currency speculation.\n\nExceptions:\n[R1] Thai Baht banknotes -> also accepted as payment in Laos and Cambodia.\n\nFacts and relationships:\n[F1] THB: currency=Thailand (TH, THA); code=THB; symbols=Bht, Bt, ฿; subunits=100 satang; issuer=Bank of Thailand.\n[F2] THB origin: traditional mass unit; value originally silver of corresponding weight, now defined as 15 grams; likely used by Sukhothai period as phot duang bullet coins.\n[F3] THB exchange rates: 1 RMB/CNY≈5.5495 THB; approximately 29 Thai baht=$1; last updated September 1, 2017 from IMF; converter rates October 18, 2015.\n[F4] THB ranking: tenth most frequently used world payment currency as of October 2014 per SWIFT; most popular Thailand Baht exchange rate=THB to EUR.\n[F5] Thai coins: copper=25 and 50 satang; silver=1, 5 and 10 baht.\n[F6] Thai salary: kingdomwide average≈$3000USD/year; construction workers≈$4.00/day, 6 days/week, 9–10 hours/day; hotel/apartment general manager=$500–$750/month; daily minimum wage≈180 baht/day, with many working for less.\n[F7] Thailand religion: nearly 94%–95% Theravada Buddhist, including Thai Forest Tradition, Dhammayuttika Nikaya and Santi Asoke sects; Muslims 5%–6%; Christians 1%; Mahayana Buddhists and others.\n[F8] Songkran: Thai New Year officially observed 13–15 April; end of dry season/hot season; water throwing; larger festival comprises four days, first two Troot Festival, second two relaxation/merriment after family and religious duties.\n[F9] Thai language: official language of Thailand; native language of Thai people worldwide; Tai-Kadai family, closely related to Lao; spoken by over 20 million people (2000); Standard Thai based on educated Bangkok register.\n[F10] Thailand flag: five horizontal stripes; middle blue lined by equal-sized white stripes; top/bottom equal-sized red stripes; width-to-length ratio=2:3; officially adopted September 28, 1917; red=blood/nation; white=purity/Buddhism; blue=national color/monarchy and honors WWI allies Great Britain, France, United States, Russia; pattern repeats so flag never appears upside down; old Siam flag=solid red with white elephant.\n[F11] Thailand borders: Burma, Cambodia, Malaysia, Lao People’s Democratic Republic; dialing code=66; internet domain=.th."
+    }
+  ],
+  "llm_total_latency_seconds": 9.291486332999995,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 10.25343308299999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_2633407ab0db0559",
+  "goal_id": "HELMET_2633407ab0db0559_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4798937748690763417,
+  "ratio": 0.1,
+  "source_tokens": 4690,
+  "limit_tokens": 469,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 469,
+  "retained_tokens": 469,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "2633407ab0db055981def38e9a7b09dbb73252602a7e2772740fc95b279f6410",
+  "memory_sha256": "36aefae49a3b7569881ae98c848357966d7580c5e37a8015e219f03ba8e29719",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 666,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:03Z"
+}

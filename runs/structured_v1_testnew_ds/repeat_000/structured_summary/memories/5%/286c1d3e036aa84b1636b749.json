@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\nResolution 31 917 dockets proposed comprehensive plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend. Six amendments include University District Urban Center boundary expansion, tree policies, renaming Single Family Zoning to neighborhood residential, 130th Street Light Rail Station area changes, and Industrial Maritime Strategies. Executive items include South Park urban village criteria, 132nd Station planning, and fossil fuel impact reduction. Impact fees were previously docketed; Council leads analysis; funds could support transit, bridge maintenance",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 200,
+  "post_rewrite_output_tokens": 195,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 195,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 195,
+      "removed_char_start": 627,
+      "removed_char_end": 1031,
+      "removed_text": ", or a Transportation Benefit District. Single-family renaming was requested in 2018 and 2019, not studied, so excluded from the 2020 update, and docketed a third time. Resolution adopted 9-0.\n\nRules:\nAmendments are evaluated against criteria in Resolution 37.\n\nApplicability conditions:\nTree canopy target date change deferred to Urban Forest Management Plan and new tree ordinance context.\n\nExceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-add3db10-7599-9253-a09f-7a2c1001add1",
+      "prompt_sha256": "bc01defc9e2ebe441f4a99a4624415ddf9dbc2bda905032bde6a9a6988386e2d",
+      "latency_seconds": 3.2107710000000225,
+      "api_usage": {
+        "prompt_tokens": 2436,
+        "completion_tokens": 201,
+        "total_tokens": 2637
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 200,
+      "output_text": "Facts and relationships:\n- Resolution 31 917 identifies proposed comprehensive plan amendments for possible adoption in 2021; OPCD and Planning Commission review and recommend.\n- Six potential amendments on docket, including expanding University District Urban Center boundary, tree policies, renaming Single Family Zoning to neighborhood residential, 130th Street Light Rail Station area changes, and Industrial Maritime Strategies.\n- Executive-identified items include South Park urban village criteria, 132nd Station planning, fossil fuel impact reduction.\n- Impact fees previously docketed; Council leads analysis. Funds could support transit, bridge maintenance, or Transportation Benefit District.\n- Single-family name change requested 2018 and 2019; not studied, so excluded from 2020 update; docketed third time.\n- Resolution adopted 9-0.\n\nRules:\n- Amendments evaluated against criteria in Resolution 37.\n\nApplicability conditions:\n- Tree canopy target date change deferred to Urban Forest Management Plan and new tree ordinance context.\n\nExceptions:"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-234b30e7-7789-9978-b3e2-f3ab722cbc77",
+      "prompt_sha256": "a98035e98b7508523572f76bdcd1d44728d490909074242355c342787fd07d76",
+      "latency_seconds": 3.1731935829999998,
+      "api_usage": {
+        "prompt_tokens": 2667,
+        "completion_tokens": 197,
+        "total_tokens": 2864
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 195,
+      "output_text": "Facts and relationships:\nResolution 31 917 dockets proposed comprehensive plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend. Six amendments include University District Urban Center boundary expansion, tree policies, renaming Single Family Zoning to neighborhood residential, 130th Street Light Rail Station area changes, and Industrial Maritime Strategies. Executive items include South Park urban village criteria, 132nd Station planning, and fossil fuel impact reduction. Impact fees were previously docketed; Council leads analysis; funds could support transit, bridge maintenance, or a Transportation Benefit District. Single-family renaming was requested in 2018 and 2019, not studied, so excluded from the 2020 update, and docketed a third time. Resolution adopted 9-0.\n\nRules:\nAmendments are evaluated against criteria in Resolution 37.\n\nApplicability conditions:\nTree canopy target date change deferred to Urban Forest Management Plan and new tree ordinance context.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 6.383964583000022,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.841612458999975,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7438342804603963523,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "412a1a39030284fdc5710dc9123298bf4fffdaecb5eff9abfd8317119651d148",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 200,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:22Z"
+}

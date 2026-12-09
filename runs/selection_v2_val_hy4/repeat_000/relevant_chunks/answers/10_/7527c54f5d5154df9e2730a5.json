@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "hy4-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q158",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "With the patched `OutputWrapper`, omitting `ending=\"\"` makes `write()` use the default ending, so the changed call sends:\n\n```text\n  Applying <migration>...\\n\n```\n\nto the wrapped output. The following `flush()` only flushes that complete line; it does not change its content. The later success marker (` OK` or ` FAKED`, plus optional elapsed time) therefore appears on the next line.\n\nIn the source’s original callback, `ending=\"\"` suppressed the newline, so the flushed start content was just:\n\n```text\n  Applying <migration>...\n```\n\nand the success marker was appended to that same line, producing e.g.:\n\n```text\n  Applying <migration>... OK\\n\n```\n\nor `... FAKED\\n` when faked.",
+  "finished_at": "2026-12-07T14:29:55Z"
+}

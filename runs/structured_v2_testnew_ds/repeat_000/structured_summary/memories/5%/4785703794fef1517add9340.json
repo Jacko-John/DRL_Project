@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Sample-size/margin-of-error calculation: trigger=before a test or survey, or when given survey results; steps=use online or spreadsheet calculator; input population size, confidence level, margin of error to get sample size, or population size, sample size, confidence level to get margin of error; apply margin of error in both directions from sample results.\n\nApplicability conditions:\n[R1] Sample-size/margin-of-error calculation: sample is representative part of population; random sampling gives every possible sample type equal chance; larger sample raises chance of statistically significant results; statistical power usually needs at least 0.8 or 80%.\n\nExceptions:\n[R1] Margin-of-error range overlaps 50% mark -> survey inconclusive.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; risks=replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] confidence_level=probability sample accurately reflects population; ideal=99%; most industries=at least 90 or 95%; pharmaceuticals=as high as possible; paint colors=lower okay.\n[F3] margin_of_error=maximum expected difference between sample and actual population; closer to zero=closer match; confidence level and margin of error independent, need not add to 100%.\n[F4] candy_study: population=500; confidence=95%; margin=5% -> sample=218; margin=3% -> sample=341; 55% chocolate result.\n[F5] four-day_workweek: sample",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 473,
+  "post_rewrite_output_tokens": 463,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 463,
+      "kept_tokens": 323,
+      "removed_token_start": 323,
+      "removed_token_end": 463,
+      "removed_char_start": 1498,
+      "removed_char_end": 2009,
+      "removed_text": " result=60%; margin=10% -> range 50-70%; 95% confidence; margin=5% -> range 55-65% via larger sample.\n[F6] drug_study: population=80 million (1% of world); sample=500; confidence=99% -> margin close to 6% plus or minus.\n[F7] statistical_power=probability of meaningful results from a test; shown as value out of one; 0.6=60%; 60% power=60% chance significant result, 40% chance wrong.\n[F8] duplicate_data=user in multiple rows per subscription type; uncounted duplicates double user counts and mislead analysis."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-73266da0-706e-9799-9e42-90804599367c",
+      "prompt_sha256": "7092a51929fb773bd9010f3848c92af35a1526d6bd5786eeec377ad79b178e8e",
+      "latency_seconds": 4.583307375000004,
+      "api_usage": {
+        "prompt_tokens": 7049,
+        "completion_tokens": 485,
+        "total_tokens": 7534
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 473,
+      "output_text": "Rules:\n[R1] Sample-size/margin-of-error calculation: trigger=before a test or survey, or when given survey results; steps=use an online or spreadsheet calculator, input population size, confidence level and margin of error to get sample size, or input population size, sample size and confidence level to get margin of error; apply margin of error in both directions from sample results.\n\nApplicability conditions:\n[R1] Sample-size/margin-of-error calculation: sample size is a representative part of a population; random sampling gives every possible sample type an equal chance; larger sample size raises chance of statistically significant results; statistical power usually needs at least 0.8 or 80%.\n\nExceptions:\n[R1] Margin-of-error range overlaps the 50% mark -> survey is inconclusive.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; risks=replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] confidence_level=probability sample accurately reflects population; ideal=99%; most industries=at least 90 or 95%; pharmaceuticals=as high as possible; paint colors=lower okay.\n[F3] margin_of_error=maximum expected difference between sample and actual population; closer to zero=closer match; confidence level and margin of error are independent, need not add to 100%.\n[F4] candy_study: population=500; confidence=95%; margin=5% -> sample=218; margin=3% -> sample=341; 55% chocolate result.\n[F5] four-day_workweek: sample result=60%; margin=10% -> range 50-70%; 95% confidence; margin=5% -> range 55-65% via larger sample.\n[F6] drug_study: population=80 million (1% of world); sample=500; confidence=99% -> margin close to 6% plus or minus.\n[F7] statistical_power=probability of meaningful results from a test; shown as value out of one; 0.6=60%; 60% power=60% chance significant result, 40% chance wrong.\n[F8] duplicate_data=user in multiple rows per subscription type; uncounted duplicates double user counts and mislead analysis."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-41e4fe22-80da-9401-bf5d-3f35e4ddbdc4",
+      "prompt_sha256": "68c592dc9964d4a0169834d100507828423a2d76e70328a9775a28d587dfb487",
+      "latency_seconds": 2.8326569170000084,
+      "api_usage": {
+        "prompt_tokens": 7564,
+        "completion_tokens": 475,
+        "total_tokens": 8039
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 463,
+      "output_text": "Rules:\n[R1] Sample-size/margin-of-error calculation: trigger=before a test or survey, or when given survey results; steps=use online or spreadsheet calculator; input population size, confidence level, margin of error to get sample size, or population size, sample size, confidence level to get margin of error; apply margin of error in both directions from sample results.\n\nApplicability conditions:\n[R1] Sample-size/margin-of-error calculation: sample is representative part of population; random sampling gives every possible sample type equal chance; larger sample raises chance of statistically significant results; statistical power usually needs at least 0.8 or 80%.\n\nExceptions:\n[R1] Margin-of-error range overlaps 50% mark -> survey inconclusive.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; risks=replication, transfer, manipulation, human error, viruses, malware, hacking, system failures.\n[F2] confidence_level=probability sample accurately reflects population; ideal=99%; most industries=at least 90 or 95%; pharmaceuticals=as high as possible; paint colors=lower okay.\n[F3] margin_of_error=maximum expected difference between sample and actual population; closer to zero=closer match; confidence level and margin of error independent, need not add to 100%.\n[F4] candy_study: population=500; confidence=95%; margin=5% -> sample=218; margin=3% -> sample=341; 55% chocolate result.\n[F5] four-day_workweek: sample result=60%; margin=10% -> range 50-70%; 95% confidence; margin=5% -> range 55-65% via larger sample.\n[F6] drug_study: population=80 million (1% of world); sample=500; confidence=99% -> margin close to 6% plus or minus.\n[F7] statistical_power=probability of meaningful results from a test; shown as value out of one; 0.6=60%; 60% power=60% chance significant result, 40% chance wrong.\n[F8] duplicate_data=user in multiple rows per subscription type; uncounted duplicates double user counts and mislead analysis."
+    }
+  ],
+  "llm_total_latency_seconds": 7.415964292000012,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.714150792000012,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g02",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 3385839567311057778,
+  "ratio": 0.05,
+  "source_tokens": 6461,
+  "limit_tokens": 323,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 323,
+  "retained_tokens": 323,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "383b7562335ae6803ff51a1857a2ce6e4bfd5f29c6fedf444c578f74f268a37b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 473,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:02Z"
+}

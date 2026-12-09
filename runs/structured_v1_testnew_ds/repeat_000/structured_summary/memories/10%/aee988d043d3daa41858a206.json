@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- House rules set availability periods before floor consideration for reported bills/resolutions, unreported bills/joint resolutions, conference reports, and special rules (Rules Committee resolutions regulating consideration of a named measure).\n- Draft committee reports and unreported bills/joint resolutions count as available if publicly available electronically at a Committee on House Administration–designated location; conference reports and joint explanatory statements likewise. Electronic posting is an additional access means, not a rule requirement.\n- Reported measures (Rule XIII, cl. 4(a)): proposed report text (excluding supplemental, minority, additional, dissenting views) must be available 72 hours. Members get two calendar days to submit views under Rule XI, cl. 2(l) if notice was given at markup; majority may release draft and start the 72-hour clock first.\n- Unreported bills/joint resolutions (Rule XXI, cl. 11): 72 hours' availability; generally ineligible unless called up under a procedure waiving the reporting requirement.\n- Conference reports (Rule XXII, cl. 8(a)): text and joint explanatory statement in Congressional Record 72 hours, or electronically at designated location (currently http://docs.house.gov/); copies available two hours before consideration.\n- Special rules (Rule XIII,",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 757,
+  "post_rewrite_output_tokens": 757,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 757,
+      "kept_tokens": 258,
+      "removed_token_start": 258,
+      "removed_token_end": 757,
+      "removed_char_start": 1349,
+      "removed_char_end": 3786,
+      "removed_text": " cl. 6(a)) can waive any or all availability rules and must lie over one legislative day (cannot be reported and considered same legislative day). A legislative day begins at first meeting after adjournment and ends at adjournment; usually coincides with calendar days.\n- Waivers: unanimous consent; two-thirds vote to suspend rules; two-thirds of Members voting (quorum present) to waive special-rule layover. Simple majority can waive availability via two special rules: first waives one-day layover for any special rule on a specified matter (must itself lie over one legislative day); second sets consideration terms and waives availability for the measure (need not lie over); then call up, debate, vote.\n- Alternatively, two legislative days in one calendar day via brief adjournment; a special rule presented before adjournment can be considered next legislative day. Recess without adjournment lets Rules Committee finish a rule; adjourning after report makes reconvening a new legislative day, satisfying layover.\n- \"Same day rules\"/\"martial law\" rules: term used at least 15 years, inconsistently—both for rules waiving layover for subsequent special rules and broad end-of-session rules triggering some House rules and waiving others.\n\nRules:\n- A special rule proposing only to waive 72-hour availability for committee/conference reports may be considered same day presented; if it also sets consideration terms (e.g., waives points of order), one-day layover applies.\n- Special rules only waiving the 72-hour availability requirement need not lie over.\n\nApplicability conditions:\n- Conference-report 72-hour requirement ceases only in last six calendar days before constitutional session end on January 3.\n- Special-rule layover exception: last three days of a session.\n- End-of-session waivers are argued to achieve the same end as standing rules inapplicable in final days.\n\nExceptions:\n- Rule XIII, cl. 4(a) exempts specified measures, including Rules Committee resolutions.\n- Last-six-days conference-report exception is hard to implement: adjournment resolutions usually pass shortly before adjournment, so the \"last six days\" start is often unknowable; absent a future adjournment date, the 72-hour rule applies near session end.\n- Similarly, \"last three days\" for special rules is often unknowable in modern practice.\n- Opponents argue all Representatives should have some time to examine proposals whenever presented."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-f9fd8af7-1c82-9ffc-889d-bbe129aa03f6",
+      "prompt_sha256": "0c10980434c3863ce80fda14600f91bf2ffd4457a4d5bba9abfe96056b12633c",
+      "latency_seconds": 7.695601291999992,
+      "api_usage": {
+        "prompt_tokens": 2856,
+        "completion_tokens": 769,
+        "total_tokens": 3625
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 757,
+      "output_text": "Facts and relationships:\n- House rules set availability periods before floor consideration for reported bills/resolutions, unreported bills/joint resolutions, conference reports, and special rules (Rules Committee resolutions regulating consideration of a named measure).\n- Draft committee reports and unreported bills/joint resolutions count as available if publicly available electronically at a Committee on House Administration–designated location; conference reports and joint explanatory statements likewise. Electronic posting is an additional access means, not a rule requirement.\n- Reported measures (Rule XIII, cl. 4(a)): proposed report text (excluding supplemental, minority, additional, dissenting views) must be available 72 hours. Members get two calendar days to submit views under Rule XI, cl. 2(l) if notice was given at markup; majority may release draft and start the 72-hour clock first.\n- Unreported bills/joint resolutions (Rule XXI, cl. 11): 72 hours' availability; generally ineligible unless called up under a procedure waiving the reporting requirement.\n- Conference reports (Rule XXII, cl. 8(a)): text and joint explanatory statement in Congressional Record 72 hours, or electronically at designated location (currently http://docs.house.gov/); copies available two hours before consideration.\n- Special rules (Rule XIII, cl. 6(a)) can waive any or all availability rules and must lie over one legislative day (cannot be reported and considered same legislative day). A legislative day begins at first meeting after adjournment and ends at adjournment; usually coincides with calendar days.\n- Waivers: unanimous consent; two-thirds vote to suspend rules; two-thirds of Members voting (quorum present) to waive special-rule layover. Simple majority can waive availability via two special rules: first waives one-day layover for any special rule on a specified matter (must itself lie over one legislative day); second sets consideration terms and waives availability for the measure (need not lie over); then call up, debate, vote.\n- Alternatively, two legislative days in one calendar day via brief adjournment; a special rule presented before adjournment can be considered next legislative day. Recess without adjournment lets Rules Committee finish a rule; adjourning after report makes reconvening a new legislative day, satisfying layover.\n- \"Same day rules\"/\"martial law\" rules: term used at least 15 years, inconsistently—both for rules waiving layover for subsequent special rules and broad end-of-session rules triggering some House rules and waiving others.\n\nRules:\n- A special rule proposing only to waive 72-hour availability for committee/conference reports may be considered same day presented; if it also sets consideration terms (e.g., waives points of order), one-day layover applies.\n- Special rules only waiving the 72-hour availability requirement need not lie over.\n\nApplicability conditions:\n- Conference-report 72-hour requirement ceases only in last six calendar days before constitutional session end on January 3.\n- Special-rule layover exception: last three days of a session.\n- End-of-session waivers are argued to achieve the same end as standing rules inapplicable in final days.\n\nExceptions:\n- Rule XIII, cl. 4(a) exempts specified measures, including Rules Committee resolutions.\n- Last-six-days conference-report exception is hard to implement: adjournment resolutions usually pass shortly before adjournment, so the \"last six days\" start is often unknowable; absent a future adjournment date, the 72-hour rule applies near session end.\n- Similarly, \"last three days\" for special rules is often unknowable in modern practice.\n- Opponents argue all Representatives should have some time to examine proposals whenever presented."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c223768c-0052-9eed-bda8-b0c0653e72e9",
+      "prompt_sha256": "f0cffb9020aec092ae1f8f7c874873bcf09a46a3c189afbacb87ee40f4814274",
+      "latency_seconds": 5.397759749999977,
+      "api_usage": {
+        "prompt_tokens": 3655,
+        "completion_tokens": 769,
+        "total_tokens": 4424
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 757,
+      "output_text": "Facts and relationships:\n- House rules set availability periods before floor consideration for reported bills/resolutions, unreported bills/joint resolutions, conference reports, and special rules (Rules Committee resolutions regulating consideration of a named measure).\n- Draft committee reports and unreported bills/joint resolutions count as available if publicly available electronically at a Committee on House Administration–designated location; conference reports and joint explanatory statements likewise. Electronic posting is an additional access means, not a rule requirement.\n- Reported measures (Rule XIII, cl. 4(a)): proposed report text (excluding supplemental, minority, additional, dissenting views) must be available 72 hours. Members get two calendar days to submit views under Rule XI, cl. 2(l) if notice was given at markup; majority may release draft and start the 72-hour clock first.\n- Unreported bills/joint resolutions (Rule XXI, cl. 11): 72 hours' availability; generally ineligible unless called up under a procedure waiving the reporting requirement.\n- Conference reports (Rule XXII, cl. 8(a)): text and joint explanatory statement in Congressional Record 72 hours, or electronically at designated location (currently http://docs.house.gov/); copies available two hours before consideration.\n- Special rules (Rule XIII, cl. 6(a)) can waive any or all availability rules and must lie over one legislative day (cannot be reported and considered same legislative day). A legislative day begins at first meeting after adjournment and ends at adjournment; usually coincides with calendar days.\n- Waivers: unanimous consent; two-thirds vote to suspend rules; two-thirds of Members voting (quorum present) to waive special-rule layover. Simple majority can waive availability via two special rules: first waives one-day layover for any special rule on a specified matter (must itself lie over one legislative day); second sets consideration terms and waives availability for the measure (need not lie over); then call up, debate, vote.\n- Alternatively, two legislative days in one calendar day via brief adjournment; a special rule presented before adjournment can be considered next legislative day. Recess without adjournment lets Rules Committee finish a rule; adjourning after report makes reconvening a new legislative day, satisfying layover.\n- \"Same day rules\"/\"martial law\" rules: term used at least 15 years, inconsistently—both for rules waiving layover for subsequent special rules and broad end-of-session rules triggering some House rules and waiving others.\n\nRules:\n- A special rule proposing only to waive 72-hour availability for committee/conference reports may be considered same day presented; if it also sets consideration terms (e.g., waives points of order), one-day layover applies.\n- Special rules only waiving the 72-hour availability requirement need not lie over.\n\nApplicability conditions:\n- Conference-report 72-hour requirement ceases only in last six calendar days before constitutional session end on January 3.\n- Special-rule layover exception: last three days of a session.\n- End-of-session waivers are argued to achieve the same end as standing rules inapplicable in final days.\n\nExceptions:\n- Rule XIII, cl. 4(a) exempts specified measures, including Rules Committee resolutions.\n- Last-six-days conference-report exception is hard to implement: adjournment resolutions usually pass shortly before adjournment, so the \"last six days\" start is often unknowable; absent a future adjournment date, the 72-hour rule applies near session end.\n- Similarly, \"last three days\" for special rules is often unknowable in modern practice.\n- Opponents argue all Representatives should have some time to examine proposals whenever presented."
+    }
+  ],
+  "llm_total_latency_seconds": 13.09336104199997,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.302516292000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_918cff932bae72f9",
+  "goal_id": "LEval_918cff932bae72f9_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 6710118863872168821,
+  "ratio": 0.1,
+  "source_tokens": 2586,
+  "limit_tokens": 258,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 258,
+  "retained_tokens": 258,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "918cff932bae72f97253f57940fd4b80b661415ff703e93408e27d813e5cf8c1",
+  "memory_sha256": "2570ade464e903ee5a4b431bae7c937675428716b14acc36ea382dec775e18b9",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 757,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:32Z"
+}

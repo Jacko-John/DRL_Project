@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Process data for integrity: after gathering/organizing, check completeness and validity before analysis; clean data (account for duplicates, change format or calculation method, wait for thorough cleaning); align data to business objective; if insufficient, identify trends with available data, wait if time allows, adjust objective with stakeholders, or find a new data set; determine sample size before tests using confidence level, population size, margin of error; calculate margin of error if sample size given.\n\nApplicability conditions:\n[R1] Integrity check: applies whether you or someone else (data warehouse/data engineering team) does it; sample size used when full population is too time-consuming or expensive.\n\nExceptions:\n[R1] Margin of error overlaps 50% mark -> survey inconclusive; lower margin of error (5% vs 10%) -> increase sample size; decreasing confidence level lowers margin of error but makes accuracy less likely.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; risks=replication (out of sync), transfer (interrupted -> incomplete), manipulation errors, human error, viruses, malware, hacking, system failures.\n[F2] duplicate_data=user appears in multiple rows per subscription type -> counting users without accounting counts some twice, wrong analysis/reports.\n[F3] insufficient_data_cases: one booking site=one source; updating data=incomplete; new attraction=wait a month or analyze week-to-week or project month four from past three months; outdated data=find new data set; geographically limited=unreliable for global company.\n[F4] support_tickets: needed data spanning at least a couple of years for year-to-year and seasonal changes; January spike=post-holiday refunds -> hire more in January.\n[F5] sample_size=part of population representative of population; more cost-effective, less time; downside=uncertainty/sampling bias (over/underrepresentation); random_sampling=every possible sample type has equal chance.\n[F6] statistical_power=probability of meaningful results from a test; shown as value out of one (0.6=60%); 60% power=60% chance statistically significant result, 40% chance wrong; usually need at least 0.8/80%.\n[F7] milkshake_test: 50 customers likely not enough (may include non-milkshake-likers); larger sample size -> greater chance of statistically significant results; consider promotions, novelty buyers, construction.\n[F8] sample_size_calculator inputs=confidence level, population size, margin of error; confidence_level=probability sample accurately reflects population; ideal 99%, most industries at least 90 or 95%; pharmaceuticals want as high as possible; paint colors lower okay.\n[F9] candy_study: population=500, confidence=95%, margin=5% -> sample about 218 (minimum); 55% chocolate result generalizable to all 500; margin 3% -> about 341; confidence level and margin of error independent, need not sum to 100%.\n[F10] margin_of_error=maximum expected difference between sample results and actual population; closer to zero=closer match;",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 734,
+  "post_rewrite_output_tokens": 733,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 733,
+      "kept_tokens": 646,
+      "removed_token_start": 646,
+      "removed_token_end": 733,
+      "removed_char_start": 3089,
+      "removed_char_end": 3425,
+      "removed_text": " four-day week survey: 60% prefer, margin 10% -> range 50-70%; 95% confidence -> 95% chance population falls in range.\n[F11] drug_study: sample=500, condition affects 1% of world (~80 million population), confidence=99% -> margin of error close to 6%, plus or minus; margin of error needs population size, sample size, confidence level."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-449a1413-033b-98ad-8a2d-d849f3be82f9",
+      "prompt_sha256": "13e5b3794363b710e58911ea222ba79c3586e0b4190f4e5525b2c231f1b1ec77",
+      "latency_seconds": 5.944236499999988,
+      "api_usage": {
+        "prompt_tokens": 7045,
+        "completion_tokens": 759,
+        "total_tokens": 7804
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 734,
+      "output_text": "Rules:\n[R1] Process data for integrity: after gathering/organizing data, check completeness and validity before analysis; clean data (account for duplicates, change format or calculation method, wait for thorough cleaning); align data to business objective; if insufficient, identify trends with available data, wait if time allows, adjust objective with stakeholders, or find a new data set; determine sample size before tests using confidence level, population size, margin of error; calculate margin of error if sample size given.\n\nApplicability conditions:\n[R1] Integrity check: applies whether you or someone else (data warehouse/data engineering team) does it; sample size used when full population is too time-consuming or expensive.\n\nExceptions:\n[R1] Margin of error overlaps 50% mark -> survey inconclusive; lower margin of error (5% vs 10%) -> increase sample size; decreasing confidence level lowers margin of error but makes accuracy less likely.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; risks=replication (out of sync), transfer (interrupted -> incomplete), manipulation errors, human error, viruses, malware, hacking, system failures.\n[F2] duplicate_data=user appears in multiple rows per subscription type -> counting users without accounting counts some twice, wrong analysis/reports.\n[F3] insufficient_data_cases: one booking site=one source; updating data=incomplete; new attraction=wait a month or analyze week-to-week or project month four from past three months; outdated data=find new data set; geographically limited=unreliable for global company.\n[F4] support_tickets: needed data spanning at least a couple of years for year-to-year and seasonal changes; January spike=post-holiday refunds -> hire more in January.\n[F5] sample_size=part of population representative of population; more cost-effective, less time; downside=uncertainty/sampling bias (over/underrepresentation); random_sampling=every possible sample type has equal chance.\n[F6] statistical_power=probability of meaningful results from a test; shown as value out of one (0.6=60%); 60% power=60% chance statistically significant result, 40% chance wrong; usually need at least 0.8/80%.\n[F7] milkshake_test: 50 customers likely not enough (may include non-milkshake-likers); larger sample size -> greater chance of statistically significant results; consider promotions, novelty buyers, construction.\n[F8] sample_size_calculator inputs=confidence level, population size, margin of error; confidence_level=probability sample accurately reflects population; ideal 99%, most industries at least 90 or 95%; pharmaceuticals want as high as possible; paint colors lower okay.\n[F9] candy_study: population=500, confidence=95%, margin=5% -> sample about 218 (minimum); 55% chocolate result generalizable to all 500; margin 3% -> about 341; confidence level and margin of error independent, need not sum to 100%.\n[F10] margin_of_error=maximum expected difference between sample results and actual population; closer to zero=closer match; four-day week survey: 60% prefer, margin 10% -> range 50-70%; 95% confidence -> 95% chance population falls in range.\n[F11] drug_study: sample=500, condition affects 1% of world (~80 million population), confidence=99% -> margin of error close to 6%, plus or minus; margin of error needs population size, sample size, confidence level."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-966cbc83-8f34-9c60-87b1-6ead60a34e86",
+      "prompt_sha256": "ab18d81acd973edd55af706504bde34ecda5fd5ebba48eb1a8514adcb461c1e6",
+      "latency_seconds": 4.45907758300001,
+      "api_usage": {
+        "prompt_tokens": 7834,
+        "completion_tokens": 758,
+        "total_tokens": 8592
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 733,
+      "output_text": "Rules:\n[R1] Process data for integrity: after gathering/organizing, check completeness and validity before analysis; clean data (account for duplicates, change format or calculation method, wait for thorough cleaning); align data to business objective; if insufficient, identify trends with available data, wait if time allows, adjust objective with stakeholders, or find a new data set; determine sample size before tests using confidence level, population size, margin of error; calculate margin of error if sample size given.\n\nApplicability conditions:\n[R1] Integrity check: applies whether you or someone else (data warehouse/data engineering team) does it; sample size used when full population is too time-consuming or expensive.\n\nExceptions:\n[R1] Margin of error overlaps 50% mark -> survey inconclusive; lower margin of error (5% vs 10%) -> increase sample size; decreasing confidence level lowers margin of error but makes accuracy less likely.\n\nFacts and relationships:\n[F1] data_integrity=accuracy, completeness, consistency, trustworthiness throughout lifecycle; risks=replication (out of sync), transfer (interrupted -> incomplete), manipulation errors, human error, viruses, malware, hacking, system failures.\n[F2] duplicate_data=user appears in multiple rows per subscription type -> counting users without accounting counts some twice, wrong analysis/reports.\n[F3] insufficient_data_cases: one booking site=one source; updating data=incomplete; new attraction=wait a month or analyze week-to-week or project month four from past three months; outdated data=find new data set; geographically limited=unreliable for global company.\n[F4] support_tickets: needed data spanning at least a couple of years for year-to-year and seasonal changes; January spike=post-holiday refunds -> hire more in January.\n[F5] sample_size=part of population representative of population; more cost-effective, less time; downside=uncertainty/sampling bias (over/underrepresentation); random_sampling=every possible sample type has equal chance.\n[F6] statistical_power=probability of meaningful results from a test; shown as value out of one (0.6=60%); 60% power=60% chance statistically significant result, 40% chance wrong; usually need at least 0.8/80%.\n[F7] milkshake_test: 50 customers likely not enough (may include non-milkshake-likers); larger sample size -> greater chance of statistically significant results; consider promotions, novelty buyers, construction.\n[F8] sample_size_calculator inputs=confidence level, population size, margin of error; confidence_level=probability sample accurately reflects population; ideal 99%, most industries at least 90 or 95%; pharmaceuticals want as high as possible; paint colors lower okay.\n[F9] candy_study: population=500, confidence=95%, margin=5% -> sample about 218 (minimum); 55% chocolate result generalizable to all 500; margin 3% -> about 341; confidence level and margin of error independent, need not sum to 100%.\n[F10] margin_of_error=maximum expected difference between sample results and actual population; closer to zero=closer match; four-day week survey: 60% prefer, margin 10% -> range 50-70%; 95% confidence -> 95% chance population falls in range.\n[F11] drug_study: sample=500, condition affects 1% of world (~80 million population), confidence=99% -> margin of error close to 6%, plus or minus; margin of error needs population size, sample size, confidence level."
+    }
+  ],
+  "llm_total_latency_seconds": 10.403314082999998,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 11.292647167000013,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_9072e3151ddcadc9",
+  "goal_id": "LEval_9072e3151ddcadc9_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 17740358254876812178,
+  "ratio": 0.1,
+  "source_tokens": 6461,
+  "limit_tokens": 646,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 646,
+  "retained_tokens": 646,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "9072e3151ddcadc903f21ee8fee114f8bcacf73bc6f99f83a710de27ab395457",
+  "memory_sha256": "f97b8712a61cc4809262d275c3c3b3db94f889706bc51d3544aef8898e19e90e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 734,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:03Z"
+}

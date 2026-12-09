@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Include directive run: when an include argument is not a docutils standard include (not wrapped in < >), resolve it via env.relfn2path, replace arguments[0] with the resolved filename, call env.note_included(filename), then delegate to BaseInclude.run.\n\nApplicability conditions:\n[R1] Include.run: applies only when arguments[0] does not start with '<' and end with '>'; standard includes bypass path processing and go directly to super().run().\n\nExceptions:\n[R1] Include.run standard include (argument wrapped in < >) -> skip relfn2path, note_included, and filename replacement; call super().run() directly.\n\nFacts and relationships:\n[F1] directives/other.py setup registers: toctree=TocTree; sectionauthor/moduleauthor/codeauthor=Author; seealso=SeeAlso; tabularcolumns=TabularColumns; centered=Centered; acks=Acks; hlist=HList; only=Only; include=Include; cssclass=Class; rst-class=Class.\n[F2] setup return: version='builtin'; parallel_read_safe=True; parallel_write_safe=True.\n[F3] TocTree option_spec: maxdepth=int; name=unchanged; caption=unchanged_required; glob/hidden/includehidden/titlesonly/reversed=flag; numbered=int_or_nothing.\n[F4] int_or_nothing: empty argument -> 999; else int(argument).\n[F5] TocTree defaults: maxdepth=-1; numbered=0; glob/hidden/includehidden/titlesonly from option presence.\n[F6] HList option_spec: columns=int; default columns=2.\n[F7] Author: required_arguments=1; final_argument_whitespace=True; returns [] if config.show_authors false.\n[F8] Only: required_arguments=1; final_argument_whitespace=True; node['expr']=arguments[0].\n[F9] Include extends BaseInclude and SphinxDirective; docutils Include imported as BaseInclude.\n[F10] Issue: Sphinx 5.0.2; source-read handler called for included file and source[0] replaced, but replacement absent from final HTML; expected both include'd and main &REPLACE_ME; replaced with REPLACED.\n[F11] README: Sphinx uses reStructuredText; install via pip install -U sphinx; license BSD 2-Clause.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 492,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4f5bd7fd-7518-919a-95e1-4c342974d786",
+      "prompt_sha256": "1deeac0d80eb1fc9639f384e4f957ccc5a68a015be8240284ae5cf66b5b69c4f",
+      "latency_seconds": 3.9193942919999927,
+      "api_usage": {
+        "prompt_tokens": 7514,
+        "completion_tokens": 528,
+        "total_tokens": 8042
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 492,
+      "output_text": "Rules:\n[R1] Include directive run: when an include argument is not a docutils standard include (not wrapped in < >), resolve it via env.relfn2path, replace arguments[0] with the resolved filename, call env.note_included(filename), then delegate to BaseInclude.run.\n\nApplicability conditions:\n[R1] Include.run: applies only when arguments[0] does not start with '<' and end with '>'; standard includes bypass path processing and go directly to super().run().\n\nExceptions:\n[R1] Include.run standard include (argument wrapped in < >) -> skip relfn2path, note_included, and filename replacement; call super().run() directly.\n\nFacts and relationships:\n[F1] directives/other.py setup registers: toctree=TocTree; sectionauthor/moduleauthor/codeauthor=Author; seealso=SeeAlso; tabularcolumns=TabularColumns; centered=Centered; acks=Acks; hlist=HList; only=Only; include=Include; cssclass=Class; rst-class=Class.\n[F2] setup return: version='builtin'; parallel_read_safe=True; parallel_write_safe=True.\n[F3] TocTree option_spec: maxdepth=int; name=unchanged; caption=unchanged_required; glob/hidden/includehidden/titlesonly/reversed=flag; numbered=int_or_nothing.\n[F4] int_or_nothing: empty argument -> 999; else int(argument).\n[F5] TocTree defaults: maxdepth=-1; numbered=0; glob/hidden/includehidden/titlesonly from option presence.\n[F6] HList option_spec: columns=int; default columns=2.\n[F7] Author: required_arguments=1; final_argument_whitespace=True; returns [] if config.show_authors false.\n[F8] Only: required_arguments=1; final_argument_whitespace=True; node['expr']=arguments[0].\n[F9] Include extends BaseInclude and SphinxDirective; docutils Include imported as BaseInclude.\n[F10] Issue: Sphinx 5.0.2; source-read handler called for included file and source[0] replaced, but replacement absent from final HTML; expected both include'd and main &REPLACE_ME; replaced with REPLACED.\n[F11] README: Sphinx uses reStructuredText; install via pip install -U sphinx; license BSD 2-Clause."
+    }
+  ],
+  "llm_total_latency_seconds": 3.9193942919999927,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.9205806660000064,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 13597129020844042290,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 492,
+  "budget_utilization": 0.7784810126582279,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "5e09089daee39aab12a6910990e25b7bf0454b8127dfcf5a45a477e8ae82946e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 492,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:14Z"
+}

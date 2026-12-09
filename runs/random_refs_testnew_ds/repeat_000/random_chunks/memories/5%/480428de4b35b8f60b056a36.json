@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "memory": "[Document 1]\nSocial work is a broad profession that encompasses its activities in fields like Health and Mental Health, Social Service Administration, Children and Their Families, Social Work Policy Analysis, Social Justice and Diversity, Forensic and Traumatology, Gerontology...etc.\n\n[Document 2]\nYour health triangle is a way of measuring your overall health based on three important factors: physical, mental and social health. Those who rely on the health triangle believe that all three components must be given attention to achieve optimal wellness. Visit with your health care provider to ensure that your physical needs are being met. A yearly physical exam is required, as are visits when you feel under the weather.\n\n[Document 3]\nDeterminants of health are factors that contribute to a person's current state of health. These factors may be biological, socioeconomic, psychosocial, behavioral, or social",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [
+    {
+      "reason": "no_complete_chunk_fits",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 254,
+      "kept_tokens": 175,
+      "removed_token_start": 175,
+      "removed_token_end": 254,
+      "removed_char_start": 914,
+      "removed_char_end": 1286,
+      "removed_text": " in nature. Scientists generally recognize five determinants of health of a population [2, 3]: 1  Genes and biology: for example, sex and age.hese conditions are shaped by the amount of money, power, and resources that people have, all of which are influenced by policy choices. Social determinants of health affect factors that are related to health outcomes.\n\n[Document ",
+      "chunk_id": 0
+    }
+  ],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 1156037232898966106,
+    "candidate_order": [
+      0,
+      6,
+      10,
+      7,
+      9,
+      11,
+      5,
+      1,
+      2,
+      4,
+      13,
+      8,
+      3,
+      12
+    ],
+    "selected_order": [
+      0
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1286,
+      "token_count": 254,
+      "partial": true,
+      "retained_char_end": 914
+    }
+  ],
+  "verbatim": false,
+  "build_latency_seconds": 0.06195950000000039,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_fcfd98e2bd47bbb8",
+  "goal_id": "HELMET_fcfd98e2bd47bbb8_g01",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 1156037232898966106,
+  "ratio": 0.05,
+  "source_tokens": 3502,
+  "limit_tokens": 175,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 175,
+  "retained_tokens": 175,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "fcfd98e2bd47bbb8410c1415dd4b1ae9dff8f51dbc6ef1091a667af78529833d",
+  "memory_sha256": "e983eeb6d1e32f4da1ec92ef4f317ebebc719973f4333d14ecc5965fb08f62b8",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 175,
+  "truncated": true,
+  "finished_at": "2026-12-08T16:52:25Z"
+}

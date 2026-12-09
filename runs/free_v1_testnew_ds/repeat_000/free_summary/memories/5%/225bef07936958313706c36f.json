@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Water Works round three: sewer-rate-funded water-quality grants (~$3.6M/biennium; ~$2M this portion) in the Wastewater Treatment Division service area, with competitive (Grant Ranking Committee recommends) and council-allocated tracks. To date: 82 projects, $5.8M. Round three recommends 23 projects totaling $1.86M, leveraging $6.8M match; 11 new organizations, two Native American-led. A wastewater-division project was replaced; its $113,000 went to the last two projects. Equity concerns raised: district distribution, outreach, application origins; staff to analyze",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 161,
+  "post_rewrite_output_tokens": 157,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 157,
+      "kept_tokens": 132,
+      "removed_token_start": 132,
+      "removed_token_end": 157,
+      "removed_char_start": 570,
+      "removed_char_end": 632,
+      "removed_text": ". Ordinance 2018-149 advanced do pass, 4 yes, 1 no, 4 excused."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-7c7deb73-61c1-953d-b34b-2f9b68d4ceff",
+      "prompt_sha256": "b9f5153d90904ad254110821e1e220a2c24e62ca9a3c3f580d80164650ece881",
+      "latency_seconds": 1.950406541999996,
+      "api_usage": {
+        "prompt_tokens": 2873,
+        "completion_tokens": 160,
+        "total_tokens": 3033
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 161,
+      "output_text": "Water Works round three is a sewer-rate-funded grant program (~$3.6M/biennium; ~$2M this portion) for water-quality projects in the Wastewater Treatment Division service area. It has competitive (Grant Ranking Committee recommends) and council-allocated tracks. To date 82 projects totaling $5.8M. Round three recommends 23 projects totaling $1.86M, leveraging $6.8M match; 11 new organizations and two Native American-led. One wastewater-division project was replaced; its $113,000 went to the last two projects. Equity concerns: district distribution, outreach, and application origins; staff to analyze. Ordinance 2018-149 advanced do pass, 4 yes, 1 no, 4 excused."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-aef6fd24-af3c-9416-8bb8-9aeb4ccf9b54",
+      "prompt_sha256": "4d97737a82dd87a9e2d0bae11122c568bf184dbabf6b08d0527096b2b77442a9",
+      "latency_seconds": 1.7297761659999935,
+      "api_usage": {
+        "prompt_tokens": 3063,
+        "completion_tokens": 156,
+        "total_tokens": 3219
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 157,
+      "output_text": "Water Works round three: sewer-rate-funded water-quality grants (~$3.6M/biennium; ~$2M this portion) in the Wastewater Treatment Division service area, with competitive (Grant Ranking Committee recommends) and council-allocated tracks. To date: 82 projects, $5.8M. Round three recommends 23 projects totaling $1.86M, leveraging $6.8M match; 11 new organizations, two Native American-led. A wastewater-division project was replaced; its $113,000 went to the last two projects. Equity concerns raised: district distribution, outreach, application origins; staff to analyze. Ordinance 2018-149 advanced do pass, 4 yes, 1 no, 4 excused."
+    }
+  ],
+  "llm_total_latency_seconds": 3.6801827079999896,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.93439108299998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g01",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11220331778983874513,
+  "ratio": 0.05,
+  "source_tokens": 2651,
+  "limit_tokens": 132,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 132,
+  "retained_tokens": 132,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "fd46dc32ee19ddb6de9ffea5daea66a5cac88eacb01f7c7ad4eec0f11d8ff56c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 161,
+  "truncated": true,
+  "finished_at": "2026-12-09T07:35:27Z"
+}

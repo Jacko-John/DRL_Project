@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- User claimed `--pastebin` uploads pytest output to bpaste.net with `lexer=python3`; some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` works. User said uploaded console output is arbitrary text, not Python code.\n- Source `create_new_paste(contents)` builds params `code`=contents, `lexer` (originally `python3` on Python 3, else `python`), `expiry`=`1week`; posts urlencoded ASCII bytes to `https://bpaste.net`; searches response for `href=\"/raw/(\\w+)\"`; returns `https://bpaste.net/show/<id>`, else `\"bad response: \" + response`.\n- Test `test_create_new_paste` mocks urlopen returning `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`, expects result `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, url `https://bpaste.net`, and params `lexer`, `code=full-paste-contents`, `expiry=1week`.\n- Agent changed lexer to hardcoded `\"text\"` and test assertion to `lexer=text`; observed 4 pastebin tests passed.\n\nRules:\n- Uploaded pytest output should use lexer `text`.\n\nApplicability conditions:\n- Applies to bpaste.net uploads via `create_new_paste`.\n\n",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 301,
+  "post_rewrite_output_tokens": 297,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 297,
+      "kept_tokens": 295,
+      "removed_token_start": 295,
+      "removed_token_end": 297,
+      "removed_char_start": 1105,
+      "removed_char_end": 1116,
+      "removed_text": "Exceptions:"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9abb02a4-4f89-912d-8b25-ae88971aa061",
+      "prompt_sha256": "2585968418e607b05d827371ee250f220c285f36b39f599d23e476db818dd687",
+      "latency_seconds": 2.560361999999998,
+      "api_usage": {
+        "prompt_tokens": 6261,
+        "completion_tokens": 327,
+        "total_tokens": 6588
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 301,
+      "output_text": "Facts and relationships:\n- User reported `--pastebin` submits pytest output to bpaste.net with `lexer=python3`; some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` works. User said uploaded console output is arbitrary text, not Python code.\n- Source `create_new_paste(contents)` builds params `code`=contents, `lexer` (originally `python3` on Python 3, else `python`), `expiry`=`1week`; posts urlencoded ASCII bytes to `https://bpaste.net`; searches response for `href=\"/raw/(\\w+)\"`; returns `https://bpaste.net/show/<id>`, else `\"bad response: \" + response`.\n- Tests: `test_create_new_paste` mocks urlopen returning `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`, expects result `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, url `https://bpaste.net`, and params `lexer`, `code=full-paste-contents`, `expiry=1week`.\n- Agent changed lexer to hardcoded `\"text\"` and test assertion to `lexer=text`; observed 4 pastebin tests passed.\n\nRules:\n- Uploaded pytest output should use lexer `text`.\n\nApplicability conditions:\n- Applies to bpaste.net uploads via `create_new_paste`.\n\nExceptions:\n- Empty."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-6019d138-2f24-9901-97c1-6463ff1afcee",
+      "prompt_sha256": "fb4996ed3746f9680dccfb9c0e56da86d5f13330d2c26e87ef41aa054206c045",
+      "latency_seconds": 2.728086958999995,
+      "api_usage": {
+        "prompt_tokens": 6618,
+        "completion_tokens": 324,
+        "total_tokens": 6942
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 297,
+      "output_text": "Facts and relationships:\n- User claimed `--pastebin` uploads pytest output to bpaste.net with `lexer=python3`; some contents cause \"HTTP Error 400: Bad Request\"; changing lexer to `text` works. User said uploaded console output is arbitrary text, not Python code.\n- Source `create_new_paste(contents)` builds params `code`=contents, `lexer` (originally `python3` on Python 3, else `python`), `expiry`=`1week`; posts urlencoded ASCII bytes to `https://bpaste.net`; searches response for `href=\"/raw/(\\w+)\"`; returns `https://bpaste.net/show/<id>`, else `\"bad response: \" + response`.\n- Test `test_create_new_paste` mocks urlopen returning `b'View <a href=\"/raw/3c0c6750bd\">raw</a>.'`, expects result `https://bpaste.net/show/3c0c6750bd`, one call, bytes data, url `https://bpaste.net`, and params `lexer`, `code=full-paste-contents`, `expiry=1week`.\n- Agent changed lexer to hardcoded `\"text\"` and test assertion to `lexer=text`; observed 4 pastebin tests passed.\n\nRules:\n- Uploaded pytest output should use lexer `text`.\n\nApplicability conditions:\n- Applies to bpaste.net uploads via `create_new_paste`.\n\nExceptions:"
+    }
+  ],
+  "llm_total_latency_seconds": 5.288448958999993,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.593387457999995,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_5d2cbfa0a48c9d98",
+  "goal_id": "SWE-agent_5d2cbfa0a48c9d98_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2503287002571659939,
+  "ratio": 0.05,
+  "source_tokens": 5905,
+  "limit_tokens": 295,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 295,
+  "retained_tokens": 295,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "5d2cbfa0a48c9d98be542ddd7759c85ed8cae14331ce568625dd09ef2f775778",
+  "memory_sha256": "9f86402d947ae7433f8bac3509a70c3fa130968a3a16f7368e680a667aee6c34",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 301,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:41:08Z"
+}

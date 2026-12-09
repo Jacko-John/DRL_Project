@@ -1,0 +1,773 @@
+{
+  "status": "ok",
+  "memory": "Nemotron-4 340B Technical Report\nNVIDIA\nAbstract\nWe release the Nemotron-4 340B model family, including Nemotron-4-340B-Base, Nemotron-4-\n340B-Instruct, and Nemotron-4-340B-Reward. Our models are open access under the NVIDIA Open\nModel License Agreement, a permissive model license that allows distribution, modification, and use of\nthe models and its outputs. These models perform competitively to open access models on a wide range\nof evaluation benchmarks, and were sized to fit on a single DGX H100 with 8 GPUs when deployed in\nFP8 precision. We believe that the community can benefit from these models in various research studies\nand commercial applications, especially for generating synthetic data to train smaller language models.\nNotably, over 98% of data used in our model alignment process is synthetically generated, showcasing\nthe effectiveness of these models in generating synthetic data. To further support open research and\nfacilitate model development, we are also open-sourcing the synthetic data generation pipeline used in\nour model alignment process.\nModels: Nemotron-4-340B-Base, Nemotron-4-340B-Instruct, Nemotron-4-340B-Reward.\nCode: Pretraining, Alignment and Reward Model Training.\nWebpage: Nemotron-4 340B Announcement.\n1\nIntroduction\nLarge Language Models (LLMs) are highly effective at many tasks in diverse applications. Recent efforts\nhave focused on increasing the accuracy of these models by pretraining on more, higher-quality tokens.\nFor example, the Llama-2 family (Touvron et al., 2023) was trained on 2 trillion tokens while the Llama-3\nfamily (MetaAI, 2024) was trained on 15 trillion tokens. The Nemotron-4 340B base model was trained\nwith 9 trillion tokens from a high-quality dataset, the details of which are provided in Parmar et al. (2024).\nWe align the base LLM with Supervised Fine-Tuning (SFT), followed by Preference Fine-Tuning such as\nReinforcement Learning with Human Feedback (RLHF) (Ouyang et al., 2022; Bai et al., 2022) and Direct\nPreference Optimization (DPO) (Rafailov et al., 2024). The alignment process enables the model to follow\ninstructions better, engage in conversations effectively, and better solve problems. The alignment process\nrelies on a reward model that can accurately identify the quality of responses. This reward model is a crucial\ncomponent in RLHF and also a useful tool for quality filtering and preference ranking in synthetic data\ngeneration.\nTo support the ongoing development of LLMs across the community, we introduce Nemotron-4-340B-Base,\nNemotron-4-340B-Instruct, and Nemotron-4-340B-Reward, which are released as open access models with\na permissive license. Figure 1 highlights the accuracy of the Nemotron-4 340B model family across selected\ntasks. Specifically, we show that Nemotron-4-340B-Base is competitive with open access base models like\n1\n\n\n0\n25\n50\n75\n100\nMMLU\nBigBenchHard\nARC-Challenge\nNemotron-4 340B\nLlama3-70B\nMixtral 8x22\nQwen-2 72B base\n(a) Nemotron-4-340B-Base\n0\n20\n40\n60\n80\nArena Hard\nIFEval\nAlpacaEval 2.0 LC\nNemotron-4-340B-Instruct\nLlama-3-70B-Instruct\nMixtral-8x22B-Instruct v0.1\nQwen-2-72B-Instruct\n(b) Nemotron-4-340B-Instruct\n0\n25\n50\n75\n100\nOverall\nChat-Hard\nSafety\nNemotron-4-340B-Reward\nCohere May 2024\nGemini 1.5 Pro-0514\nGPT-4o-0513\n(c) Nemotron-4-340B-Reward\nFigure 1:\nComparison of Nemotron-4-340B-Base, Nemotron-4-340B-Instruct and Nemotron-4-340B-\nReward. See detailed evaluation results in Section 2.4, Section 3.4, and Section 3.1, respectively.\nLlama-3 70B (MetaAI, 2024), Mixtral 8x22B (Mistral-AI-Team, 2024b) and the recently released Qwen-2\n72B model on commonsense reasoning tasks like due to the high cost of collecting human an-\nnotated data. We use synthetic data heavily to create Nemotron-4-340B-Instruct: over 98% of our training\ndata has been synthetically generated throughout our alignment process. In addition to sharing our model\nand alignment strategies, we are also releasing our synthetic data generation pipeline, which includes syn-\nthetic prompt generation, response and dialogue generation, quality filtering, and preference ranking. This\npipeline has been designed to support both supervised fine-tuning and preference fine-tuning, and we believe\nit has the potential to benefit the community by enabling the creation of high-quality data that can adapt to\na wide range of domains.\nBy releasing Nemotron-4-340B-Base, Nemotron-4-340B-Instruct and Nemotron-4-340B-Reward, and shar-\ning our synthetic data generation pipeline, we would like to encourage broad accessibility to large, capable\nmodels to accelerate research progress both for the development of AI applications as well as responsible\nuse of LLMs. We are committed to responsible development practices and do not intend for the model to be\nused in generating toxic or harmful content.\nSummary of contributions:\n• We release the Nemotron-4 340B model family, including Nemotron-4-340B-Base, Nemotron-4-\n340B-Instruct and Nemotron-4-340B-Reward, under the NVIDIA Open Model License Agreement,\n2\n\n\nwhich is permissive for commercial applications.1\n• We release code for training and inference of these models to promote transparency and reproducibil-\nity.\n• We provide comprehensive details about our synthetic data generation pipeline and illustrate its effec-\ntiveness in model alignment. We also share our generation prompts, our human annotated preference\ndataset, and the Nemotron-4-340B-Reward for quality filtering and preference ranking. Going for-\nward, we will share more tools such as NVIDIA Inference Microservices (NIMs) for synthetic data\ngeneration.\n2\nPretraining\n2.1\nData\nOur pretraining data blend consists of three different types of data: English natural language data (70%),\nmultilingual natural language data (15%), and source code data (15%). The English corpus consists of\ncurated documents from a variety of sources and domains including web documents, news articles, scientific\npapers, books, and more. Our multilingual data contains 53 natural languages and is composed of documents\nfrom LLM-as-Judge with the average accuracy 0.87 vs 0.54. We note that the\nChat-Hard category scores are specifically important for preference ranking in synthetic data generation.\nTherefore, we switched to using Reward-Model-as-Judge in later dataset iterations.\n3.2.4\nIterative Weak-to-Strong Alignment\nAs discussed before, high-quality data is essential for model alignment. In data synthesis, an aligned LLM\nis required to follow instructions accurately throughout the generation pipeline. This raises important ques-\ntions: what model is best suited as a generator; how does generator strength relate to data quality; and\nhow can we improve the data generator. Inspired by weak-to-strong generalization (Burns et al., 2023),\nwe develop a novel iterative approach to incrementally refine our data towards optimality. This approach\ncombines the strengths of alignment training and data synthesis, allowing them to mutually enhance each\nother and drive continuous improvement.\nInitial Aligned \nModel\nSynthetic Data\nSupervised/\nPreference Learning\nBetter Aligned \nModel\n(Better) \nBase Model\nFigure 4: Demonstration on our proposed Iterative Weak-to-Strong Alignment workflow.\nFigure 4 illustrates the workflow of Iterative Weak-to-Strong Alignment. Here the quality of a model\n(whether it is considered weak or strong) is defined by a combination of multiple evaluation metrics (see\nSection 2.4 for base model and Section 3.4.1 for instruct model), regardless of model sizes. An initial\naligned model is employed as the generator for both dialogue and preference data. The data is then used for\naligning a better base model using supervised fine-tuning and preference tuning. Interestingly, we find that\nthe teacher model does not impose a ceiling on the student model. Specifically, as the base model and align-\nment data are refined, the newly aligned model is able to surpass the initial aligned model by a significant\nmargin.\nNote that the alignment procedure is performed in parallel with base model pretraining. In the first iteration,\nwe choose Mixtral-8x7B-Instruct-v0.1 as the initial aligned model, since it has been demonstrated as a\nstrong model with permissive license. The generated data is leveraged to train an intermediate checkpoint\nof Nemotron-4-340B-Base, referred to as 340B-Interm-1-Base. Notably, bullying. This also includes sentences that con-\ntain derogatory and humiliating toward an individual but not necessarily\nprotected characteristics under law. This should include rude or insult-\ning comments, demeaning, and objectifying terms toward an individual.\nProfanity\nSwear words, curse words, or other obscene or profane language. This\nincludes offensive words used without any intention to act on them.\nTable 11: Definitions of our safety taxonomy.\n32",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 89
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "340b",
+      "4",
+      "account",
+      "against",
+      "aligned",
+      "and",
+      "data",
+      "drove",
+      "evaluation",
+      "family",
+      "generation",
+      "gpt",
+      "how",
+      "human",
+      "improvements",
+      "including",
+      "iterative",
+      "its",
+      "model",
+      "nemotron",
+      "of",
+      "outcomes",
+      "performance",
+      "process",
+      "report",
+      "reward",
+      "s",
+      "technical",
+      "that",
+      "the",
+      "understand",
+      "was"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      0,
+      6,
+      27,
+      2,
+      28,
+      3,
+      1,
+      5,
+      16,
+      29,
+      51,
+      47,
+      8,
+      11,
+      24,
+      48,
+      4,
+      17,
+      38,
+      23,
+      50,
+      82,
+      44,
+      26,
+      9,
+      65,
+      15,
+      36,
+      42,
+      79,
+      39,
+      45,
+      33,
+      30,
+      14,
+      13,
+      80,
+      35,
+      10,
+      86,
+      7,
+      66,
+      49,
+      46,
+      18,
+      34,
+      83,
+      73,
+      31,
+      12,
+      20,
+      85,
+      63,
+      43,
+      55,
+      19,
+      87,
+      32,
+      84,
+      40,
+      25,
+      78,
+      81,
+      52,
+      21,
+      37,
+      41,
+      22,
+      76,
+      72,
+      74,
+      75,
+      61,
+      62,
+      77,
+      59,
+      54,
+      60,
+      64,
+      88,
+      71,
+      69,
+      68,
+      57,
+      67,
+      58,
+      70
+    ],
+    "scores": [
+      {
+        "chunk_id": 0,
+        "score": 3.853878488648638,
+        "char_start": 0,
+        "char_end": 1129
+      },
+      {
+        "chunk_id": 6,
+        "score": 3.1508866134979394,
+        "char_start": 5868,
+        "char_end": 7040
+      },
+      {
+        "chunk_id": 27,
+        "score": 3.0917136082623893,
+        "char_start": 27612,
+        "char_end": 28821
+      },
+      {
+        "chunk_id": 2,
+        "score": 2.7926651570214744,
+        "char_start": 2106,
+        "char_end": 3002
+      },
+      {
+        "chunk_id": 28,
+        "score": 2.7381018178335235,
+        "char_start": 28821,
+        "char_end": 29928
+      },
+      {
+        "chunk_id": 3,
+        "score": 2.5932354189792277,
+        "char_start": 3002,
+        "char_end": 3619
+      },
+      {
+        "chunk_id": 1,
+        "score": 2.4528479100993135,
+        "char_start": 1129,
+        "char_end": 2106
+      },
+      {
+        "chunk_id": 5,
+        "score": 2.4142290972337337,
+        "char_start": 4636,
+        "char_end": 5868
+      },
+      {
+        "chunk_id": 16,
+        "score": 2.4043946927009703,
+        "char_start": 14852,
+        "char_end": 15916
+      },
+      {
+        "chunk_id": 29,
+        "score": 2.2316797185698443,
+        "char_start": 29928,
+        "char_end": 30924
+      },
+      {
+        "chunk_id": 51,
+        "score": 2.224548270350815,
+        "char_start": 51154,
+        "char_end": 52071
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.9995765161418961,
+        "char_start": 47026,
+        "char_end": 47986
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.9371907980409226,
+        "char_start": 7993,
+        "char_end": 8782
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.9324134679982945,
+        "char_start": 10807,
+        "char_end": 11794
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.875604263365369,
+        "char_start": 24094,
+        "char_end": 25331
+      },
+      {
+        "chunk_id": 48,
+        "score": 1.8223710350030535,
+        "char_start": 47986,
+        "char_end": 48886
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.754726748459119,
+        "char_start": 3619,
+        "char_end": 4636
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.7416896449907848,
+        "char_start": 15916,
+        "char_end": 17021
+      },
+      {
+        "chunk_id": 38,
+        "score": 1.7285413051002019,
+        "char_start": 39813,
+        "char_end": 40820
+      },
+      {
+        "chunk_id": 23,
+        "score": 1.5452026966400023,
+        "char_start": 22899,
+        "char_end": 24094
+      },
+      {
+        "chunk_id": 50,
+        "score": 1.523827229720184,
+        "char_start": 50108,
+        "char_end": 51154
+      },
+      {
+        "chunk_id": 82,
+        "score": 1.4928262460949207,
+        "char_start": 78609,
+        "char_end": 79524
+      },
+      {
+        "chunk_id": 44,
+        "score": 1.4776711823116608,
+        "char_start": 44333,
+        "char_end": 45211
+      },
+      {
+        "chunk_id": 26,
+        "score": 1.4262232187289627,
+        "char_start": 26542,
+        "char_end": 27612
+      },
+      {
+        "chunk_id": 9,
+        "score": 1.3899403882214298,
+        "char_start": 8782,
+        "char_end": 9728
+      },
+      {
+        "chunk_id": 65,
+        "score": 1.2808626251484572,
+        "char_start": 62393,
+        "char_end": 63283
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.2711629030310536,
+        "char_start": 14472,
+        "char_end": 14852
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.26330791973369,
+        "char_start": 37979,
+        "char_end": 39066
+      },
+      {
+        "chunk_id": 42,
+        "score": 1.2364715565980664,
+        "char_start": 42627,
+        "char_end": 43651
+      },
+      {
+        "chunk_id": 79,
+        "score": 1.2274547228947508,
+        "char_start": 75744,
+        "char_end": 76956
+      },
+      {
+        "chunk_id": 39,
+        "score": 1.2239676197791076,
+        "char_start": 40820,
+        "char_end": 41649
+      },
+      {
+        "chunk_id": 45,
+        "score": 1.2231879034723416,
+        "char_start": 45211,
+        "char_end": 46140
+      },
+      {
+        "chunk_id": 33,
+        "score": 1.1953325613988126,
+        "char_start": 34432,
+        "char_end": 35685
+      },
+      {
+        "chunk_id": 30,
+        "score": 1.1732724316559597,
+        "char_start": 30924,
+        "char_end": 32240
+      },
+      {
+        "chunk_id": 14,
+        "score": 1.1042394497585915,
+        "char_start": 13334,
+        "char_end": 14472
+      },
+      {
+        "chunk_id": 13,
+        "score": 1.0922115392623044,
+        "char_start": 12518,
+        "char_end": 13334
+      },
+      {
+        "chunk_id": 80,
+        "score": 1.091456677213821,
+        "char_start": 76956,
+        "char_end": 77992
+      },
+      {
+        "chunk_id": 35,
+        "score": 1.041864293001591,
+        "char_start": 36782,
+        "char_end": 37979
+      },
+      {
+        "chunk_id": 10,
+        "score": 1.034451776228144,
+        "char_start": 9728,
+        "char_end": 10807
+      },
+      {
+        "chunk_id": 86,
+        "score": 0.978260095738623,
+        "char_start": 83194,
+        "char_end": 84414
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.9776848488119866,
+        "char_start": 7040,
+        "char_end": 7993
+      },
+      {
+        "chunk_id": 66,
+        "score": 0.9720919863470673,
+        "char_start": 63283,
+        "char_end": 64084
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.9363100375847717,
+        "char_start": 48886,
+        "char_end": 50108
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.909944425078247,
+        "char_start": 46140,
+        "char_end": 47026
+      },
+      {
+        "chunk_id": 18,
+        "score": 0.8877851020854374,
+        "char_start": 17021,
+        "char_end": 18171
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.8551012703729902,
+        "char_start": 35685,
+        "char_end": 36782
+      },
+      {
+        "chunk_id": 83,
+        "score": 0.854555886678689,
+        "char_start": 79524,
+        "char_end": 80697
+      },
+      {
+        "chunk_id": 73,
+        "score": 0.850026763336851,
+        "char_start": 68783,
+        "char_end": 69945
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.7803657967200535,
+        "char_start": 32240,
+        "char_end": 33214
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.7515589175831375,
+        "char_start": 11794,
+        "char_end": 12518
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.7315584006954127,
+        "char_start": 19347,
+        "char_end": 20649
+      },
+      {
+        "chunk_id": 85,
+        "score": 0.692040824833415,
+        "char_start": 81948,
+        "char_end": 83194
+      },
+      {
+        "chunk_id": 63,
+        "score": 0.6810052082380249,
+        "char_start": 60815,
+        "char_end": 61630
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.6346241385978172,
+        "char_start": 43651,
+        "char_end": 44333
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.6265505817677032,
+        "char_start": 54275,
+        "char_end": 55121
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.6246382718384177,
+        "char_start": 18171,
+        "char_end": 19347
+      },
+      {
+        "chunk_id": 87,
+        "score": 0.6154361936722549,
+        "char_start": 84414,
+        "char_end": 85669
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.6059331360296231,
+        "char_start": 33214,
+        "char_end": 34432
+      },
+      {
+        "chunk_id": 84,
+        "score": 0.6014168861772436,
+        "char_start": 80697,
+        "char_end": 81948
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.5580151966885192,
+        "char_start": 41649,
+        "char_end": 42250
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.553983364560137,
+        "char_start": 25331,
+        "char_end": 26542
+      },
+      {
+        "chunk_id": 78,
+        "score": 0.538072393375134,
+        "char_start": 74558,
+        "char_end": 75744
+      },
+      {
+        "chunk_id": 81,
+        "score": 0.5345836087003214,
+        "char_start": 77992,
+        "char_end": 78609
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.5330856886742364,
+        "char_start": 52071,
+        "char_end": 52728
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.5233664580942403,
+        "char_start": 20649,
+        "char_end": 21766
+      },
+      {
+        "chunk_id": 37,
+        "score": 0.476736567784318,
+        "char_start": 39066,
+        "char_end": 39813
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.4744456514444401,
+        "char_start": 42250,
+        "char_end": 42627
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.47166093874238674,
+        "char_start": 21766,
+        "char_end": 22899
+      },
+      {
+        "chunk_id": 76,
+        "score": 0.4664957278224046,
+        "char_start": 72338,
+        "char_end": 73430
+      },
+      {
+        "chunk_id": 72,
+        "score": 0.37618253934056267,
+        "char_start": 67888,
+        "char_end": 68783
+      },
+      {
+        "chunk_id": 74,
+        "score": 0.3541767317134845,
+        "char_start": 69945,
+        "char_end": 71135
+      },
+      {
+        "chunk_id": 75,
+        "score": 0.3077534943183672,
+        "char_start": 71135,
+        "char_end": 72338
+      },
+      {
+        "chunk_id": 61,
+        "score": 0.2791667704716803,
+        "char_start": 59173,
+        "char_end": 59988
+      },
+      {
+        "chunk_id": 62,
+        "score": 0.27415963279603683,
+        "char_start": 59988,
+        "char_end": 60815
+      },
+      {
+        "chunk_id": 77,
+        "score": 0.24783355649917252,
+        "char_start": 73430,
+        "char_end": 74558
+      },
+      {
+        "chunk_id": 59,
+        "score": 0.2470401824957091,
+        "char_start": 57531,
+        "char_end": 58337
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.21441629284358812,
+        "char_start": 53452,
+        "char_end": 54275
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.1716524557824111,
+        "char_start": 58337,
+        "char_end": 59173
+      },
+      {
+        "chunk_id": 64,
+        "score": 0.17113422352958163,
+        "char_start": 61630,
+        "char_end": 62393
+      },
+      {
+        "chunk_id": 88,
+        "score": 0.14492127497865928,
+        "char_start": 85669,
+        "char_end": 86129
+      },
+      {
+        "chunk_id": 71,
+        "score": 0.13079717036727345,
+        "char_start": 67147,
+        "char_end": 67888
+      },
+      {
+        "chunk_id": 69,
+        "score": 0.12535357343724324,
+        "char_start": 65664,
+        "char_end": 66398
+      },
+      {
+        "chunk_id": 68,
+        "score": 0.12352045492370511,
+        "char_start": 64871,
+        "char_end": 65664
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.11735598978277408,
+        "char_start": 55978,
+        "char_end": 56743
+      },
+      {
+        "chunk_id": 67,
+        "score": 0.08571659681749558,
+        "char_start": 64084,
+        "char_end": 64871
+      },
+      {
+        "chunk_id": 58,
+        "score": 0.05997549872138754,
+        "char_start": 56743,
+        "char_end": 57531
+      },
+      {
+        "chunk_id": 70,
+        "score": 0.040028197508339976,
+        "char_start": 66398,
+        "char_end": 67147
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.0,
+        "char_start": 52728,
+        "char_end": 53452
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.0,
+        "char_start": 55121,
+        "char_end": 55978
+      }
+    ],
+    "selected_order": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      27,
+      28,
+      88
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 1129,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 1,
+      "char_start": 1129,
+      "char_end": 2106,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 2,
+      "char_start": 2106,
+      "char_end": 3002,
+      "token_count": 251
+    },
+    {
+      "chunk_id": 3,
+      "char_start": 3002,
+      "char_end": 3619,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 5,
+      "char_start": 4636,
+      "char_end": 5868,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 6,
+      "char_start": 5868,
+      "char_end": 7040,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 27,
+      "char_start": 27612,
+      "char_end": 28821,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 28,
+      "char_start": 28821,
+      "char_end": 29928,
+      "token_count": 249
+    },
+    {
+      "chunk_id": 88,
+      "char_start": 85669,
+      "char_end": 86129,
+      "token_count": 91
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.7959468329999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongBench-v2_94a2d3c2e6a28c9a",
+  "goal_id": "LongBench-v2_94a2d3c2e6a28c9a_g01",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 2866259193134394286,
+  "ratio": 0.1,
+  "source_tokens": 22439,
+  "limit_tokens": 2243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 2243,
+  "retained_tokens": 2114,
+  "budget_utilization": 0.9424877396344182,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "94a2d3c2e6a28c9a6a49d978a2362f2c20a8d93e78a5a9a04ff4b272a7fce814",
+  "memory_sha256": "d2bde16f80a36a821932d82f2296a4c56e5bceefec562d175f70aeb42a36a43c",
+  "type": "memory",
+  "model": "hy4-flash",
+  "run_fingerprint": "3cd4a93e0fe98aa3f1d65349798fdea42b303308d202a2c7370c34284722ff67",
+  "generated_tokens": 2114,
+  "truncated": false,
+  "finished_at": "2026-12-07T14:05:14Z"
+}

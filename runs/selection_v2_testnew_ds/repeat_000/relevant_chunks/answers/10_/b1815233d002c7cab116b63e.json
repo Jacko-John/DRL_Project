@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LEval_7e2d8dae9230aebb_q017",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "status": "ok",
+  "answer": "The complete-model ARC test accuracy is 36.61. The largest-drop ablation is “– passage-question” at 34.05, so the drop is 36.61 − 34.05 = 2.56 points.\n\nThe module for relations among answer choices is the inter-choice attention. Its removal row (“– inter-choice”) gives 36.36, a benefit of 36.61 − 36.36 = 0.25 points, which is 0.25/2.56 ≈ 9.8% of the largest drop.\n\nThe ablation prose states a separate figure for this module’s boost: a relative 8.1% improvement over the prior state of the art. As a percentage of the largest drop, 8.1/2.56 ≈ 316.4%.",
+  "finished_at": "2026-12-09T06:47:51Z"
+}

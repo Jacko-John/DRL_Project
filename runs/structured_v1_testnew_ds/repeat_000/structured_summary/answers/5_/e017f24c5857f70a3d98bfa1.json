@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_cfc448043fcb3c1f_q052",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "status": "ok",
+  "answer": "The setup-assigned attributes are `_explicit_tearDown`, `_obj`, and `_testcase` (plus `_request`-related fixture filling, but direct assignments are those three).\n\nDirect assignments in `runtest` and `teardown`:\n- `_explicit_tearDown`: assigned in `runtest` (set to `self._testcase.tearDown`) and in `teardown` (cleared to `None`) → 2\n- `_testcase`: assigned in `runtest` (`self._testcase.<name> = self.obj` is a setattr on `_testcase`, not a direct assignment to `_testcase`; deletion in `finally` is not an assignment) and cleared in `teardown` → 1\n- `_obj`: cleared in `teardown` → 1\n\nTotal direct assignments = 4. Largest count = 2 (`_explicit_tearDown`). Fraction = 2/4 = 1/2.\n\n**Answer:** The attribute is `_explicit_tearDown`; it has 2 of the 4 direct assignments, so the fraction is **1/2**.",
+  "finished_at": "2026-12-09T08:47:14Z"
+}

@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "memory": "about, say, malice; yet they'll tell you (when not in its\nthrall) that they disapprove of it. It's obvious, they believe, that the\nnatural strength of hatred is not a good thing. They're right. What is equally\nright, but a bit less obvious, is that the \"natural\" limits of love aren't\nnecessarily good either. And, on close inspection, these limits turn out not to\nbe all that rigorously \"natural\" anyway.\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 12
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 4792661759175843143,
+    "candidate_order": [
+      4,
+      10,
+      8,
+      0,
+      2,
+      11,
+      1,
+      5,
+      7,
+      6,
+      9,
+      3
+    ],
+    "selected_order": [
+      11
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 11,
+      "char_start": 12167,
+      "char_end": 12573,
+      "token_count": 104
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.06543516700000396,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7655bedcfae2230f",
+  "goal_id": "LEval_7655bedcfae2230f_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 4792661759175843143,
+  "ratio": 0.05,
+  "source_tokens": 2902,
+  "limit_tokens": 145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 145,
+  "retained_tokens": 104,
+  "budget_utilization": 0.7172413793103448,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7655bedcfae2230f35cacf33d0f18d9d6529461db21e12195246bf9a8a529c92",
+  "memory_sha256": "45e9acc28f3b75874b1f0bcf5c1c47ee16104a3e44877f85902301dd90726680",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 104,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:27Z"
+}

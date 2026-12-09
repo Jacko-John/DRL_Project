@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Water Works round three (sewer-rate funded; ~$2M executive portion, ~$3.6M/biennium) recommends 23 projects totaling $1.86M for 2017–18, leveraging $6.8M match; 11 new organizations, two Native American-led. From 80 letters of intent, 23 advanced; after management redirected a $113K internal project, the committee reconvened and gave it to the last two projects. Councilmember Bagshaw said her district was shortchanged for a third year; staff cited district data (p.71) but no totals—21% Seattle-only, ~",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 160,
+  "post_rewrite_output_tokens": 163,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 163,
+      "kept_tokens": 132,
+      "removed_token_start": 132,
+      "removed_token_end": 163,
+      "removed_char_start": 506,
+      "removed_char_end": 637,
+      "removed_text": "45% multi-district, ~30% outside Seattle. Motion passed 4-1, four excused; district/application analysis promised within two weeks."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-8e769201-9c2d-99db-9034-b6dad007714d",
+      "prompt_sha256": "b752e987e61679d15728608df121b970b50e1040af1ff3d4ed3793e3e350261b",
+      "latency_seconds": 2.8913587909999876,
+      "api_usage": {
+        "prompt_tokens": 2961,
+        "completion_tokens": 161,
+        "total_tokens": 3122
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 160,
+      "output_text": "Water Works round three (sewer-rate funded, ~$2M executive portion; ~$3.6M/biennium) recommends 23 projects totaling $1.86M for 2017–18, leveraging $6.8M match; 11 new organizations, two Native American-led. Process: 80 letters of intent, 23 full applications; committee reconvened after management redirected a $113K internal project to the last two projects. Councilmember Bagshaw said her district is shortchanged for a third year; staff cited district data (p.71) but no totals—21% Seattle-only, ~45% multi-district, ~30% outside Seattle. Motion passed 4-1, four excused; district/application analysis promised within two weeks."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-ebec177b-a661-96ed-ba69-6793b22da29d",
+      "prompt_sha256": "8b10b459ca99962e64e7ebfb9805b204abf2065d599b753d7541553885b67951",
+      "latency_seconds": 2.678287915999988,
+      "api_usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 164,
+        "total_tokens": 3325
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 163,
+      "output_text": "Water Works round three (sewer-rate funded; ~$2M executive portion, ~$3.6M/biennium) recommends 23 projects totaling $1.86M for 2017–18, leveraging $6.8M match; 11 new organizations, two Native American-led. From 80 letters of intent, 23 advanced; after management redirected a $113K internal project, the committee reconvened and gave it to the last two projects. Councilmember Bagshaw said her district was shortchanged for a third year; staff cited district data (p.71) but no totals—21% Seattle-only, ~45% multi-district, ~30% outside Seattle. Motion passed 4-1, four excused; district/application analysis promised within two weeks."
+    }
+  ],
+  "llm_total_latency_seconds": 5.5696467069999755,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.825512666999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_077908e6179738a9",
+  "goal_id": "MeetingBank_077908e6179738a9_g05",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 5932112145388645978,
+  "ratio": 0.05,
+  "source_tokens": 2651,
+  "limit_tokens": 132,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 132,
+  "retained_tokens": 132,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "077908e6179738a98163f1235df82eb7e5bfc6cc46ad7bade2b322aa9701cafe",
+  "memory_sha256": "477653cbe8efd0976b12c42821931f9a12fa452f83597130ef5c37b51b9516da",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 160,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:07:14Z"
+}

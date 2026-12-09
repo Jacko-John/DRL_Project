@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- `srepr(expr, **settings)` in `sympy/printing/repr.py` returns `ReprPrinter(settings).doprint(expr)`.\n- `ReprPrinter.printmethod` is `\"_sympyrepr\"`; default settings: `\"order\": None`, `\"perm_cyclic\": True`.\n- `reprify(args, sep)` prints each item via `self.doprint(item)` and joins with `sep`.\n- `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`.\n- `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1; otherwise `\"(%s)\" % self.reprify(expr, \", \")`.\n- `_print_str` returns `repr(expr)`.\n- `emptyPrinter`: strings returned unchanged; `__srepr__` via `expr.__srepr__()`; iterable `args` printed as `ClassName(arg1, arg2, ...)`; `__module__`/`__name__` as `\"<'module.name'>\"`; else `str(expr)`.\n- Issue: `srepr([x, y])` → `[Symbol('x'), Symbol('y')]`; `srepr((x, y))` → `(Symbol('x'), Symbol('y'))`; but `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. Dict/set element printing is wrong; fix described as easy.\n- `_print_Add`/`_print_Mul` use `clsname + \"(*[%s])\"` for >255 args (Issue #10259, Python < 3.7); else `clsname + \"(%s)\"`.\n- `_print_Mul` uses `expr.as_ordered_factors()` unless `self.order` is `'old'` or `'none'`, then `Mul.make_args(expr)`.\n- `_print_Symbol` includes `expr._assumptions.generator`; Dummy adds `dummy_index`; no assumptions → `ClassName(name)`.\n- `_print_Float` uses `mlib_to_str(expr._mpf_, repr_dps(expr._prec))`, returns `ClassName('value', precision=prec)`.\n- `_print_MatrixBase` special-cases exactly one zero dimension → `ClassName(rows, cols, [])`; else nested list.\n- `_print_Permutation` uses settings `perm_cyclic` unless deprecated `Permutation.print_cyclic` set; empty → `Permutation()`.\n- `_print_FunctionClass` → `Function(%r)` for `AppliedUndef` subclasses, else class name.\n- `_print_Half` → `Rational(1, 2)`; `_print_Integer` → `Integer(%i)`.\n- `_print_BooleanTrue` → `\"true\"`; `_print_BooleanFalse` → `\"false\"`; `_print_NaN` → `\"nan\"`.\n- `_print_Integers`, `_print_Naturals`, `_print_Naturals0`, `_print_Reals`, `_print_EmptySet`, `_print_EmptySequence` return their names.\n\nRules:\n- Module docstring: `srepr` returns a string so `eval(srepr(expr)) == expr` holds in an appropriate environment.\n- `reprify` prints items with the printer, not raw `str`.\n- List/tuple printing already uses `reprify`/`_print` for elements.\n- Dict/set printing should analogously print contained elements with the printer for executable `srepr`.\n\nApplicability conditions:\n- Incorrect",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1008,
+  "post_rewrite_output_tokens": 903,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 903,
+      "kept_tokens": 743,
+      "removed_token_start": 743,
+      "removed_token_end": 903,
+      "removed_char_start": 2469,
+      "removed_char_end": 3108,
+      "removed_text": " behavior applies to `dict` and `set` inputs to `srepr`.\n- Correct element printing demonstrated for `list` and `tuple`.\n- >255-argument special case applies to `Add`/`Mul` under Python < 3.7.\n\nExceptions:\n- `emptyPrinter` returns strings unchanged, not quoted.\n- `_print_tuple` adds trailing comma for single-element tuple.\n- `_print_MatrixBase` special-cases exactly one zero dimension.\n- `_print_PolynomialRingBase` omits `order=` when equal to `ring.default_order`.\n- `_print_DMP` omits `ring=` when `p.ring is None`.\n- `_print_MonogenicFiniteExtension` returns `FiniteExtension(str(ext.modulus))` because expanded tree is impractical."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b64c89cc-c85c-9c31-8c2a-e7be1f15c1a8",
+      "prompt_sha256": "db882a72ab1e56638f6580c53341e4933664b291714d16d8ed8b73d8a4296909",
+      "latency_seconds": 8.661181999999997,
+      "api_usage": {
+        "prompt_tokens": 7920,
+        "completion_tokens": 1095,
+        "total_tokens": 9015
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1008,
+      "output_text": "Facts and relationships:\n- `srepr` is implemented in `sympy/printing/repr.py`; `srepr(expr, **settings)` returns `ReprPrinter(settings).doprint(expr)`.\n- `ReprPrinter.printmethod` is `\"_sympyrepr\"`; default settings are `\"order\": None` and `\"perm_cyclic\": True`.\n- `reprify(args, sep)` prints each item with `self.doprint(item)` and joins them with `sep`.\n- `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`, so list elements are printed correctly.\n- `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for a one-element tuple; otherwise `\"(%s)\" % self.reprify(expr, \", \")`.\n- `_print_str` returns `repr(expr)`.\n- `emptyPrinter` handles strings by returning them unchanged; objects with `__srepr__` via `expr.__srepr__()`; objects with iterable `args` by printing each arg and returning `ClassName(arg1, arg2, ...)`; objects with `__module__` and `__name__` as `\"<'module.name'>\"`; otherwise `str(expr)`.\n- The issue reports that `srepr([x, y])` gives `[Symbol('x'), Symbol('y')]` and `srepr((x, y))` gives `(Symbol('x'), Symbol('y'))`, but `srepr({x, y})` gives `{x, y}` and `srepr({x: y})` gives `{x: y}`.\n- The issue states that printing elements in `dict` and `set` is wrong and that fixing it would be an easy job.\n- `_print_Add` and `_print_Mul` use `clsname + \"(*[%s])\"` when there are more than 255 args (Issue #10259, Python < 3.7); otherwise `clsname + \"(%s)\"`.\n- `_print_Mul` uses `expr.as_ordered_factors()` unless `self.order` is `'old'` or `'none'`, in which case it uses `Mul.make_args(expr)`.\n- `_print_Symbol` includes assumptions from `expr._assumptions.generator`; for Dummy symbols it adds `dummy_index`; with no assumptions it returns `ClassName(name)`.\n- `_print_Float` uses `mlib_to_str(expr._mpf_, repr_dps(expr._prec))` and returns `ClassName('value', precision=prec)`.\n- `_print_MatrixBase` special-cases empty matrices where exactly one of rows/cols is zero, returning `ClassName(rows, cols, [])`; otherwise it prints a nested list.\n- `_print_Permutation` uses `perm_cyclic` from settings unless deprecated `Permutation.print_cyclic` is set; empty permutation prints `Permutation()`.\n- `_print_FunctionClass` returns `Function(%r)` for subclasses of `AppliedUndef`, otherwise the class name.\n- `_print_Half` returns `Rational(1, 2)`; `_print_Integer` returns `Integer(%i)`.\n- `_print_BooleanTrue` returns `\"true\"`, `_print_BooleanFalse` returns `\"false\"`, `_print_NaN` returns `\"nan\"`.\n- `_print_Integers`, `_print_Naturals`, `_print_Naturals0`, `_print_Reals`, `_print_EmptySet`, and `_print_EmptySequence` return their names as strings.\n\nRules:\n- The module docstring states the important function is `srepr`, which returns a string so that `eval(srepr(expr)) == expr` holds in an appropriate environment.\n- `reprify` must print each item using the printer rather than raw `str`.\n- List and tuple printing already use `reprify`/`_print` for elements.\n- Dict and set printing should analogously print contained elements with the printer so output is executable `srepr`.\n\nApplicability conditions:\n- The reported incorrect behavior applies to `dict` and `set` inputs to `srepr`.\n- Correct element printing is demonstrated for `list` and `tuple`.\n- The >255-argument special case applies to `Add` and `Mul` under Python < 3.7.\n\nExceptions:\n- `emptyPrinter` returns strings unchanged rather than quoting them.\n- `_print_tuple` adds a trailing comma for a single-element tuple.\n- `_print_MatrixBase` has a special case for matrices with exactly one zero dimension.\n- `_print_PolynomialRingBase` omits `order=` when the order equals `ring.default_order`.\n- `_print_DMP` omits `ring=` when `p.ring is None`.\n- `_print_MonogenicFiniteExtension` returns `FiniteExtension(str(ext.modulus))` because the expanded tree is not practical."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-024a1150-cf30-9e20-9e95-034dbd6f56a6",
+      "prompt_sha256": "a2d0fc5638e7630ff0efbc9f1f8cd7cb666c32373f7a0a32cf7523d24fb44516",
+      "latency_seconds": 4.438250332999985,
+      "api_usage": {
+        "prompt_tokens": 9045,
+        "completion_tokens": 994,
+        "total_tokens": 10039
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 903,
+      "output_text": "Facts and relationships:\n- `srepr(expr, **settings)` in `sympy/printing/repr.py` returns `ReprPrinter(settings).doprint(expr)`.\n- `ReprPrinter.printmethod` is `\"_sympyrepr\"`; default settings: `\"order\": None`, `\"perm_cyclic\": True`.\n- `reprify(args, sep)` prints each item via `self.doprint(item)` and joins with `sep`.\n- `_print_list` returns `\"[%s]\" % self.reprify(expr, \", \")`.\n- `_print_tuple` returns `\"(%s,)\" % self._print(expr[0])` for length 1; otherwise `\"(%s)\" % self.reprify(expr, \", \")`.\n- `_print_str` returns `repr(expr)`.\n- `emptyPrinter`: strings returned unchanged; `__srepr__` via `expr.__srepr__()`; iterable `args` printed as `ClassName(arg1, arg2, ...)`; `__module__`/`__name__` as `\"<'module.name'>\"`; else `str(expr)`.\n- Issue: `srepr([x, y])` → `[Symbol('x'), Symbol('y')]`; `srepr((x, y))` → `(Symbol('x'), Symbol('y'))`; but `srepr({x, y})` → `{x, y}` and `srepr({x: y})` → `{x: y}`. Dict/set element printing is wrong; fix described as easy.\n- `_print_Add`/`_print_Mul` use `clsname + \"(*[%s])\"` for >255 args (Issue #10259, Python < 3.7); else `clsname + \"(%s)\"`.\n- `_print_Mul` uses `expr.as_ordered_factors()` unless `self.order` is `'old'` or `'none'`, then `Mul.make_args(expr)`.\n- `_print_Symbol` includes `expr._assumptions.generator`; Dummy adds `dummy_index`; no assumptions → `ClassName(name)`.\n- `_print_Float` uses `mlib_to_str(expr._mpf_, repr_dps(expr._prec))`, returns `ClassName('value', precision=prec)`.\n- `_print_MatrixBase` special-cases exactly one zero dimension → `ClassName(rows, cols, [])`; else nested list.\n- `_print_Permutation` uses settings `perm_cyclic` unless deprecated `Permutation.print_cyclic` set; empty → `Permutation()`.\n- `_print_FunctionClass` → `Function(%r)` for `AppliedUndef` subclasses, else class name.\n- `_print_Half` → `Rational(1, 2)`; `_print_Integer` → `Integer(%i)`.\n- `_print_BooleanTrue` → `\"true\"`; `_print_BooleanFalse` → `\"false\"`; `_print_NaN` → `\"nan\"`.\n- `_print_Integers`, `_print_Naturals`, `_print_Naturals0`, `_print_Reals`, `_print_EmptySet`, `_print_EmptySequence` return their names.\n\nRules:\n- Module docstring: `srepr` returns a string so `eval(srepr(expr)) == expr` holds in an appropriate environment.\n- `reprify` prints items with the printer, not raw `str`.\n- List/tuple printing already uses `reprify`/`_print` for elements.\n- Dict/set printing should analogously print contained elements with the printer for executable `srepr`.\n\nApplicability conditions:\n- Incorrect behavior applies to `dict` and `set` inputs to `srepr`.\n- Correct element printing demonstrated for `list` and `tuple`.\n- >255-argument special case applies to `Add`/`Mul` under Python < 3.7.\n\nExceptions:\n- `emptyPrinter` returns strings unchanged, not quoted.\n- `_print_tuple` adds trailing comma for single-element tuple.\n- `_print_MatrixBase` special-cases exactly one zero dimension.\n- `_print_PolynomialRingBase` omits `order=` when equal to `ring.default_order`.\n- `_print_DMP` omits `ring=` when `p.ring is None`.\n- `_print_MonogenicFiniteExtension` returns `FiniteExtension(str(ext.modulus))` because expanded tree is impractical."
+    }
+  ],
+  "llm_total_latency_seconds": 13.099432332999982,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 13.791741209000008,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 12526106421134436095,
+  "ratio": 0.1,
+  "source_tokens": 7431,
+  "limit_tokens": 743,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 743,
+  "retained_tokens": 743,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "fa56f894c194f39080dc5575bde0f5e3e3ca8d5dbd5b4347c79098289c82e4a6",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1008,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:21Z"
+}

@@ -1,0 +1,186 @@
+{
+  "status": "ok",
+  "memory": "The average state unemployment tax rate was at least 75% of the average benefit-cost ratio over the preceding five calendar years, where the benefit-cost ratio for a year is defined as the amount of benefits and interest paid in the year divided by the total covered wages paid in the year.\n\n\tStatus of Outstanding Loans, Accrued Interest Owed, and State Tax Credit Reductions\n\n Table 2 lists outstanding state loans. (At this time, only the U.S. Virgin Islands has an outstanding loan.) The table also includes information on accrued interest payments for FY2019. The third column provides information on whether the state was subject to a credit reduction for tax year 2018. The last column provides the net FUTA tax faced by employers in each state that had an outstanding loan.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 14
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "consequences",
+      "credit",
+      "federal",
+      "for",
+      "framework",
+      "fund",
+      "including",
+      "interest",
+      "loan",
+      "of",
+      "repayment",
+      "resulting",
+      "s",
+      "source",
+      "states",
+      "tax",
+      "the",
+      "timing",
+      "treatment",
+      "trust",
+      "understand",
+      "unemployment"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      10,
+      4,
+      2,
+      1,
+      11,
+      5,
+      3,
+      0,
+      6,
+      13,
+      12,
+      9,
+      7,
+      8
+    ],
+    "scores": [
+      {
+        "chunk_id": 10,
+        "score": 0.8982710958954818,
+        "char_start": 12458,
+        "char_end": 13641
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.8787519923293765,
+        "char_start": 5037,
+        "char_end": 6300
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.804682761555761,
+        "char_start": 2618,
+        "char_end": 3797
+      },
+      {
+        "chunk_id": 1,
+        "score": 0.8008740847290869,
+        "char_start": 1357,
+        "char_end": 2618
+      },
+      {
+        "chunk_id": 11,
+        "score": 0.7731227922711725,
+        "char_start": 13641,
+        "char_end": 14849
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.6715063384096229,
+        "char_start": 6300,
+        "char_end": 7582
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.6695324938346721,
+        "char_start": 3797,
+        "char_end": 5037
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.6481201699727132,
+        "char_start": 0,
+        "char_end": 1357
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.5966261576044588,
+        "char_start": 7582,
+        "char_end": 8794
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.5072187104956934,
+        "char_start": 16024,
+        "char_end": 16805
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.48087137784804757,
+        "char_start": 14849,
+        "char_end": 16024
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.4500319149268917,
+        "char_start": 11169,
+        "char_end": 12458
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.35612838951804154,
+        "char_start": 8794,
+        "char_end": 9934
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.3347957812111749,
+        "char_start": 9934,
+        "char_end": 11169
+      }
+    ],
+    "selected_order": [
+      13
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 13,
+      "char_start": 16024,
+      "char_end": 16805,
+      "token_count": 159
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.03588837499999897,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g04",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 2885434904914116237,
+  "ratio": 0.05,
+  "source_tokens": 3470,
+  "limit_tokens": 173,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 173,
+  "retained_tokens": 159,
+  "budget_utilization": 0.9190751445086706,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "9727fe5e521e7b0de07a9c29e067cc8563f3815caceb206fb2dc88f4387a319f",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 159,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:43Z"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "The issue: with `--pdb`, `unittest.TestCase.tearDown` runs for classes marked with `@unittest.skip` at class level. In `src/_pytest/unittest.py`, `TestCaseFunction.runtest` postpones `tearDown` when `usepdb` is set, but the guard `not _is_skipped(self.obj)` only checks the test method object, not the class. For class-level skips, `self.obj` (the method) lacks `__unittest_skip__`, so `tearDown` is postponed and later executed via `_explicit_tearDown` in `teardown()`, even though the test was skipped.\n\nFix: also check the parent class for skip status. `_is_skipped` checks `__unittest_skip__`; the class is `self.parent.obj` (or `self._testcase.__class__`). The condition should skip postponing when either the method or its class is skipped.\n\n```\n--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,10 @@ class TestCaseFunction(Function):\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not (\n+                _is_skipped(self.obj)\n+                or _is_skipped(self.parent.obj)  # type: ignore[attr-defined]\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n```",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "free_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 359,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1e7e36d2-f3df-945c-b796-c0a7f8060037",
+      "prompt_sha256": "cf085d1f288c5d3081bb7b501b0f923c8085fbf4a9b3fb29771349530c0666d2",
+      "latency_seconds": 3.5922597499999824,
+      "api_usage": {
+        "prompt_tokens": 11015,
+        "completion_tokens": 407,
+        "total_tokens": 11422
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 359,
+      "output_text": "The issue: with `--pdb`, `unittest.TestCase.tearDown` runs for classes marked with `@unittest.skip` at class level. In `src/_pytest/unittest.py`, `TestCaseFunction.runtest` postpones `tearDown` when `usepdb` is set, but the guard `not _is_skipped(self.obj)` only checks the test method object, not the class. For class-level skips, `self.obj` (the method) lacks `__unittest_skip__`, so `tearDown` is postponed and later executed via `_explicit_tearDown` in `teardown()`, even though the test was skipped.\n\nFix: also check the parent class for skip status. `_is_skipped` checks `__unittest_skip__`; the class is `self.parent.obj` (or `self._testcase.__class__`). The condition should skip postponing when either the method or its class is skipped.\n\n```\n--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,10 @@ class TestCaseFunction(Function):\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not (\n+                _is_skipped(self.obj)\n+                or _is_skipped(self.parent.obj)  # type: ignore[attr-defined]\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n```"
+    }
+  ],
+  "llm_total_latency_seconds": 3.5922597499999824,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.775717916000019,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g08",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 10653057176787454980,
+  "ratio": 0.05,
+  "source_tokens": 9973,
+  "limit_tokens": 498,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 498,
+  "retained_tokens": 359,
+  "budget_utilization": 0.7208835341365462,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "5cc1d2c7fd25303f219b8fef4b4ff0e76e8c886abc910a457c5d7edcad01f40a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "84b9dbcd2d98cfd212ecef82c64516f5406ed600460acedf390c41650b14ed0c",
+  "generated_tokens": 359,
+  "truncated": false,
+  "finished_at": "2026-12-09T07:38:24Z"
+}

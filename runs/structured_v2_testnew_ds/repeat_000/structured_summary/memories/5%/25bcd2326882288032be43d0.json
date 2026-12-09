@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Boathouse entertainment permit: approve with dancing; indoor Sun–Wed until 9 p.m., Thu–Sat until 1 a.m., Sundays before holiday Monday until 1 a.m.; outdoor max 3 live performers, cease 9 p.m. Sun–Thu, 10 p.m. Fri–Sat.\n\nApplicability conditions:\n[R1] Outdoor entertainment: exceptions allow until 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday night when holiday",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 226,
+  "post_rewrite_output_tokens": 204,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 204,
+      "kept_tokens": 130,
+      "removed_token_start": 130,
+      "removed_token_end": 204,
+      "removed_char_start": 473,
+      "removed_char_end": 747,
+      "removed_text": " falls Monday.\n\nExceptions:\n[R1] Outdoor 9 p.m. Sun–Thu limit -> 10 p.m. on listed holidays/associated Sunday.\n\nFacts and relationships:\n[F1] Vote=7-0; complaints>=1; residents sought no amplification; speakers: Mike Leshner, Paul Franks, Larry Good, Eric Johnson (partner)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-320e42ff-66d8-909d-8af8-1401c0a66aec",
+      "prompt_sha256": "541834d5ec8823d1fb06bcef158c0f115083e93417defd47d4721c297f3b5c18",
+      "latency_seconds": 2.2207727920000195,
+      "api_usage": {
+        "prompt_tokens": 3176,
+        "completion_tokens": 225,
+        "total_tokens": 3401
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 226,
+      "output_text": "Rules:\n[R1] Entertainment permit modification: approve Boathouse (Naples Restaurant Group, LLC, 190 N Marina Dr, District 3) with dancing; indoor entertainment Sun–Wed until 9 p.m., Thu–Sat until 1 a.m., Sundays before holiday Monday until 1 a.m.; outdoor max 3 live performers, cease 9 p.m. Sun–Thu, 10 p.m. Fri–Sat.\n\nApplicability conditions:\n[R1] Outdoor entertainment: exceptions permit until 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday night when holiday falls Monday.\n\nExceptions:\n[R1] Outdoor 9 p.m. Sun–Thu limit -> 10 p.m. on listed holidays/associated Sunday.\n\nFacts and relationships:\n[F1] Vote=7-0; complaint(s)>=1; residents sought no amplification; speakers: Mike Leshner, Paul Franks, Larry Good, Eric Johnson (partner)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9e9c3d6e-f7a9-932a-bd97-c89083127d61",
+      "prompt_sha256": "2c32df69cbed638f5372fb3384410bcfcefafd759a053c49f31b0ef1ee6c79a8",
+      "latency_seconds": 2.050188999999989,
+      "api_usage": {
+        "prompt_tokens": 3431,
+        "completion_tokens": 203,
+        "total_tokens": 3634
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 204,
+      "output_text": "Rules:\n[R1] Boathouse entertainment permit: approve with dancing; indoor Sun–Wed until 9 p.m., Thu–Sat until 1 a.m., Sundays before holiday Monday until 1 a.m.; outdoor max 3 live performers, cease 9 p.m. Sun–Thu, 10 p.m. Fri–Sat.\n\nApplicability conditions:\n[R1] Outdoor entertainment: exceptions allow until 10 p.m. on New Year's Eve, New Year's Day, St Patrick's Day, Cinco de Mayo, Memorial Day, 4th of July, Labor Day, Halloween, or associated Sunday night when holiday falls Monday.\n\nExceptions:\n[R1] Outdoor 9 p.m. Sun–Thu limit -> 10 p.m. on listed holidays/associated Sunday.\n\nFacts and relationships:\n[F1] Vote=7-0; complaints>=1; residents sought no amplification; speakers: Mike Leshner, Paul Franks, Larry Good, Eric Johnson (partner)."
+    }
+  ],
+  "llm_total_latency_seconds": 4.2709617920000085,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.218053416999993,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 2388030791562633941,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 130,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "6b93cb3f0536c2dca86e0af36eba1180989ab5f156b8f85816b50b88ced3b081",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 226,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:26Z"
+}

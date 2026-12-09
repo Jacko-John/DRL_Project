@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "memory": ".hgignore\\ndrwxrwxrwx   2 root root  4096 Aug 13 01:16 .tx\\n-rw-r--r--   1 root root 38231 Aug 13 01:16 AUTHORS\\n-rw-r--r--   1 root root  1115 Aug 13 01:16 CONTRIBUTING.rst\\ndrwxr-xr-x   2 root root  4096 Aug 13 01:17 Django.egg-info\\n-rw-r--r--   1 user user  1452 Sep 12 12:13 Dockerfile\\n-rw-r--r--   1 root root   353 Aug 13 01:16 Gruntfile.js\\n-rw-r--r--   1 root root   236 Aug 13 01:16 INSTALL\\n-rw-r--r--   1 root root  1552 Aug 13 01:16 LICENSE\\n-rw-r--r--   1 root root 13227 Aug 13 01:16 LICENSE.python\\n-rw-r--r--   1 root root   276 Aug 13 01:16 reasons:\\\\n\\\"\\ndjango/core/management/commands/flush.py:70:                    \\\"Hint: Look at the output of 'django-admin sqlflush'. \\\"\\ndjango/core/management/commands/sqlflush.py:2:from django.core.management.sql import sql_flush\\ndjango/core/management/commands/sqlflush.py:22:        sql_statements = sql_flush(self.style, connections[options['database']])\\ndjango/core/management/sql.py:5:def sql_flush(style, connection, reset_sequences=True, allow_cascade=False):\\ndjango/core/management/sql.py:7:    Return a list of the SQL statements used to flush the database.\\ndjango/core/management/sql.py:10:    return connection.ops.sql_flush(\\ndjango/core/management/__init__.py:93:        from django.core.management.commands import flush\\ndjango/core/management/__init__.py:94:        cmd = flush.Command()\\ndjango/db/migrations/recorder.py:94:    def flush(self):\", \"source_call_id\": \"call_4f4106b4eee44a0e9b91909a\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"grep -rn \\\"flush\\\" StringIO()\\n114:        management.call_command('dance', stdout=out, opt_3=True)\\n123:        out = StringIO()\\n124:        management.call_command('dance', 1, verbosity=0, stdout=out)\\n128:        out = StringIO()\\n129:        management.call_command('hal', \\\"--empty\\\", stdout=out)\\n133:        out = StringIO()\\n134:        management.call_command('hal', 'myapp', \\\"--verbosity\\\", \\\"3\\\", stdout=out)\\n138:        out = StringIO()\\n139:        management.call_command('hal', \\\"--verbosity\\\", \\\"3\\\", \\\"myapp\\\", stdout=out)\\n147:        output = management.call_command('transaction', stdout=StringIO(), no_color=True)\\n184:        class Command(BaseCommand):\\n208:            'option3, pythonpath, settings, skip_checks, stderr, stdout, '\\n217:            'opt_3, option3, pythonpath, settings, skip_checks, stderr, '\\n218:            'stdout, style, traceback, verbosity, version.'\\n224:        out = StringIO()\\n225:        management.call_command('required_option', need_me='foo', bar=12, stdout=out)\\n315:        out = StringIO()\\n316:        management.call_command('subparser_required', 'foo_1', 'foo_2', bar=12, stdout=out)\\n332:                'pythonpath, settings, skip_checks, stderr, stdout, '\\n345:class CommandRunTests(AdminScriptTestCase):\\n379:class UtilsTests(SimpleTestCase):\\n415:class DeprecationTests(SimpleTestCase):\\n417:        class Command(BaseCommand):\\n432:        class Command(BaseCommand):\\n445:        class Command(BaseCommand):\", \"source_call_id\": \"call_295903e91cc44a9cb038549b\"}]}, \"tool_calls\": [{\"arguments\": {\"command\": \"grep -n \\\"class \\\\|OutputWrapper\\\\|stdout\\\\|stderr\\\\|StringIO\\\" tests/user_commands/tests.py | head -60\", \"is_input\": false, \"reset\": false}, \"function_name\": \"terminal\", \"tool_call_id\": \"call_295903e91cc44a9cb038549b\"}]}\n\n[Step 23; source=agent; statements are historical claims]\n{\"message\": \"\", \"observation\": {\"results\": [{\"content\": user_commands.tests.CommandTests.test_outputwrapper_flush` passes\\n- Full `user_commands` suite (44 tests) passes\"}, \"function_name\": \"finish\", \"tool_call_id\": \"call_4b43855bd85b449c806f3eac\"}]}",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 49
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 8366119453886174371,
+    "candidate_order": [
+      31,
+      29,
+      12,
+      2,
+      38,
+      17,
+      33,
+      34,
+      35,
+      20,
+      30,
+      27,
+      40,
+      28,
+      32,
+      48,
+      3,
+      47,
+      39,
+      5,
+      36,
+      0,
+      46,
+      42,
+      43,
+      21,
+      19,
+      24,
+      14,
+      4,
+      16,
+      6,
+      8,
+      9,
+      25,
+      37,
+      11,
+      45,
+      1,
+      22,
+      10,
+      13,
+      44,
+      23,
+      18,
+      7,
+      26,
+      15,
+      41
+    ],
+    "selected_order": [
+      2,
+      12,
+      29,
+      31,
+      48
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 2,
+      "char_start": 1655,
+      "char_end": 2215,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 12,
+      "char_start": 10066,
+      "char_end": 11051,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 29,
+      "char_start": 26065,
+      "char_end": 27050,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 31,
+      "char_start": 28074,
+      "char_end": 28987,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 48,
+      "char_start": 44856,
+      "char_end": 45050,
+      "token_count": 56
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.6535020000000031,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g05",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 8366119453886174371,
+  "ratio": 0.1,
+  "source_tokens": 12163,
+  "limit_tokens": 1216,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 1216,
+  "retained_tokens": 1062,
+  "budget_utilization": 0.8733552631578947,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4cde7960bf08540a16f768443e5ff5f288136194f2b23d31f3bb32459254c54c",
+  "memory_sha256": "37f808d3c2f4e9a743832734708f76c0d45001c63216ab8d6a5d9f33ae1a942a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 1062,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:32Z"
+}

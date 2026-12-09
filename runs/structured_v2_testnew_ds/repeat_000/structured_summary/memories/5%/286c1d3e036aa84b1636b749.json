@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Resolution 31 917 adoption: identify proposed comprehensive-plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend; committee recommends adoption; clerk calls roll.\n\nApplicability conditions:\n[R1] Resolution 31 917: six potential amendments on docket; executive-identified items also reviewed.\n\nExceptions:\n[R1] Tree-canopy target-date change -> evaluate under Urban Forest Management Plan and new tree ordinance, not now.\n\nFacts and relationships:\n[F1] Vote: 9-0",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 172,
+  "post_rewrite_output_tokens": 172,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 172,
+      "kept_tokens": 109,
+      "removed_token_start": 109,
+      "removed_token_end": 172,
+      "removed_char_start": 514,
+      "removed_char_end": 813,
+      "removed_text": " adopted; Strauss chairs committee.\n[F2] Single-family zoning rename to neighborhood residential requested 2018, 2019, 2020; not studied, so excluded this year.\n[F3] Impact fees previously docketed; council leads analysis; possible uses: transit, bridge maintenance, Transportation Benefit District."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-0ef22df4-1649-916f-bfce-408fb96e268a",
+      "prompt_sha256": "8b0d0d8997b2edb858b6dcb67616d2294c69ce1b765efd45d5196e1c6c0e0ee7",
+      "latency_seconds": 2.170875040999988,
+      "api_usage": {
+        "prompt_tokens": 2770,
+        "completion_tokens": 175,
+        "total_tokens": 2945
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 172,
+      "output_text": "Rules:\n[R1] Resolution 31 917 adoption: identify proposed comprehensive-plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend; committee recommends adoption; clerk calls roll.\n\nApplicability conditions:\n[R1] Resolution 31 917: six potential amendments on docket; executive-identified items also reviewed.\n\nExceptions:\n[R1] Tree-canopy target-date change -> evaluate under Urban Forest Management Plan and new tree ordinance, not now.\n\nFacts and relationships:\n[F1] Vote: 9-0 adopted; Strauss chairs committee.\n[F2] Single-family zoning rename to neighborhood residential requested 2018, 2019, 2020; not studied, so excluded this year.\n[F3] Impact fees previously docketed; council leads analysis; possible uses: transit, bridge maintenance, Transportation Benefit District."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-b1f89176-3890-9d45-bcaf-60489df5cc1f",
+      "prompt_sha256": "52f2eac51ecf848a824a564c358ea8f7093e15643bde73db02c09ebd0aedae24",
+      "latency_seconds": 2.8048435420000146,
+      "api_usage": {
+        "prompt_tokens": 2975,
+        "completion_tokens": 175,
+        "total_tokens": 3150
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 172,
+      "output_text": "Rules:\n[R1] Resolution 31 917 adoption: identify proposed comprehensive-plan amendments for possible 2021 adoption; OPCD and Planning Commission review and recommend; committee recommends adoption; clerk calls roll.\n\nApplicability conditions:\n[R1] Resolution 31 917: six potential amendments on docket; executive-identified items also reviewed.\n\nExceptions:\n[R1] Tree-canopy target-date change -> evaluate under Urban Forest Management Plan and new tree ordinance, not now.\n\nFacts and relationships:\n[F1] Vote: 9-0 adopted; Strauss chairs committee.\n[F2] Single-family zoning rename to neighborhood residential requested 2018, 2019, 2020; not studied, so excluded this year.\n[F3] Impact fees previously docketed; council leads analysis; possible uses: transit, bridge maintenance, Transportation Benefit District."
+    }
+  ],
+  "llm_total_latency_seconds": 4.975718583000003,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.675577791000023,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_f2084e2682e0869a",
+  "goal_id": "MeetingBank_f2084e2682e0869a_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7438342804603963523,
+  "ratio": 0.05,
+  "source_tokens": 2182,
+  "limit_tokens": 109,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 109,
+  "retained_tokens": 109,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "f2084e2682e0869a05b473dac5c7e0e7ce23f85d178c5b3e1974b5da2ec5d297",
+  "memory_sha256": "4836edf1896f290b82ea5183066fe47c6b941cc010a78ede92afd313e2533dcd",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 172,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:09:25Z"
+}

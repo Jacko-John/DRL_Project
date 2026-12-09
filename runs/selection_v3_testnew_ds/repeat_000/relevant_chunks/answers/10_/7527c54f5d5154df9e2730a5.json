@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_4cde7960bf08540a_q158",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "The changed call `self.stdout.write(\"  Applying %s...\" % migration)` omits `ending=\"\"`, so `write` uses its default ending (a newline). The start line sent to the wrapped output is therefore `\"  Applying <migration>...\\n\"` — the message followed by a newline. The following `self.stdout.flush()` (now delegating to `self._out.flush()` via the patched `OutputWrapper`) pushes that line out immediately.\n\nBecause the start line already ends with a newline, the subsequent success marker (`\" OK\"` / `\" FAKED\"`, written by `apply_success`) appears on the next line rather than appended to the same line.\n\nIn the source's original callback, `write(..., ending=\"\")` suppressed the newline, so the start message stayed on one line and the success marker was appended directly after it (e.g. `  Applying myapp.0002... OK`), with `flush()` making the partial line visible before the migration work ran.",
+  "finished_at": "2026-12-09T07:15:45Z"
+}

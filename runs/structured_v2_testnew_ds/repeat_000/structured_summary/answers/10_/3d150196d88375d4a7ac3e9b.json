@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q183",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "status": "ok",
+  "answer": "Under the original code, `fcntl.flock` returns `None` on success and raises `OSError` on failure, so `return ret == 0` would return `False` for both lock attempts—even the successful exclusive lock on the first descriptor and the failing non-blocking exclusive lock on the second descriptor.\n\nIn the post-fix manual two-file-descriptor scenario, the observed values were: first descriptor exclusive lock = `True`; second descriptor non-blocking exclusive lock on the same file = `False`; first descriptor unlock = `True`.\n\nThe automated test attempt could not run because pytest was not installed: `No module named pytest`.",
+  "finished_at": "2026-12-09T09:18:07Z"
+}

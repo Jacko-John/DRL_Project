@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] UTCNN stance classification: given post with engaged user, topic, words, apply user and topic dot operations to word embeddings, concatenate user- and topic-dependent vectors, feed to three CNN layers (window sizes 1,2,3), max-pool then average-pool; max-pool user and topic embeddings into moderator/joint embeddings; compose comments as short documents with commenter users, concatenate comment representation with commenter and topic vector embeddings and max-pool; feed pooled comment representation with user vector embedding, topic vector embedding, and document representation to fully connected network with softmax for post stance label.\n\nApplicability conditions:\n[R1] UTCNN stance classification: FBFans uses all features (content, author, likers, comments, LDA topics); CreateDebate lacks like and comment features, so uses content, author, and topic only.\n\nExceptions:\n[R1] Commenters do not always share author's stance -> simply adding comments to post contents adds noise; UTCNN instead max-pools comment features without requiring comment-post stance agreement.\n\nFacts and relationships:\n[F1] FBFans: private, single-topic, Chinese, unbalanced, anti-nuclear-power Facebook fan groups, Sep 2013–Aug 2014; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; labels Sup/Neu/Un",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 616,
+  "post_rewrite_output_tokens": 603,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 603,
+      "kept_tokens": 289,
+      "removed_token_start": 289,
+      "removed_token_end": 603,
+      "removed_char_start": 1322,
+      "removed_char_end": 2377,
+      "removed_text": "s; raw agreement 0.91; Kappa Neu/not-Neu 0.58, Sup/Uns 0.84; avg 161.1 users/post (max 23,297, min 1); avg 3 comments/post (max 1,092, min 0); metric=macro-average f-score.\n[F2] CreateDebate: public, multiple-topic, English, balanced forum; topics abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); labels for (F)/against (A); 977 unique users; five-fold cross-validation; metric=accuracy.\n[F3] Training: cross-entropy loss, AdaGrad, learning rate 0.03; 50-dimensional GloVe word embeddings fixed; user/topic embeddings random init [-0.1,0.1]; matrix embeddings size 250; vector embeddings length 10; FBFans LDA 100 latent topics, top three per post; CreateDebate uses topic labels directly.\n[F4] FBFans gains: user 17.5%, LDA topics 4.9%, comments 4.8%; shared user embedding only 2.5% (not statistically significant); final UTCNN trains two user matrix embeddings per user (author/liker vs commenter).\n[F5] CreateDebate gains: user 21% accuracy, topic 3.4%; no oversampling (balanced); FBFans SVMs/CNN/RCNN use oversampling, UTCNN does not."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1ce6591f-f034-92bc-9ba4-eb93991b817b",
+      "prompt_sha256": "9be375560fc9484ae7096278bfa1b7a604e5d26ef7a31ed656f66f2f20dcaf0a",
+      "latency_seconds": 4.608082167000006,
+      "api_usage": {
+        "prompt_tokens": 6494,
+        "completion_tokens": 627,
+        "total_tokens": 7121
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 616,
+      "output_text": "Rules:\n[R1] UTCNN stance classification: given a post with engaged user, topic, and words, apply user and topic dot operations to word embeddings, concatenate user- and topic-dependent vectors, feed to three CNN layers (window sizes 1,2,3), max-pool then average-pool; max-pool user and topic embeddings into moderator/joint embeddings; compose comments as short documents with commenter users, concatenate comment representation with commenter and topic vector embeddings and max-pool; feed pooled comment representation with user vector embedding, topic vector embedding, and document representation to a fully connected network with softmax for the post stance label.\n\nApplicability conditions:\n[R1] UTCNN stance classification: FBFans uses all features (content, author, likers, comments, LDA topics); CreateDebate lacks like and comment features, so uses content, author, and topic only.\n\nExceptions:\n[R1] Commenters do not always share the author's stance -> simply adding comments to post contents adds noise; UTCNN instead max-pools comment features without requiring comment-post stance agreement.\n\nFacts and relationships:\n[F1] FBFans: private, single-topic, Chinese, unbalanced, Facebook anti-nuclear-power fan groups, Sep 2013–Aug 2014; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; labels Sup/Neu/Uns; raw annotator agreement 0.91; Cohen's Kappa Neu/not-Neu 0.58, Sup/Uns 0.84; avg 161.1 users/post (max 23,297, min 1); avg 3 comments/post (max 1,092, min 0); metric=macro-average f-score.\n[F2] CreateDebate: public, multiple-topic, English, balanced forum; topics abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); labels for (F)/against (A); 977 unique users; five-fold cross-validation; metric=accuracy.\n[F3] Training: cross-entropy loss, AdaGrad optimizer, learning rate 0.03; 50-dimensional GloVe word embeddings fixed; user/topic embeddings random init [-0.1,0.1]; matrix embeddings size 250; vector embeddings length 10; FBFans LDA 100 latent topics, top three per post; CreateDebate uses topic labels directly.\n[F4] FBFans gains: user information 17.5%, LDA topics 4.9%, comments 4.8%; shared user embedding only 2.5% (not statistically significant); final UTCNN trains two user matrix embeddings per user (author/liker vs commenter).\n[F5] CreateDebate gains: user information 21% accuracy, topic information 3.4%; no oversampling (balanced); FBFans SVMs/CNN/RCNN use oversampling, UTCNN does not."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-9777c9e1-71c2-9429-8527-6aea607ec275",
+      "prompt_sha256": "64f0145c0ee6da51321a16eb44b034931a7c6fcdf98cd37733e149ef56ce72dc",
+      "latency_seconds": 3.630123542000007,
+      "api_usage": {
+        "prompt_tokens": 7151,
+        "completion_tokens": 614,
+        "total_tokens": 7765
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 603,
+      "output_text": "Rules:\n[R1] UTCNN stance classification: given post with engaged user, topic, words, apply user and topic dot operations to word embeddings, concatenate user- and topic-dependent vectors, feed to three CNN layers (window sizes 1,2,3), max-pool then average-pool; max-pool user and topic embeddings into moderator/joint embeddings; compose comments as short documents with commenter users, concatenate comment representation with commenter and topic vector embeddings and max-pool; feed pooled comment representation with user vector embedding, topic vector embedding, and document representation to fully connected network with softmax for post stance label.\n\nApplicability conditions:\n[R1] UTCNN stance classification: FBFans uses all features (content, author, likers, comments, LDA topics); CreateDebate lacks like and comment features, so uses content, author, and topic only.\n\nExceptions:\n[R1] Commenters do not always share author's stance -> simply adding comments to post contents adds noise; UTCNN instead max-pools comment features without requiring comment-post stance agreement.\n\nFacts and relationships:\n[F1] FBFans: private, single-topic, Chinese, unbalanced, anti-nuclear-power Facebook fan groups, Sep 2013–Aug 2014; 2,496 authors, 505,137 likers, 33,686 commenters, 505,412 unique users; labels Sup/Neu/Uns; raw agreement 0.91; Kappa Neu/not-Neu 0.58, Sup/Uns 0.84; avg 161.1 users/post (max 23,297, min 1); avg 3 comments/post (max 1,092, min 0); metric=macro-average f-score.\n[F2] CreateDebate: public, multiple-topic, English, balanced forum; topics abortion (ABO), gay rights (GAY), Obama (OBA), marijuana (MAR); labels for (F)/against (A); 977 unique users; five-fold cross-validation; metric=accuracy.\n[F3] Training: cross-entropy loss, AdaGrad, learning rate 0.03; 50-dimensional GloVe word embeddings fixed; user/topic embeddings random init [-0.1,0.1]; matrix embeddings size 250; vector embeddings length 10; FBFans LDA 100 latent topics, top three per post; CreateDebate uses topic labels directly.\n[F4] FBFans gains: user 17.5%, LDA topics 4.9%, comments 4.8%; shared user embedding only 2.5% (not statistically significant); final UTCNN trains two user matrix embeddings per user (author/liker vs commenter).\n[F5] CreateDebate gains: user 21% accuracy, topic 3.4%; no oversampling (balanced); FBFans SVMs/CNN/RCNN use oversampling, UTCNN does not."
+    }
+  ],
+  "llm_total_latency_seconds": 8.238205709000013,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 9.612438542000007,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_3e814f3a2a59201d",
+  "goal_id": "LEval_3e814f3a2a59201d_g09",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7318002292932834184,
+  "ratio": 0.05,
+  "source_tokens": 5783,
+  "limit_tokens": 289,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 289,
+  "retained_tokens": 289,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3e814f3a2a59201d78e2ad9ccde959839ae8a837c272cec8fd59ccb4e90c9e7d",
+  "memory_sha256": "c7775480e131f35c967248c3e4b18cb59d2b73b47cb44543e60b89972c13c7ac",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 616,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:19Z"
+}

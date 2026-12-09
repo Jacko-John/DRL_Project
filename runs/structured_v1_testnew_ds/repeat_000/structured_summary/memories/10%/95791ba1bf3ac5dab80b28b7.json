@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- ET-RR is an essential-term-aware Retriever-Reader for open-domain QA: ET-Net term selector, then attention-enhanced reader.\n- ET-Net classifies each question word as essential; selected terms E ⊂ Q concatenated with each answer choice Cn form a query sent to a retriever (e.g., Elastic Search); top K sentences become passage Pn.\n- Reader takes triples (Q, Cn, Pn), scores each, selects highest-scoring choice.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction module for relations/differences among choices.\n- Input embeddings: GloVe 300-d; POS and named-entity 16-d; ConceptNet relation 10-d (one chosen uniformly at random if multiple); features: word match, logarithmic word frequency, essential term.\n- Three attention types: question-aware passage, question-aware choice, passage-aware choice.\n- ET-Net shares reader's input, attention, sequence modeling design; binary cross-entropy loss; at evaluation, yi > 0.5 marks essential terms.\n- Training: 96-d hidden states, 1-layer BiLSTMs, dropout 0.4 on embedding and BiLSTM output layers, adamax, lr 0.02, batch 32, 100 epochs.\n- ET-Net data: Khashabi et al. (2017), 2,223 annotated questions, four choices each, 5 annotators; 8:1:1 split.\n- Table 3 (precision/recall/F1): ET-Net 0.74/0.90/0.81; ET Classifier 0.91/0.71/0.80; MaxPMI and SumPMI 0.88/0.65/0.75; PropSurf 0.68/0.64/0.66; PropLem 0.76/0.64/0.69. ET-Net comparable to ET Classifier in F1.\n- ET-RR: 36.61% ARC test accuracy, first on official leaderboard; relative 8.1% improvement over BiLSTM Max-out.\n- RACE",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1211,
+  "post_rewrite_output_tokens": 1046,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1046,
+      "kept_tokens": 459,
+      "removed_token_start": 459,
+      "removed_token_end": 1046,
+      "removed_char_start": 1595,
+      "removed_char_end": 3947,
+      "removed_text": "-Open and MCScript-Open: relative test improvements of 24.6% and 10.5% vs. IR solver.\n- Table 5 (train/dev/test/corpus): ARC 1,119/299/1,172/1.46M; RACE-Open 9,531/473/528/0.52M; MCScript-Open 1,036/156/319/24.2K.\n- Table 6 ARC test ablation: ET-RR 36.61; –inter-choice 36.36; –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05. Removing passage-question attention drops most; choice interaction adds 0.24%.\n- Variants: ET-RR (Concat) uses original question + choice as query; ET-RR (TF-IDF) uses top 30% TF-IDF question words (about 30% of terms are labelled essential).\n\nRules:\n- Query per choice is E + Cn; retriever returns top K sentences per query as that choice's passage.\n- K = 10 in main experiments.\n- Reader output: two bilinear scores (passage-choice, question-choice); softmax over N choices; s = softmax(spc) + softmax(sqc); cross-entropy loss in training.\n- Choice interaction: cinter = Maxpool(Hcn − mean of Hci, i ≠ n); cfinal = [c; cinter].\n- Fusion: essential-term feature we concatenated with Hq for question vector; bilinear matching between Hp and q gives final passage representation.\n\nApplicability conditions:\n- Open-domain QA difficulties: little evidence; free-form answers rather than spans; long/complex questions needing reasoning over multiple passages.\n- TriviaQA, SQuAD, MS-Macro provide passages guaranteed to contain the answer; ARC does not, leaving passage identification to the solver, but its multiple choices give indirect information.\n- ARC experiment uses the Challenge set and provided corpus.\n- RACE-Open: passages concatenated with sentence deduplication; only questions with more than 15 words kept.\n- MCScript-Open: passages concatenated; questions with more than 10 words kept (not 15) for sufficient data.\n- SQuAD/TriviaQA span answers allow distant-supervision ranking of retrieved passages; ARC free-form questions lack such supervision; MS-Macro annotates relevant passages despite free-form answers.\n\nExceptions:\n- In the original BiDAF baseline (unlike ET-RR), sentences from each query are mixed and top N × K aggregated as one passage.\n- IR solver queries question plus each choice and picks the choice whose top retrieved sentence scores highest.\n- ET-Net rejects words like \"organisms\" with high corpus TF-IDF but irrelevant to the question, showing context-based selection."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-fff0c805-5e5e-9344-adc4-b1accbf67911",
+      "prompt_sha256": "1f443ee9a4f08c0090867305f85df156368f0dbb4874bd18f2162f38913f2cbf",
+      "latency_seconds": 6.940208249999955,
+      "api_usage": {
+        "prompt_tokens": 4889,
+        "completion_tokens": 1231,
+        "total_tokens": 6120
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1211,
+      "output_text": "Facts and relationships:\n- ET-RR is an essential-term-aware Retriever-Reader model for open-domain QA, with a two-stage method: an essential term selector (ET-Net) followed by an attention-enhanced reader.\n- ET-Net is a recurrent neural network that classifies each question word as essential or not; selected terms E ⊂ Q are concatenated with each answer choice Cn to form a query, sent to a retriever (e.g., Elastic Search); top K retrieved sentences are concatenated into evidence passage Pn.\n- Reader takes triples (question, answer choice, retrieved passage), scores each triple, and selects the choice with the highest score.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus a choice-interaction module handling semantic relations/differences between answer choices.\n- Input embeddings: GloVe 300-d; POS and named-entity embeddings 16-d; relation embedding 10-d from ConceptNet (one relation chosen uniformly at random if multiple); handcrafted features: word match, logarithmic word frequency, essential term.\n- Three attention types: question-aware passage, question-aware choice, passage-aware choice.\n- ET-Net uses the same input, attention, and sequence modeling design as the reader; binary cross-entropy loss; at evaluation, words with yi > 0.5 are essential terms.\n- Training: 96-dimensional hidden states, 1-layer BiLSTMs, dropout 0.4 on embedding and BiLSTM output layers, adamax, learning rate 0.02, batch size 32, 100 epochs.\n- ET-Net evaluated on Khashabi et al. (2017) public dataset: 2,223 annotated questions, four answer choices each, 5 annotators; split 8:1:1 train/dev/test.\n- Table 3: ET-Net precision 0.74, recall 0.90, F1 0.81; ET Classifier 0.91/0.71/0.80; MaxPMI and SumPMI 0.88/0.65/0.75; PropSurf 0.68/0.64/0.66; PropLem 0.76/0.64/0.69. ET-Net comparable to ET Classifier in F1.\n- ET-RR achieves 36.61% test accuracy on ARC, ranking first on the official leaderboard; relative 8.1% improvement over BiLSTM Max-out.\n- RACE-Open and MCScript-Open: relative improvements of 24.6% and 10.5% on test set vs. IR solver.\n- Table 5 statistics: ARC train 1,119 / dev 299 / test 1,172 / corpus 1.46M; RACE-Open 9,531 / 473 / 528 / 0.52M; MCScript-Open 1,036 / 156 / 319 / 24.2K.\n- Table 6 ablation on ARC test: ET-RR 36.61; –inter-choice 36.36; –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05. Removing passage-question attention drops performance most; choice interaction gives further 0.24% boost.\n- Ablation variants: ET-RR (Concat) uses original question + answer choice as query; ET-RR (TF-IDF) uses top 30% TF-IDF words in question (about 30% of terms are labelled essential).\n- With ET-Net, model consistently outperforms baselines across different K; all models work best at K = 10; TF-IDF selection is not effective—at K = 10, ET-RR (TF-IDF) performs worse than ET-RR (Concat).\n\nRules:\n- Query for each answer choice is E + Cn; retriever returns top K sentences per query, treated as that choice's passage.\n- K = 10 for all main experiments.\n- Reader output: two bilinear scores (passage-choice and question-choice); softmax over N choices; final score s = softmax(spc) + softmax(sqc); cross-entropy loss during training.\n- Choice interaction: cinter = Maxpool(Hcn − average of Hci over i ≠ n); cfinal = [c; cinter].\n- Fusion: question vector uses essential-term feature we concatenated with Hq; bilinear matching between Hp and q gives final passage representation.\n\nApplicability conditions:\n- Open-domain QA difficulties: little available evidence; free-form answer type rather than answer span; long/complex questions requiring reasoning over multiple passages.\n- TriviaQA, SQuAD, MS-Macro provide passages guaranteed to contain the answer; ARC does not, leaving passage identification to the solver, but ARC's multiple choices give indirect information.\n- ARC experiment uses the Challenge set and the provided corpus.\n- RACE-Open: all passages concatenated into a corpus with sentence deduplication; only questions with more than 15 words kept.\n- MCScript-Open: all passages concatenated; questions with more than 10 words kept (rather than 15) to ensure sufficient data.\n- SQuAD/TriviaQA span answers allow distant-supervision ranking of retrieved passages; ARC's free-form questions lack such supervision; MS-Macro annotates relevant passages despite free-form answers.\n\nExceptions:\n- In the original BiDAF baseline (unlike ET-RR), sentences returned by each query are mixed together and the top N × K sentences are aggregated as one passage for the reader.\n- IR solver sends question plus each answer choice as query and picks the choice whose top retrieved sentence has the highest score.\n- ET-Net rejects words like \"organisms\" with high corpus TF-IDF but irrelevant to the question, showing context-based selection."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-1d7d3507-9e57-9446-bcdb-cce980b5391f",
+      "prompt_sha256": "19f57398dc5740995f1a3123011cdf45f854867f43ac8ae2cd17c721bc9aced8",
+      "latency_seconds": 7.988222833000009,
+      "api_usage": {
+        "prompt_tokens": 6150,
+        "completion_tokens": 1064,
+        "total_tokens": 7214
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1046,
+      "output_text": "Facts and relationships:\n- ET-RR is an essential-term-aware Retriever-Reader for open-domain QA: ET-Net term selector, then attention-enhanced reader.\n- ET-Net classifies each question word as essential; selected terms E ⊂ Q concatenated with each answer choice Cn form a query sent to a retriever (e.g., Elastic Search); top K sentences become passage Pn.\n- Reader takes triples (Q, Cn, Pn), scores each, selects highest-scoring choice.\n- Reader layers: input, attention, sequence modeling, fusion, output; plus choice-interaction module for relations/differences among choices.\n- Input embeddings: GloVe 300-d; POS and named-entity 16-d; ConceptNet relation 10-d (one chosen uniformly at random if multiple); features: word match, logarithmic word frequency, essential term.\n- Three attention types: question-aware passage, question-aware choice, passage-aware choice.\n- ET-Net shares reader's input, attention, sequence modeling design; binary cross-entropy loss; at evaluation, yi > 0.5 marks essential terms.\n- Training: 96-d hidden states, 1-layer BiLSTMs, dropout 0.4 on embedding and BiLSTM output layers, adamax, lr 0.02, batch 32, 100 epochs.\n- ET-Net data: Khashabi et al. (2017), 2,223 annotated questions, four choices each, 5 annotators; 8:1:1 split.\n- Table 3 (precision/recall/F1): ET-Net 0.74/0.90/0.81; ET Classifier 0.91/0.71/0.80; MaxPMI and SumPMI 0.88/0.65/0.75; PropSurf 0.68/0.64/0.66; PropLem 0.76/0.64/0.69. ET-Net comparable to ET Classifier in F1.\n- ET-RR: 36.61% ARC test accuracy, first on official leaderboard; relative 8.1% improvement over BiLSTM Max-out.\n- RACE-Open and MCScript-Open: relative test improvements of 24.6% and 10.5% vs. IR solver.\n- Table 5 (train/dev/test/corpus): ARC 1,119/299/1,172/1.46M; RACE-Open 9,531/473/528/0.52M; MCScript-Open 1,036/156/319/24.2K.\n- Table 6 ARC test ablation: ET-RR 36.61; –inter-choice 36.36; –passage-choice 35.41; –question-choice 34.47; –passage-question 34.05. Removing passage-question attention drops most; choice interaction adds 0.24%.\n- Variants: ET-RR (Concat) uses original question + choice as query; ET-RR (TF-IDF) uses top 30% TF-IDF question words (about 30% of terms are labelled essential).\n\nRules:\n- Query per choice is E + Cn; retriever returns top K sentences per query as that choice's passage.\n- K = 10 in main experiments.\n- Reader output: two bilinear scores (passage-choice, question-choice); softmax over N choices; s = softmax(spc) + softmax(sqc); cross-entropy loss in training.\n- Choice interaction: cinter = Maxpool(Hcn − mean of Hci, i ≠ n); cfinal = [c; cinter].\n- Fusion: essential-term feature we concatenated with Hq for question vector; bilinear matching between Hp and q gives final passage representation.\n\nApplicability conditions:\n- Open-domain QA difficulties: little evidence; free-form answers rather than spans; long/complex questions needing reasoning over multiple passages.\n- TriviaQA, SQuAD, MS-Macro provide passages guaranteed to contain the answer; ARC does not, leaving passage identification to the solver, but its multiple choices give indirect information.\n- ARC experiment uses the Challenge set and provided corpus.\n- RACE-Open: passages concatenated with sentence deduplication; only questions with more than 15 words kept.\n- MCScript-Open: passages concatenated; questions with more than 10 words kept (not 15) for sufficient data.\n- SQuAD/TriviaQA span answers allow distant-supervision ranking of retrieved passages; ARC free-form questions lack such supervision; MS-Macro annotates relevant passages despite free-form answers.\n\nExceptions:\n- In the original BiDAF baseline (unlike ET-RR), sentences from each query are mixed and top N × K aggregated as one passage.\n- IR solver queries question plus each choice and picks the choice whose top retrieved sentence scores highest.\n- ET-Net rejects words like \"organisms\" with high corpus TF-IDF but irrelevant to the question, showing context-based selection."
+    }
+  ],
+  "llm_total_latency_seconds": 14.928431082999964,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 15.165421917000003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_7e2d8dae9230aebb",
+  "goal_id": "LEval_7e2d8dae9230aebb_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 17345113360186857942,
+  "ratio": 0.1,
+  "source_tokens": 4595,
+  "limit_tokens": 459,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 459,
+  "retained_tokens": 459,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "7e2d8dae9230aebb2a581714ed8282d0e22669e8b0f924971c75a9cec18bcee4",
+  "memory_sha256": "4087af71bb54f43cabbedc73ded996cca91e843baac7b8ee81ca6e6dfe509639",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1211,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:39:15Z"
+}

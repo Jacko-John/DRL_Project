@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), if needs_extensions is None return; per extname/reqversion get app.extensions[extname]; if missing warn and continue; if extension.version=='unknown version' or reqversion > extension.version raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: applies to config.needs_extensions entries checked against loaded app.extensions.\n\nExceptions:\n[R1] extension not loaded -> warning, continue; version 'unknown version' -> VersionRequirementError.\n\nFacts and relationships:\n[F1] bug: string comparison treats '0.6' > '0.10'; expected 0.10.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 261,
+  "post_rewrite_output_tokens": 225,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 225,
+      "kept_tokens": 142,
+      "removed_token_start": 142,
+      "removed_token_end": 225,
+      "removed_char_start": 638,
+      "removed_char_end": 913,
+      "removed_text": "0 accepted when minimum 0.6.\n[F2] Extension defaults: version='unknown version'; parallel_read_safe=None; parallel_write_safe=True.\n[F3] Testing: Travis=Linux unit/style; AppVeyor=Windows unit; CircleCI=large processes e.g. TeX.\n[F4] Release signing keys: 498D6B9E; 5EBA0E07."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-63b33ed5-0813-99b8-8141-1be1128d0771",
+      "prompt_sha256": "98a6b408d1b648d59912eafe750886957fc80fadfc5bb10d8dd71954784b4827",
+      "latency_seconds": 2.625041084000003,
+      "api_usage": {
+        "prompt_tokens": 3645,
+        "completion_tokens": 278,
+        "total_tokens": 3923
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 261,
+      "output_text": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), if needs_extensions is None return; for each extname/reqversion, get app.extensions[extname]; if missing warn and continue; if extension.version=='unknown version' or reqversion > extension.version raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: applies to config.needs_extensions entries checked against loaded app.extensions.\n\nExceptions:\n[R1] extension not loaded -> warning, continue; version 'unknown version' -> VersionRequirementError.\n\nFacts and relationships:\n[F1] bug: string comparison treats '0.6' > '0.10'; expected 0.10.0 accepted when minimum 0.6.\n[F2] Extension defaults: version='unknown version'; parallel_read_safe=None; parallel_write_safe=True.\n[F3] README badges: PyPI, ReadTheDocs, AppVeyor, CircleCI, Codecov, License BSD 3-Clause, CodeTriage.\n[F4] Testing: Travis=Linux unit/style; AppVeyor=Windows unit; CircleCI=large processes e.g. TeX.\n[F5] Release signing keys: 498D6B9E; 5EBA0E07."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-62177e64-196e-989b-bfe4-19170415d551",
+      "prompt_sha256": "07bfb3f8fde456675219561d12bd9d109c4152f38bd9bdec66377c3c5d5e9b78",
+      "latency_seconds": 2.2607479170000033,
+      "api_usage": {
+        "prompt_tokens": 3953,
+        "completion_tokens": 239,
+        "total_tokens": 4192
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 225,
+      "output_text": "Rules:\n[R1] verify_needs_extensions: on config-inited (priority=800), if needs_extensions is None return; per extname/reqversion get app.extensions[extname]; if missing warn and continue; if extension.version=='unknown version' or reqversion > extension.version raise VersionRequirementError.\n\nApplicability conditions:\n[R1] verify_needs_extensions: applies to config.needs_extensions entries checked against loaded app.extensions.\n\nExceptions:\n[R1] extension not loaded -> warning, continue; version 'unknown version' -> VersionRequirementError.\n\nFacts and relationships:\n[F1] bug: string comparison treats '0.6' > '0.10'; expected 0.10.0 accepted when minimum 0.6.\n[F2] Extension defaults: version='unknown version'; parallel_read_safe=None; parallel_write_safe=True.\n[F3] Testing: Travis=Linux unit/style; AppVeyor=Windows unit; CircleCI=large processes e.g. TeX.\n[F4] Release signing keys: 498D6B9E; 5EBA0E07."
+    }
+  ],
+  "llm_total_latency_seconds": 4.885789001000006,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.003090708999991,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_d0b2f3b2ab202c17",
+  "goal_id": "LongCodeBench_d0b2f3b2ab202c17_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 7312354922179324426,
+  "ratio": 0.05,
+  "source_tokens": 2843,
+  "limit_tokens": 142,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 142,
+  "retained_tokens": 142,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "d0b2f3b2ab202c17ba317f9795aabb62166acfd9c377df663e24f4f44b309156",
+  "memory_sha256": "edee267d46ca00b2ea84432620002cd519606cc5f5cd0f727ca3270551a09d1e",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 261,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:10:08Z"
+}

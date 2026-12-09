@@ -1,0 +1,2233 @@
+{
+  "status": "ok",
+  "memory": "extensive abilities required for a tool learning agent. To this end, we introduce $\\alpha$ UMi, a multi-LLM tool learning agent framework that breaks down the tool learning task into three distinct sub-tasks delegated to three small LLMs: planner, caller, and summarizer. Moreover, we propose a global-to-local progressive fine-tuning strategy and demonstrate its effectiveness in training the multi-LLM framework. We evaluate our approach against single-LLM baselines on four tool learning benchmarks, supplemented by various indepth analyses, including a data scaling law experiment. Our findings highlight the significance of our proposed method, validating that the system's design for decomposing tool learning tasks and the progressive fine-tuning strategy contribute to enhancing the upper-bound ability of a single LLM. Besides, we acknowledge the potential to utilize small LLMs to surpass the capabilities of an agent framework that relies on a single, larger LLM.\n\n## 7 Limitations\n\nWhile our framework has been demonstrated to outperform the single-LLM framework in tool learning tasks, there are still some limitations to this work. Firstly, there are additional avenues for exploration, such as integrating small LLMs with a powerful closed-source LLM like GPT-4 to create a a comprehensive evaluation, we also create a new benchmark testbed named ToolFlow, including 224 tasks across 107 real-world tools. ToolFlow diverges from the existing benchmarks by its more long-term planning tasks, the thorough protocol of the toolset, and complex data flow interdependency among tools, which evaluates our method under more challenging scenarios. The results show that (1) the LLM can well understand the tool protocol; (2)\nthe LLM exhibits strong capability in planning a chain of tools programmatically; and (3) despite the straightforward design, our framework substantially surpasses previous baselines with higher efficiency. In addition, the proposed black-box probing method effectively instructs LLMs to probe tool protocols and teach themselves to master new tools, extending the scope of the tools in our ATC.\n\nOur contributions are summarized as follows: (i) We propose the Automatic tool chain (ATC), a framework to empower the LLM as a multi-tool user. (ii) We introduce a black-box probing method, which further enables the LLM to act as an active tool learner to the scope of the toolset in our ATC. (iii) We release a new benchmark, ToolFlow, to evaluate tool learning methods in more challenging scenarios. learning capabilities of LLMs (Li et al., 2023b; Huang et al., 2024c; Chen et al., 2023b) and how to enhance it to strengthen the capabilities of LLMs (Qin et al., 2024; Xu et al., 2023; Gao et al., 2024a; Zhao et al., 2024d). Given the increasing attention and rapid development of tool learning with LLMs, it is essential to systematically review the most recent advancements and challenges, so as to benefit researchers and industrial developers in understanding the current progress and inspire more future work in this area.\n\nIn this survey, we conduct a systematic exploration of existing studies in two primary dimensions: (1) why tool learning is beneficial and (2) how tool learning is implemented. Specifically, the \"why tool learning\" dimension examines both the advantages of tool integration and the inherent benefits of the tool learning paradigm, while the \"how tool learning\" dimension details the four stages of the entire tool learning workflow: task planning, tool selection, tool calling, and response generation. These dimensions are foundational to understanding tool learning with LLMs. Moreover, we provide a systematic summary of existing benchmarks and evaluation methods, et al., 2024c), they often mention tools or tool learning but do not extensively explore this aspect. Compared with them, our survey provides a focused and detailed analysis of tool learning with LLMs, especially elucidating the dual aspects of why tool learning is essential for LLMs and how tool learning can be systematically implemented. Through these two principle aspects, we offer an up-to-date and comprehensive review of tool learning with LLMs. Meanwhile, we also acknowledge the foundational contributions of earlier perspective papers like those by Mialon et al. (2023) and Qin et al. (2023), which initially highlighted the promising opportunities that tools present to enhance LLMs capabilities. Since the field has seen rapid growth with many new studies emerging, our survey provides a broader introduction to these latest developments. Additionally, a more recent survey (Wang et al., 2024f) discusses various tooling scenarios and approaches employed in language models, serving as an excellent supplement to our comprehensive review.\n\nThe remaining part of this paper (as illustrated\nin Figure 2) is organized as follows: We begin by introducing the foundational concepts and terminology related to tool learning (\\$2). Following this, we explore the significance of tool learning for LLMs tool. Notably, retrieval-augmented generation (RAG) represents a specific instance of tool learning, wherein the search engine is employed as a tool for LLMs. Meanwhile, the definition of \"tool\" often remains vague and inconsistent across different papers. For example, some studies distinctly define tools and APIs, positing that a tool comprises an aggregation of multiple APIs (Patil et al., 2023; Xu et al., 2023; Qin et al., 2024). Conversely, other studies treat each API as an independent tool (Anantha et al., 2023; Li et al., 2023b; Tang et al., 2023). In this survey, adhering to the definitions of tools established earlier in the text, we consider each API as an individual tool.\n\nWhat is Tool Learning? Tool learning refers to the process that \"aims to unleash the power of LLMs to effectively interact with various tools to accomplish complex tasks\" (Qin et al., 2024). This paradigm significantly improves the ability of LLMs to solve complex problems. For example, when ChatGPT receives a user query, it evaluates the necessity of calling a specific tool. If a tool is required, ChatGPT will al., 2024a). Merely minor modifications to these inputs can elicit substantial changes in the responses, highlighting a lack of robustness in LLMs. In the real world, different users have varying interests and ways of asking questions, leading to a diverse array of prompts. The integration of specialized tools has been proposed as a strategy to reduce reliance on the statistical patterns in the training data (Qin et al., 2023; Shen et al., 2024b; Schick et al., 2024; Qin et al., 2024; Hao et al., 2024). This enhancement increases the resistance of LLMs to input perturbations and their adaptability to new environments. Consequently, such integration not only stabilizes the models in uncertain conditions but also reduces the risks associated with input errors.\n\n## 4 How Tool Learning?\n\nIn this section, we will first introduce the overall paradigm of tool learning, which includes four distinct stages and two typical paradigms. Following this framework, we provide a detailed review of each stage within the tool learning workflow, along with the latest advancements associated with each stage. It's important to note that many works involve multiple stages of tool learning, but we only discuss its core stages here. For each stage, we also present a real example utilizing GPT-4 for tool learning to address a specific problem, which are designed to help newcomers better understand what each stage involves and how it is implemented.\n\n### 4.1 Overall Paradigm of Tool Learning\n\nIn this section, we will introduce the entire process of tool learning, including four stages and two paradigms involved in the utilization of toolaugmented LLMs.\n\nFour Stages of Tool Learning. As illustrated in the left part of Figure 3, the typical process of tool learning comprises four stages: task planning, tool selection, tool calling, and response generation, which is adopted in numerous works related to tools (Song et al., 2023; Shen et al., 2024b; Ruan et al., 2023a; Shen et al., 2024a). This process outlines the user interaction pipeline with toolaugmented LLMs: given a user question, the preliminary stage involves the LLMs analyzing the requests of users to understand their intent and decompose it into potential solvable sub-questions. Subsequently, the appropriate tools are selected to tackle these sub-questions. This tool selection process is categorized into two types based on whether a retriever is are furnished to the LLMs, enabling it to select the optimal tool and configure the necessary parameters for tool calling. This necessitates that the LLMs possess a keen awareness of using tools and be able to correctly select the tools needed. Moreover, it is imperative for the LLMs to extract the correct tool parameters from the user query, a process that demands not only the accuracy of the parameter content but also adherence to the specific format requirements of the tool's parameters. Following the invocation of the tool, the LLMs utilizes the results returned by the tool to craft a superior response for the user.\n\nTwo Paradigms of Tool Learning. As illustrated in the right part of Figure 3, the paradigms for employing tool learning can be categorized into two types: tool learning with one-step task solving and tool learning with iterative task solving. These are also referred to as planning without feedback and planning with feedback in Wang et al. (2024c), and decomposition-first and interleaved decomposition in Huang et al. (2024b). In earlier studies on tool learning (Schick et al., 2024; Shen et al., 2024b; Lu et al., 2024), the primary paradigm is tool learning with one-step task Benchmarks\n\nWith the advancement of research in tool learning, a considerable number of benchmarks have been developed and made available. In our survey, we compile a selection of 26 popular benchmarks ${ }^{1}$, as shown in Table 1. Each benchmark evaluates distinct facets of tool learning, offering significant contributions to their respective fields. We categorize these benchmarks into two principal classes: general benchmarks and other benchmarks.\n\nGeneral Benchmarks. Given the current uncertainty regarding the capacity of LLMs to effectively utilize tools, a large number of benchmarks have been established to evaluate the tool learning proficiency of LLMs. As tool learning comprises four distinct stages, existing benchmarks focus on evaluating the capabilities of LLMs at different stages. For instance, MetaTool (Huang et al., 2024c) benchmark is designed to assess whether LLMs can recognize the necessity of using tools and appropriately select the most suitable tool to meet user needs. This assessment particularly focuses on the stages of task planning and tool selection. On[^0]\n\n| Benchmark | Focus | \\# Tools | \\# Instances | Tool Source | Multi-tool? | Executable? | Time |\n| :---: | :---: | :---: | :---: | :---: | extend their focus to include task planning, tool selection, and tool calling, covering three of the four stages. Notably, ToolBench2 has constructed the existing largest tool learning dataset, comprising 16,464 tools and 126,486 instances. Subsequent studies such as APIBank (Li et al., 2023b) and ToolEyes (Ye et al., 2024a) have provided a more comprehensive evaluation of the tool usage capabilities of LLMs, spanning all four stages of tool learning.\n\nOther Benchmarks. In addition to general benchmarks, there are also benchmarks specifically designed for particular tasks. For example, ToolQA (Zhuang et al., 2024b) focuses on enhancing the question-answering capabilities of LLMs through the use of external tools, which has developed a dataset comprising questions that LLMs can only answer with the assistance of these external tools. ToolTalk (Farn and Shin, 2023) concentrates on the ability of LLMs to utilize tools within multiturn dialogues. VIoT (Zhong et al., 2023) focuses on the capability of using Viot tools with LLMs. RoTBench (Ye et al., 2024c), ToolSword (Ye et al., 2024b), and ToolEmu (Ruan et al., 2023b) are\nbenchmarks that emphasize the robustness and safety issues in tool learning. These benchmarks highlight the critical necessity for enhancing the robustness and safety of LLMs in tool learning applications. MLLM-Tool (Wang et al., 2024b) and m\\&m's (Ma et al., 2024b) extend tool learning into the multi-modal domain, assessing tool usage capabilities of LLMs in multi-modal contexts. Meanwhile, StableToolBench (Guo et al., 2024) advocates for the creation of a large-scale and stable benchmark for tool learning. SCITOOLBENCH (Ma et al., 2024a) introduces a novel task named tool-augmented scientific reasoning, expanding the frontier of tool learning with LLMs applications. GeoLLM-QA (Singh et al., 2024) is designed to capture complex remote sensing workflows where LLMs handle complex data structures, nuanced reasoning, and interactions with dynamic user interfaces. Finally, ToolLens (Qu et al., 2024), acknowledging that user queries in the real world are often tool learning with LLMs, evidenced by empirical studies across various applications, there remains a notable gap in establishing solid quantitative metrics to evaluate and understand how effectively LLMs utilize tools. Additionally, while numerous strategies have been suggested to enhance the tool learning capabilities of LLMs, a thorough comparative evaluation of these approaches is still missing. For instance, while human evaluation is capable of accurately reflecting human preferences, it is associated with significant costs and exhibits issues with repeatability, lacking in universal applicability. While the automated evaluation method, ToolEval (Qin et al., 2024), has enhanced the efficiency and reproducibility of assessments, it does not necessarily reflect the genuine preference of users. There is a need for a rigorous and comprehensive evaluation framework that considers efficiency, precision, cost, and practicality holistically. Specifically, this framework should provide independent assessments and attribution analysis for improvements at different stages, clearly delineating their specific contributions to the final response. This could involve defining new evaluation metrics and constructing assessment environments that simulate the complexity of the real world.\n\n### 6.3 Comprehensive and Accessible Tools\n\nWhile existing efforts have predominantly focused on leveraging tools to enhance the capabilities of LLMs, the quality of these tools critically impacts the performance of tool learning date, there has been no publication of a tool learning dataset that encompasses authentic interactions between users and tool-augmented LLMs. The release of such a dataset, along with the establishment of a corresponding benchmark, is believed to significantly advance the development of tool learning.\n\n### 6.7 Tool Learning with Multi-Modal\n\nWhile numerous studies have focused on bridging the LLMs with external tools to broaden the application scenarios, the majority of existing work on LLMs in tool learning has been confined to textbased queries. This limitation potentially leads to ambiguous interpretations of the true user intent. LLMs are poised to enhance understanding of user intent through the integration of visual and auditory information. The increasing use of multimodal data, such as images, audio, 3D, and video, opens up significant opportunities for further development. This encompasses exploring the capabilities of multi-modal LLMs in tool use and the combination of multi-modal tools to generate superior responses. Several pioneering research projects have explored this area. For example, Wang et al. (2024b) propose the MLLM-Tool, a system that incorporates open-source LLMs and multi-modal encoders, enabling the learned LLMs to be aware of multi-modal input instructions and subsequently select the correctly matched tool. Despite these initial efforts, the exploration of tool learning with multi-modal inputs has not been extensively studied. A comprehensive understanding of the capabilities of multi-modal LLMs in tool use is crucial for advancing the field.\n\n## 7 Conclusion\n\nIn this paper, with reviewing about 100 papers, we present a comprehensive survey of tool learning with LLMs. We begin the survey with a brief introduction to the concepts of 'tool' and 'tool learning,' providing beginners with a foundational overview and essential background knowledge. Then we elucidate the benefits of tool integration and tool learning paradigm, detailing six specific aspects to underscore why tool learning is crucial for LLMs. Moreover, to provide a more detailed introduction to how to conduct tool learning, we break down the tool learning process into four distinct phases: task planning, tool selection, tool calling, and response generation. Each phase is discussed in depth, integrating the latest research advancements to provide a thorough understanding of each step. Additionally, we summarize and categorize existing benchmarks and evaluation methods specific to these stages of tool learning, offering a structured\noverview of evaluation protocols. Finally, we highlight some potential challenges and identify future directions for research within this evolving field. We hope this survey can provide a comprehensive and ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 295
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "about",
+      "account",
+      "among",
+      "and",
+      "associated",
+      "benchmarks",
+      "described",
+      "its",
+      "learning",
+      "llms",
+      "of",
+      "papers",
+      "quantitative",
+      "reason",
+      "relationships",
+      "s",
+      "source",
+      "sufficiently",
+      "survey",
+      "temporal",
+      "the",
+      "to",
+      "tool",
+      "tools",
+      "understand",
+      "with",
+      "workflows"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      160,
+      179,
+      122,
+      120,
+      168,
+      136,
+      174,
+      167,
+      178,
+      67,
+      133,
+      124,
+      134,
+      49,
+      123,
+      176,
+      150,
+      3,
+      81,
+      151,
+      177,
+      125,
+      148,
+      143,
+      48,
+      145,
+      63,
+      18,
+      135,
+      137,
+      96,
+      144,
+      65,
+      79,
+      159,
+      118,
+      92,
+      138,
+      147,
+      66,
+      116,
+      115,
+      91,
+      98,
+      119,
+      68,
+      1,
+      155,
+      175,
+      69,
+      45,
+      17,
+      130,
+      172,
+      158,
+      173,
+      77,
+      62,
+      166,
+      70,
+      132,
+      15,
+      259,
+      131,
+      157,
+      83,
+      149,
+      72,
+      169,
+      5,
+      75,
+      82,
+      36,
+      6,
+      154,
+      153,
+      97,
+      230,
+      170,
+      37,
+      126,
+      46,
+      141,
+      11,
+      13,
+      191,
+      129,
+      114,
+      50,
+      224,
+      47,
+      78,
+      152,
+      94,
+      156,
+      9,
+      225,
+      76,
+      74,
+      90,
+      235,
+      44,
+      121,
+      7,
+      209,
+      4,
+      34,
+      104,
+      80,
+      128,
+      244,
+      16,
+      10,
+      12,
+      216,
+      261,
+      223,
+      29,
+      89,
+      71,
+      221,
+      2,
+      0,
+      139,
+      271,
+      213,
+      142,
+      127,
+      188,
+      204,
+      113,
+      27,
+      106,
+      41,
+      200,
+      107,
+      252,
+      19,
+      202,
+      256,
+      64,
+      73,
+      247,
+      56,
+      180,
+      212,
+      52,
+      171,
+      257,
+      190,
+      279,
+      38,
+      219,
+      222,
+      250,
+      269,
+      217,
+      208,
+      186,
+      192,
+      258,
+      30,
+      240,
+      184,
+      110,
+      255,
+      189,
+      117,
+      60,
+      198,
+      199,
+      53,
+      220,
+      276,
+      112,
+      84,
+      228,
+      99,
+      28,
+      103,
+      93,
+      193,
+      140,
+      268,
+      95,
+      260,
+      288,
+      231,
+      210,
+      233,
+      214,
+      61,
+      249,
+      239,
+      266,
+      237,
+      105,
+      243,
+      277,
+      203,
+      163,
+      146,
+      187,
+      8,
+      20,
+      26,
+      206,
+      211,
+      207,
+      43,
+      248,
+      181,
+      254,
+      14,
+      197,
+      274,
+      232,
+      236,
+      42,
+      251,
+      290,
+      196,
+      54,
+      101,
+      238,
+      55,
+      226,
+      161,
+      284,
+      229,
+      292,
+      287,
+      109,
+      227,
+      263,
+      183,
+      245,
+      267,
+      35,
+      270,
+      218,
+      201,
+      289,
+      185,
+      40,
+      194,
+      111,
+      165,
+      241,
+      246,
+      205,
+      57,
+      59,
+      253,
+      291,
+      262,
+      283,
+      264,
+      265,
+      100,
+      102,
+      182,
+      195,
+      58,
+      280,
+      272,
+      234,
+      51,
+      293,
+      215,
+      278,
+      275,
+      108,
+      164,
+      88,
+      87,
+      286,
+      294,
+      282,
+      285,
+      281
+    ],
+    "scores": [
+      {
+        "chunk_id": 160,
+        "score": 3.8102201140238274,
+        "char_start": 159515,
+        "char_end": 160756
+      },
+      {
+        "chunk_id": 179,
+        "score": 3.073279645688542,
+        "char_start": 178520,
+        "char_end": 179969
+      },
+      {
+        "chunk_id": 122,
+        "score": 2.471642509425632,
+        "char_start": 114444,
+        "char_end": 115753
+      },
+      {
+        "chunk_id": 120,
+        "score": 2.3658976870408446,
+        "char_start": 112290,
+        "char_end": 113489
+      },
+      {
+        "chunk_id": 168,
+        "score": 2.3440856588017445,
+        "char_start": 165631,
+        "char_end": 166668
+      },
+      {
+        "chunk_id": 136,
+        "score": 2.2528745102014245,
+        "char_start": 130615,
+        "char_end": 131826
+      },
+      {
+        "chunk_id": 174,
+        "score": 2.2328082284214212,
+        "char_start": 171735,
+        "char_end": 173261
+      },
+      {
+        "chunk_id": 167,
+        "score": 2.219425018905673,
+        "char_start": 164562,
+        "char_end": 165631
+      },
+      {
+        "chunk_id": 178,
+        "score": 2.1086547007483962,
+        "char_start": 177199,
+        "char_end": 178520
+      },
+      {
+        "chunk_id": 67,
+        "score": 2.0916486924968862,
+        "char_start": 61735,
+        "char_end": 62979
+      },
+      {
+        "chunk_id": 133,
+        "score": 2.06054018285331,
+        "char_start": 127161,
+        "char_end": 128389
+      },
+      {
+        "chunk_id": 124,
+        "score": 2.038406239852432,
+        "char_start": 116977,
+        "char_end": 118085
+      },
+      {
+        "chunk_id": 134,
+        "score": 2.0173798713507813,
+        "char_start": 128389,
+        "char_end": 129579
+      },
+      {
+        "chunk_id": 49,
+        "score": 2.016704537451116,
+        "char_start": 44193,
+        "char_end": 45482
+      },
+      {
+        "chunk_id": 123,
+        "score": 2.0109371300880956,
+        "char_start": 115753,
+        "char_end": 116977
+      },
+      {
+        "chunk_id": 176,
+        "score": 1.904742321875981,
+        "char_start": 174372,
+        "char_end": 175694
+      },
+      {
+        "chunk_id": 150,
+        "score": 1.9006596709745789,
+        "char_start": 147473,
+        "char_end": 148600
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.8773056675383017,
+        "char_start": 3368,
+        "char_end": 4473
+      },
+      {
+        "chunk_id": 81,
+        "score": 1.848069199306152,
+        "char_start": 76574,
+        "char_end": 77814
+      },
+      {
+        "chunk_id": 151,
+        "score": 1.8154592975820716,
+        "char_start": 148600,
+        "char_end": 149956
+      },
+      {
+        "chunk_id": 177,
+        "score": 1.784580979533839,
+        "char_start": 175694,
+        "char_end": 177199
+      },
+      {
+        "chunk_id": 125,
+        "score": 1.7764110971338334,
+        "char_start": 118085,
+        "char_end": 119447
+      },
+      {
+        "chunk_id": 148,
+        "score": 1.7597663831246597,
+        "char_start": 144872,
+        "char_end": 146264
+      },
+      {
+        "chunk_id": 143,
+        "score": 1.7071719084755588,
+        "char_start": 138912,
+        "char_end": 140199
+      },
+      {
+        "chunk_id": 48,
+        "score": 1.6949406916781353,
+        "char_start": 42959,
+        "char_end": 44193
+      },
+      {
+        "chunk_id": 145,
+        "score": 1.694700022847916,
+        "char_start": 141389,
+        "char_end": 142639
+      },
+      {
+        "chunk_id": 63,
+        "score": 1.6879924174976035,
+        "char_start": 56637,
+        "char_end": 57952
+      },
+      {
+        "chunk_id": 18,
+        "score": 1.6637305898581976,
+        "char_start": 19449,
+        "char_end": 20607
+      },
+      {
+        "chunk_id": 135,
+        "score": 1.6484579850680052,
+        "char_start": 129579,
+        "char_end": 130615
+      },
+      {
+        "chunk_id": 137,
+        "score": 1.6276624156217792,
+        "char_start": 131826,
+        "char_end": 133082
+      },
+      {
+        "chunk_id": 96,
+        "score": 1.6130091837413174,
+        "char_start": 89992,
+        "char_end": 91198
+      },
+      {
+        "chunk_id": 144,
+        "score": 1.5958589008140363,
+        "char_start": 140199,
+        "char_end": 141389
+      },
+      {
+        "chunk_id": 65,
+        "score": 1.5721988333334678,
+        "char_start": 59029,
+        "char_end": 60319
+      },
+      {
+        "chunk_id": 79,
+        "score": 1.5671380983733507,
+        "char_start": 74652,
+        "char_end": 75560
+      },
+      {
+        "chunk_id": 159,
+        "score": 1.5658123668298782,
+        "char_start": 158163,
+        "char_end": 159515
+      },
+      {
+        "chunk_id": 118,
+        "score": 1.5601105755617939,
+        "char_start": 110091,
+        "char_end": 111075
+      },
+      {
+        "chunk_id": 92,
+        "score": 1.5591588774322405,
+        "char_start": 85899,
+        "char_end": 86881
+      },
+      {
+        "chunk_id": 138,
+        "score": 1.5549682588962794,
+        "char_start": 133082,
+        "char_end": 134338
+      },
+      {
+        "chunk_id": 147,
+        "score": 1.5440882203428277,
+        "char_start": 143676,
+        "char_end": 144872
+      },
+      {
+        "chunk_id": 66,
+        "score": 1.5179347052332208,
+        "char_start": 60319,
+        "char_end": 61735
+      },
+      {
+        "chunk_id": 116,
+        "score": 1.5066344896147137,
+        "char_start": 107604,
+        "char_end": 108976
+      },
+      {
+        "chunk_id": 115,
+        "score": 1.4787469067907013,
+        "char_start": 106572,
+        "char_end": 107604
+      },
+      {
+        "chunk_id": 91,
+        "score": 1.4706891668767184,
+        "char_start": 84765,
+        "char_end": 85899
+      },
+      {
+        "chunk_id": 98,
+        "score": 1.4637674697867118,
+        "char_start": 92388,
+        "char_end": 93661
+      },
+      {
+        "chunk_id": 119,
+        "score": 1.4627462010420305,
+        "char_start": 111075,
+        "char_end": 112290
+      },
+      {
+        "chunk_id": 68,
+        "score": 1.4580274466474588,
+        "char_start": 62979,
+        "char_end": 64205
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.457251874634424,
+        "char_start": 824,
+        "char_end": 2237
+      },
+      {
+        "chunk_id": 155,
+        "score": 1.4407946879429876,
+        "char_start": 153461,
+        "char_end": 154864
+      },
+      {
+        "chunk_id": 175,
+        "score": 1.4351819372864987,
+        "char_start": 173261,
+        "char_end": 174372
+      },
+      {
+        "chunk_id": 69,
+        "score": 1.411159883261558,
+        "char_start": 64205,
+        "char_end": 65453
+      },
+      {
+        "chunk_id": 45,
+        "score": 1.401412157895105,
+        "char_start": 39603,
+        "char_end": 40755
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.3897923129531626,
+        "char_start": 18321,
+        "char_end": 19449
+      },
+      {
+        "chunk_id": 130,
+        "score": 1.3887075694364115,
+        "char_start": 123717,
+        "char_end": 124834
+      },
+      {
+        "chunk_id": 172,
+        "score": 1.3790483612349542,
+        "char_start": 169229,
+        "char_end": 170460
+      },
+      {
+        "chunk_id": 158,
+        "score": 1.3710997319297793,
+        "char_start": 157053,
+        "char_end": 158163
+      },
+      {
+        "chunk_id": 173,
+        "score": 1.3454634661830573,
+        "char_start": 170460,
+        "char_end": 171735
+      },
+      {
+        "chunk_id": 77,
+        "score": 1.3411979119832906,
+        "char_start": 72604,
+        "char_end": 73758
+      },
+      {
+        "chunk_id": 62,
+        "score": 1.3268743813341688,
+        "char_start": 55478,
+        "char_end": 56637
+      },
+      {
+        "chunk_id": 166,
+        "score": 1.318863788931958,
+        "char_start": 163699,
+        "char_end": 164562
+      },
+      {
+        "chunk_id": 70,
+        "score": 1.3125501707612532,
+        "char_start": 65453,
+        "char_end": 66483
+      },
+      {
+        "chunk_id": 132,
+        "score": 1.304526468292162,
+        "char_start": 126040,
+        "char_end": 127161
+      },
+      {
+        "chunk_id": 15,
+        "score": 1.2720393304903748,
+        "char_start": 15889,
+        "char_end": 17127
+      },
+      {
+        "chunk_id": 259,
+        "score": 1.2603734182323536,
+        "char_start": 251557,
+        "char_end": 252745
+      },
+      {
+        "chunk_id": 131,
+        "score": 1.2445190678272382,
+        "char_start": 124834,
+        "char_end": 126040
+      },
+      {
+        "chunk_id": 157,
+        "score": 1.2416954357763073,
+        "char_start": 155911,
+        "char_end": 157053
+      },
+      {
+        "chunk_id": 83,
+        "score": 1.2255136222462677,
+        "char_start": 78893,
+        "char_end": 79864
+      },
+      {
+        "chunk_id": 149,
+        "score": 1.2223241875374418,
+        "char_start": 146264,
+        "char_end": 147473
+      },
+      {
+        "chunk_id": 72,
+        "score": 1.2133557999971547,
+        "char_start": 67238,
+        "char_end": 68227
+      },
+      {
+        "chunk_id": 169,
+        "score": 1.208341301295639,
+        "char_start": 166668,
+        "char_end": 167801
+      },
+      {
+        "chunk_id": 5,
+        "score": 1.201001880035482,
+        "char_start": 5828,
+        "char_end": 7045
+      },
+      {
+        "chunk_id": 75,
+        "score": 1.1734101562863133,
+        "char_start": 70389,
+        "char_end": 71518
+      },
+      {
+        "chunk_id": 82,
+        "score": 1.1503813775348202,
+        "char_start": 77814,
+        "char_end": 78893
+      },
+      {
+        "chunk_id": 36,
+        "score": 1.1366391481557157,
+        "char_start": 31816,
+        "char_end": 32921
+      },
+      {
+        "chunk_id": 6,
+        "score": 1.13050039497255,
+        "char_start": 7045,
+        "char_end": 8109
+      },
+      {
+        "chunk_id": 154,
+        "score": 1.1248197983006762,
+        "char_start": 152310,
+        "char_end": 153461
+      },
+      {
+        "chunk_id": 153,
+        "score": 1.1199511795555097,
+        "char_start": 151097,
+        "char_end": 152310
+      },
+      {
+        "chunk_id": 97,
+        "score": 1.1060804159397197,
+        "char_start": 91198,
+        "char_end": 92388
+      },
+      {
+        "chunk_id": 230,
+        "score": 1.1052805864310555,
+        "char_start": 224126,
+        "char_end": 225253
+      },
+      {
+        "chunk_id": 170,
+        "score": 1.1049907521823228,
+        "char_start": 167801,
+        "char_end": 168503
+      },
+      {
+        "chunk_id": 37,
+        "score": 1.099256673163441,
+        "char_start": 32921,
+        "char_end": 34026
+      },
+      {
+        "chunk_id": 126,
+        "score": 1.0823153360891844,
+        "char_start": 119447,
+        "char_end": 120544
+      },
+      {
+        "chunk_id": 46,
+        "score": 1.0776015268413361,
+        "char_start": 40755,
+        "char_end": 41817
+      },
+      {
+        "chunk_id": 141,
+        "score": 1.0706071762691072,
+        "char_start": 136593,
+        "char_end": 137769
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.0701802628515682,
+        "char_start": 11792,
+        "char_end": 12990
+      },
+      {
+        "chunk_id": 13,
+        "score": 1.0260946044905586,
+        "char_start": 13997,
+        "char_end": 15048
+      },
+      {
+        "chunk_id": 191,
+        "score": 1.004258883961008,
+        "char_start": 189699,
+        "char_end": 190579
+      },
+      {
+        "chunk_id": 129,
+        "score": 0.9682576208109914,
+        "char_start": 122650,
+        "char_end": 123717
+      },
+      {
+        "chunk_id": 114,
+        "score": 0.9619683425435217,
+        "char_start": 105810,
+        "char_end": 106572
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.9590355692458536,
+        "char_start": 45482,
+        "char_end": 46466
+      },
+      {
+        "chunk_id": 224,
+        "score": 0.956333209834159,
+        "char_start": 218067,
+        "char_end": 219035
+      },
+      {
+        "chunk_id": 47,
+        "score": 0.9326947628022327,
+        "char_start": 41817,
+        "char_end": 42959
+      },
+      {
+        "chunk_id": 78,
+        "score": 0.9022391857920371,
+        "char_start": 73758,
+        "char_end": 74652
+      },
+      {
+        "chunk_id": 152,
+        "score": 0.9005908073584046,
+        "char_start": 149956,
+        "char_end": 151097
+      },
+      {
+        "chunk_id": 94,
+        "score": 0.8981745476831182,
+        "char_start": 87801,
+        "char_end": 89100
+      },
+      {
+        "chunk_id": 156,
+        "score": 0.8901313467417906,
+        "char_start": 154864,
+        "char_end": 155911
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.8813700688356766,
+        "char_start": 9902,
+        "char_end": 10882
+      },
+      {
+        "chunk_id": 225,
+        "score": 0.8766287561609412,
+        "char_start": 219035,
+        "char_end": 220210
+      },
+      {
+        "chunk_id": 76,
+        "score": 0.875642554859628,
+        "char_start": 71518,
+        "char_end": 72604
+      },
+      {
+        "chunk_id": 74,
+        "score": 0.8713972974856841,
+        "char_start": 69310,
+        "char_end": 70389
+      },
+      {
+        "chunk_id": 90,
+        "score": 0.8626200617433519,
+        "char_start": 83586,
+        "char_end": 84765
+      },
+      {
+        "chunk_id": 235,
+        "score": 0.8499116027747767,
+        "char_start": 228975,
+        "char_end": 229814
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.843721779379588,
+        "char_start": 39107,
+        "char_end": 39603
+      },
+      {
+        "chunk_id": 121,
+        "score": 0.840334171732999,
+        "char_start": 113489,
+        "char_end": 114444
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.8211328348089488,
+        "char_start": 8109,
+        "char_end": 8970
+      },
+      {
+        "chunk_id": 209,
+        "score": 0.8204372945213662,
+        "char_start": 205012,
+        "char_end": 205889
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.8078093821989227,
+        "char_start": 4473,
+        "char_end": 5828
+      },
+      {
+        "chunk_id": 34,
+        "score": 0.78312832932842,
+        "char_start": 30159,
+        "char_end": 31021
+      },
+      {
+        "chunk_id": 104,
+        "score": 0.783004182491236,
+        "char_start": 97723,
+        "char_end": 98537
+      },
+      {
+        "chunk_id": 80,
+        "score": 0.7705568556178916,
+        "char_start": 75560,
+        "char_end": 76574
+      },
+      {
+        "chunk_id": 128,
+        "score": 0.7690272290659725,
+        "char_start": 121730,
+        "char_end": 122650
+      },
+      {
+        "chunk_id": 244,
+        "score": 0.7615317028784433,
+        "char_start": 237410,
+        "char_end": 238469
+      },
+      {
+        "chunk_id": 16,
+        "score": 0.7517310685012989,
+        "char_start": 17127,
+        "char_end": 18321
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.7491014622345575,
+        "char_start": 10882,
+        "char_end": 11792
+      },
+      {
+        "chunk_id": 12,
+        "score": 0.7296948048188941,
+        "char_start": 12990,
+        "char_end": 13997
+      },
+      {
+        "chunk_id": 216,
+        "score": 0.7285752045282003,
+        "char_start": 211039,
+        "char_end": 211955
+      },
+      {
+        "chunk_id": 261,
+        "score": 0.72799315174047,
+        "char_start": 253802,
+        "char_end": 254929
+      },
+      {
+        "chunk_id": 223,
+        "score": 0.7262348195193861,
+        "char_start": 217137,
+        "char_end": 218067
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.7245073874984395,
+        "char_start": 26979,
+        "char_end": 28104
+      },
+      {
+        "chunk_id": 89,
+        "score": 0.717127896176059,
+        "char_start": 82870,
+        "char_end": 83586
+      },
+      {
+        "chunk_id": 71,
+        "score": 0.7107444670148412,
+        "char_start": 66483,
+        "char_end": 67238
+      },
+      {
+        "chunk_id": 221,
+        "score": 0.709264071610845,
+        "char_start": 215449,
+        "char_end": 216300
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.7033816588257704,
+        "char_start": 2237,
+        "char_end": 3368
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.6992177681116555,
+        "char_start": 0,
+        "char_end": 824
+      },
+      {
+        "chunk_id": 139,
+        "score": 0.6872318232429279,
+        "char_start": 134338,
+        "char_end": 135412
+      },
+      {
+        "chunk_id": 271,
+        "score": 0.6828430050954001,
+        "char_start": 261881,
+        "char_end": 262658
+      },
+      {
+        "chunk_id": 213,
+        "score": 0.6810581413370324,
+        "char_start": 208528,
+        "char_end": 209322
+      },
+      {
+        "chunk_id": 142,
+        "score": 0.6780884653969484,
+        "char_start": 137769,
+        "char_end": 138912
+      },
+      {
+        "chunk_id": 127,
+        "score": 0.6755860075692319,
+        "char_start": 120544,
+        "char_end": 121730
+      },
+      {
+        "chunk_id": 188,
+        "score": 0.656172523879358,
+        "char_start": 186874,
+        "char_end": 187757
+      },
+      {
+        "chunk_id": 204,
+        "score": 0.6517670841909876,
+        "char_start": 200962,
+        "char_end": 201758
+      },
+      {
+        "chunk_id": 113,
+        "score": 0.6334418972973422,
+        "char_start": 104998,
+        "char_end": 105810
+      },
+      {
+        "chunk_id": 27,
+        "score": 0.6304794151814374,
+        "char_start": 25384,
+        "char_end": 26147
+      },
+      {
+        "chunk_id": 106,
+        "score": 0.630218262842915,
+        "char_start": 99334,
+        "char_end": 100140
+      },
+      {
+        "chunk_id": 41,
+        "score": 0.6280927279591118,
+        "char_start": 36204,
+        "char_end": 37322
+      },
+      {
+        "chunk_id": 200,
+        "score": 0.621774849811583,
+        "char_start": 197427,
+        "char_end": 198183
+      },
+      {
+        "chunk_id": 107,
+        "score": 0.6180199054789592,
+        "char_start": 100140,
+        "char_end": 100921
+      },
+      {
+        "chunk_id": 252,
+        "score": 0.6172935318304785,
+        "char_start": 244491,
+        "char_end": 245604
+      },
+      {
+        "chunk_id": 19,
+        "score": 0.614524737530319,
+        "char_start": 20607,
+        "char_end": 21696
+      },
+      {
+        "chunk_id": 202,
+        "score": 0.6141981469566408,
+        "char_start": 199124,
+        "char_end": 200079
+      },
+      {
+        "chunk_id": 256,
+        "score": 0.6106006661776858,
+        "char_start": 247998,
+        "char_end": 249146
+      },
+      {
+        "chunk_id": 64,
+        "score": 0.6070304801240145,
+        "char_start": 57952,
+        "char_end": 59029
+      },
+      {
+        "chunk_id": 73,
+        "score": 0.6003837258906043,
+        "char_start": 68227,
+        "char_end": 69310
+      },
+      {
+        "chunk_id": 247,
+        "score": 0.5991533271423822,
+        "char_start": 239754,
+        "char_end": 240832
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.5840577493833083,
+        "char_start": 50630,
+        "char_end": 51442
+      },
+      {
+        "chunk_id": 180,
+        "score": 0.5795713575685218,
+        "char_start": 179969,
+        "char_end": 180924
+      },
+      {
+        "chunk_id": 212,
+        "score": 0.5778172707501998,
+        "char_start": 207701,
+        "char_end": 208528
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.5766979286827335,
+        "char_start": 47283,
+        "char_end": 48150
+      },
+      {
+        "chunk_id": 171,
+        "score": 0.5758671983556343,
+        "char_start": 168503,
+        "char_end": 169229
+      },
+      {
+        "chunk_id": 257,
+        "score": 0.5708523892433828,
+        "char_start": 249146,
+        "char_end": 250311
+      },
+      {
+        "chunk_id": 190,
+        "score": 0.5664769443850053,
+        "char_start": 188683,
+        "char_end": 189699
+      },
+      {
+        "chunk_id": 279,
+        "score": 0.5631852059724943,
+        "char_start": 268197,
+        "char_end": 269045
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.5614355802496975,
+        "char_start": 34026,
+        "char_end": 34894
+      },
+      {
+        "chunk_id": 219,
+        "score": 0.5592793123742592,
+        "char_start": 213685,
+        "char_end": 214526
+      },
+      {
+        "chunk_id": 222,
+        "score": 0.554545549935235,
+        "char_start": 216300,
+        "char_end": 217137
+      },
+      {
+        "chunk_id": 250,
+        "score": 0.5491486011350136,
+        "char_start": 242644,
+        "char_end": 243529
+      },
+      {
+        "chunk_id": 269,
+        "score": 0.546484122437942,
+        "char_start": 260235,
+        "char_end": 261070
+      },
+      {
+        "chunk_id": 217,
+        "score": 0.5386321260410349,
+        "char_start": 211955,
+        "char_end": 212825
+      },
+      {
+        "chunk_id": 208,
+        "score": 0.5347365981053057,
+        "char_start": 204175,
+        "char_end": 205012
+      },
+      {
+        "chunk_id": 186,
+        "score": 0.5202622112787525,
+        "char_start": 185152,
+        "char_end": 186009
+      },
+      {
+        "chunk_id": 192,
+        "score": 0.518310041464625,
+        "char_start": 190579,
+        "char_end": 191425
+      },
+      {
+        "chunk_id": 258,
+        "score": 0.515328685040902,
+        "char_start": 250311,
+        "char_end": 251557
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.5132047330076505,
+        "char_start": 28104,
+        "char_end": 28908
+      },
+      {
+        "chunk_id": 240,
+        "score": 0.512810093895649,
+        "char_start": 234145,
+        "char_end": 235097
+      },
+      {
+        "chunk_id": 184,
+        "score": 0.5112071410511838,
+        "char_start": 183447,
+        "char_end": 184302
+      },
+      {
+        "chunk_id": 110,
+        "score": 0.5047575398403392,
+        "char_start": 102527,
+        "char_end": 103359
+      },
+      {
+        "chunk_id": 255,
+        "score": 0.5021753945368411,
+        "char_start": 246914,
+        "char_end": 247998
+      },
+      {
+        "chunk_id": 189,
+        "score": 0.48369839018365796,
+        "char_start": 187757,
+        "char_end": 188683
+      },
+      {
+        "chunk_id": 117,
+        "score": 0.4831114595823426,
+        "char_start": 108976,
+        "char_end": 110091
+      },
+      {
+        "chunk_id": 60,
+        "score": 0.478645509728115,
+        "char_start": 53886,
+        "char_end": 54664
+      },
+      {
+        "chunk_id": 198,
+        "score": 0.47651652883465245,
+        "char_start": 195688,
+        "char_end": 196617
+      },
+      {
+        "chunk_id": 199,
+        "score": 0.47644595154816405,
+        "char_start": 196617,
+        "char_end": 197427
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.4751119185269937,
+        "char_start": 48150,
+        "char_end": 49007
+      },
+      {
+        "chunk_id": 220,
+        "score": 0.47443877271058443,
+        "char_start": 214526,
+        "char_end": 215449
+      },
+      {
+        "chunk_id": 276,
+        "score": 0.47367205921046335,
+        "char_start": 265866,
+        "char_end": 266645
+      },
+      {
+        "chunk_id": 112,
+        "score": 0.4734752602074023,
+        "char_start": 104132,
+        "char_end": 104998
+      },
+      {
+        "chunk_id": 84,
+        "score": 0.47221123327412884,
+        "char_start": 79864,
+        "char_end": 80908
+      },
+      {
+        "chunk_id": 228,
+        "score": 0.4697460089955106,
+        "char_start": 222265,
+        "char_end": 223255
+      },
+      {
+        "chunk_id": 99,
+        "score": 0.4684901933403257,
+        "char_start": 93661,
+        "char_end": 94472
+      },
+      {
+        "chunk_id": 28,
+        "score": 0.4633403662890419,
+        "char_start": 26147,
+        "char_end": 26979
+      },
+      {
+        "chunk_id": 103,
+        "score": 0.4622894506950468,
+        "char_start": 96824,
+        "char_end": 97723
+      },
+      {
+        "chunk_id": 93,
+        "score": 0.45948048362112887,
+        "char_start": 86881,
+        "char_end": 87801
+      },
+      {
+        "chunk_id": 193,
+        "score": 0.4577738620836192,
+        "char_start": 191425,
+        "char_end": 192315
+      },
+      {
+        "chunk_id": 140,
+        "score": 0.4448951272661332,
+        "char_start": 135412,
+        "char_end": 136593
+      },
+      {
+        "chunk_id": 268,
+        "score": 0.4440672489306238,
+        "char_start": 259467,
+        "char_end": 260235
+      },
+      {
+        "chunk_id": 95,
+        "score": 0.4384004827802254,
+        "char_start": 89100,
+        "char_end": 89992
+      },
+      {
+        "chunk_id": 260,
+        "score": 0.4354069873955309,
+        "char_start": 252745,
+        "char_end": 253802
+      },
+      {
+        "chunk_id": 288,
+        "score": 0.433766972582919,
+        "char_start": 275079,
+        "char_end": 275841
+      },
+      {
+        "chunk_id": 231,
+        "score": 0.43337538074498644,
+        "char_start": 225253,
+        "char_end": 226391
+      },
+      {
+        "chunk_id": 210,
+        "score": 0.4312721196674011,
+        "char_start": 205889,
+        "char_end": 206744
+      },
+      {
+        "chunk_id": 233,
+        "score": 0.4299699006825982,
+        "char_start": 227451,
+        "char_end": 228183
+      },
+      {
+        "chunk_id": 214,
+        "score": 0.4239466276006883,
+        "char_start": 209322,
+        "char_end": 210221
+      },
+      {
+        "chunk_id": 61,
+        "score": 0.42103860607882426,
+        "char_start": 54664,
+        "char_end": 55478
+      },
+      {
+        "chunk_id": 249,
+        "score": 0.4080004039058039,
+        "char_start": 241789,
+        "char_end": 242644
+      },
+      {
+        "chunk_id": 239,
+        "score": 0.40589678220741227,
+        "char_start": 233097,
+        "char_end": 234145
+      },
+      {
+        "chunk_id": 266,
+        "score": 0.40187853693843817,
+        "char_start": 257862,
+        "char_end": 258678
+      },
+      {
+        "chunk_id": 237,
+        "score": 0.4006294963586837,
+        "char_start": 230865,
+        "char_end": 231963
+      },
+      {
+        "chunk_id": 105,
+        "score": 0.398910991279389,
+        "char_start": 98537,
+        "char_end": 99334
+      },
+      {
+        "chunk_id": 243,
+        "score": 0.39595236098865355,
+        "char_start": 236447,
+        "char_end": 237410
+      },
+      {
+        "chunk_id": 277,
+        "score": 0.39539931082031354,
+        "char_start": 266645,
+        "char_end": 267411
+      },
+      {
+        "chunk_id": 203,
+        "score": 0.39121075228296687,
+        "char_start": 200079,
+        "char_end": 200962
+      },
+      {
+        "chunk_id": 163,
+        "score": 0.3861379008408156,
+        "char_start": 161860,
+        "char_end": 162437
+      },
+      {
+        "chunk_id": 146,
+        "score": 0.3848902440772559,
+        "char_start": 142639,
+        "char_end": 143676
+      },
+      {
+        "chunk_id": 187,
+        "score": 0.3841729477330622,
+        "char_start": 186009,
+        "char_end": 186874
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.38300476704593134,
+        "char_start": 8970,
+        "char_end": 9902
+      },
+      {
+        "chunk_id": 20,
+        "score": 0.37850721862565345,
+        "char_start": 21696,
+        "char_end": 22286
+      },
+      {
+        "chunk_id": 26,
+        "score": 0.3770011618298092,
+        "char_start": 24705,
+        "char_end": 25384
+      },
+      {
+        "chunk_id": 206,
+        "score": 0.3751717097667503,
+        "char_start": 202573,
+        "char_end": 203363
+      },
+      {
+        "chunk_id": 211,
+        "score": 0.375072328071039,
+        "char_start": 206744,
+        "char_end": 207701
+      },
+      {
+        "chunk_id": 207,
+        "score": 0.37262505434570325,
+        "char_start": 203363,
+        "char_end": 204175
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.3661394049809072,
+        "char_start": 38250,
+        "char_end": 39107
+      },
+      {
+        "chunk_id": 248,
+        "score": 0.3651496102053487,
+        "char_start": 240832,
+        "char_end": 241789
+      },
+      {
+        "chunk_id": 181,
+        "score": 0.36414636929491234,
+        "char_start": 180924,
+        "char_end": 181742
+      },
+      {
+        "chunk_id": 254,
+        "score": 0.3633535246318781,
+        "char_start": 246246,
+        "char_end": 246914
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.3590559134472349,
+        "char_start": 15048,
+        "char_end": 15889
+      },
+      {
+        "chunk_id": 197,
+        "score": 0.3476396307623216,
+        "char_start": 194947,
+        "char_end": 195688
+      },
+      {
+        "chunk_id": 274,
+        "score": 0.33930387918003335,
+        "char_start": 264226,
+        "char_end": 265076
+      },
+      {
+        "chunk_id": 232,
+        "score": 0.33220862868094997,
+        "char_start": 226391,
+        "char_end": 227451
+      },
+      {
+        "chunk_id": 236,
+        "score": 0.32960880928540265,
+        "char_start": 229814,
+        "char_end": 230865
+      },
+      {
+        "chunk_id": 42,
+        "score": 0.32445745886816074,
+        "char_start": 37322,
+        "char_end": 38250
+      },
+      {
+        "chunk_id": 251,
+        "score": 0.3161434712189694,
+        "char_start": 243529,
+        "char_end": 244491
+      },
+      {
+        "chunk_id": 290,
+        "score": 0.30938989002099143,
+        "char_start": 276639,
+        "char_end": 277408
+      },
+      {
+        "chunk_id": 196,
+        "score": 0.30893479477557106,
+        "char_start": 194113,
+        "char_end": 194947
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.30098666659135137,
+        "char_start": 49007,
+        "char_end": 49800
+      },
+      {
+        "chunk_id": 101,
+        "score": 0.2992932235140897,
+        "char_start": 95273,
+        "char_end": 96048
+      },
+      {
+        "chunk_id": 238,
+        "score": 0.29835471934211805,
+        "char_start": 231963,
+        "char_end": 233097
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.2977692676716448,
+        "char_start": 49800,
+        "char_end": 50630
+      },
+      {
+        "chunk_id": 226,
+        "score": 0.2941618790506144,
+        "char_start": 220210,
+        "char_end": 221319
+      },
+      {
+        "chunk_id": 161,
+        "score": 0.28870305579973404,
+        "char_start": 160756,
+        "char_end": 161294
+      },
+      {
+        "chunk_id": 284,
+        "score": 0.2859717218346241,
+        "char_start": 272101,
+        "char_end": 272820
+      },
+      {
+        "chunk_id": 229,
+        "score": 0.2852191910168484,
+        "char_start": 223255,
+        "char_end": 224126
+      },
+      {
+        "chunk_id": 292,
+        "score": 0.2771069892384228,
+        "char_start": 278276,
+        "char_end": 278980
+      },
+      {
+        "chunk_id": 287,
+        "score": 0.27603992605784766,
+        "char_start": 274347,
+        "char_end": 275079
+      },
+      {
+        "chunk_id": 109,
+        "score": 0.27479955884784935,
+        "char_start": 101705,
+        "char_end": 102527
+      },
+      {
+        "chunk_id": 227,
+        "score": 0.27322148660878487,
+        "char_start": 221319,
+        "char_end": 222265
+      },
+      {
+        "chunk_id": 263,
+        "score": 0.2626275471404697,
+        "char_start": 255694,
+        "char_end": 256475
+      },
+      {
+        "chunk_id": 183,
+        "score": 0.25251268811896965,
+        "char_start": 182574,
+        "char_end": 183447
+      },
+      {
+        "chunk_id": 245,
+        "score": 0.24303601433524966,
+        "char_start": 238469,
+        "char_end": 238898
+      },
+      {
+        "chunk_id": 267,
+        "score": 0.2329833975633383,
+        "char_start": 258678,
+        "char_end": 259467
+      },
+      {
+        "chunk_id": 35,
+        "score": 0.23287954096342722,
+        "char_start": 31021,
+        "char_end": 31816
+      },
+      {
+        "chunk_id": 270,
+        "score": 0.2290083740653088,
+        "char_start": 261070,
+        "char_end": 261881
+      },
+      {
+        "chunk_id": 218,
+        "score": 0.22618104650048657,
+        "char_start": 212825,
+        "char_end": 213685
+      },
+      {
+        "chunk_id": 201,
+        "score": 0.22424803107864763,
+        "char_start": 198183,
+        "char_end": 199124
+      },
+      {
+        "chunk_id": 289,
+        "score": 0.21988424521575145,
+        "char_start": 275841,
+        "char_end": 276639
+      },
+      {
+        "chunk_id": 185,
+        "score": 0.21015992823407836,
+        "char_start": 184302,
+        "char_end": 185152
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.2089106349295165,
+        "char_start": 35488,
+        "char_end": 36204
+      },
+      {
+        "chunk_id": 194,
+        "score": 0.20846673943657815,
+        "char_start": 192315,
+        "char_end": 193203
+      },
+      {
+        "chunk_id": 111,
+        "score": 0.20294693331875552,
+        "char_start": 103359,
+        "char_end": 104132
+      },
+      {
+        "chunk_id": 165,
+        "score": 0.19843807474703315,
+        "char_start": 163069,
+        "char_end": 163699
+      },
+      {
+        "chunk_id": 241,
+        "score": 0.1941349963488888,
+        "char_start": 235097,
+        "char_end": 236002
+      },
+      {
+        "chunk_id": 246,
+        "score": 0.1936484494423818,
+        "char_start": 238898,
+        "char_end": 239754
+      },
+      {
+        "chunk_id": 205,
+        "score": 0.18850243077649845,
+        "char_start": 201758,
+        "char_end": 202573
+      },
+      {
+        "chunk_id": 57,
+        "score": 0.1878708591379505,
+        "char_start": 51442,
+        "char_end": 52270
+      },
+      {
+        "chunk_id": 59,
+        "score": 0.18695489510797655,
+        "char_start": 53101,
+        "char_end": 53886
+      },
+      {
+        "chunk_id": 253,
+        "score": 0.17625057861688018,
+        "char_start": 245604,
+        "char_end": 246246
+      },
+      {
+        "chunk_id": 291,
+        "score": 0.16637136461215044,
+        "char_start": 277408,
+        "char_end": 278276
+      },
+      {
+        "chunk_id": 262,
+        "score": 0.16249422389065113,
+        "char_start": 254929,
+        "char_end": 255694
+      },
+      {
+        "chunk_id": 283,
+        "score": 0.15934848855774106,
+        "char_start": 271267,
+        "char_end": 272101
+      },
+      {
+        "chunk_id": 264,
+        "score": 0.15914170457117024,
+        "char_start": 256475,
+        "char_end": 257204
+      },
+      {
+        "chunk_id": 265,
+        "score": 0.15747715167020135,
+        "char_start": 257204,
+        "char_end": 257862
+      },
+      {
+        "chunk_id": 100,
+        "score": 0.1500297375483485,
+        "char_start": 94472,
+        "char_end": 95273
+      },
+      {
+        "chunk_id": 102,
+        "score": 0.13555620711949865,
+        "char_start": 96048,
+        "char_end": 96824
+      },
+      {
+        "chunk_id": 182,
+        "score": 0.13321746393760203,
+        "char_start": 181742,
+        "char_end": 182574
+      },
+      {
+        "chunk_id": 195,
+        "score": 0.13123463696571122,
+        "char_start": 193203,
+        "char_end": 194113
+      },
+      {
+        "chunk_id": 58,
+        "score": 0.13010836626391345,
+        "char_start": 52270,
+        "char_end": 53101
+      },
+      {
+        "chunk_id": 280,
+        "score": 0.11768849652156223,
+        "char_start": 269045,
+        "char_end": 269819
+      },
+      {
+        "chunk_id": 272,
+        "score": 0.10954698009091154,
+        "char_start": 262658,
+        "char_end": 263481
+      },
+      {
+        "chunk_id": 234,
+        "score": 0.10485628489184895,
+        "char_start": 228183,
+        "char_end": 228975
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.1021011233736562,
+        "char_start": 46466,
+        "char_end": 47283
+      },
+      {
+        "chunk_id": 293,
+        "score": 0.10099104571224839,
+        "char_start": 278980,
+        "char_end": 279759
+      },
+      {
+        "chunk_id": 215,
+        "score": 0.09975545367511081,
+        "char_start": 210221,
+        "char_end": 211039
+      },
+      {
+        "chunk_id": 278,
+        "score": 0.09037080474633244,
+        "char_start": 267411,
+        "char_end": 268197
+      },
+      {
+        "chunk_id": 275,
+        "score": 0.08576056085492234,
+        "char_start": 265076,
+        "char_end": 265866
+      },
+      {
+        "chunk_id": 108,
+        "score": 0.08397345783622433,
+        "char_start": 100921,
+        "char_end": 101705
+      },
+      {
+        "chunk_id": 164,
+        "score": 0.07587789963653628,
+        "char_start": 162437,
+        "char_end": 163069
+      },
+      {
+        "chunk_id": 88,
+        "score": 0.07573124108805819,
+        "char_start": 82392,
+        "char_end": 82870
+      },
+      {
+        "chunk_id": 87,
+        "score": 0.07521074529077107,
+        "char_start": 81854,
+        "char_end": 82392
+      },
+      {
+        "chunk_id": 286,
+        "score": 0.015144733996947424,
+        "char_start": 273596,
+        "char_end": 274347
+      },
+      {
+        "chunk_id": 294,
+        "score": 0.009190286347914819,
+        "char_start": 279759,
+        "char_end": 280218
+      },
+      {
+        "chunk_id": 282,
+        "score": 0.00764280913858979,
+        "char_start": 270563,
+        "char_end": 271267
+      },
+      {
+        "chunk_id": 285,
+        "score": 0.00764280913858979,
+        "char_start": 272820,
+        "char_end": 273596
+      },
+      {
+        "chunk_id": 281,
+        "score": 0.007503837380819208,
+        "char_start": 269819,
+        "char_end": 270563
+      },
+      {
+        "chunk_id": 21,
+        "score": 0.0,
+        "char_start": 22286,
+        "char_end": 22739
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.0,
+        "char_start": 22739,
+        "char_end": 23231
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.0,
+        "char_start": 23231,
+        "char_end": 23667
+      },
+      {
+        "chunk_id": 24,
+        "score": 0.0,
+        "char_start": 23667,
+        "char_end": 24210
+      },
+      {
+        "chunk_id": 25,
+        "score": 0.0,
+        "char_start": 24210,
+        "char_end": 24705
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.0,
+        "char_start": 28908,
+        "char_end": 29329
+      },
+      {
+        "chunk_id": 32,
+        "score": 0.0,
+        "char_start": 29329,
+        "char_end": 29725
+      },
+      {
+        "chunk_id": 33,
+        "score": 0.0,
+        "char_start": 29725,
+        "char_end": 30159
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.0,
+        "char_start": 34894,
+        "char_end": 35488
+      },
+      {
+        "chunk_id": 85,
+        "score": 0.0,
+        "char_start": 80908,
+        "char_end": 81362
+      },
+      {
+        "chunk_id": 86,
+        "score": 0.0,
+        "char_start": 81362,
+        "char_end": 81854
+      },
+      {
+        "chunk_id": 162,
+        "score": 0.0,
+        "char_start": 161294,
+        "char_end": 161860
+      },
+      {
+        "chunk_id": 242,
+        "score": 0.0,
+        "char_start": 236002,
+        "char_end": 236447
+      },
+      {
+        "chunk_id": 273,
+        "score": 0.0,
+        "char_start": 263481,
+        "char_end": 264226
+      }
+    ],
+    "selected_order": [
+      49,
+      67,
+      120,
+      122,
+      124,
+      133,
+      134,
+      136,
+      160,
+      167,
+      168,
+      174,
+      178,
+      179
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 49,
+      "char_start": 44193,
+      "char_end": 45482,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 67,
+      "char_start": 61735,
+      "char_end": 62979,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 120,
+      "char_start": 112290,
+      "char_end": 113489,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 122,
+      "char_start": 114444,
+      "char_end": 115753,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 124,
+      "char_start": 116977,
+      "char_end": 118085,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 133,
+      "char_start": 127161,
+      "char_end": 128389,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 134,
+      "char_start": 128389,
+      "char_end": 129579,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 136,
+      "char_start": 130615,
+      "char_end": 131826,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 160,
+      "char_start": 159515,
+      "char_end": 160756,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 167,
+      "char_start": 164562,
+      "char_end": 165631,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 168,
+      "char_start": 165631,
+      "char_end": 166668,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 174,
+      "char_start": 171735,
+      "char_end": 173261,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 178,
+      "char_start": 177199,
+      "char_end": 178520,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 179,
+      "char_start": 178520,
+      "char_end": 179969,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 13.507292957999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_1a655650aa1c5dda",
+  "goal_id": "Loong_1a655650aa1c5dda_g02",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 5507566732074772276,
+  "ratio": 0.05,
+  "source_tokens": 74610,
+  "limit_tokens": 3730,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 3730,
+  "retained_tokens": 3568,
+  "budget_utilization": 0.95656836461126,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "1a655650aa1c5dda5d0162bf4fc5d6dcaaa898abcadc2eae9a0f74fac945c539",
+  "memory_sha256": "4c1c59914f9f3b174773729db6243d2a28f8c80e26596186d6c908e87954858a",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 3568,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:29Z"
+}

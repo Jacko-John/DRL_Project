@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_e914d6b4551134ce_q148",
+  "context_id": "LongCodeBench_e914d6b4551134ce",
+  "goal_id": "LongCodeBench_e914d6b4551134ce_g02",
+  "status": "ok",
+  "answer": "The connect call uses `weak=False` instead of the default `weak=True`. Per the documented rule, a receiver defined inside a function must set `weak=False`, otherwise it will be disconnected when the function scope ends. The context manager was added in version 1.2.",
+  "finished_at": "2026-12-08T12:57:28Z"
+}

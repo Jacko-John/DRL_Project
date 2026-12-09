@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q183",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g05",
+  "status": "ok",
+  "answer": "Under the original POSIX implementation, `lock()` did `ret = fcntl.flock(...)` then `return ret == 0`. Since `fcntl.flock()` returns `None` on success and raises `OSError` on failure, both lock attempts would have returned `False` — the first (successful exclusive lock) and the second (non-blocking lock that fails because the file is already locked) — because `None == 0` is always `False`.\n\nIn the post-fix manual two-descriptor scenario, the observed values were:\n- `f1 lock EX:` `True`\n- `f2 lock NB (should be False):` `False`\n- `f1 unlock:` `True`\n\nThe automated attempt could not run because `pytest` was not installed in the environment (`No module named pytest`).",
+  "finished_at": "2026-12-09T05:48:12Z"
+}

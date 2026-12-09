@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- `sympy/sets/handlers/intersection.py` defines `intersection_sets` handlers via `@dispatch` for set-type pairs.\n- Dispatched types include ConditionSet, Naturals, Integers, Interval, ComplexRegion, Range, ImageSet, ProductSet, EmptySet, UniversalSet, FiniteSet, Rationals, Reals, and generic `(Set, Set)`.\n- Generic `(Set, Set)` returns `None`; `(ConditionSet, ConditionSet)` returns `None`; `(ConditionSet, Set)` returns `ConditionSet(a.sym, a.condition, Intersection(a.base_set, b))`.\n- `(Naturals, Integers)` returns `a`; `(Naturals, Naturals)` returns `a` if `a is S.Naturals` else `b`; `(Interval, Naturals)` delegates to `intersection_sets(b, a)`.\n- `(Integers, Reals)`, `(Integers, Rationals)`, `(Naturals, Rationals)`, `(Rationals, Reals)`, `(Range, Integers)` return `a`.\n- `(EmptySet, Set)` returns `S.EmptySet`; `(UniversalSet, Set)` returns `b`.\n- `(FiniteSet, FiniteSet)` returns `FiniteSet(*(a._elements & b._elements))`; `(FiniteSet, Set)` filters `a` by membership in `b`.\n- `(ProductSet, ProductSet)` returns `S.EmptySet` if lengths differ, else `ProductSet` of pairwise intersections.\n- `(Interval, Interval)` handles `(-oo, oo)`, computes open/closed topology, and returns `S.EmptySet` when empty.\n- `_intlike_interval(a, b)` returns `a` for `(-oo, oo)`, else builds `Range(max(a.inf, ceiling(b.left)), floor(b.right) + 1)` and intersects with `b`; used by `(Integers, Interval)` and `(Naturals, Interval)`.\n- `(Range, Interval)` returns `None` unless `b.args[:2]` are all numbers; returns `S.EmptySet` for null `a`; trims to `Range(start, end + 1)` using ceiling/floor and membership checks.\n- `(Range, Naturals)` delegates to `intersection_sets(a, Interval(b.inf, S.Infinity))`.\n- `(Range, Range)` uses `diop_linear`, `ilcm`, and `sign`; has non-overlap quick exits returning `S.EmptySet`; reverses ranges with infinite start; if both starts infinite returns the other range; solves the linear equation, returning `S.EmptySet` if no solution; computes coincident point `c`, first finite points via `_first_finite_point`, step `abs(ilcm(r1.step, r2.step))`, updates ranges via `_updated_range`, and returns clipped `Range(start, stop, step)`.\n- `(ComplexRegion, Set)` handles rectangular/polar ComplexRegion intersections and intersections with subsets of Reals, collecting intervals where `S.Zero` (and for polar, `S.Pi`, and zero radius) conditions hold.\n- `(ImageSet, Set)` handles only univariate lambdas with matching signature; for base `S.Integers` it solves diophantine equations against another ImageSet over Integers or `S.Integers`, returning `EmptySet`, an imageset for one parametric solution, `None` for multiple parametric solutions, or a `FiniteSet` for finite solutions.\n- For `other == S.Reals`, the ImageSet handler computes real/imaginary parts, returns `S.EmptySet` if imaginary part is nonzero, returns `None` if imaginary free symbols differ from `{n}`, otherwise removes values making the imaginary part zero or denominators zero from the base set and returns `imageset(lam, base_set)`.\n- For `other` an Interval, the ImageSet handler uses `invert_real`/`invert_complex` on endpoints, handles finite inverse sets, swaps bounds if decreasing, intersects base set with the new interval, and returns `imageset(Lambda(n, f), range_set)`.\n- Issue: for `S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers)`, `2 in S1` is `False`, but `2 in S1.intersect(Reals)` incorrectly returns",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 1240,
+  "post_rewrite_output_tokens": 1192,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 1192,
+      "kept_tokens": 915,
+      "removed_token_start": 915,
+      "removed_token_end": 1192,
+      "removed_char_start": 3452,
+      "removed_char_end": 4623,
+      "removed_text": " `True`; correct result is `False`, and `S1.intersect(Reals)` should be `{-1, 1}`.\n\nRules:\n- Dispatch selects the most specific registered handler for the pair of set types.\n- Handlers may return `None` to indicate the case is not handled.\n- ImageSet-Reals intersection must exclude parameter values where the imaginary part is nonzero or denominators vanish.\n\nApplicability conditions:\n- ImageSet diophantine handling applies when the base set is `S.Integers` and the lambda is univariate with signature equal to its variables.\n- ImageSet-Reals handling applies when `other == S.Reals`.\n- ImageSet-Interval handling applies when `other` is an `Interval`.\n\nExceptions:\n- `(FiniteSet, Set)` returns `None` on `TypeError` from membership testing (e.g., symbolic ranges).\n- `(Interval, Interval)` returns `None` when `a._is_comparable(b)` is false.\n- `(Range, Interval)` returns `None` when interval bounds are not numbers.\n- `_intlike_interval` returns `None` on `ValueError`.\n- ImageSet diophantine returns `None` on `TypeError`/`NotImplementedError` and for multiple parametric solutions.\n- ImageSet-Reals returns `None` when imaginary free symbols are not exactly `{n}`."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-4295e924-b5a9-9afb-912a-3b7117388faf",
+      "prompt_sha256": "06475b1225b5ff22bc5a9fbb5cc6fb6edcd40dffead98058834db72ad1c7e94f",
+      "latency_seconds": 10.1715825,
+      "api_usage": {
+        "prompt_tokens": 9697,
+        "completion_tokens": 1312,
+        "total_tokens": 11009
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1240,
+      "output_text": "Facts and relationships:\n- The source file is `sympy/sets/handlers/intersection.py`, which defines `intersection_sets` handlers via `@dispatch` for set-type pairs.\n- `intersection_sets` is dispatched on set types including ConditionSet, Naturals, Integers, Interval, ComplexRegion, Range, ImageSet, ProductSet, EmptySet, UniversalSet, FiniteSet, Rationals, Reals, and the generic `(Set, Set)` fallback.\n- The generic `(Set, Set)` handler returns `None`.\n- `(ConditionSet, ConditionSet)` returns `None`; `(ConditionSet, Set)` returns `ConditionSet(a.sym, a.condition, Intersection(a.base_set, b))`.\n- `(Naturals, Integers)` returns `a`; `(Naturals, Naturals)` returns `a` if `a is S.Naturals` else `b`; `(Interval, Naturals)` delegates to `intersection_sets(b, a)`.\n- `(Integers, Reals)`, `(Integers, Rationals)`, `(Naturals, Rationals)`, `(Rationals, Reals)`, `(Range, Integers)` return `a`.\n- `(EmptySet, Set)` returns `S.EmptySet`; `(UniversalSet, Set)` returns `b`.\n- `(FiniteSet, FiniteSet)` returns `FiniteSet(*(a._elements & b._elements))`; `(FiniteSet, Set)` filters elements of `a` by membership in `b`, returning `None` on `TypeError` (e.g., symbolic ranges).\n- `(ProductSet, ProductSet)` returns `S.EmptySet` if lengths differ, else `ProductSet` of pairwise intersections.\n- `(Interval, Interval)` handles `(-oo, oo)`, returns `None` if `a._is_comparable(b)` is false, computes topology (open/closed endpoints), and returns `S.EmptySet` when empty.\n- `_intlike_interval(a, b)` returns `a` for `(-oo, oo)`, else builds `Range(max(a.inf, ceiling(b.left)), floor(b.right) + 1)` and intersects with `b`; returns `None` on `ValueError`. Used by `(Integers, Interval)` and `(Naturals, Interval)`.\n- `(Range, Interval)` returns `None` unless `b.args[:2]` are all numbers; returns `S.EmptySet` for null `a`; trims to `Range(start, end + 1)` using ceiling/floor and membership checks.\n- `(Range, Naturals)` delegates to `intersection_sets(a, Interval(b.inf, S.Infinity))`.\n- `(Range, Range)` uses `diop_linear`, `ilcm`, and `sign`; has non-overlap quick exits returning `S.EmptySet`; reverses ranges with infinite start; if both starts infinite returns the other range; solves the linear equation, returns `S.EmptySet` if no solution; computes coincident point `c`, first finite points via `_first_finite_point`, step `abs(ilcm(r1.step, r2.step))`, updates ranges via `_updated_range`, and returns clipped `Range(start, stop, step)`.\n- `(ComplexRegion, Set)` handles rectangular/polar ComplexRegion intersections and intersections with subsets of Reals, collecting intervals where `S.Zero` (and for polar, `S.Pi`, and zero radius) conditions hold.\n- `(ImageSet, Set)` handles only univariate lambdas with matching signature; for base `S.Integers` it solves diophantine equations against another ImageSet over Integers or `S.Integers`, returning `EmptySet`, an imageset for one parametric solution, `None` for multiple parametric solutions, or a `FiniteSet` for finite solutions.\n- For `other == S.Reals`, the ImageSet handler computes real/imaginary parts, returns `S.EmptySet` if imaginary part is nonzero, returns `None` if imaginary free symbols differ from `{n}`, otherwise removes values making the imaginary part zero or denominators zero from the base set and returns `imageset(lam, base_set)`.\n- For `other` an Interval, the ImageSet handler uses `invert_real`/`invert_complex` on endpoints, handles finite inverse sets, swaps bounds if decreasing, intersects base set with the new interval, and returns `imageset(Lambda(n, f), range_set)`.\n- Issue: for `S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers)`, `2 in S1` is `False`, but `2 in S1.intersect(Reals)` incorrectly returns `True`; correct result is `False`, and `S1.intersect(Reals)` should be `{-1, 1}`.\n\nRules:\n- Dispatch selects the most specific registered handler for the pair of set types.\n- Handlers may return `None` to indicate the case is not handled.\n- ImageSet-Reals intersection must exclude parameter values where the imaginary part is nonzero or denominators vanish.\n\nApplicability conditions:\n- ImageSet diophantine handling applies when the base set is `S.Integers` and the lambda is univariate with signature equal to its variables.\n- ImageSet-Reals handling applies when `other == S.Reals`.\n- ImageSet-Interval handling applies when `other` is an `Interval`.\n\nExceptions:\n- `(FiniteSet, Set)` returns `None` on `TypeError` from membership testing.\n- `(Interval, Interval)` returns `None` when intervals are not comparable.\n- `(Range, Interval)` returns `None` when interval bounds are not numbers.\n- `_intlike_interval` returns `None` on `ValueError`.\n- ImageSet diophantine returns `None` on `TypeError`/`NotImplementedError` and for multiple parametric solutions.\n- ImageSet-Reals returns `None` when imaginary free symbols are not exactly `{n}`."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-35fdb984-020c-9990-8cf3-c689a09d4d15",
+      "prompt_sha256": "59ffc3bf8af767fb8bb8191d2fbb250a62a9c66197f26b78660f0390e01722f8",
+      "latency_seconds": 7.763285709000002,
+      "api_usage": {
+        "prompt_tokens": 11039,
+        "completion_tokens": 1262,
+        "total_tokens": 12301
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 1192,
+      "output_text": "Facts and relationships:\n- `sympy/sets/handlers/intersection.py` defines `intersection_sets` handlers via `@dispatch` for set-type pairs.\n- Dispatched types include ConditionSet, Naturals, Integers, Interval, ComplexRegion, Range, ImageSet, ProductSet, EmptySet, UniversalSet, FiniteSet, Rationals, Reals, and generic `(Set, Set)`.\n- Generic `(Set, Set)` returns `None`; `(ConditionSet, ConditionSet)` returns `None`; `(ConditionSet, Set)` returns `ConditionSet(a.sym, a.condition, Intersection(a.base_set, b))`.\n- `(Naturals, Integers)` returns `a`; `(Naturals, Naturals)` returns `a` if `a is S.Naturals` else `b`; `(Interval, Naturals)` delegates to `intersection_sets(b, a)`.\n- `(Integers, Reals)`, `(Integers, Rationals)`, `(Naturals, Rationals)`, `(Rationals, Reals)`, `(Range, Integers)` return `a`.\n- `(EmptySet, Set)` returns `S.EmptySet`; `(UniversalSet, Set)` returns `b`.\n- `(FiniteSet, FiniteSet)` returns `FiniteSet(*(a._elements & b._elements))`; `(FiniteSet, Set)` filters `a` by membership in `b`.\n- `(ProductSet, ProductSet)` returns `S.EmptySet` if lengths differ, else `ProductSet` of pairwise intersections.\n- `(Interval, Interval)` handles `(-oo, oo)`, computes open/closed topology, and returns `S.EmptySet` when empty.\n- `_intlike_interval(a, b)` returns `a` for `(-oo, oo)`, else builds `Range(max(a.inf, ceiling(b.left)), floor(b.right) + 1)` and intersects with `b`; used by `(Integers, Interval)` and `(Naturals, Interval)`.\n- `(Range, Interval)` returns `None` unless `b.args[:2]` are all numbers; returns `S.EmptySet` for null `a`; trims to `Range(start, end + 1)` using ceiling/floor and membership checks.\n- `(Range, Naturals)` delegates to `intersection_sets(a, Interval(b.inf, S.Infinity))`.\n- `(Range, Range)` uses `diop_linear`, `ilcm`, and `sign`; has non-overlap quick exits returning `S.EmptySet`; reverses ranges with infinite start; if both starts infinite returns the other range; solves the linear equation, returning `S.EmptySet` if no solution; computes coincident point `c`, first finite points via `_first_finite_point`, step `abs(ilcm(r1.step, r2.step))`, updates ranges via `_updated_range`, and returns clipped `Range(start, stop, step)`.\n- `(ComplexRegion, Set)` handles rectangular/polar ComplexRegion intersections and intersections with subsets of Reals, collecting intervals where `S.Zero` (and for polar, `S.Pi`, and zero radius) conditions hold.\n- `(ImageSet, Set)` handles only univariate lambdas with matching signature; for base `S.Integers` it solves diophantine equations against another ImageSet over Integers or `S.Integers`, returning `EmptySet`, an imageset for one parametric solution, `None` for multiple parametric solutions, or a `FiniteSet` for finite solutions.\n- For `other == S.Reals`, the ImageSet handler computes real/imaginary parts, returns `S.EmptySet` if imaginary part is nonzero, returns `None` if imaginary free symbols differ from `{n}`, otherwise removes values making the imaginary part zero or denominators zero from the base set and returns `imageset(lam, base_set)`.\n- For `other` an Interval, the ImageSet handler uses `invert_real`/`invert_complex` on endpoints, handles finite inverse sets, swaps bounds if decreasing, intersects base set with the new interval, and returns `imageset(Lambda(n, f), range_set)`.\n- Issue: for `S1 = imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers)`, `2 in S1` is `False`, but `2 in S1.intersect(Reals)` incorrectly returns `True`; correct result is `False`, and `S1.intersect(Reals)` should be `{-1, 1}`.\n\nRules:\n- Dispatch selects the most specific registered handler for the pair of set types.\n- Handlers may return `None` to indicate the case is not handled.\n- ImageSet-Reals intersection must exclude parameter values where the imaginary part is nonzero or denominators vanish.\n\nApplicability conditions:\n- ImageSet diophantine handling applies when the base set is `S.Integers` and the lambda is univariate with signature equal to its variables.\n- ImageSet-Reals handling applies when `other == S.Reals`.\n- ImageSet-Interval handling applies when `other` is an `Interval`.\n\nExceptions:\n- `(FiniteSet, Set)` returns `None` on `TypeError` from membership testing (e.g., symbolic ranges).\n- `(Interval, Interval)` returns `None` when `a._is_comparable(b)` is false.\n- `(Range, Interval)` returns `None` when interval bounds are not numbers.\n- `_intlike_interval` returns `None` on `ValueError`.\n- ImageSet diophantine returns `None` on `TypeError`/`NotImplementedError` and for multiple parametric solutions.\n- ImageSet-Reals returns `None` when imaginary free symbols are not exactly `{n}`."
+    }
+  ],
+  "llm_total_latency_seconds": 17.934868209,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 18.318104000000005,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 9187155631881541219,
+  "ratio": 0.1,
+  "source_tokens": 9150,
+  "limit_tokens": 915,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 915,
+  "retained_tokens": 915,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "4c21e0b7c08a17757c18c4a8e8ec49fe2c7f3b88bd977a15b7986b0477bebdaa",
+  "memory_sha256": "632609b5613c88d932950f55ef7a82febefdc4b67c9b9403f6984bf1ce033681",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 1240,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:42:40Z"
+}

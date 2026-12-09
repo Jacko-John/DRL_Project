@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "SWE-agent_9184fa35386f0460_q117",
+  "context_id": "SWE-agent_9184fa35386f0460",
+  "goal_id": "SWE-agent_9184fa35386f0460_g01",
+  "status": "ok",
+  "answer": "The source’s RidgeCV validation fixture uses `alphas=[0.1, 1.0, 10.0]`, so appending the next term in that progression gives `[0.1, 1.0, 10.0, 100.0]` — 4 alphas.\n\nFor `RidgeClassifierCV` with `store_cv_values=True` and `cv=None`, the stored `cv_values_` shape is `(n_samples, n_responses, n_alphas)`, where `n_responses` is the number of binarized target columns. The corrected classification test uses 8 samples and a multi-class target, so `n_responses = n_classes`. With 4 alphas, the shape must be:\n\n`(8, n_classes, 4)`\n\n`class_weight='balanced'` only changes the sample weights passed into the fit; it does not change the number of samples, the number of binarized response columns, or the number of alphas, so it does not change the shape of `cv_values_`.",
+  "finished_at": "2026-12-09T07:42:01Z"
+}

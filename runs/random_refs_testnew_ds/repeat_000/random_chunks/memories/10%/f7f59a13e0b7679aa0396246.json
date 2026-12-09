@@ -1,0 +1,117 @@
+{
+  "status": "ok",
+  "memory": "<https://github.com/pytest-dev/pytest/issues>`_ to submit bugs or request features.\n103 \n104 \n105 Changelog\n106 ---------\n107 \n108 Consult the `Changelog <https://docs.pytest.org/en/latest/changelog.html>`__ page for fixes and enhancements of each version.\n109 \n110 \n111 Support pytest\n112 --------------\n113 \n114 You can support pytest by obtaining a `Tideflift subscription`_.\n115 \n116 Tidelift gives software development teams a single source for purchasing and maintaining their software,\n117 with professional grade assurances from the experts who know it best, while seamlessly integrating with existing tools.\n118 \n119 \n120 .. _`Tideflift subscription`: https://tidelift.com/subscription/pkg/pypi-pytest?utm_source=pypi-pytest&utm_medium=referral&utm_campaign=readme\n121 \n122 \n123 Security\n124 ^^^^^^^^\n125 \n126 pytest has never been associated with a security vunerability, but in any case, to report a\n127 security vulnerability please use the `Tidelift security contact <https://tidelift.com/security>`_.\n128 Tidelift will coordinate the fix and disclosure.\n129 \n130 \n131 six\n8 \n9 from ..outcomes import fail\n10 from ..outcomes import TEST_OUTCOME\n11 \n12 \n13 def cached_eval(config, expr, d):\n14     if not hasattr(config, \"_evalcache\"):\n15         config._evalcache = {}\n16     try:\n17         return config._evalcache[expr]\n18     except KeyError:\n19         import _pytest._code\n20 \n21         exprcode = _pytest._code.compile(expr, mode=\"eval\")\n22         config._evalcache[expr] = x = eval(exprcode, d)\n23         return x\n24 \n25 \n26 class MarkEvaluator(object):\n27     def __init__(self, item, name):\n28         self.item = item\n29         self._marks = None\n30         self._mark = None\n31         self._mark_name = name\n32 \n33     def __bool__(self):\n34         # dont cache here to prevent staleness\n35         return bool(self._get_marks())\n36 \n37     __nonzero__ = __bool__\n38 \n39     def wasvalid(self):\n40         return not hasattr(self, \"exc\")\n41 \n42     def _get_marks(self):\n43         return user name, or None if getuser() does not work\n123     in the current environment (see #1010).\n124     \"\"\"\n125     import getpass\n126 \n127     try:\n128         return getpass.getuser()\n129     except (ImportError, KeyError):\n130         return None\n131 \n132 \n133 def pytest_configure(config):\n134     \"\"\"Create a TempdirFactory and attach it to the config object.\n135 \n136     This is to comply with existing plugins which expect the handler to be\n137     available at pytest_configure time, but ideally should be moved entirely\n138     to the tmpdir_factory session fixture.\n139     \"\"\"\n140     mp = MonkeyPatch()\n141     tmppath_handler = TempPathFactory.from_config(config)\n142     t = TempdirFactory(tmppath_handler)\n143     config._cleanup.append(mp.undo)\n144     mp.setattr(config, \"_tmp_path_factory\", tmppath_handler, raising=False)\n145     mp.setattr(config, \"_tmpdirhandler\", t, raising=False)\n146     mp.setattr(pytest, \"ensuretemp\", t.ensuretemp, raising=False)\n147 \n148 \n149 @pytest.fixture(scope=\"session\")\n150 def tmpdir_factory(request):\n151     \"\"\"Return +                y += sy\n+                err += dx\n+            x += sx\n+    else:\n+        err = dy / 2.0\n+        while y != y1:\n+            points.append((x, y))\n+            err -= dx\n+            if err < 0:\n+                x += sx\n+                err += dy\n+            y += sy\n \n+    points.append((x, y))\n     return points\n</patch>\n\nI need you to solve the provided issue by generating a single patch file that I can apply directly to this repository using git apply. Please respond with a single patch file in the format shown above.\nRespond below:\n\n",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 36
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 9263646528655118499,
+    "candidate_order": [
+      35,
+      5,
+      31,
+      19,
+      14,
+      7,
+      9,
+      15,
+      29,
+      28,
+      32,
+      13,
+      17,
+      20,
+      8,
+      18,
+      21,
+      34,
+      25,
+      2,
+      3,
+      1,
+      24,
+      6,
+      30,
+      4,
+      33,
+      27,
+      22,
+      0,
+      10,
+      23,
+      11,
+      26,
+      16,
+      12
+    ],
+    "selected_order": [
+      5,
+      19,
+      31,
+      35
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 5,
+      "char_start": 4706,
+      "char_end": 5788,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 19,
+      "char_start": 17557,
+      "char_end": 18495,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 31,
+      "char_start": 30505,
+      "char_end": 31576,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 35,
+      "char_start": 34185,
+      "char_end": 34749,
+      "token_count": 140
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.3803553749999935,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 9263646528655118499,
+  "ratio": 0.1,
+  "source_tokens": 9025,
+  "limit_tokens": 902,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 902,
+  "retained_tokens": 900,
+  "budget_utilization": 0.9977827050997783,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "c3856c283bb0263e6ba2b1c60ec8b367e470efbdbe83f672ac0be1eb46fea339",
+  "memory_sha256": "388a4912b15e62d1ec67e42fefffe9569922eb72eee2b120621e54781f1853ca",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 900,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:40Z"
+}

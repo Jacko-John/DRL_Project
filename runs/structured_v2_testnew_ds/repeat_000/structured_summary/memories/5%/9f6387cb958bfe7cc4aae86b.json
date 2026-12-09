@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] srepr dict/set fix: add ReprPrinter methods _print_dict and _print_set that use reprify to print each element via self.doprint, joining dict entries with \", \" and set elements with \", \", wrapping in \"{}\"; trigger when srepr receives a dict or set.\n\nApplicability conditions:\n[R1] srepr dict/set fix: applies to ReprPrinter in sympy/printing/repr.py; list and tuple already print elements correctly via _print_list and _print_tuple.\n\nExceptions:\n[R1] single-element tuple -> _print_tuple returns \"(%s,)\" with trailing comma.\n\nFacts and relationships:\n[F1] srepr(expr)=ReprPrinter(settings).doprint(expr); goal: eval(srepr(expr))=expr.\n[F2] _default_settings: order=None, perm_cyclic=True.\n[F3] _print_list: \"[%s]\" % reprify(expr, \", \").\n[F4] _print_tuple: len==1 -> \"(%s,)\" % _print(expr[0]); else \"(%s)\" % reprify(expr, \", \").\n[F5] Bug: srepr({x, y}) -> {x, y}; srepr({x: y}) -> {x: y}; expected Symbol('x'), Symbol('y') forms.\n[F6] emptyPrinter fallback order: str -> expr; __srepr__ -> expr.__srepr__(); args iterable -> ClassName(args); __module__/__name__ -> \"<'module.name'>\"; else str(expr).",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 318,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2709f96a-1e33-96e6-8808-90522057f022",
+      "prompt_sha256": "65fce1a439b50cfe5ed40884ab9395045f7e6cbcd282067d1951f5ab0d809703",
+      "latency_seconds": 3.0201762910000127,
+      "api_usage": {
+        "prompt_tokens": 8254,
+        "completion_tokens": 343,
+        "total_tokens": 8597
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 318,
+      "output_text": "Rules:\n[R1] srepr dict/set fix: add ReprPrinter methods _print_dict and _print_set that use reprify to print each element via self.doprint, joining dict entries with \", \" and set elements with \", \", wrapping in \"{}\"; trigger when srepr receives a dict or set.\n\nApplicability conditions:\n[R1] srepr dict/set fix: applies to ReprPrinter in sympy/printing/repr.py; list and tuple already print elements correctly via _print_list and _print_tuple.\n\nExceptions:\n[R1] single-element tuple -> _print_tuple returns \"(%s,)\" with trailing comma.\n\nFacts and relationships:\n[F1] srepr(expr)=ReprPrinter(settings).doprint(expr); goal: eval(srepr(expr))=expr.\n[F2] _default_settings: order=None, perm_cyclic=True.\n[F3] _print_list: \"[%s]\" % reprify(expr, \", \").\n[F4] _print_tuple: len==1 -> \"(%s,)\" % _print(expr[0]); else \"(%s)\" % reprify(expr, \", \").\n[F5] Bug: srepr({x, y}) -> {x, y}; srepr({x: y}) -> {x: y}; expected Symbol('x'), Symbol('y') forms.\n[F6] emptyPrinter fallback order: str -> expr; __srepr__ -> expr.__srepr__(); args iterable -> ClassName(args); __module__/__name__ -> \"<'module.name'>\"; else str(expr)."
+    }
+  ],
+  "llm_total_latency_seconds": 3.0201762910000127,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 3.453979916999998,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_8b970bebc38da58f",
+  "goal_id": "LongCodeBench_8b970bebc38da58f_g01",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 12015108559905169622,
+  "ratio": 0.05,
+  "source_tokens": 7431,
+  "limit_tokens": 371,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 371,
+  "retained_tokens": 318,
+  "budget_utilization": 0.8571428571428571,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "8b970bebc38da58f11786b290983882b3e39be3674e601f695aa2c28b0712689",
+  "memory_sha256": "294ed5dea376700b70897c395915480490695f41e551df2f1ff388721c7974e0",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 318,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:10:18Z"
+}

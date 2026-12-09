@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- Historical transcript: agent claims/fixes are unverified; tool observations establish only what was observed then.\n- User claimed POSIX (fcntl) branch of django/core/files/locks.py used `ret = fcntl.flock(...); return ret == 0`, always False because fcntl.flock returns None on success and raises OSError on failure.\n- User noted non-blocking locks (locks.LOCK_NB) need a valid return value to know acquisition success.\n- Observed file: Windows branch uses msvcrt/LockFileEx/UnlockFileEx, returns bool(ret); no-fcntl branch dummy lock returns False, unlock returns True; POSIX branch had the defect.\n- Agent edited POSIX lock/unlock to try fcntl.flock, return False on OSError, else True.\n- Observed manual tests: lock EX True; lock NB on new file True; unlock True; second non-blocking EX lock on already-locked file False.\n- pytest not installed; test suite not run.\n\nRules:\n- POSIX",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 281,
+  "post_rewrite_output_tokens": 256,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 256,
+      "kept_tokens": 208,
+      "removed_token_start": 208,
+      "removed_token_end": 256,
+      "removed_char_start": 911,
+      "removed_char_end": 1149,
+      "removed_text": " lock/unlock should return True on success and False on OSError.\n\nApplicability conditions:\n- Defect applies only to POSIX branch where fcntl imports successfully.\n\nExceptions:\n- No-fcntl fallback: lock returns False, unlock returns True."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-566bec7a-ef8f-9e50-a348-a6b453bbbbf1",
+      "prompt_sha256": "b043cdf09e12e4fd48485b9aad09013bf94b3c1cefe81dcc3641674f513af906",
+      "latency_seconds": 3.2605607500000247,
+      "api_usage": {
+        "prompt_tokens": 4604,
+        "completion_tokens": 307,
+        "total_tokens": 4911
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 281,
+      "output_text": "Facts and relationships:\n- Source is a historical agent transcript; agent claims and attempted fixes are not independently verified. Tool observations establish only what was observed at that step.\n- User claimed a bug in the POSIX (fcntl) branch of django/core/files/locks.py: lock/unlock used `ret = fcntl.flock(...); return ret == 0`, always returning False because fcntl.flock returns None on success and raises OSError on failure.\n- User noted non-blocking locks (locks.LOCK_NB) need a valid return value to know if the lock was acquired.\n- Observed file: Windows branch uses msvcrt/LockFileEx/UnlockFileEx and returns bool(ret); no-fcntl branch defines dummy lock returning False and unlock returning True; POSIX branch had the defect.\n- Agent edited POSIX lock/unlock to try fcntl.flock, return False on OSError, else True.\n- Observed manual tests: lock EX True; lock NB on new file True; unlock True; second non-blocking EX lock on already-locked file False.\n- pytest was not installed, so the test suite was not run.\n\nRules:\n- POSIX lock/unlock should return True on success and False on OSError.\n\nApplicability conditions:\n- Defect applies only to the POSIX branch where fcntl imports successfully.\n\nExceptions:\n- No-fcntl fallback: lock returns False, unlock returns True."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-bb758d75-ca00-9ca5-9411-17eb381eb40a",
+      "prompt_sha256": "efc4804ec7d99eee60435b9ebdc52a84f7904e13fad5e2733ee540a33f95b453",
+      "latency_seconds": 2.589556708000032,
+      "api_usage": {
+        "prompt_tokens": 4941,
+        "completion_tokens": 281,
+        "total_tokens": 5222
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 256,
+      "output_text": "Facts and relationships:\n- Historical transcript: agent claims/fixes are unverified; tool observations establish only what was observed then.\n- User claimed POSIX (fcntl) branch of django/core/files/locks.py used `ret = fcntl.flock(...); return ret == 0`, always False because fcntl.flock returns None on success and raises OSError on failure.\n- User noted non-blocking locks (locks.LOCK_NB) need a valid return value to know acquisition success.\n- Observed file: Windows branch uses msvcrt/LockFileEx/UnlockFileEx, returns bool(ret); no-fcntl branch dummy lock returns False, unlock returns True; POSIX branch had the defect.\n- Agent edited POSIX lock/unlock to try fcntl.flock, return False on OSError, else True.\n- Observed manual tests: lock EX True; lock NB on new file True; unlock True; second non-blocking EX lock on already-locked file False.\n- pytest not installed; test suite not run.\n\nRules:\n- POSIX lock/unlock should return True on success and False on OSError.\n\nApplicability conditions:\n- Defect applies only to POSIX branch where fcntl imports successfully.\n\nExceptions:\n- No-fcntl fallback: lock returns False, unlock returns True."
+    }
+  ],
+  "llm_total_latency_seconds": 5.850117458000057,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.1351066250000486,
+  "schema_version": "d2.memory.v1",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 10165597511804009853,
+  "ratio": 0.05,
+  "source_tokens": 4178,
+  "limit_tokens": 208,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 208,
+  "retained_tokens": 208,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "30535cdc58c48a1f1529da0a92684bad4b384596e09a644fb6d1ed9faab9ebf3",
+  "memory_sha256": "25a2f58332d1b02acdb09ee6837dc8ae4bd6b7945a6f69ac4d7206fa1f865a18",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 281,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:40:43Z"
+}

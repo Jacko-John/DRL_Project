@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "memory": "Facts and relationships:\n- The issue concerns Sphinx 5.0.2: the `source-read` event does not modify the source of files pulled in via `.. include::`.\n- A custom extension connects `subst_vars_replace` to `source-read`; it replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- In the reproduction, `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`.\n- The handler is called for `something-to-include.rst` and `source[0]` is correctly replaced, but the replacement does not reach the final HTML for the included file.\n- Observed `build/index.html`: the included section's paragraph still shows `&amp;REPLACE_ME;`, while the paragraph from `index.rst` shows `REPLACED`.\n- Expected `build/index.html`: both paragraphs show `REPLACED`.\n- `sphinx/directives/other.py` defines directive classes including `TocTree`, `Author`, `SeeAlso`, `TabularColumns`, `Centered`, `Acks`, `HList`, `Only`, and `Include`.\n- `Include` subclasses docutils `BaseInclude` and Sphinx `SphinxDirective`; its `run()` resolves the path via `self.env.relfn2path`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- Docutils \"standard\" includes (argument starting with `<` and ending with `>`) bypass path processing and call `super().run()` directly.\n- `setup(app)` in `other.py` registers directives: `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `include`, plus `cssclass` and `rst-class` mapped to docutils `Class`.\n- `setup(app)` returns version `'builtin'` with `parallel_read_safe` and `parallel_write_safe` both `True`.\n- The README describes Sphinx as using reStructuredText and Docutils, with features including output formats, cross-references, hierarchical structure, indices, code highlighting, Jinja 2 templating, extensions, and language support.\n\nRules:\n- Directive classes declare content/argument requirements and `option_spec` mappings; `setup()` registers directive names to classes.\n- `Include.run()` performs Sphinx path resolution and records included files before delegating to the base include implementation.\n\nApplicability conditions:\n- The include-path processing applies when the include argument is not a docutils standard include (not enclosed in `<...>`).\n\nExceptions:\n- Docutils standard includes (`<...>`) skip Sphinx path processing and `note_included`.",
+  "prompt_version": "d2-summary-v1",
+  "summary_format": "structured_summary",
+  "rewrite_count": 0,
+  "initial_over_limit": false,
+  "initial_output_tokens": 592,
+  "post_rewrite_output_tokens": null,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-aa2907f4-9445-9706-a966-3d5e2d5cf3be",
+      "prompt_sha256": "4850a13fc22c652a26f9c2b7e13d6b33e691b270212c455c089fbd98c40f5f42",
+      "latency_seconds": 6.883134125000026,
+      "api_usage": {
+        "prompt_tokens": 7180,
+        "completion_tokens": 617,
+        "total_tokens": 7797
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 592,
+      "output_text": "Facts and relationships:\n- The issue concerns Sphinx 5.0.2: the `source-read` event does not modify the source of files pulled in via `.. include::`.\n- A custom extension connects `subst_vars_replace` to `source-read`; it replaces `&REPLACE_ME;` with `REPLACED` in `source[0]`.\n- In the reproduction, `index.rst` includes `something-to-include.rst`; both contain `&REPLACE_ME;`.\n- The handler is called for `something-to-include.rst` and `source[0]` is correctly replaced, but the replacement does not reach the final HTML for the included file.\n- Observed `build/index.html`: the included section's paragraph still shows `&amp;REPLACE_ME;`, while the paragraph from `index.rst` shows `REPLACED`.\n- Expected `build/index.html`: both paragraphs show `REPLACED`.\n- `sphinx/directives/other.py` defines directive classes including `TocTree`, `Author`, `SeeAlso`, `TabularColumns`, `Centered`, `Acks`, `HList`, `Only`, and `Include`.\n- `Include` subclasses docutils `BaseInclude` and Sphinx `SphinxDirective`; its `run()` resolves the path via `self.env.relfn2path`, sets `self.arguments[0]` to the resolved filename, calls `self.env.note_included(filename)`, then calls `super().run()`.\n- Docutils \"standard\" includes (argument starting with `<` and ending with `>`) bypass path processing and call `super().run()` directly.\n- `setup(app)` in `other.py` registers directives: `toctree`, `sectionauthor`, `moduleauthor`, `codeauthor`, `seealso`, `tabularcolumns`, `centered`, `acks`, `hlist`, `only`, `include`, plus `cssclass` and `rst-class` mapped to docutils `Class`.\n- `setup(app)` returns version `'builtin'` with `parallel_read_safe` and `parallel_write_safe` both `True`.\n- The README describes Sphinx as using reStructuredText and Docutils, with features including output formats, cross-references, hierarchical structure, indices, code highlighting, Jinja 2 templating, extensions, and language support.\n\nRules:\n- Directive classes declare content/argument requirements and `option_spec` mappings; `setup()` registers directive names to classes.\n- `Include.run()` performs Sphinx path resolution and records included files before delegating to the base include implementation.\n\nApplicability conditions:\n- The include-path processing applies when the include argument is not a docutils standard include (not enclosed in `<...>`).\n\nExceptions:\n- Docutils standard includes (`<...>`) skip Sphinx path processing and `note_included`."
+    }
+  ],
+  "llm_total_latency_seconds": 6.883134125000026,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 7.24759558400001,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g07",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 13597129020844042290,
+  "ratio": 0.1,
+  "source_tokens": 6328,
+  "limit_tokens": 632,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 632,
+  "retained_tokens": 592,
+  "budget_utilization": 0.9367088607594937,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b2e4ed9302cc695f267bba8b7c2b8bcf8072f08a0e13fabb48648a1009c63aab",
+  "memory_sha256": "4291a61cc1661aa05772cfc4cea76142a93a4f567a9a364af08c761af7fff17c",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "46e530f128adafa67c75e69e7d8986a698580fae15564e91676332e719e83e27",
+  "generated_tokens": 592,
+  "truncated": false,
+  "finished_at": "2026-12-09T08:42:09Z"
+}

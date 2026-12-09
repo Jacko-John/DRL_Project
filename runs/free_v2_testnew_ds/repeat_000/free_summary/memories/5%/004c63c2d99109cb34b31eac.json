@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Sphinx 3.1.1 autodoc docs builds fail with TypeError for generically-typed classes: `mock._make_subclass` concatenates a `str` to a `TypeVar`. Expected: docs build with generics. Reporter asks whether Sphinx-friendly generic typing is instead required.\n\nRepro: clone https://github.com/perrygoy/screenpy.git; cd screenpy/docs; venv; `pip install sphinx pyhamcrest selenium typing_extensions`; `make html` fails. Log: sphinx-err-325ndteh.log. Environment: Mac 10.15.5 (19F101), Python 3.7.7, Sphinx 3.1.1; extensions autodoc, intersphinx, coverage, ifconfig, napoleon.\n\nMock (sphinx/ext/autodoc/mock.py): `_MockObject.__new__` with 3 args and tuple second arg sets `superclass = args[1][-1].__class__`; if it is `cls`, calls `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`. `_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}`, updates with attributes, returns `type(name, (superclass,), attrs)`; `module + '.' + name` is the failure point when name is a TypeVar. `__getitem__`/`__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 498,
+  "post_rewrite_output_tokens": 452,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 452,
+      "kept_tokens": 337,
+      "removed_token_start": 337,
+      "removed_token_end": 452,
+      "removed_char_start": 1215,
+      "removed_char_end": 1669,
+      "removed_text": "()`; `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`. `mock(modnames)` inserts MockFinder at sys.meta_path[0], removes and invalidates caches on exit.\n\nREADME: Sphinx builds docs from reStructuredText for Python and C/C++; outputs HTML, LaTeX, man, plain text; cross-references, indices, Pygments, Jinja2, extensions, setuptools; install `pip install -U sphinx`; Travis (Linux unit/style), AppVeyor (Windows unit), CircleCI (TeX)."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-2fd046b3-70bd-98b2-8047-21c3bbbf1d7d",
+      "prompt_sha256": "b7dc69cad7025dd2c78f7ab15ad3f78a0236f98e746bcb71dbde2968616b5ae8",
+      "latency_seconds": 6.076730333,
+      "api_usage": {
+        "prompt_tokens": 7439,
+        "completion_tokens": 537,
+        "total_tokens": 7976
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 498,
+      "output_text": "Sphinx 3.1.1 autodoc documentation builds fail with TypeError for generically-typed classes: `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`. Expected behavior: docs build when generics are involved. Reporter suspects it may instead be incorrect Sphinx-friendly generic typing and asks to be told if so.\n\nReproduction: clone https://github.com/perrygoy/screenpy.git, cd screenpy/docs, create venv, activate, `pip install sphinx pyhamcrest selenium typing_extensions`, run `make html`; it fails with TypeError. Attached log: sphinx-err-325ndteh.log.\n\nEnvironment: OS Mac 10.15.5 (19F101); Python 3.7.7; Sphinx 3.1.1; extensions sphinx.ext.autodoc, intersphinx, coverage, ifconfig, napoleon.\n\nMock implementation (sphinx/ext/autodoc/mock.py): `_MockObject.__new__` detects 3 args with tuple second arg, takes `superclass = args[1][-1].__class__`, and if it is `cls`, calls `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`. `_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}`, updates with attributes, and returns `type(name, (superclass,), attrs)` — the `module + '.' + name` concatenation is the failure point when name is a TypeVar. `__getitem__` and `__getattr__` also call `_make_subclass(key, self.__display_name__, self.__class__)()`. `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`. Mocking uses MockFinder/MockLoader inserted at sys.meta_path[0] via context manager `mock(modnames)`, removed and invalidated on exit.\n\nREADME claims: Sphinx creates documentation from reStructuredText, supports Python and C/C++, HTML/LaTeX/man/plain-text output, cross-references, indices, Pygments highlighting, Jinja2, extensions, setuptools integration; install via `pip install -U sphinx`; testing via Travis (Linux unit/style), AppVeyor (Windows unit), CircleCI (TeX)."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-de282632-5b8c-9e73-be31-2f7e8a1d3956",
+      "prompt_sha256": "fa7ef298dcb5290ad5c375205739774f8e63440fab1b935d351deab8b480365e",
+      "latency_seconds": 7.089357040999971,
+      "api_usage": {
+        "prompt_tokens": 8015,
+        "completion_tokens": 490,
+        "total_tokens": 8505
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 452,
+      "output_text": "Sphinx 3.1.1 autodoc docs builds fail with TypeError for generically-typed classes: `mock._make_subclass` concatenates a `str` to a `TypeVar`. Expected: docs build with generics. Reporter asks whether Sphinx-friendly generic typing is instead required.\n\nRepro: clone https://github.com/perrygoy/screenpy.git; cd screenpy/docs; venv; `pip install sphinx pyhamcrest selenium typing_extensions`; `make html` fails. Log: sphinx-err-325ndteh.log. Environment: Mac 10.15.5 (19F101), Python 3.7.7, Sphinx 3.1.1; extensions autodoc, intersphinx, coverage, ifconfig, napoleon.\n\nMock (sphinx/ext/autodoc/mock.py): `_MockObject.__new__` with 3 args and tuple second arg sets `superclass = args[1][-1].__class__`; if it is `cls`, calls `_make_subclass(args[0], superclass.__display_name__, superclass=superclass, attributes=args[2])`. `_make_subclass(name: str, module: str, superclass=_MockObject, attributes=None)` builds `attrs = {'__module__': module, '__display_name__': module + '.' + name}`, updates with attributes, returns `type(name, (superclass,), attrs)`; `module + '.' + name` is the failure point when name is a TypeVar. `__getitem__`/`__getattr__` call `_make_subclass(key, self.__display_name__, self.__class__)()`; `_MockModule.__getattr__` calls `_make_subclass(name, self.__name__)()`. `mock(modnames)` inserts MockFinder at sys.meta_path[0], removes and invalidates caches on exit.\n\nREADME: Sphinx builds docs from reStructuredText for Python and C/C++; outputs HTML, LaTeX, man, plain text; cross-references, indices, Pygments, Jinja2, extensions, setuptools; install `pip install -U sphinx`; Travis (Linux unit/style), AppVeyor (Windows unit), CircleCI (TeX)."
+    }
+  ],
+  "llm_total_latency_seconds": 13.166087373999972,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 14.342001084000003,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_b1ab1e5c05f59eb6",
+  "goal_id": "LongCodeBench_b1ab1e5c05f59eb6_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 7473013517077802426,
+  "ratio": 0.05,
+  "source_tokens": 6751,
+  "limit_tokens": 337,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 337,
+  "retained_tokens": 337,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "b1ab1e5c05f59eb65520d90b4b705426b76ff3671fabdbe13e3fb89a818f981d",
+  "memory_sha256": "538a2772245767c2712f882a9832496686fdbdc38cfbd2ef21aff38779da2dab",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 498,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:09:45Z"
+}

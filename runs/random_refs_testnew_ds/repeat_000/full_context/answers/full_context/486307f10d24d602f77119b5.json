@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "LongCodeBench_4c21e0b7c08a1775_q017",
+  "context_id": "LongCodeBench_4c21e0b7c08a1775",
+  "goal_id": "LongCodeBench_4c21e0b7c08a1775_g03",
+  "status": "ok",
+  "answer": "From the block starting at `@dispatch(type(EmptySet), Set)` through `@dispatch(Naturals, Interval)`, the dispatch handlers are:\n\n1. `@dispatch(type(EmptySet), Set)` → `return S.EmptySet`\n2. `@dispatch(UniversalSet, Set)` → `return b`\n3. `@dispatch(FiniteSet, FiniteSet)` → `return FiniteSet(...)`\n4. `@dispatch(FiniteSet, Set)` → `try/except` block\n5. `@dispatch(Set, Set)` → `return None`\n6. `@dispatch(Integers, Rationals)` → `return a`\n7. `@dispatch(Naturals, Rationals)` → `return a`\n8. `@dispatch(Rationals, Reals)` → `return a`\n9. `@dispatch(Integers, Interval)` → `return _intlike_interval(a, b)`\n10. `@dispatch(Naturals, Interval)` → `return _intlike_interval(a, b)`\n\nHandlers whose body is exactly `return a`: handlers 6, 7, and 8 → 3 handlers.\n\nTotal handlers: 10.\n\nPercentage: \\( \\frac{3}{10} \\times 100 = 30\\% \\).\n\n30%",
+  "finished_at": "2026-12-09T05:49:19Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_b2e4ed9302cc695f_q020",
+  "context_id": "LongCodeBench_b2e4ed9302cc695f",
+  "goal_id": "LongCodeBench_b2e4ed9302cc695f_g04",
+  "status": "ok",
+  "answer": "The temporary assignments are `memo.title_styles = []` and (per the surrounding code pattern) `memo.section_level = 0` before `nested_parse`; the restoration assignments in the `finally` block reassign `memo.title_styles = surrounding_title_styles` and `memo.section_level = surrounding_section_level`. Because the restoration is in a `finally` block, the original saved values (`surrounding_title_styles` and `surrounding_section_level`) are guaranteed to be in effect after the method exits, whether `nested_parse` raises an exception or the early `return [node]` is taken.",
+  "finished_at": "2026-12-09T06:45:36Z"
+}

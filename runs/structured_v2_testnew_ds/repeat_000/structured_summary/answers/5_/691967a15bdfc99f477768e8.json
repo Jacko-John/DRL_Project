@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "Loong_a6b8b83b67656662_q127",
+  "context_id": "Loong_a6b8b83b67656662",
+  "goal_id": "Loong_a6b8b83b67656662_g04",
+  "status": "ok",
+  "answer": "The relevant source is the GPU k-clique paper [F15], which uses a 30-core/60-thread CPU baseline (ARB-COUNT). Treating that baseline as one active thread per physical core gives 30 active CPU threads.\n\nThe source's GPU comparison states a geomean speedup of 12.39× (k=4) over the best CPU. Applying this to 30 active CPU threads: 30 × 12.39 = 371.7, so the smallest integer number of active GPU threads is **372**.",
+  "finished_at": "2026-12-09T09:10:53Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q118",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g06",
+  "status": "ok",
+  "answer": "File path: `doc/en/example/assertion/failure_demo.py`\n\nImplementation (global function defined immediately before the exception-testing class):\n```python\ndef otherfunc(a, b):\n    assert a == b\n```\n\nComparison assertion (later use):\n```python\nassert otherfunc(1, 2) == 3\n```\n\nStated inequality: `otherfunc(1, 2) == 3`\n\nActual call result: `otherfunc(1, 2)` returns `None` (its internal `assert a == b` fails, raising `AssertionError`).\n\nRuntime truth: The assertion's truth is determined by the actual call result (`None`), not the stated inequality — `None == 3` is false, so the assertion fails.",
+  "finished_at": "2026-12-09T06:45:58Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "full_context",
+  "ratio": null,
+  "question_id": "SWE-agent_4cde7960bf08540a_q102",
+  "context_id": "SWE-agent_4cde7960bf08540a",
+  "goal_id": "SWE-agent_4cde7960bf08540a_g02",
+  "status": "ok",
+  "answer": "After the patch, the migrate command writes `\"  Applying <migration>...\"` (with `ending=\"\"`) and then calls `self.stdout.flush()`, so that \"Applying ...\" text appears before the later success suffix (`\" OK\"` / `\" FAKED\"`). The effective line is the added method in `OutputWrapper`:\n\n```python\ndef flush(self):\n    self._out.flush()\n```\n\nPre-fix, `OutputWrapper` subclasses `io.TextIOBase`, whose inherited no-op `flush()` was found via the MRO, so `__getattr__` never delegated to the wrapped stream; the flush did nothing and buffered output stayed hidden until a later write forced it out.",
+  "finished_at": "2026-12-09T05:48:13Z"
+}

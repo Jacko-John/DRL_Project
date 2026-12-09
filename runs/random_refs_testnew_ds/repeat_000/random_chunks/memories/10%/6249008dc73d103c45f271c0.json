@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "memory": "in range(128) if i not in range(32, 127)\n204 }\n205 _non_printable_ascii_translate_table.update(\n206     {ord(\"\\t\"): \"\\\\t\", ord(\"\\r\"): \"\\\\r\", ord(\"\\n\"): \"\\\\n\"}\n207 )\n208 \n209 \n210 def _translate_non_printable(s: str) -> str:\n211     return s.translate(_non_printable_ascii_translate_table)\n212 \n213 \n214 STRING_TYPES = bytes, str\n215 \n216 \n217 def _bytes_to_ascii(val: bytes) -> str:\n218     return val.decode(\"ascii\", \"backslashreplace\")\n219 \n220 \n221 def ascii_escaped(val: Union[bytes, str]) -> str:\n222     r\"\"\"If val is pure ASCII, return it as an str, otherwise, escape\n223     bytes objects into a sequence of escaped bytes:\n224 \n225     b'\\xc3\\xb4\\xc5\\xd6' -> r'\\xc3\\xb4\\xc5\\xd6'\n226 \n227     and escapes unicode objects into a sequence of escaped unicode\n228     ids, e.g.:\n229 \n230     wrapped object by\n259     functools.wraps or functools.partial.\"\"\"\n260     start_obj = obj\n261     for i in range(100):\n262         # __pytest_wrapped__ is set by @pytest.fixture when wrapping the fixture function\n263         # to trigger a warning if it gets called directly instead of by pytest: we don't\n264         # want to unwrap further than this otherwise we lose useful wrappings like @mock.patch (#3774)\n265         new_obj = getattr(obj, \"__pytest_wrapped__\", None)\n266         if isinstance(new_obj, _PytestWrapper):\n267             obj = new_obj.obj\n268             break\n269         new_obj = getattr(obj, \"__wrapped__\", None)\n270         if new_obj is None:\n271             break\n272         obj = new_obj\n273     else:\n274         from _pytest._io.saferepr import saferepr\n275 \n276         raise ValueError(\n277             (\"could not find real function of {start}\\nstopped at {current}\").format(\n278                 start=saferepr(start_obj), current=saferepr(obj)\n279             )\n280         )\n281     if isinstance(obj, functools.partial):\n282         obj = obj.func\n283     here.\n160             except Exception:\n161                 if pass_self:\n162                     cleanup(self)\n163                 else:\n164                     cleanup()\n165 \n166                 raise\n167         yield\n168         try:\n169             if teardown is not None:\n170                 if pass_self:\n171                     teardown(self, request.function)\n172                 else:\n173                     teardown()\n174         finally:\n175             if pass_self:\n176                 cleanup(self)\n177             else:\n178                 cleanup()\n179 \n180     return fixture\n181 \n182 \n183 class TestCaseFunction(Function):\n184     nofuncargs = True\n185     _excinfo: Optional[List[_pytest._code.ExceptionInfo[BaseException]]] = None\n186     _testcase: Optional[\"unittest.TestCase\"] = None\n187 \n188     def _getobj(self):\n189         assert self.parent is not None\n190         # Unlike a regular Function in a Class, where `item.obj` returns\n191         # a *bound* method (attached to an instance), TestCaseFunction's\n192         # `obj` returns an *unbound* method (not attached to an instance).\n193         # This inconsistency is probably not desirable, but needs some\n194         # consideration before changing.\n195         return xfail(str(reason))\n278         except xfail.Exception:\n279             self._addexcinfo(sys.exc_info())\n280 \n281     def addUnexpectedSuccess(\n282         self,\n283         testcase: \"unittest.TestCase\",\n284         reason: Optional[\"twisted.trial.unittest.Todo\"] = None,\n285     ) -> None:\n286         msg = \"Unexpected success\"\n287         if reason:\n288             msg += f\": {reason.reason}\"\n289         # Preserve unittest behaviour - fail the test. Explicitly not an XPASS.\n290         try:\n291             fail(msg, pytrace=False)\n292         except fail.Exception:\n293             self._addexcinfo(sys.exc_info())\n294 \n295     def addSuccess(self, testcase: \"unittest.TestCase\") -> None:\n296         pass\n297 \n298     def stopTest(self, testcase: \"unittest.TestCase\") -> None:\n299         pass\n300 \n301     def runtest(self) -> None:\n302         from _pytest.debugging import maybe_wrap_pytest_function_for_tracing\n303 \n304         assert self._testcase is not None\n305 \n306         maybe_wrap_pytest_function_for_tracing(self)\n307 \n308         # Let the unittest framework handle async functions.\n309         if ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 40
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 1458820131788260552,
+    "candidate_order": [
+      18,
+      32,
+      28,
+      8,
+      6,
+      1,
+      35,
+      22,
+      26,
+      30,
+      13,
+      21,
+      16,
+      19,
+      10,
+      39,
+      23,
+      4,
+      3,
+      33,
+      38,
+      24,
+      12,
+      5,
+      37,
+      36,
+      29,
+      20,
+      25,
+      7,
+      27,
+      11,
+      9,
+      0,
+      34,
+      14,
+      15,
+      2,
+      17,
+      31
+    ],
+    "selected_order": [
+      16,
+      18,
+      28,
+      32
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 16,
+      "char_start": 16428,
+      "char_end": 17223,
+      "token_count": 232
+    },
+    {
+      "chunk_id": 18,
+      "char_start": 18236,
+      "char_end": 19333,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 28,
+      "char_start": 29037,
+      "char_end": 30294,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 32,
+      "char_start": 33779,
+      "char_end": 34901,
+      "token_count": 256
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.465218084,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LongCodeBench_cfc448043fcb3c1f",
+  "goal_id": "LongCodeBench_cfc448043fcb3c1f_g11",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 1458820131788260552,
+  "ratio": 0.1,
+  "source_tokens": 9973,
+  "limit_tokens": 997,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 997,
+  "retained_tokens": 996,
+  "budget_utilization": 0.9989969909729187,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "cfc448043fcb3c1f518a807444cf818e82d551b0dbd4084b097c8e1340e67792",
+  "memory_sha256": "ad0f839cf3c3fc204870cd52fd5cd28d1eec82bc7b427a7722dfa887b8691741",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 996,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:41Z"
+}

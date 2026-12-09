@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "LongCodeBench_576a5423dbf160ee_q050",
+  "context_id": "LongCodeBench_576a5423dbf160ee",
+  "goal_id": "LongCodeBench_576a5423dbf160ee_g04",
+  "status": "ok",
+  "answer": "The helper applies the unimodular column replacement \\((c,d)\\mapsto(c,d)\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) (i.e., new column = \\(a\\cdot\\)old column 1 \\(+\\) \\(c\\cdot\\)old column 2, etc.) to the pivot column and the next column, chosen so the new pivot entry becomes nonnegative (the sign of \\(b\\) is flipped via the extended-Euclid coefficients). After this update the pivot variable is set to the new (nonnegative) pivot entry. The subsequent zero test then fails to find a zero, so the pivot-column index is **not** incremented.",
+  "finished_at": "2026-12-08T12:51:42Z"
+}

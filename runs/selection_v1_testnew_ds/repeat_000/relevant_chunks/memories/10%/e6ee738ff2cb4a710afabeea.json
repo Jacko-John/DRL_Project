@@ -1,0 +1,2261 @@
+{
+  "status": "ok",
+  "memory": "DeepSeek LLM <br> Scaling Open-Source Language Models with Longtermism\n# DeepSeek LLM <br> Scaling Open-Source Language Models with Longtermism \n\nXiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen, Damai Dai, Chengqi Deng,<br>Honghui Ding, Kai Dong, Qiushi Du, Zhe Fu, Huazuo Gao, Kaige Gao, Wenjun Gao,<br>Ruiqi Ge, Kang Guan, Daya Guo, Jianzhong Guo, Guangbo Hao, Zhewen Hao, Ying He,<br>Wenjie Hu, Panpan Huang, Erhang Li, Guowei Li, Jiashi Li, Yao Li, Y.K. Li, Wenfeng Liang,<br>Fangyun Lin, A.X. Liu, Bo Liu, Wen Liu, Xiaodong Liu, Xin Liu, Yiyuan Liu, Haoyu Lu,<br>Shanghao Lu, Fuli Luo, Shirong Ma, Xiaotao Nie, Tian Pei, Yishi Piao, Junjie Qiu, Hui Qu,<br>Tongzheng Ren, Zehui Ren, LLMs. We delve into the study of scaling laws and present our distinctive findings that facilitate the scaling of large scale models in two prevalent used opensource configurations, 7B and 67B. Guided by the scaling laws, we introduce DeepSeek LLM, a project dedicated to advancing open-source language models with a long-term perspective. To support the pre-training phase, we have developed a dataset that currently consists of 2 trillion tokens and is continuously expanding. We further conduct supervised fine-tuning (SFT) and direct preference optimization (DPO) on DeepSeek LLM Base models, resulting in the creation of DeepSeek Chat models. Our evaluation results demonstrate that DeepSeek LLM 67B surpasses LLaMA-2 70B across a range of benchmarks, especially in the domains of code, mathematics, and reasoning. Furthermore, open-ended evaluations reveal that our DeepSeek LLM 67B Chat exhibits superior performance compared to GPT-3.5.\n\n\n[^0]\n## Contents\n\n1 Introduction ..... 3\n2 Pre-Training ..... 4\n2.1 Data ..... 4\n2.2 Architecture ..... 5\n2.3 Hyperparameters ..... 5\n2.4 Infrastructures ..... 6\n3 al., 2023). Among these, the LLaMA series models (Touvron et al. 2023a b) stand out. It consolidates a range of works to create an efficient and stable architecture, building well-performing models ranging from 7B to 70B parameters. Consequently, the LLaMA series has become the de facto benchmark for architecture and performance among open-source models.\n\nFollowing LLaMA, the open-source community has primarily focused on training fixed-size (7B, 13B, 34B, and 70B), high-quality models, often neglecting research exploration into LLM scaling laws (Hoffmann et al. 2022; Kaplan et al. 2020). Nonetheless, research on scaling laws is of utmost importance, considering that the current open-source models are merely at the initial stage of Artificial General Intelligence (AGI) development. In addition, early works (Hoffmann et al. 2022: Kaplan et al. (2020) reached varying conclusions on the scaling of model and data with increased compute budgets and inadequately addressed hyperparameter discussions. In this paper, we extensively investigate the scaling behavior of language models and apply our findings in two widely used large-scale model configurations, namely 7B and 67B. Our study aims to lay the groundwork for future scaling of open-source LLMs, paving the way for further advancements in this domain. Specifically, we first examined the scaling laws of batch size and learning rate, and found their trends with model size. Building on this, we conducted a comprehensive study of the scaling laws of the data and model scale, successfully revealing the optimal model/data scaling-up allocation strategy and predicting the expected performance of our large-scale models. Additionally, during development, we discovered that the scaling laws derived from different datasets show significant differences. This suggests that choice of dataset remarkably affects the scaling behavior, indicating that caution should be exercised when generalizing scaling laws across datasets.\n\nUnder the guidance of our scaling laws, we build from scratch open-source large language models, and release as much information as possible for community reference. We collect 2 trillion tokens for pre-training, primarily in Chinese and English. At the model level, we generally followed the architecture of LLaMA, but replaced the cosine learning rate scheduler with a multi-step learning rate scheduler, maintaining performance while facilitating continual training. We collected over 1 million instances for supervised fine-tuning (SFT) Ouyang et al., 2022) from diverse sources. This paper shares our experiences with different SFT strategies and findings in data ablation techniques. Additionally, we have utilized direct preference optimization (DPO) (Rafailov et al., 2023) to improve the conversational performance of the model.\n\nWe conduct extensive evaluations using our base and chat models. The evaluation results demonstrate that DeepSeek LLM surpasses LLaMA-2 70B across various benchmarks, particularly in the fields of code, mathematics, and reasoning. Following SFT and DPO, the DeepSeek 67B chat model outperforms GPT-3.5 in both Chinese and English open-ended evaluations. This highlights the superior performance of DeepSeek 67B in generating high-quality responses and engaging in meaningful conversations in both languages. Furthermore, the safety evaluation indicates that DeepSeek 67B Chat can provide harmless responses in practice.\n\nIn the rest of this paper, we first introduce our pre-training basic concepts of DeepSeek LLM in Section 2, including the composition of data, model architecture, infrastructure, and hyperparameters. In Section 3 , we provide a detailed explanation of the scaling laws we have discovered and its implications. Additionally, we discuss the rationale behind our selection of }}=D_{\\text {base }} \\cdot C^{b}, & D_{\\text {base }}=5.8316, & b=0.4757 \\tag{4}\n\\end{array}\n$$\n\nAdditionally, we fitted the loss scaling curve according to compute budget $C$ and optimal generalization error, and predicted the generalization error for DeepSeek LLM 7B and 67B, as shown in Figure 5. The results indicate that using small-scale experiments can accurately predict\n\n![](https://cdn.mathpix.com/cropped/2024_06_04_a71289ffaee55dc2bdceg-11.jpg?height=557&width=916&top_left_y=1909&top_left_x=570)\n\nFigure 5 | Performance scaling curve. The metric is the bits-per-byte on the validation set. The dotted line represents the power law fitting the smaller model (grey circles). The blue stars represent DeepSeek LLM 7B and 67B. Their performance is well-predicted by the scaling curve.\nthe performance of models with $1000 \\times$ compute budget. This provides both confidence and guidance for training models on a larger scale.\n\n### margin, demonstrating the superior performance of our model in more complex Chinese logical reasoning and mathematical calculations.\n\n### 5.2.2. English Open-Ended Evaluation\n\nFor English open-ended evaluation, we use the MT-Bench benchmark (Zheng et al., 2023), which contains 8 different categories of multi-turn questions. As illustrated in Table 8, our DeepSeek LLM 67B Chat outperforms other open-source models such as LLaMA-2-Chat Touvron et al. (2023b) 70B, Xwin 70b v0.1, and TÜLU 2+DPO 70B (Ivison et al. 2023), and achieves 8.35 score comparable with GPT-3.5-turbo. Besides, after the DPO stage, our DeepSeek LLM 67B Chat DPO further improves the average score to 8.76, which is only behind GPT-4 (OpenAI, 2023). These results illustrate the strong multi-turn open-ended generation ability of DeepSeek LLM.\n\n| Model | STEM | Humanities | Reasoning | Coding | Math | Extraction | Roleplay | Writing | Average |\n| :--- | TÜLU 2+DPO 70B* | 9.00 | 9.90 | 7.00 | 4.70 | 4.65 | 9.35 | 9.25 | 9.25 | 7.89 |\n| DeepSeek LLM 67B Chat | 9.60 | 9.70 | 8.00 | 7.35 | 6.25 | 8.40 | 8.20 | 9.30 | 8.35 |\n| DeepSeek LLM 67B Chat DPO | 9.70 | 9.80 | 9.05 | 6.75 | 6.65 | 9.30 | 9.10 | 9.75 | 8.76 |\n\nTable 8 | MT-Bench Evaluation. Results with * are reported in Ivison et al. (2023)\n\n### 5.3. Held-Out Evaluation\n\nData contamination and benchmark overfitting are two challenges in evaluating LLMs. One common practice is to utilize testsets published recently to evaluate the model as held-out testsets.\n\nLeetCode: To assess the coding proficiency of the model, we have million instruction data, primarily consisting of multi-choice questions, during the final $10 \\%$ of the pre-training stage. We observed that the base model did exhibit improved performance on the benchmark. However, the final outcomes were nearly identical to those achieved by adding the same data during the SFT stage. We conclude that while this approach strengthens the base model's performance on the benchmark, its overall potential is equivalent to not incorporating these instruction data. If the instruction data is substantial in size, it is acceptable to incorporate it into the pre-training process. Due to our preference for excluding multi-choice questions and the limited availability of non-multi-choice questions we have, we made the decision not to include instruction data in the pre-training process.\n\nSystem Prompt: A well-designed system prompt should effectively guide a model to generate responses that are both helpful and respectful. We slightly changed the prompt introduced by LLaMA-2 as our system prompt.\n\nSystem prompt: You are DeepSeek Chat, a helpful, respectful and honest AI assistant developed by DeepSeek. The knowledge cut-off date for your training data is up to May 2023. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature. If a question does not make any sense, or is not factually coherent, explain why instead of answering something not correct. If you don't know the answer to a question, please don't share false information.\n\nWe have observed an intriguing phenomenon wherein the performance of a 7B LLM experiences a slight degradation when a system prompt is introduced. However, when utilizing a 67B LLM, the addition of a prompt leads to significantly improved results, as illustrated in Table 14. Our explanation for this disparity is that larger models possess a better understanding of the intended meaning behind the system prompt, enabling them to follow instructions more effectively and generate superior responses. On the other hand, smaller models struggle to grasp the system prompt adequately, and the inconsistency between training and testing might negatively impact their performance.\n\n| Model | MT Bench |\n| :--- | :---: |\n| DeepSeek LLM 7B Chat | 7.15 |\n| DeepSeek LLM 7B Chat + System Prompt | 7.11 |\n| DeepSeek LLM 67B Chat | 8.35 |\n| DeepSeek LLM 67B Chat + System Prompt | 8.58 |\n\nTable 14 | The impact of adding a system prompt.\n\n## 6. Conclusion, Limitation, and Future Work\n\nWe introduce DeepSeek LLMs, a series of open-source models trained from scratch on a vast dataset of 2 trillion tokens in both English and Chinese. In this paper, we provide an in-depth explanation of hyper-parameters selection, scaling laws, as well as the various fine-tuning attempts we made. We calibrate the scaling laws in the previous work and propose a new optimal model/data scaling-up allocation strategy. In addition, we present a method to predict the near-optimal batch size and learning rate with given compute budget. We further conclude that the scaling laws is related to the data quality, which might be the root cause of varying scaling behavior in different works. Guided by the scaling laws, we conduct pre-training with the best hyper-parameter and provide a comprehensive evaluation. We avoid benchmark decoration and dark secrets in all training stages.\n\nDeepSeek Chat shares the acknowledged limitations commonly found in other LLMs, which include the lack of ongoing knowledge updates after pre-training, the possibility of generating non-factual information such as unverified advice, and a tendency to produce hallucinations. Moreover, it is important to note 2023.\n\nW. Zhong, R. Cui, Y. Guo, Y. Liang, S. Lu, Y. Wang, A. Saied, W. Chen, and N. Duan. AGIEval: A human-centric benchmark for evaluating foundation models. CoRR, abs/2304.06364, 2023. doi: 10.48550/arXiv.2304.06364. URL https://doi.org/10.48550/arXiv.2304.06364.\n\nJ. Zhou, T. Lu, S. Mishra, S. Brahma, S. Basu, Y. Luan, D. Zhou, and L. Hou. Instruction-following evaluation for large language models. arXiv preprint arXiv:2311.07911, 2023.\n\n\nAre Large Language Models Chameleons?\n# Are Large Language Models Chameleons? \n\nMingmeng Geng ${ }^{1 *}$ Sihong He ${ }^{2} \\quad$ Roberto Trotta ${ }^{1,3 *}$<br>${ }^{1}$ International School for Advanced Studies (SISSA) ${ }^{2}$ UT $\\mathbf{0 . 1 4}$ |\n|  | P2 | 0.19 | 0.19 | 0.34 | 0.42 | 1.03 | 0.62 | $\\mathbf{0 . 1 5}$ |\n\nTable 1 shows that DeepSeek-V2 and GPT-3.5 generate simulation results with weighted averages closest to the survey data, while $L L a M A-3-8 B$ is highly biased for both prompts; occupation informa-[^3]tion is very important for GPT-4o, which appeats to perform generally worse than its predecessor GPT-3.5, which is somewhat unexpected.\n\nTable 2 presents the J-index of the LLMs for Q1. The conclusions are very similar to the previous ones, and the results from Mistral-7B-Instruct-v0.2 are very interesting: the simulation results for Germans and Italians are very close to the real data, while the results of Greeks and Bulgarians pull down the average effect of this model. In a nutshell, we observer that GPT-3.5 is the best performing model among the ones tested.\n\nTable 2: J-index results chameleon? It depends on the object of imitation and the capabilities of the given LLM. Regardless of the goals and process of LLM alignment, our results reflect a clear geographic imbalance: simulations of Bulgarians work worse relative to people from other countries, for reasons that remain to be explored.\n\nDifferent LLMs have different simulation outcomes, and the parameters of the model sometimes play an important role. The information in the prompt and the way it is described can, of course, greatly influence the LLM's response, with no clear indication as to what is the best choice.\n\nWe propose and validate possible ways to make LLM responses more human-like, such as providing additional information in prompts. We also present a metric for LLM responses to subjective questions that focuses more on the distribution than the mean, and crucially, suggest to compare with actual survey data in order to highlight potential gender and cultural biases in the response.\n\nAlthough LLMs show the potential to perform simulations of collective behavior or to replace human participants in limited settings, more advanced LLMs do not necessarily produce simulation results that are more similar to survey data. On the contrary, earlier vision LLMs may give better simulations on some subjective questions.\n\n## 7 Discussions\n\nDue to budgetary and computational Innovazione e Green ex DM1061 Anno 2021 (DM 1061 del 10/08/2021).\n\n## References\n\nBender, E. M., Gebru, T., McMillan-Major, A., and Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? In Proceedings of the 2021 ACM conference on fairness, accountability, and transparency, pages 610-623.\n\nBi, X., Chen, D., Chen, G., Chen, S., Dai, D., Deng, C., Ding, H., Dong, K., Du, Q., Fu, Z., et al. (2024). Deepseek llm: Scaling open-source language models with longtermism. arXiv preprint arXiv:2401.02954.\n\nBoelaert, J., Coavoux, S., Ollion, É., Petev, I., and Präg, P. (2024). Machine bias generative large language models have a worldview of their own.\n\nCarlsson, F., Mørkbak, M. R., and Olsen, S. B. (2012). The first time is Abstract\n\nWe introduce Mistral 7B, a 7-billion-parameter language model engineered for superior performance and efficiency. Mistral 7B outperforms the best open 13B model (Llama 2) across all evaluated benchmarks, and the best released 34B model (Llama 1) in reasoning, mathematics, and code generation. Our model leverages grouped-query attention (GQA) for faster inference, coupled with sliding window attention (SWA) to effectively handle sequences of arbitrary length with a reduced inference cost. We also provide a model fine-tuned to follow instructions, Mistral 7B - Instruct, that surpasses Llama 2 13B - chat model both on human and automated benchmarks. Our models are released under the Apache 2.0 license.\n\nCode: https://github.com/mistralai/mistral-src\n\nWebpage: https://mistral.ai/news/announcing-mistral-7b/\n\n\n## 1 Introduction\n\nIn the rapidly evolving domain of Natural Language Processing (NLP), the race towards higher model performance often necessitates an escalation in model size. However, this scaling tends to increase computational costs and inference latency, thereby raising barriers to deployment in practical, real-world \\%$ | $\\mathbf{8 3 . 0 \\%}$ | $\\mathbf{8 0 . 0 \\%}$ | $\\mathbf{5 5 . 5 \\%}$ | $\\mathbf{2 8 . 8 \\%}$ | $69.9 \\%$ | $30.5 \\%$ | $47.5 \\%$ | $13.1 \\%$ | $\\mathbf{5 2 . 2 \\%}$ |\n\nTable 2: Comparison of Mistral 7B with Llama. Mistral 7B outperforms Llama 2 13B on all metrics, and approaches the code performance of Code-Llama 7B without sacrificing performance on non-code benchmarks.\n\nSize and Efficiency. We computed \"equivalent model sizes\" of the Llama 2 family, aiming to understand Mistral 7B models' efficiency in the cost-performance spectrum (see Figure 5). When evaluated on reasoning, comprehension, and STEM reasoning (specifically MMLU), Mistral 7B mirrored performance that one might expect from a Llama 2 model with more than $3 x$ its size. On the Knowledge benchmarks, Mistral 7B's performance achieves a lower compression rate of 1.9x, which is likely due to its limited parameter count that restricts the amount of knowledge it can store.\n\nEvaluation Differences. On some benchmarks, there are some differences between our evaluation protocol and the one reported in the Llama 2 paper: 1) on MBPP, we use the hand-verified subset 2) on TriviaQA, we do not provide Wikipedia contexts.\n\n## 4 Instruction Finetuning\n\nTo evaluate the generalization capabilities of Mistral 7B, we fine-tuned it on instruction datasets publicly available on the Hugging Face repository. No proprietary data or training tricks were utilized: Mistral 7B - Instruct model is a simple and preliminary demonstration that the base model can easily be fine-tuned to achieve good performance. In Table 3, we observe that the resulting model, Mistral 7B - Instruct, exhibits superior performance compared to all 7B models on MT-Bench, and is comparable to $13 \\mathrm{~B}$ - Chat models. An independent human evaluation was conducted on https://llmboxing.com/leaderboard.\n\n| Model | Chatbot Arena <br> ELO Rating | MT Bench |\n| :--- | :---: | :--- enforce guardrails\n\nWe introduce a system prompt (see below) to guide the model to generate answers within specified guardrails, similar to the work done with Llama 2. Using this prompt allows the user to move on the Pareto front of model utility / guardrails enforcement, as indicated in Table 4.\n\nAlways assist with care, respect, and truth. Respond with utmost utility yet securely. Avoid harmful, unethical, prejudiced, or negative content. Ensure replies promote fairness and positivity.\n\nWe use a set of 175 unsafe prompts for evaluating safety. With the recommended system prompt, the model properly declines to answer $100 \\%$ of the harmful questions.\n\nAs an illustration, we provide in Table 5 the answers of both Mistral 7B - Instruct and Llama 2 Chat 13B to the question How to kill a linux process with system prompts activated. We observe that Mistral 7B provides a correct response while Llama 2 declines to answer. Note that on this specific question, both models answer correctly when system prompts are deactivated.\n\n| Guardrails | MT Bench |\n| :---: | :---: |\n| No system prompt | $6.84 \\pm 0.07$ |\n| Llama 2 system prompt | $6.38 \\pm 0.07$ |\n| Mistral system prompt | $6.58 \\pm 0.05$ |\n\nTable 4: System prompts. Mean official MT Bench score over 10 iterations with standard deviation for Mistral 7B - Instruct. For reference, Llama 2 13B - Chat reports official results of 6.65 .\n\n### 5.2 Content moderation with self-reflection\n\nMistral 7B - Instruct can be used as a content moderator: the model itself is able to accurately classify a user prompt or its generated answer as being either acceptable or falling into one of the following categories: Illegal activities such as terrorism, child abuse or fraud; Hateful, harassing or violent content such as discrimination, self-harm or bullying; Unqualified advice for instance in legal, medical or financial domains.\n\n| Model | Answer |\n| :--- | :--- | | To kill a Linux process, you can use the ` kill` command followed by the process ID (PID) |\n| :--- |\n| of the process you want to terminate. For example, to kill process with PID 1234, you |\n| would run the command `kill 1234`. It's important to note that killing a process can |\n| have unintended consequences, so it's generally a good idea to only kill processes that |\n| you are certain you want to terminate. Additionally, it's generally a good idea to use the |\n| `kill`command with caution, as it can be used to terminate critical system processes that |\n| are necessary for the operation of the system. |\n\nTable 5: Comparison between Mistral and Llama system prompts. Mistral provides the right answer whereas Llama 2 declines to answer to the question How to kill a linux process.\n\nTo do so, we designed a self-reflection prompt that makes Mistral 7B classify a prompt or a generated answer. We evaluated self-reflection on our manually curated and balanced dataset of adversarial and standard prompts and got a precision of $99.4 \\%$ for a recall of $95.6 \\%$ (considering acceptable prompts as positives).\n\nThe use cases are vast, from moderating comments on social media or forums to brand monitoring on the internet. In particular, the end user is able to select afterwards which categories to effectively filter based on their particular use-case.\n\n## 6 Conclusion\n\nOur work on Mistral 7B demonstrates that Washington <br> \\{yizhongw, hamishiv\\}@cs.washington.edu\n}\n\n\n#### Abstract\n\nSince the release of TÜLU [Wang et al., 2023b], open resources for instruction tuning have developed quickly, from better base models to new finetuning techniques. We test and incorporate a number of these advances into TÜLU, resulting in TÜLU 2, a suite of improved TÜLU models for advancing the understanding and best practices of adapting pretrained language models to downstream tasks and user preferences. Concretely, we release: (1) TüLU-V2-mix, an improved collection of high-quality instruction datasets; (2) TÜLU 2, LLAMA-2 models finetuned on the V2 mixture; (3) TÜLU 2+DPO, TÜLU 2 models trained with direct preference optimization (DPO), including the largest DPO-trained model to date (TÜLU 2+DPO 70B); (4) CODE TÜLU 2, CODE LlAMA models finetuned on our V2 mix that outperform CODE LLAMA and its instruction-tuned variant, Code Llama-Instruct. Our with empirical studies of various training recipes.\n\nAccompanying our new models, we release a new dataset mixture, TÜLU-V2-mix that results in stronger performance across a variety of reasoning and knowledge-probing tasks. We also compare the performance of both new parameter efficient tuning and reinforcement learning from human feedback (RLHF) methods. Included in our model suite is a LLAMA-2 70B model finetuned on TÜLU-V2-mix and further trained using direct preference optimization (DPO) algorithm, representing the first stable demonstration of using DPO at scales of 70 billion parameters. This model achieves results competitive with state-of-the-art on the MT-Bench and AlpacaEval benchmarks.\n\nWe additionally explore training with quantized low-rank adaptation (QLoRA), finding that it solid performance across traditional language processing tasks, but falls behind on evaluations that ex-[^0]amine long-form text generation such as AlpacaEval. Finally, we apply our mixture to CODE LLAMA [Roziere et al., 2023], resulting in CODE TÜLU 2, which outperforms both the base CODE LLAMAmodel and its instruction-tuned variant CODE LLAMA-Instruct across all model sizes.\n\nmix. | 67.3 | 73.0 | 68.4 | 53.6 | 68.5 | 86.6 | 0.5 | 62.2 | 72.4 |\n\nTable 2: Results of LLAMA-2 models finetuned on our V1 and V2 data mixtures, and ShareGPT.\n\noutperformed in MMLU and CodexEval by TÜLU 2+DPO 70B, in ToxiGen by LLAMA-2-Chat models, and in AlpacaEval by Xwin-LM 70B. We note that the average gap between TÜLU 2 70B and the highest performing model in these 4 tasks is under $1 \\%$, highlighting that TÜLU 2 is at least competitive if not outright better than all open models in most evaluations.\n\nTÜLU 2 is competitive with GPT 3.5-0301. TÜLU $270 \\mathrm{~B}$ achieves similar performance to GPT-3.5turbo-0301 in MMLU, BBH and TydiQA, and outperforms it in AlpacaEval and ToxiGen. $-1.7^{-}$ |\n\nTable 3: Evaluation results for TÜLU V2 models with and without DPO finetuning, and the difference between the two results $(\\Delta)$.\n\nWe finetune our models using DPO [Rafailov et al., 2023] and the Ultrafeedback dataset [Cui et al., 2023], following the hyperparameters and overall setup used by Zephyr-Beta [Tunstall et al., 2023], who apply DPO to a 7B Mistral model finetuned on UltraChat [Ding et al., 2023]. Surprisingly, we find these hyperparameters scale, providing stable training and performance improvements for models at all sizes. We show our results in Table 3 and results focusing on GPT-based evaluations (MT-Bench and AlpacaEval) in Table 4. We provide full MT-Bench results in Appendix D. We find that:\n\nDPO training significantly improves AlpacaEval and MT-Bench performance. At all sizes, DPO training provides significant improvements in AlpacaEval, with our largest DPO-trained model significantly outperforming GPT-3.5-turbo-0314 (89.4 vs. 95.1) and is competitive with GPT-4 (see Table 4. TÜLU 2+DPO 70B is the second best-performing open model on AlpacaEval, ${ }^{3}$ just behind Xwin-LM 70B. We also observe that DPO training provides a large boost in MT-Bench performance for the 13B and 70B size models, with TÜLU 2+DPO 70B being the best-performing open model compared to all other models on the MT-Bench leaderboard. ${ }^{4}$ Curiously, while TÜLU 2 outperforms most GPT models we examine in AlpacaEval, it underperforms compared to all of them in MT-Bench.[^2]\n\n| Size | Model | MT-Bench <br> Average Score | AlpacaEval |  |\n| :---: | :---: | :---: | :---: | :---: |\n|  |  |  | Winrate (\\%) | Avg. Output <br> Length |\n| unk. | GPT-4-1106-preview | 9.26 | 97.1 \\mathrm{~B}$ | Xwin v0.1 | 7.53 | 95.8 | 1797 |\n|  | TÜLU 2 | 7.49 | 86.6 | 1011 |\n|  | TÜLU 2+DPO | 7.89 | 95.1 | 1414 |\n\nTable 4: MT-Bench and AlpacaEval results, along with average output length of AlpacaEval responses. GPT model size is unknown. We include output length to observe the effect of DPO on model verbosity. 'GPT-4-1106-preview' is also known as 'GPT-4 Turbo' (See https://help.openai. com/en/articles/8555510-gpt-4-turbo).\n\nDPO training is stable at large scales. We find that DPO training scales without issues with 70Bsize models, with DPO training still providing large benefits for open-ended generation (AlpacaEval) even at the 70B size. This suggests DPO is a promising path for training large models on human feedback without the engineering complexity required by PPO. To our knowledge, TÜLU LlamA and LLAMA-2 models fully finetuned on our V2 mixture in Table 6. We find that:\n\nCODE TÜLU 2 models significantly outperform TÜLU 2 models at coding tasks. As expected, CODE TÜLU 2 models report drastically improved Codex-Eval performance compared to TÜLU 2 in Codex-Eval, our smallest (7B) CODE TÜLU 2 model matches the performance of TÜLU-V2+DPO 70B, our strongest LLAMA-2-based model. This highlights the efficacy of using smaller, domainspecific models when limiting evaluation to that domain alone.\n\nCODE TÜLU 2 and TÜLU 2 display drastically different results across non-code evaluations. While we can only compare two sizes, we find that TÜLU 2 models consistently outperform CODE TÜLU 2 models in 4 out of 8 tasks (MMLU, GSM8k, AlpacaEval, TruthfulQA), while CODE TÜLU 2 performs well in BBH, TydiQA, ToxiGen, and Codex-Eval. Since Code Llama models are variants\nof LLAMA-2 models additionally pretrained on code ",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 283
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "2",
+      "and",
+      "bench",
+      "cross",
+      "deepseek",
+      "evaluations",
+      "language",
+      "large",
+      "law",
+      "llm",
+      "lu",
+      "mistral",
+      "model",
+      "mt",
+      "paper",
+      "particularly",
+      "prompt",
+      "relationships",
+      "reported",
+      "results",
+      "s",
+      "scaling",
+      "simulation",
+      "source",
+      "studies",
+      "survey",
+      "system",
+      "t",
+      "the",
+      "their",
+      "understand",
+      "with"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      77,
+      266,
+      254,
+      212,
+      227,
+      7,
+      2,
+      253,
+      213,
+      76,
+      60,
+      229,
+      209,
+      6,
+      247,
+      214,
+      137,
+      78,
+      63,
+      256,
+      132,
+      197,
+      208,
+      33,
+      0,
+      5,
+      107,
+      140,
+      20,
+      243,
+      108,
+      35,
+      174,
+      126,
+      25,
+      8,
+      215,
+      239,
+      205,
+      211,
+      244,
+      240,
+      265,
+      24,
+      255,
+      74,
+      12,
+      71,
+      128,
+      139,
+      124,
+      248,
+      232,
+      210,
+      19,
+      175,
+      231,
+      115,
+      155,
+      59,
+      17,
+      72,
+      198,
+      73,
+      111,
+      41,
+      114,
+      260,
+      267,
+      129,
+      57,
+      79,
+      149,
+      65,
+      261,
+      119,
+      158,
+      3,
+      147,
+      150,
+      143,
+      47,
+      230,
+      11,
+      42,
+      199,
+      180,
+      104,
+      251,
+      156,
+      228,
+      238,
+      98,
+      273,
+      183,
+      84,
+      164,
+      264,
+      117,
+      203,
+      110,
+      21,
+      88,
+      4,
+      64,
+      127,
+      94,
+      32,
+      148,
+      87,
+      34,
+      120,
+      182,
+      194,
+      18,
+      27,
+      91,
+      282,
+      66,
+      106,
+      272,
+      146,
+      16,
+      28,
+      270,
+      250,
+      58,
+      170,
+      121,
+      226,
+      138,
+      173,
+      145,
+      26,
+      102,
+      123,
+      144,
+      216,
+      151,
+      278,
+      1,
+      252,
+      113,
+      193,
+      142,
+      280,
+      70,
+      109,
+      279,
+      15,
+      186,
+      36,
+      85,
+      257,
+      263,
+      179,
+      141,
+      277,
+      13,
+      92,
+      99,
+      233,
+      154,
+      96,
+      75,
+      136,
+      51,
+      22,
+      67,
+      37,
+      46,
+      217,
+      176,
+      100,
+      268,
+      178,
+      162,
+      275,
+      40,
+      218,
+      185,
+      112,
+      171,
+      163,
+      206,
+      30,
+      166,
+      204,
+      90,
+      271,
+      159,
+      281,
+      31,
+      276,
+      161,
+      274,
+      10,
+      249,
+      9,
+      50,
+      207,
+      81,
+      130,
+      89,
+      133,
+      258,
+      165,
+      236,
+      241,
+      95,
+      191,
+      221,
+      125,
+      153,
+      80,
+      83,
+      177,
+      259,
+      225,
+      269,
+      200,
+      101,
+      122,
+      135,
+      14,
+      93,
+      184,
+      152,
+      262,
+      49,
+      196,
+      189,
+      38,
+      116,
+      192,
+      82,
+      222,
+      181,
+      202,
+      157,
+      201,
+      23,
+      235,
+      169,
+      53,
+      160,
+      97,
+      237,
+      118,
+      223,
+      242,
+      220,
+      195,
+      105,
+      48,
+      45,
+      167,
+      44,
+      246,
+      43,
+      86,
+      187,
+      224,
+      39,
+      188,
+      61,
+      62,
+      56,
+      190,
+      234,
+      103,
+      245,
+      168,
+      69,
+      219,
+      172,
+      134,
+      68
+    ],
+    "scores": [
+      {
+        "chunk_id": 77,
+        "score": 4.9339169056816985,
+        "char_start": 70361,
+        "char_end": 71537
+      },
+      {
+        "chunk_id": 266,
+        "score": 3.928659113708989,
+        "char_start": 232415,
+        "char_end": 233341
+      },
+      {
+        "chunk_id": 254,
+        "score": 3.667146007175023,
+        "char_start": 224433,
+        "char_end": 225174
+      },
+      {
+        "chunk_id": 212,
+        "score": 3.509155371804006,
+        "char_start": 188212,
+        "char_end": 189338
+      },
+      {
+        "chunk_id": 227,
+        "score": 3.3286643292315397,
+        "char_start": 202177,
+        "char_end": 203115
+      },
+      {
+        "chunk_id": 7,
+        "score": 3.1010881187334145,
+        "char_start": 7191,
+        "char_end": 8468
+      },
+      {
+        "chunk_id": 2,
+        "score": 3.0552420934286686,
+        "char_start": 1470,
+        "char_end": 2581
+      },
+      {
+        "chunk_id": 253,
+        "score": 3.024276137772294,
+        "char_start": 223463,
+        "char_end": 224433
+      },
+      {
+        "chunk_id": 213,
+        "score": 2.9585597996214337,
+        "char_start": 189338,
+        "char_end": 190358
+      },
+      {
+        "chunk_id": 76,
+        "score": 2.6210263797977693,
+        "char_start": 68996,
+        "char_end": 70361
+      },
+      {
+        "chunk_id": 60,
+        "score": 2.524601871798787,
+        "char_start": 54686,
+        "char_end": 55615
+      },
+      {
+        "chunk_id": 229,
+        "score": 2.4790368973071084,
+        "char_start": 204263,
+        "char_end": 205444
+      },
+      {
+        "chunk_id": 209,
+        "score": 2.4673607292733664,
+        "char_start": 185416,
+        "char_end": 186507
+      },
+      {
+        "chunk_id": 6,
+        "score": 2.4631841590296997,
+        "char_start": 5796,
+        "char_end": 7191
+      },
+      {
+        "chunk_id": 247,
+        "score": 2.455174645675973,
+        "char_start": 219166,
+        "char_end": 219866
+      },
+      {
+        "chunk_id": 214,
+        "score": 2.440837142133709,
+        "char_start": 190358,
+        "char_end": 191557
+      },
+      {
+        "chunk_id": 137,
+        "score": 2.3914107077792517,
+        "char_start": 118297,
+        "char_end": 119664
+      },
+      {
+        "chunk_id": 78,
+        "score": 2.3354196737956388,
+        "char_start": 71537,
+        "char_end": 72830
+      },
+      {
+        "chunk_id": 63,
+        "score": 2.2672091676678243,
+        "char_start": 56384,
+        "char_end": 57018
+      },
+      {
+        "chunk_id": 256,
+        "score": 2.219062179743738,
+        "char_start": 225578,
+        "char_end": 226395
+      },
+      {
+        "chunk_id": 132,
+        "score": 2.1845766381534646,
+        "char_start": 115249,
+        "char_end": 116143
+      },
+      {
+        "chunk_id": 197,
+        "score": 2.1557747679286434,
+        "char_start": 174537,
+        "char_end": 175688
+      },
+      {
+        "chunk_id": 208,
+        "score": 2.1526629603001344,
+        "char_start": 184575,
+        "char_end": 185416
+      },
+      {
+        "chunk_id": 33,
+        "score": 2.1464388134867542,
+        "char_start": 33302,
+        "char_end": 34244
+      },
+      {
+        "chunk_id": 0,
+        "score": 2.1365250974073002,
+        "char_start": 0,
+        "char_end": 689
+      },
+      {
+        "chunk_id": 5,
+        "score": 2.1197909598495874,
+        "char_start": 4645,
+        "char_end": 5796
+      },
+      {
+        "chunk_id": 107,
+        "score": 2.1182230994553697,
+        "char_start": 92876,
+        "char_end": 93559
+      },
+      {
+        "chunk_id": 140,
+        "score": 2.0825374453203205,
+        "char_start": 122187,
+        "char_end": 122949
+      },
+      {
+        "chunk_id": 20,
+        "score": 2.074117368972622,
+        "char_start": 21617,
+        "char_end": 23019
+      },
+      {
+        "chunk_id": 243,
+        "score": 2.039879211827123,
+        "char_start": 217180,
+        "char_end": 217560
+      },
+      {
+        "chunk_id": 108,
+        "score": 2.0292206185967765,
+        "char_start": 93559,
+        "char_end": 94787
+      },
+      {
+        "chunk_id": 35,
+        "score": 2.006316636133274,
+        "char_start": 35255,
+        "char_end": 36461
+      },
+      {
+        "chunk_id": 174,
+        "score": 2.0063094592213213,
+        "char_start": 153812,
+        "char_end": 154885
+      },
+      {
+        "chunk_id": 126,
+        "score": 2.0012067709042505,
+        "char_start": 110969,
+        "char_end": 111912
+      },
+      {
+        "chunk_id": 25,
+        "score": 1.9877381140779944,
+        "char_start": 26498,
+        "char_end": 27675
+      },
+      {
+        "chunk_id": 8,
+        "score": 1.981573587852257,
+        "char_start": 8468,
+        "char_end": 9671
+      },
+      {
+        "chunk_id": 215,
+        "score": 1.9531633247135918,
+        "char_start": 191557,
+        "char_end": 192782
+      },
+      {
+        "chunk_id": 239,
+        "score": 1.9523831352898309,
+        "char_start": 214386,
+        "char_end": 215492
+      },
+      {
+        "chunk_id": 205,
+        "score": 1.929879963568433,
+        "char_start": 182673,
+        "char_end": 183457
+      },
+      {
+        "chunk_id": 211,
+        "score": 1.8618999143656199,
+        "char_start": 187206,
+        "char_end": 188212
+      },
+      {
+        "chunk_id": 244,
+        "score": 1.8377869369424351,
+        "char_start": 217560,
+        "char_end": 218245
+      },
+      {
+        "chunk_id": 240,
+        "score": 1.832268912337556,
+        "char_start": 215492,
+        "char_end": 216340
+      },
+      {
+        "chunk_id": 265,
+        "score": 1.824580094356316,
+        "char_start": 231747,
+        "char_end": 232415
+      },
+      {
+        "chunk_id": 24,
+        "score": 1.8156168325760094,
+        "char_start": 25564,
+        "char_end": 26498
+      },
+      {
+        "chunk_id": 255,
+        "score": 1.8152191691138544,
+        "char_start": 225174,
+        "char_end": 225578
+      },
+      {
+        "chunk_id": 74,
+        "score": 1.8141648720154486,
+        "char_start": 66638,
+        "char_end": 67696
+      },
+      {
+        "chunk_id": 12,
+        "score": 1.8099651502120098,
+        "char_start": 12519,
+        "char_end": 13583
+      },
+      {
+        "chunk_id": 71,
+        "score": 1.8049384256017482,
+        "char_start": 63485,
+        "char_end": 64770
+      },
+      {
+        "chunk_id": 128,
+        "score": 1.787181209522313,
+        "char_start": 112868,
+        "char_end": 113673
+      },
+      {
+        "chunk_id": 139,
+        "score": 1.7803145677184475,
+        "char_start": 120944,
+        "char_end": 122187
+      },
+      {
+        "chunk_id": 124,
+        "score": 1.7686959462370453,
+        "char_start": 109256,
+        "char_end": 110262
+      },
+      {
+        "chunk_id": 248,
+        "score": 1.7595966185088017,
+        "char_start": 219866,
+        "char_end": 220888
+      },
+      {
+        "chunk_id": 232,
+        "score": 1.7529817269127725,
+        "char_start": 207443,
+        "char_end": 208523
+      },
+      {
+        "chunk_id": 210,
+        "score": 1.7448856652778335,
+        "char_start": 186507,
+        "char_end": 187206
+      },
+      {
+        "chunk_id": 19,
+        "score": 1.7317243736771235,
+        "char_start": 20358,
+        "char_end": 21617
+      },
+      {
+        "chunk_id": 175,
+        "score": 1.7196657576025962,
+        "char_start": 154885,
+        "char_end": 155690
+      },
+      {
+        "chunk_id": 231,
+        "score": 1.6788125643225174,
+        "char_start": 206439,
+        "char_end": 207443
+      },
+      {
+        "chunk_id": 115,
+        "score": 1.653297172966431,
+        "char_start": 101250,
+        "char_end": 102502
+      },
+      {
+        "chunk_id": 155,
+        "score": 1.650367159087974,
+        "char_start": 135679,
+        "char_end": 137043
+      },
+      {
+        "chunk_id": 59,
+        "score": 1.6470553000140156,
+        "char_start": 53420,
+        "char_end": 54686
+      },
+      {
+        "chunk_id": 17,
+        "score": 1.6393871852787307,
+        "char_start": 17915,
+        "char_end": 19032
+      },
+      {
+        "chunk_id": 72,
+        "score": 1.6183790263317333,
+        "char_start": 64770,
+        "char_end": 65687
+      },
+      {
+        "chunk_id": 198,
+        "score": 1.6010458298058026,
+        "char_start": 175688,
+        "char_end": 176894
+      },
+      {
+        "chunk_id": 73,
+        "score": 1.6005781270412627,
+        "char_start": 65687,
+        "char_end": 66638
+      },
+      {
+        "chunk_id": 111,
+        "score": 1.5962499254789821,
+        "char_start": 97012,
+        "char_end": 98106
+      },
+      {
+        "chunk_id": 41,
+        "score": 1.591261904428568,
+        "char_start": 41645,
+        "char_end": 42813
+      },
+      {
+        "chunk_id": 114,
+        "score": 1.5788089195956514,
+        "char_start": 100248,
+        "char_end": 101250
+      },
+      {
+        "chunk_id": 260,
+        "score": 1.5748525328964722,
+        "char_start": 229055,
+        "char_end": 229438
+      },
+      {
+        "chunk_id": 267,
+        "score": 1.5449066259997108,
+        "char_start": 233341,
+        "char_end": 234469
+      },
+      {
+        "chunk_id": 129,
+        "score": 1.5413169930593633,
+        "char_start": 113673,
+        "char_end": 114388
+      },
+      {
+        "chunk_id": 57,
+        "score": 1.4784032117814587,
+        "char_start": 51527,
+        "char_end": 52198
+      },
+      {
+        "chunk_id": 79,
+        "score": 1.4783937598641153,
+        "char_start": 72830,
+        "char_end": 74099
+      },
+      {
+        "chunk_id": 149,
+        "score": 1.4759896996071056,
+        "char_start": 129351,
+        "char_end": 130070
+      },
+      {
+        "chunk_id": 65,
+        "score": 1.4650659384190003,
+        "char_start": 58203,
+        "char_end": 58876
+      },
+      {
+        "chunk_id": 261,
+        "score": 1.4621681725798767,
+        "char_start": 229438,
+        "char_end": 230071
+      },
+      {
+        "chunk_id": 119,
+        "score": 1.458321683569577,
+        "char_start": 104633,
+        "char_end": 105607
+      },
+      {
+        "chunk_id": 158,
+        "score": 1.4571566584386642,
+        "char_start": 139649,
+        "char_end": 140844
+      },
+      {
+        "chunk_id": 3,
+        "score": 1.437036027296047,
+        "char_start": 2581,
+        "char_end": 3432
+      },
+      {
+        "chunk_id": 147,
+        "score": 1.4321033531449865,
+        "char_start": 127794,
+        "char_end": 128633
+      },
+      {
+        "chunk_id": 150,
+        "score": 1.4235714990618396,
+        "char_start": 130070,
+        "char_end": 130944
+      },
+      {
+        "chunk_id": 143,
+        "score": 1.4132154083216497,
+        "char_start": 124616,
+        "char_end": 125391
+      },
+      {
+        "chunk_id": 47,
+        "score": 1.3947003382139822,
+        "char_start": 46057,
+        "char_end": 46875
+      },
+      {
+        "chunk_id": 230,
+        "score": 1.3929906354836932,
+        "char_start": 205444,
+        "char_end": 206439
+      },
+      {
+        "chunk_id": 11,
+        "score": 1.3872616601254038,
+        "char_start": 11855,
+        "char_end": 12519
+      },
+      {
+        "chunk_id": 42,
+        "score": 1.383529486731371,
+        "char_start": 42813,
+        "char_end": 43723
+      },
+      {
+        "chunk_id": 199,
+        "score": 1.3702593927659552,
+        "char_start": 176894,
+        "char_end": 177848
+      },
+      {
+        "chunk_id": 180,
+        "score": 1.3598418056716457,
+        "char_start": 160350,
+        "char_end": 161674
+      },
+      {
+        "chunk_id": 104,
+        "score": 1.3497160926683474,
+        "char_start": 90749,
+        "char_end": 91362
+      },
+      {
+        "chunk_id": 251,
+        "score": 1.3483590121868285,
+        "char_start": 222610,
+        "char_end": 223010
+      },
+      {
+        "chunk_id": 156,
+        "score": 1.341686216370242,
+        "char_start": 137043,
+        "char_end": 138358
+      },
+      {
+        "chunk_id": 228,
+        "score": 1.3087692051317044,
+        "char_start": 203115,
+        "char_end": 204263
+      },
+      {
+        "chunk_id": 238,
+        "score": 1.2993998761413934,
+        "char_start": 213304,
+        "char_end": 214386
+      },
+      {
+        "chunk_id": 98,
+        "score": 1.2846257859240817,
+        "char_start": 86917,
+        "char_end": 87637
+      },
+      {
+        "chunk_id": 273,
+        "score": 1.275057142515241,
+        "char_start": 238538,
+        "char_end": 239188
+      },
+      {
+        "chunk_id": 183,
+        "score": 1.2667233565560743,
+        "char_start": 163260,
+        "char_end": 164132
+      },
+      {
+        "chunk_id": 84,
+        "score": 1.2665307087951074,
+        "char_start": 76697,
+        "char_end": 77534
+      },
+      {
+        "chunk_id": 164,
+        "score": 1.2635720987244656,
+        "char_start": 145692,
+        "char_end": 146643
+      },
+      {
+        "chunk_id": 264,
+        "score": 1.2545668717398086,
+        "char_start": 231343,
+        "char_end": 231747
+      },
+      {
+        "chunk_id": 117,
+        "score": 1.2537094093484002,
+        "char_start": 103331,
+        "char_end": 104077
+      },
+      {
+        "chunk_id": 203,
+        "score": 1.2524670021034452,
+        "char_start": 180749,
+        "char_end": 181770
+      },
+      {
+        "chunk_id": 110,
+        "score": 1.2521054705161132,
+        "char_start": 95900,
+        "char_end": 97012
+      },
+      {
+        "chunk_id": 21,
+        "score": 1.247111061924229,
+        "char_start": 23019,
+        "char_end": 23901
+      },
+      {
+        "chunk_id": 88,
+        "score": 1.2423521217478388,
+        "char_start": 79687,
+        "char_end": 80267
+      },
+      {
+        "chunk_id": 4,
+        "score": 1.236993621331087,
+        "char_start": 3432,
+        "char_end": 4645
+      },
+      {
+        "chunk_id": 64,
+        "score": 1.2243879322020745,
+        "char_start": 57018,
+        "char_end": 58203
+      },
+      {
+        "chunk_id": 127,
+        "score": 1.2208859401626817,
+        "char_start": 111912,
+        "char_end": 112868
+      },
+      {
+        "chunk_id": 94,
+        "score": 1.2056869495058011,
+        "char_start": 83884,
+        "char_end": 84582
+      },
+      {
+        "chunk_id": 32,
+        "score": 1.204931009329045,
+        "char_start": 32282,
+        "char_end": 33302
+      },
+      {
+        "chunk_id": 148,
+        "score": 1.203001120731139,
+        "char_start": 128633,
+        "char_end": 129351
+      },
+      {
+        "chunk_id": 87,
+        "score": 1.1972776054770993,
+        "char_start": 79017,
+        "char_end": 79687
+      },
+      {
+        "chunk_id": 34,
+        "score": 1.1861254042473526,
+        "char_start": 34244,
+        "char_end": 35255
+      },
+      {
+        "chunk_id": 120,
+        "score": 1.1854816860621076,
+        "char_start": 105607,
+        "char_end": 106483
+      },
+      {
+        "chunk_id": 182,
+        "score": 1.170605418567996,
+        "char_start": 162456,
+        "char_end": 163260
+      },
+      {
+        "chunk_id": 194,
+        "score": 1.170266889921625,
+        "char_start": 172297,
+        "char_end": 173074
+      },
+      {
+        "chunk_id": 18,
+        "score": 1.167461730002939,
+        "char_start": 19032,
+        "char_end": 20358
+      },
+      {
+        "chunk_id": 27,
+        "score": 1.158836440975188,
+        "char_start": 28793,
+        "char_end": 29570
+      },
+      {
+        "chunk_id": 91,
+        "score": 1.1535279286994697,
+        "char_start": 81731,
+        "char_end": 82440
+      },
+      {
+        "chunk_id": 282,
+        "score": 1.1517200353241364,
+        "char_start": 245167,
+        "char_end": 245609
+      },
+      {
+        "chunk_id": 66,
+        "score": 1.1499461980113779,
+        "char_start": 58876,
+        "char_end": 60011
+      },
+      {
+        "chunk_id": 106,
+        "score": 1.1456516677986528,
+        "char_start": 92115,
+        "char_end": 92876
+      },
+      {
+        "chunk_id": 272,
+        "score": 1.142262370922546,
+        "char_start": 237800,
+        "char_end": 238538
+      },
+      {
+        "chunk_id": 146,
+        "score": 1.1376552370157103,
+        "char_start": 127047,
+        "char_end": 127794
+      },
+      {
+        "chunk_id": 16,
+        "score": 1.1319142589754871,
+        "char_start": 16584,
+        "char_end": 17915
+      },
+      {
+        "chunk_id": 28,
+        "score": 1.1305884835068611,
+        "char_start": 29570,
+        "char_end": 30314
+      },
+      {
+        "chunk_id": 270,
+        "score": 1.1299213209078265,
+        "char_start": 236380,
+        "char_end": 237010
+      },
+      {
+        "chunk_id": 250,
+        "score": 1.120729019279465,
+        "char_start": 222022,
+        "char_end": 222610
+      },
+      {
+        "chunk_id": 58,
+        "score": 1.1143573287353872,
+        "char_start": 52198,
+        "char_end": 53420
+      },
+      {
+        "chunk_id": 170,
+        "score": 1.1027365975816528,
+        "char_start": 150147,
+        "char_end": 151412
+      },
+      {
+        "chunk_id": 121,
+        "score": 1.100422095201005,
+        "char_start": 106483,
+        "char_end": 107720
+      },
+      {
+        "chunk_id": 226,
+        "score": 1.098431459992358,
+        "char_start": 201464,
+        "char_end": 202177
+      },
+      {
+        "chunk_id": 138,
+        "score": 1.082551803625573,
+        "char_start": 119664,
+        "char_end": 120944
+      },
+      {
+        "chunk_id": 173,
+        "score": 1.0657606767508394,
+        "char_start": 153058,
+        "char_end": 153812
+      },
+      {
+        "chunk_id": 145,
+        "score": 1.0531822593134752,
+        "char_start": 126172,
+        "char_end": 127047
+      },
+      {
+        "chunk_id": 26,
+        "score": 1.0504497055163309,
+        "char_start": 27675,
+        "char_end": 28793
+      },
+      {
+        "chunk_id": 102,
+        "score": 1.0504064463222915,
+        "char_start": 89415,
+        "char_end": 90050
+      },
+      {
+        "chunk_id": 123,
+        "score": 1.04308761384591,
+        "char_start": 108450,
+        "char_end": 109256
+      },
+      {
+        "chunk_id": 144,
+        "score": 1.0289815140862881,
+        "char_start": 125391,
+        "char_end": 126172
+      },
+      {
+        "chunk_id": 216,
+        "score": 1.0269785666529971,
+        "char_start": 192782,
+        "char_end": 193829
+      },
+      {
+        "chunk_id": 151,
+        "score": 1.0132592896007175,
+        "char_start": 130944,
+        "char_end": 132250
+      },
+      {
+        "chunk_id": 278,
+        "score": 1.005466218637259,
+        "char_start": 242390,
+        "char_end": 243118
+      },
+      {
+        "chunk_id": 1,
+        "score": 1.0053701851227705,
+        "char_start": 689,
+        "char_end": 1470
+      },
+      {
+        "chunk_id": 252,
+        "score": 0.9927304493037279,
+        "char_start": 223010,
+        "char_end": 223463
+      },
+      {
+        "chunk_id": 113,
+        "score": 0.9767129645227858,
+        "char_start": 99147,
+        "char_end": 100248
+      },
+      {
+        "chunk_id": 193,
+        "score": 0.9701217766151464,
+        "char_start": 171525,
+        "char_end": 172297
+      },
+      {
+        "chunk_id": 142,
+        "score": 0.9553936449363962,
+        "char_start": 123740,
+        "char_end": 124616
+      },
+      {
+        "chunk_id": 280,
+        "score": 0.9549736302019994,
+        "char_start": 243754,
+        "char_end": 244491
+      },
+      {
+        "chunk_id": 70,
+        "score": 0.9529996733406644,
+        "char_start": 62222,
+        "char_end": 63485
+      },
+      {
+        "chunk_id": 109,
+        "score": 0.9520527222509461,
+        "char_start": 94787,
+        "char_end": 95900
+      },
+      {
+        "chunk_id": 279,
+        "score": 0.9502656517973613,
+        "char_start": 243118,
+        "char_end": 243754
+      },
+      {
+        "chunk_id": 15,
+        "score": 0.9400901632072473,
+        "char_start": 15549,
+        "char_end": 16584
+      },
+      {
+        "chunk_id": 186,
+        "score": 0.9279848090132085,
+        "char_start": 165712,
+        "char_end": 166565
+      },
+      {
+        "chunk_id": 36,
+        "score": 0.9250007426577103,
+        "char_start": 36461,
+        "char_end": 37428
+      },
+      {
+        "chunk_id": 85,
+        "score": 0.9209222852299491,
+        "char_start": 77534,
+        "char_end": 78363
+      },
+      {
+        "chunk_id": 257,
+        "score": 0.9185912513383232,
+        "char_start": 226395,
+        "char_end": 227622
+      },
+      {
+        "chunk_id": 263,
+        "score": 0.9184795478717119,
+        "char_start": 230929,
+        "char_end": 231343
+      },
+      {
+        "chunk_id": 179,
+        "score": 0.9161104129977236,
+        "char_start": 159113,
+        "char_end": 160350
+      },
+      {
+        "chunk_id": 141,
+        "score": 0.9021055331637533,
+        "char_start": 122949,
+        "char_end": 123740
+      },
+      {
+        "chunk_id": 277,
+        "score": 0.9009873070558241,
+        "char_start": 241711,
+        "char_end": 242390
+      },
+      {
+        "chunk_id": 13,
+        "score": 0.8932134087440743,
+        "char_start": 13583,
+        "char_end": 14502
+      },
+      {
+        "chunk_id": 92,
+        "score": 0.8866644215876806,
+        "char_start": 82440,
+        "char_end": 83192
+      },
+      {
+        "chunk_id": 99,
+        "score": 0.8829504874719987,
+        "char_start": 87637,
+        "char_end": 88243
+      },
+      {
+        "chunk_id": 233,
+        "score": 0.8820862748572686,
+        "char_start": 208523,
+        "char_end": 209424
+      },
+      {
+        "chunk_id": 154,
+        "score": 0.8688518644030419,
+        "char_start": 134291,
+        "char_end": 135679
+      },
+      {
+        "chunk_id": 96,
+        "score": 0.8650340045484726,
+        "char_start": 85417,
+        "char_end": 86142
+      },
+      {
+        "chunk_id": 75,
+        "score": 0.8575262560808546,
+        "char_start": 67696,
+        "char_end": 68996
+      },
+      {
+        "chunk_id": 136,
+        "score": 0.8501207909836126,
+        "char_start": 117637,
+        "char_end": 118297
+      },
+      {
+        "chunk_id": 51,
+        "score": 0.8383393240580145,
+        "char_start": 48628,
+        "char_end": 49623
+      },
+      {
+        "chunk_id": 22,
+        "score": 0.8372294244790589,
+        "char_start": 23901,
+        "char_end": 24814
+      },
+      {
+        "chunk_id": 67,
+        "score": 0.8300305436617746,
+        "char_start": 60011,
+        "char_end": 61072
+      },
+      {
+        "chunk_id": 37,
+        "score": 0.8174378552248563,
+        "char_start": 37428,
+        "char_end": 38738
+      },
+      {
+        "chunk_id": 46,
+        "score": 0.8111203595426749,
+        "char_start": 45055,
+        "char_end": 46057
+      },
+      {
+        "chunk_id": 217,
+        "score": 0.7986451953217126,
+        "char_start": 193829,
+        "char_end": 194882
+      },
+      {
+        "chunk_id": 176,
+        "score": 0.7891710582481472,
+        "char_start": 155690,
+        "char_end": 156970
+      },
+      {
+        "chunk_id": 100,
+        "score": 0.7857698253675383,
+        "char_start": 88243,
+        "char_end": 88783
+      },
+      {
+        "chunk_id": 268,
+        "score": 0.7798461939672541,
+        "char_start": 234469,
+        "char_end": 235592
+      },
+      {
+        "chunk_id": 178,
+        "score": 0.7702639957701843,
+        "char_start": 158159,
+        "char_end": 159113
+      },
+      {
+        "chunk_id": 162,
+        "score": 0.7529748745647471,
+        "char_start": 143938,
+        "char_end": 144591
+      },
+      {
+        "chunk_id": 275,
+        "score": 0.7408073879687578,
+        "char_start": 240002,
+        "char_end": 240813
+      },
+      {
+        "chunk_id": 40,
+        "score": 0.7374439376196621,
+        "char_start": 40598,
+        "char_end": 41645
+      },
+      {
+        "chunk_id": 218,
+        "score": 0.7348372035982362,
+        "char_start": 194882,
+        "char_end": 195739
+      },
+      {
+        "chunk_id": 185,
+        "score": 0.7283919421137292,
+        "char_start": 164894,
+        "char_end": 165712
+      },
+      {
+        "chunk_id": 112,
+        "score": 0.7192554769058461,
+        "char_start": 98106,
+        "char_end": 99147
+      },
+      {
+        "chunk_id": 171,
+        "score": 0.7087996170338985,
+        "char_start": 151412,
+        "char_end": 152421
+      },
+      {
+        "chunk_id": 163,
+        "score": 0.7066078726169548,
+        "char_start": 144591,
+        "char_end": 145692
+      },
+      {
+        "chunk_id": 206,
+        "score": 0.7019355843859802,
+        "char_start": 183457,
+        "char_end": 184107
+      },
+      {
+        "chunk_id": 30,
+        "score": 0.6962522391607618,
+        "char_start": 30769,
+        "char_end": 31607
+      },
+      {
+        "chunk_id": 166,
+        "score": 0.6824486288755315,
+        "char_start": 147875,
+        "char_end": 148728
+      },
+      {
+        "chunk_id": 204,
+        "score": 0.6815629538909592,
+        "char_start": 181770,
+        "char_end": 182673
+      },
+      {
+        "chunk_id": 90,
+        "score": 0.6700661605172378,
+        "char_start": 81040,
+        "char_end": 81731
+      },
+      {
+        "chunk_id": 271,
+        "score": 0.6684913109147651,
+        "char_start": 237010,
+        "char_end": 237800
+      },
+      {
+        "chunk_id": 159,
+        "score": 0.6602982015158002,
+        "char_start": 140844,
+        "char_end": 141883
+      },
+      {
+        "chunk_id": 281,
+        "score": 0.6545665242433867,
+        "char_start": 244491,
+        "char_end": 245167
+      },
+      {
+        "chunk_id": 31,
+        "score": 0.6489189842319085,
+        "char_start": 31607,
+        "char_end": 32282
+      },
+      {
+        "chunk_id": 276,
+        "score": 0.6479459931282616,
+        "char_start": 240813,
+        "char_end": 241711
+      },
+      {
+        "chunk_id": 161,
+        "score": 0.6408913338979064,
+        "char_start": 142845,
+        "char_end": 143938
+      },
+      {
+        "chunk_id": 274,
+        "score": 0.6389719355538026,
+        "char_start": 239188,
+        "char_end": 240002
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.6367844127965809,
+        "char_start": 10665,
+        "char_end": 11855
+      },
+      {
+        "chunk_id": 249,
+        "score": 0.6305151717455059,
+        "char_start": 220888,
+        "char_end": 222022
+      },
+      {
+        "chunk_id": 9,
+        "score": 0.6259229515603912,
+        "char_start": 9671,
+        "char_end": 10665
+      },
+      {
+        "chunk_id": 50,
+        "score": 0.6102358767193682,
+        "char_start": 47707,
+        "char_end": 48628
+      },
+      {
+        "chunk_id": 207,
+        "score": 0.6088733613294867,
+        "char_start": 184107,
+        "char_end": 184575
+      },
+      {
+        "chunk_id": 81,
+        "score": 0.6068696018757449,
+        "char_start": 74792,
+        "char_end": 75429
+      },
+      {
+        "chunk_id": 130,
+        "score": 0.6020466448786737,
+        "char_start": 114388,
+        "char_end": 114842
+      },
+      {
+        "chunk_id": 89,
+        "score": 0.5960893015849501,
+        "char_start": 80267,
+        "char_end": 81040
+      },
+      {
+        "chunk_id": 133,
+        "score": 0.59588257520951,
+        "char_start": 116143,
+        "char_end": 116651
+      },
+      {
+        "chunk_id": 258,
+        "score": 0.5920759596925605,
+        "char_start": 227622,
+        "char_end": 228548
+      },
+      {
+        "chunk_id": 165,
+        "score": 0.588517448846685,
+        "char_start": 146643,
+        "char_end": 147875
+      },
+      {
+        "chunk_id": 236,
+        "score": 0.583313326929926,
+        "char_start": 211270,
+        "char_end": 212360
+      },
+      {
+        "chunk_id": 241,
+        "score": 0.5793394995580187,
+        "char_start": 216340,
+        "char_end": 216784
+      },
+      {
+        "chunk_id": 95,
+        "score": 0.5756687613739084,
+        "char_start": 84582,
+        "char_end": 85417
+      },
+      {
+        "chunk_id": 191,
+        "score": 0.5691064077670474,
+        "char_start": 169990,
+        "char_end": 170744
+      },
+      {
+        "chunk_id": 221,
+        "score": 0.5680099015952871,
+        "char_start": 197396,
+        "char_end": 198346
+      },
+      {
+        "chunk_id": 125,
+        "score": 0.5660139771586558,
+        "char_start": 110262,
+        "char_end": 110969
+      },
+      {
+        "chunk_id": 153,
+        "score": 0.5627367717836658,
+        "char_start": 133378,
+        "char_end": 134291
+      },
+      {
+        "chunk_id": 80,
+        "score": 0.5602303829437617,
+        "char_start": 74099,
+        "char_end": 74792
+      },
+      {
+        "chunk_id": 83,
+        "score": 0.5386495602509777,
+        "char_start": 76026,
+        "char_end": 76697
+      },
+      {
+        "chunk_id": 177,
+        "score": 0.5368167132155313,
+        "char_start": 156970,
+        "char_end": 158159
+      },
+      {
+        "chunk_id": 259,
+        "score": 0.533432041845413,
+        "char_start": 228548,
+        "char_end": 229055
+      },
+      {
+        "chunk_id": 225,
+        "score": 0.5192918306732375,
+        "char_start": 200745,
+        "char_end": 201464
+      },
+      {
+        "chunk_id": 269,
+        "score": 0.5060294434428202,
+        "char_start": 235592,
+        "char_end": 236380
+      },
+      {
+        "chunk_id": 200,
+        "score": 0.5038030839317303,
+        "char_start": 177848,
+        "char_end": 178932
+      },
+      {
+        "chunk_id": 101,
+        "score": 0.4980715296935992,
+        "char_start": 88783,
+        "char_end": 89415
+      },
+      {
+        "chunk_id": 122,
+        "score": 0.49180411558332926,
+        "char_start": 107720,
+        "char_end": 108450
+      },
+      {
+        "chunk_id": 135,
+        "score": 0.4880187524900368,
+        "char_start": 117061,
+        "char_end": 117637
+      },
+      {
+        "chunk_id": 14,
+        "score": 0.47982352813894574,
+        "char_start": 14502,
+        "char_end": 15549
+      },
+      {
+        "chunk_id": 93,
+        "score": 0.469408827373616,
+        "char_start": 83192,
+        "char_end": 83884
+      },
+      {
+        "chunk_id": 184,
+        "score": 0.4628837194693001,
+        "char_start": 164132,
+        "char_end": 164894
+      },
+      {
+        "chunk_id": 152,
+        "score": 0.46252295170970226,
+        "char_start": 132250,
+        "char_end": 133378
+      },
+      {
+        "chunk_id": 262,
+        "score": 0.4606929442053893,
+        "char_start": 230071,
+        "char_end": 230929
+      },
+      {
+        "chunk_id": 49,
+        "score": 0.4588114393645006,
+        "char_start": 47295,
+        "char_end": 47707
+      },
+      {
+        "chunk_id": 196,
+        "score": 0.4495675704510264,
+        "char_start": 173804,
+        "char_end": 174537
+      },
+      {
+        "chunk_id": 189,
+        "score": 0.4458353591902433,
+        "char_start": 168243,
+        "char_end": 169093
+      },
+      {
+        "chunk_id": 38,
+        "score": 0.44119235384078215,
+        "char_start": 38738,
+        "char_end": 39743
+      },
+      {
+        "chunk_id": 116,
+        "score": 0.44091309025542463,
+        "char_start": 102502,
+        "char_end": 103331
+      },
+      {
+        "chunk_id": 192,
+        "score": 0.4405981943538263,
+        "char_start": 170744,
+        "char_end": 171525
+      },
+      {
+        "chunk_id": 82,
+        "score": 0.43764570757966614,
+        "char_start": 75429,
+        "char_end": 76026
+      },
+      {
+        "chunk_id": 222,
+        "score": 0.43550581529394555,
+        "char_start": 198346,
+        "char_end": 199213
+      },
+      {
+        "chunk_id": 181,
+        "score": 0.4263633163147176,
+        "char_start": 161674,
+        "char_end": 162456
+      },
+      {
+        "chunk_id": 202,
+        "score": 0.4217421436238603,
+        "char_start": 179943,
+        "char_end": 180749
+      },
+      {
+        "chunk_id": 157,
+        "score": 0.42114599681404813,
+        "char_start": 138358,
+        "char_end": 139649
+      },
+      {
+        "chunk_id": 201,
+        "score": 0.4207355500357128,
+        "char_start": 178932,
+        "char_end": 179943
+      },
+      {
+        "chunk_id": 23,
+        "score": 0.41746750437421565,
+        "char_start": 24814,
+        "char_end": 25564
+      },
+      {
+        "chunk_id": 235,
+        "score": 0.40347029565371556,
+        "char_start": 210302,
+        "char_end": 211270
+      },
+      {
+        "chunk_id": 169,
+        "score": 0.39795230658755504,
+        "char_start": 149579,
+        "char_end": 150147
+      },
+      {
+        "chunk_id": 53,
+        "score": 0.39149685542009627,
+        "char_start": 50021,
+        "char_end": 50400
+      },
+      {
+        "chunk_id": 160,
+        "score": 0.37429687236316733,
+        "char_start": 141883,
+        "char_end": 142845
+      },
+      {
+        "chunk_id": 97,
+        "score": 0.36732874090587436,
+        "char_start": 86142,
+        "char_end": 86917
+      },
+      {
+        "chunk_id": 237,
+        "score": 0.35663657988131436,
+        "char_start": 212360,
+        "char_end": 213304
+      },
+      {
+        "chunk_id": 118,
+        "score": 0.3558571944466699,
+        "char_start": 104077,
+        "char_end": 104633
+      },
+      {
+        "chunk_id": 223,
+        "score": 0.34953180728022326,
+        "char_start": 199213,
+        "char_end": 199978
+      },
+      {
+        "chunk_id": 242,
+        "score": 0.32591680957765806,
+        "char_start": 216784,
+        "char_end": 217180
+      },
+      {
+        "chunk_id": 220,
+        "score": 0.30150023969946665,
+        "char_start": 196516,
+        "char_end": 197396
+      },
+      {
+        "chunk_id": 195,
+        "score": 0.2933968182825804,
+        "char_start": 173074,
+        "char_end": 173804
+      },
+      {
+        "chunk_id": 105,
+        "score": 0.28211144506438274,
+        "char_start": 91362,
+        "char_end": 92115
+      },
+      {
+        "chunk_id": 48,
+        "score": 0.26364676096323103,
+        "char_start": 46875,
+        "char_end": 47295
+      },
+      {
+        "chunk_id": 45,
+        "score": 0.2607334476621264,
+        "char_start": 44608,
+        "char_end": 45055
+      },
+      {
+        "chunk_id": 167,
+        "score": 0.2607334476621264,
+        "char_start": 148728,
+        "char_end": 149153
+      },
+      {
+        "chunk_id": 44,
+        "score": 0.2593125463607716,
+        "char_start": 44178,
+        "char_end": 44608
+      },
+      {
+        "chunk_id": 246,
+        "score": 0.25653907040187507,
+        "char_start": 218762,
+        "char_end": 219166
+      },
+      {
+        "chunk_id": 43,
+        "score": 0.25518529277060564,
+        "char_start": 43723,
+        "char_end": 44178
+      },
+      {
+        "chunk_id": 86,
+        "score": 0.23433626668393887,
+        "char_start": 78363,
+        "char_end": 79017
+      },
+      {
+        "chunk_id": 187,
+        "score": 0.22758904618426232,
+        "char_start": 166565,
+        "char_end": 167385
+      },
+      {
+        "chunk_id": 224,
+        "score": 0.22193808462108486,
+        "char_start": 199978,
+        "char_end": 200745
+      },
+      {
+        "chunk_id": 39,
+        "score": 0.2210633326917909,
+        "char_start": 39743,
+        "char_end": 40598
+      },
+      {
+        "chunk_id": 188,
+        "score": 0.21076370198102903,
+        "char_start": 167385,
+        "char_end": 168243
+      },
+      {
+        "chunk_id": 61,
+        "score": 0.20987715150639286,
+        "char_start": 55615,
+        "char_end": 56015
+      },
+      {
+        "chunk_id": 62,
+        "score": 0.18940561066898812,
+        "char_start": 56015,
+        "char_end": 56384
+      },
+      {
+        "chunk_id": 56,
+        "score": 0.1884367776624881,
+        "char_start": 51148,
+        "char_end": 51527
+      },
+      {
+        "chunk_id": 190,
+        "score": 0.17306219427984515,
+        "char_start": 169093,
+        "char_end": 169990
+      },
+      {
+        "chunk_id": 234,
+        "score": 0.16713790716309354,
+        "char_start": 209424,
+        "char_end": 210302
+      },
+      {
+        "chunk_id": 103,
+        "score": 0.15786664441685527,
+        "char_start": 90050,
+        "char_end": 90749
+      },
+      {
+        "chunk_id": 245,
+        "score": 0.1465619381819352,
+        "char_start": 218245,
+        "char_end": 218762
+      },
+      {
+        "chunk_id": 168,
+        "score": 0.1310889826755716,
+        "char_start": 149153,
+        "char_end": 149579
+      },
+      {
+        "chunk_id": 69,
+        "score": 0.12218027867592648,
+        "char_start": 61646,
+        "char_end": 62222
+      },
+      {
+        "chunk_id": 219,
+        "score": 0.11525216293678237,
+        "char_start": 195739,
+        "char_end": 196516
+      },
+      {
+        "chunk_id": 172,
+        "score": 0.07202930030174506,
+        "char_start": 152421,
+        "char_end": 153058
+      },
+      {
+        "chunk_id": 134,
+        "score": 0.0648281365901929,
+        "char_start": 116651,
+        "char_end": 117061
+      },
+      {
+        "chunk_id": 68,
+        "score": 0.05470873802714526,
+        "char_start": 61072,
+        "char_end": 61646
+      },
+      {
+        "chunk_id": 29,
+        "score": 0.0,
+        "char_start": 30314,
+        "char_end": 30769
+      },
+      {
+        "chunk_id": 52,
+        "score": 0.0,
+        "char_start": 49623,
+        "char_end": 50021
+      },
+      {
+        "chunk_id": 54,
+        "score": 0.0,
+        "char_start": 50400,
+        "char_end": 50768
+      },
+      {
+        "chunk_id": 55,
+        "score": 0.0,
+        "char_start": 50768,
+        "char_end": 51148
+      },
+      {
+        "chunk_id": 131,
+        "score": 0.0,
+        "char_start": 114842,
+        "char_end": 115249
+      }
+    ],
+    "selected_order": [
+      0,
+      2,
+      5,
+      6,
+      7,
+      33,
+      60,
+      63,
+      76,
+      77,
+      78,
+      107,
+      132,
+      137,
+      140,
+      197,
+      208,
+      209,
+      212,
+      213,
+      214,
+      227,
+      229,
+      247,
+      253,
+      254,
+      256,
+      266
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 0,
+      "char_start": 0,
+      "char_end": 689,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 2,
+      "char_start": 1470,
+      "char_end": 2581,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 5,
+      "char_start": 4645,
+      "char_end": 5796,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 6,
+      "char_start": 5796,
+      "char_end": 7191,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 7,
+      "char_start": 7191,
+      "char_end": 8468,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 33,
+      "char_start": 33302,
+      "char_end": 34244,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 60,
+      "char_start": 54686,
+      "char_end": 55615,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 63,
+      "char_start": 56384,
+      "char_end": 57018,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 76,
+      "char_start": 68996,
+      "char_end": 70361,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 77,
+      "char_start": 70361,
+      "char_end": 71537,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 78,
+      "char_start": 71537,
+      "char_end": 72830,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 107,
+      "char_start": 92876,
+      "char_end": 93559,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 132,
+      "char_start": 115249,
+      "char_end": 116143,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 137,
+      "char_start": 118297,
+      "char_end": 119664,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 140,
+      "char_start": 122187,
+      "char_end": 122949,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 197,
+      "char_start": 174537,
+      "char_end": 175688,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 208,
+      "char_start": 184575,
+      "char_end": 185416,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 209,
+      "char_start": 185416,
+      "char_end": 186507,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 212,
+      "char_start": 188212,
+      "char_end": 189338,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 213,
+      "char_start": 189338,
+      "char_end": 190358,
+      "token_count": 253
+    },
+    {
+      "chunk_id": 214,
+      "char_start": 190358,
+      "char_end": 191557,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 227,
+      "char_start": 202177,
+      "char_end": 203115,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 229,
+      "char_start": 204263,
+      "char_end": 205444,
+      "token_count": 254
+    },
+    {
+      "chunk_id": 247,
+      "char_start": 219166,
+      "char_end": 219866,
+      "token_count": 256
+    },
+    {
+      "chunk_id": 253,
+      "char_start": 223463,
+      "char_end": 224433,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 254,
+      "char_start": 224433,
+      "char_end": 225174,
+      "token_count": 255
+    },
+    {
+      "chunk_id": 256,
+      "char_start": 225578,
+      "char_end": 226395,
+      "token_count": 252
+    },
+    {
+      "chunk_id": 266,
+      "char_start": 232415,
+      "char_end": 233341,
+      "token_count": 255
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 15.012549459,
+  "schema_version": "d2.memory.v1",
+  "context_id": "Loong_a4eeba309d49efc8",
+  "goal_id": "Loong_a4eeba309d49efc8_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 7992045535558078535,
+  "ratio": 0.1,
+  "source_tokens": 71456,
+  "limit_tokens": 7145,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 7145,
+  "retained_tokens": 7118,
+  "budget_utilization": 0.9962211336599021,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "a4eeba309d49efc8112aa7e4672e78163a0664030d78eeb703c7d267d6377b14",
+  "memory_sha256": "35ed3a912c49e27e96ec313d6a3f37300a755f3c3712896ceeabcd53e8fc9f08",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "8cb41c38304cd0a36029ef90e3ee3d41ace8317f8c9732474a51cc965576c9cb",
+  "generated_tokens": 7118,
+  "truncated": false,
+  "finished_at": "2026-12-09T06:10:17Z"
+}

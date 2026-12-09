@@ -1,0 +1,163 @@
+{
+  "status": "ok",
+  "memory": "Mayor, of nothing further. Thank you. See no other council comment. There is a motion on the floor. Members, please go out and cast your votes on the motion as submitted by Councilwoman Price. Motion carries seven zero. Thank you. Hearing number two.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 11
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "goal_term_idf_greedy_fit_v1",
+    "goal_terms": [
+      "account",
+      "and",
+      "boathouse",
+      "complaints",
+      "conditions",
+      "entertainment",
+      "for",
+      "hearing",
+      "how",
+      "license",
+      "noise",
+      "of",
+      "permit",
+      "proposed",
+      "public",
+      "residents",
+      "restaurant",
+      "restrictions",
+      "s",
+      "shaped",
+      "the",
+      "understand"
+    ],
+    "zero_score_fallback": false,
+    "candidate_order": [
+      1,
+      9,
+      0,
+      3,
+      6,
+      7,
+      2,
+      8,
+      4,
+      5,
+      10
+    ],
+    "scores": [
+      {
+        "chunk_id": 1,
+        "score": 1.3041896308075367,
+        "char_start": 1339,
+        "char_end": 2566
+      },
+      {
+        "chunk_id": 9,
+        "score": 1.088825551148644,
+        "char_start": 10532,
+        "char_end": 11798
+      },
+      {
+        "chunk_id": 0,
+        "score": 0.8215685765744122,
+        "char_start": 0,
+        "char_end": 1339
+      },
+      {
+        "chunk_id": 3,
+        "score": 0.8120915417026104,
+        "char_start": 3689,
+        "char_end": 4755
+      },
+      {
+        "chunk_id": 6,
+        "score": 0.7285700243086388,
+        "char_start": 6879,
+        "char_end": 8077
+      },
+      {
+        "chunk_id": 7,
+        "score": 0.5061141516864667,
+        "char_start": 8077,
+        "char_end": 9291
+      },
+      {
+        "chunk_id": 2,
+        "score": 0.4885016515356454,
+        "char_start": 2566,
+        "char_end": 3689
+      },
+      {
+        "chunk_id": 8,
+        "score": 0.4399668029410503,
+        "char_start": 9291,
+        "char_end": 10532
+      },
+      {
+        "chunk_id": 4,
+        "score": 0.3526881655842763,
+        "char_start": 4755,
+        "char_end": 5813
+      },
+      {
+        "chunk_id": 5,
+        "score": 0.2283476614607487,
+        "char_start": 5813,
+        "char_end": 6879
+      },
+      {
+        "chunk_id": 10,
+        "score": 0.14493418607015038,
+        "char_start": 11798,
+        "char_end": 12048
+      }
+    ],
+    "selected_order": [
+      10
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 10,
+      "char_start": 11798,
+      "char_end": 12048,
+      "token_count": 54
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.04065283399999997,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_3390f19717e2c1c5",
+  "goal_id": "MeetingBank_3390f19717e2c1c5_g03",
+  "strategy": "relevant_chunks",
+  "repeat": 0,
+  "seed": 15213645265423834998,
+  "ratio": 0.05,
+  "source_tokens": 2600,
+  "limit_tokens": 130,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 130,
+  "retained_tokens": 54,
+  "budget_utilization": 0.4153846153846154,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "3390f19717e2c1c577b528b1657c2929ce7aaeb569a275edb1b1a7ea674392a9",
+  "memory_sha256": "201a6df487fa2310ef26a0e3a94c1ef60c8a6286db0e10f03321c51f0295d12a",
+  "type": "memory",
+  "model": "hy4-flash",
+  "run_fingerprint": "3cd4a93e0fe98aa3f1d65349798fdea42b303308d202a2c7370c34284722ff67",
+  "generated_tokens": 54,
+  "truncated": false,
+  "finished_at": "2026-12-07T14:05:13Z"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "10%",
+  "ratio": 0.1,
+  "question_id": "SWE-agent_30535cdc58c48a1f_q031",
+  "context_id": "SWE-agent_30535cdc58c48a1f",
+  "goal_id": "SWE-agent_30535cdc58c48a1f_g04",
+  "status": "ok",
+  "answer": "The bug report says success should be indicated by `True`. In the fcntl implementation, a successful `fcntl.flock` call returns `0`, and the code returns `ret == 0`, i.e. `True` — so both `lock` and `unlock` return `True` on success (2 outcomes). In the fallback implementation, the body simply runs and returns `True` for both `lock` and `unlock` (2 outcomes). All four normal outcomes return `True`, so the fraction is **4/4 = 1 (all four outcomes)**.",
+  "finished_at": "2026-12-09T05:35:24Z"
+}

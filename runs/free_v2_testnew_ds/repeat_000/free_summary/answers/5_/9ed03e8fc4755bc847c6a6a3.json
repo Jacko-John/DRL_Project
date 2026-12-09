@@ -1,0 +1,12 @@
+{
+  "type": "answer",
+  "model": "deepseek-v4.1-flash",
+  "condition": "5%",
+  "ratio": 0.05,
+  "question_id": "LongCodeBench_c3856c283bb0263e_q142",
+  "context_id": "LongCodeBench_c3856c283bb0263e",
+  "goal_id": "LongCodeBench_c3856c283bb0263e_g04",
+  "status": "ok",
+  "answer": "The provided source only documents `src/_pytest/pastebin.py`; it does not include `src/_pytest/tmpdir.py` or `src/_pytest/mark/evaluate.py`, so the exception types for (i) and (ii) cannot be determined from SOURCE_CONTEXT.\n\nFor (iii), the terminal-summary handler for `failed` catches `AttributeError` (falling back to `tr._getfailureheadline(rep)`).\n\nTherefore, the comparison of which catch has the most distinct exception types and by how many cannot be answered from the provided source.",
+  "finished_at": "2026-12-09T08:14:36Z"
+}

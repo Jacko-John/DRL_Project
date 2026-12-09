@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "States may borrow from the federal UTF loan account (FUA) when SUTA revenue and UTF balances are insufficient, but must still pay UC benefits. Repayment is due by November 10 after the second consecutive January 1 with an outstanding loan—about 22–34 months, depending on borrowing date. Otherwise, the FUTA credit is reduced: initially 0.3 percentage points (net rate 0.6%→0.9%, +$21/employee), then +0.3 yearly (year two: 1.2%, +$42 cumulative). A 2.7 add-on begins in year three; the BCR add-on replaces it in year five. Any January 1 without a balance resets the count. Interest applies to new loans not repaid by fiscal year-end, at the UTF fourth-quarter earnings yield",
+  "prompt_version": "d2-free-summary-v2",
+  "summary_format": "free_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 278,
+  "post_rewrite_output_tokens": 267,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 267,
+      "kept_tokens": 173,
+      "removed_token_start": 173,
+      "removed_token_end": 267,
+      "removed_char_start": 675,
+      "removed_char_end": 1025,
+      "removed_text": " (2018: 2.3081%; 2019 loans), capped at 10%; pre-April 1, 1982 loans were interest-free. Interest cannot be paid from SUTA or state UTF funds; failure risks loss of certification, administrative grants, and employers’ state tax credit. As of January 29, 2019, about $68.3 million was outstanding; only the U.S. Virgin Islands had an outstanding loan."
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-5aa78312-b0ea-9b5b-956b-6b0940732e06",
+      "prompt_sha256": "414db659469b754ead623ba5565c50e99782ae26c039e69a834b30c1c174bfdc",
+      "latency_seconds": 3.6375953749999894,
+      "api_usage": {
+        "prompt_tokens": 3758,
+        "completion_tokens": 278,
+        "total_tokens": 4036
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 278,
+      "output_text": "States may borrow from the federal Unemployment Trust Fund (UTF) loan account (FUA) when SUTA revenue and UTF balances are insufficient; they must still pay UC benefits. Repayment is due by November 10 after the second consecutive January 1 with an outstanding loan—roughly 22–34 months, depending on borrowing date. Otherwise, the state’s FUTA credit is reduced: initially 0.3 percentage points (net rate 0.6%→0.9%, +$21/employee), then +0.3 each year (year two: 1.2%, +$42 cumulative). A 2.7 add-on begins in year three; the BCR add-on replaces it in year five. Any January 1 without a balance resets the count. Interest applies to new loans not repaid by fiscal year-end, at the UTF fourth-quarter earnings yield (2018: 2.3081%; 2019 loans), capped at 10%; pre-April 1, 1982 loans were interest-free. Interest cannot be paid from SUTA or state UTF funds; failure risks loss of program certification, administrative grants, and employers’ state tax credit. As of January 29, 2019, about $68.3 million was outstanding; only the U.S. Virgin Islands had an outstanding loan."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-38e09647-0f46-9500-a614-a759cdabf032",
+      "prompt_sha256": "90a1a18db9cc97053d5c7ca7aadbbd89de3ff88962880e9f68a47657adadda50",
+      "latency_seconds": 2.444561207999982,
+      "api_usage": {
+        "prompt_tokens": 4075,
+        "completion_tokens": 267,
+        "total_tokens": 4342
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 267,
+      "output_text": "States may borrow from the federal UTF loan account (FUA) when SUTA revenue and UTF balances are insufficient, but must still pay UC benefits. Repayment is due by November 10 after the second consecutive January 1 with an outstanding loan—about 22–34 months, depending on borrowing date. Otherwise, the FUTA credit is reduced: initially 0.3 percentage points (net rate 0.6%→0.9%, +$21/employee), then +0.3 yearly (year two: 1.2%, +$42 cumulative). A 2.7 add-on begins in year three; the BCR add-on replaces it in year five. Any January 1 without a balance resets the count. Interest applies to new loans not repaid by fiscal year-end, at the UTF fourth-quarter earnings yield (2018: 2.3081%; 2019 loans), capped at 10%; pre-April 1, 1982 loans were interest-free. Interest cannot be paid from SUTA or state UTF funds; failure risks loss of certification, administrative grants, and employers’ state tax credit. As of January 29, 2019, about $68.3 million was outstanding; only the U.S. Virgin Islands had an outstanding loan."
+    }
+  ],
+  "llm_total_latency_seconds": 6.082156582999971,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.6453217080000115,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_ea5727d83f8c4048",
+  "goal_id": "LEval_ea5727d83f8c4048_g04",
+  "strategy": "free_summary",
+  "repeat": 0,
+  "seed": 11184466132442008341,
+  "ratio": 0.05,
+  "source_tokens": 3470,
+  "limit_tokens": 173,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 173,
+  "retained_tokens": 173,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "ea5727d83f8c40486caa4e89b3c9a480482a7dae18302b090afa3101421a27de",
+  "memory_sha256": "7af577861612e7b334a38c50259ff8358ced47f66dfd14432b87fbdf890eb097",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ba372bc8e74c412bd1c4b8315dbc7416c3db612c3cf6e21d12c71c71563ca4a2",
+  "generated_tokens": 278,
+  "truncated": true,
+  "finished_at": "2026-12-09T08:06:53Z"
+}

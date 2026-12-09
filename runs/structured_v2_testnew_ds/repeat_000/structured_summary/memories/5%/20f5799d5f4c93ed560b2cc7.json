@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Meeting format change: Austin, Super and Mongo recommend requesting city manager identify and implement health and safety protocols to allow mayor and City Council to resume in-person meetings; substitute motion for video until safe was seconded by Vice Mayor Richardson and carried.\n\nApplicability conditions:\n[R1] In-person resumption: Requires health and safety protocols, union meet-and-confer on changed working conditions, and staff vaccination; video via WebEx can proceed now.\n\nExceptions:\n[R1] Translation software not ready within weeks -> does not prevent showing WebEx video on screen.\n\nFacts and relationships:\n[F1] L.A. County tier=purple; red possible in March if downward trend reaches 7/400,000 case limit.\n[F2] Vaccination: more than half of city employees lack access; most department directors and some support staff unvaccinated; city clerk's office reportedly unvaccinated.\n[F3] Video timeline: equipment distributed and tested in next one to two weeks; soonest next week.\n[F4] Union letter from Richard Chavez (AIM) opposed returning without science supporting safety.\n[F5] Public comment by Michelle Baker supported in-person plan and video streaming.",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 254,
+  "post_rewrite_output_tokens": 242,
+  "truncations": [],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c6c3808a-263b-9363-9fbc-0a09f322b6c5",
+      "prompt_sha256": "5b2dc1c6f09fd502f03a2120ef81c5ff332c8038728bf25c8c19d4382522f2bf",
+      "latency_seconds": 2.824882583999994,
+      "api_usage": {
+        "prompt_tokens": 5455,
+        "completion_tokens": 259,
+        "total_tokens": 5714
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 254,
+      "output_text": "Rules:\n[R1] Meeting format change: Councilman Austin, Super and Mongo recommend requesting the city manager to identify and implement health and safety protocols to allow the mayor and City Council to resume in-person council meetings; a substitute motion to move to video until in-person is safe was seconded by Vice Mayor Richardson and carried.\n\nApplicability conditions:\n[R1] In-person resumption: Requires health and safety protocols, union meet-and-confer on changed working conditions, and staff vaccination; video via WebEx can proceed now.\n\nExceptions:\n[R1] Translation software not ready within weeks -> does not prevent showing WebEx video on screen.\n\nFacts and relationships:\n[F1] L.A. County tier=purple; red possible in March if downward trend reaches 7/400,000 case limit.\n[F2] Vaccination: more than half of city employees lack access; most department directors and some support staff unvaccinated; city clerk's office reportedly unvaccinated.\n[F3] Video timeline: equipment distributed and tested in next one to two weeks; soonest next week.\n[F4] Union letter from Richard Chavez (AIM) opposed returning without science supporting safety.\n[F5] Public comment by Michelle Baker supported in-person plan and video streaming."
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-127f2e5a-176d-9296-87a1-e401c2a1adae",
+      "prompt_sha256": "dd7e6b66fe33a5986c7519fa80be405a9d068440ea9b9b2f6d88284c62d8302b",
+      "latency_seconds": 2.18810345899999,
+      "api_usage": {
+        "prompt_tokens": 5744,
+        "completion_tokens": 247,
+        "total_tokens": 5991
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 242,
+      "output_text": "Rules:\n[R1] Meeting format change: Austin, Super and Mongo recommend requesting city manager identify and implement health and safety protocols to allow mayor and City Council to resume in-person meetings; substitute motion for video until safe was seconded by Vice Mayor Richardson and carried.\n\nApplicability conditions:\n[R1] In-person resumption: Requires health and safety protocols, union meet-and-confer on changed working conditions, and staff vaccination; video via WebEx can proceed now.\n\nExceptions:\n[R1] Translation software not ready within weeks -> does not prevent showing WebEx video on screen.\n\nFacts and relationships:\n[F1] L.A. County tier=purple; red possible in March if downward trend reaches 7/400,000 case limit.\n[F2] Vaccination: more than half of city employees lack access; most department directors and some support staff unvaccinated; city clerk's office reportedly unvaccinated.\n[F3] Video timeline: equipment distributed and tested in next one to two weeks; soonest next week.\n[F4] Union letter from Richard Chavez (AIM) opposed returning without science supporting safety.\n[F5] Public comment by Michelle Baker supported in-person plan and video streaming."
+    }
+  ],
+  "llm_total_latency_seconds": 5.012986042999984,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 6.38382974999999,
+  "schema_version": "d2.memory.v1",
+  "context_id": "MeetingBank_50f2032cd37bb238",
+  "goal_id": "MeetingBank_50f2032cd37bb238_g03",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 14181883528194638369,
+  "ratio": 0.05,
+  "source_tokens": 4860,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 242,
+  "budget_utilization": 0.9958847736625515,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "50f2032cd37bb238c1407470aa0bcf62ec3ea22ef96e03e6bf7189e4bd6a0d67",
+  "memory_sha256": "7fd810790a6fb24b29c88f2df3304ea8e326a686f971bff08b485d2ba410694b",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 254,
+  "truncated": false,
+  "finished_at": "2026-12-09T09:09:15Z"
+}

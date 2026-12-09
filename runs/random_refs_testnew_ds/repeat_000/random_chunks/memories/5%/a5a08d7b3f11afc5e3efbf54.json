@@ -1,0 +1,80 @@
+{
+  "status": "ok",
+  "memory": "yard. NOTE -- This is half of a two-part unit cost that covers any footing size.",
+  "chunking": {
+    "rule": "sequential_paragraph_sentence_whitespace_v1",
+    "max_chunk_tokens": 256,
+    "chunk_count": 20
+  },
+  "truncations": [],
+  "selection": {
+    "rule": "seeded_permutation_greedy_fit_v1",
+    "seed": 2800230882064904043,
+    "candidate_order": [
+      0,
+      19,
+      18,
+      13,
+      15,
+      12,
+      11,
+      3,
+      17,
+      5,
+      6,
+      14,
+      2,
+      4,
+      7,
+      8,
+      9,
+      16,
+      1,
+      10
+    ],
+    "selected_order": [
+      19
+    ]
+  },
+  "selected_chunks": [
+    {
+      "chunk_id": 19,
+      "char_start": 21886,
+      "char_end": 21966,
+      "token_count": 19
+    }
+  ],
+  "verbatim": true,
+  "build_latency_seconds": 0.09930312499999872,
+  "schema_version": "d2.memory.v1",
+  "context_id": "HELMET_65da72a53f6da1fa",
+  "goal_id": "HELMET_65da72a53f6da1fa_g01",
+  "strategy": "random_chunks",
+  "repeat": 0,
+  "seed": 2800230882064904043,
+  "ratio": 0.05,
+  "source_tokens": 4862,
+  "limit_tokens": 243,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 243,
+  "retained_tokens": 19,
+  "budget_utilization": 0.07818930041152264,
+  "within_budget": true,
+  "over_limit_occurred": false,
+  "prompt_version": "d2-summary-v1",
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "65da72a53f6da1fa43f919c2671ed738580409b8c2a8afe771da421fcf66e0ca",
+  "memory_sha256": "43fcced4667d327867675c8d6ced663c9adf68ca3f71186b5fc9458fcf58e41d",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "ae14125f7e5d9fa138a6015d81a1388fde95691fcf2243aa6ca2de8cb5ebf9df",
+  "generated_tokens": 19,
+  "truncated": false,
+  "finished_at": "2026-12-08T16:52:24Z"
+}

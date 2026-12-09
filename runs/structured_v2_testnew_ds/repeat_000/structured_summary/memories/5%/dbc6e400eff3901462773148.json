@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "memory": "Rules:\n[R1] Multistep arithmetic word problems: identify starting quantities, apply stated fractions/multiples or per-unit rates, combine partial results, then subtract or divide by remaining capacity to reach the asked total.\n\nApplicability conditions:\n[R1] Multistep arithmetic word problems: applies when the source gives explicit quantities, ratios, rates, or per-day/per-item rules and asks for a combined total, remainder, or average.\n\nExceptions:\n[R1] Break/lunch time added to study hours -> total study time rises from 12 to 15 hours, so days round up from 3.75 to 4.\n\nFacts and relationships:\n[F1] teeth: 4 adults, 32 each; removed=8,12,16,4; total=40\n[F2] charity: total=$210; cookies 3:$2, brownies 5:$3; brownies=$150\n[F3] reading: pages=39; read=15; remaining=24; days=4; avg=6/day\n[F4] water: weekdays=4/day*5=20; weekends",
+  "prompt_version": "d2-structured-summary-v2",
+  "summary_format": "structured_summary",
+  "rewrite_count": 1,
+  "initial_over_limit": true,
+  "initial_output_tokens": 625,
+  "post_rewrite_output_tokens": 563,
+  "truncations": [
+    {
+      "reason": "rewrite_still_over_limit",
+      "rule": "cl100k_base_token_prefix",
+      "removed_side": "suffix",
+      "source_tokens": 563,
+      "kept_tokens": 228,
+      "removed_token_start": 228,
+      "removed_token_end": 563,
+      "removed_char_start": 837,
+      "removed_char_end": 1629,
+      "removed_text": "=3/day*2=6; week=26\n[F5] boxes: outer=5x6x4 in, wall=1 in; inner=3x4x2=24 cu in; 3 boxes=72 cu in\n[F6] bees: left=30; returned=15; later left=60; unreturned=75\n[F7] fries: Dave ate=14; seagull=7; pigeons=9; raccoon 2/3; ants=1; left=5; original=48\n[F8] running: Blake=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] basketball: Mark=84; opponents=117; total=201\n[F10] marbles: 60; frisbees=30; cards=10; +2/5 each -> 84+42+14=140\n[F11] fruit baskets: first 3=114; fourth=32; total=146\n[F12] fruit prices: 12 each; oranges=$6; remaining=$60; 1W=4A; apple=$1\n[F13] followers: Susy=170; Sarah=180; max=180\n[F14] highlighters: cost=$120; 360 pens; 5 boxes sold $15; 330/3*$2=$220; profit=$115\n[F15] basketball percent: 1000 students, M:F=3:2 -> 600M,400F; players=480; non-players=520=52%"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "initial",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-c35c738d-f2dd-9966-a2e5-c86c3e2d5e13",
+      "prompt_sha256": "e1f9f252512741622d22cdddfeb2afae1188546a544f07c13e1cf028171a9b36",
+      "latency_seconds": 5.077992791,
+      "api_usage": {
+        "prompt_tokens": 5147,
+        "completion_tokens": 638,
+        "total_tokens": 5785
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 625,
+      "output_text": "Rules:\n[R1] Multistep arithmetic word problems: identify starting quantities, apply stated fractions/multiples or per-unit rates, combine partial results, then subtract or divide by remaining capacity to reach the asked total.\n\nApplicability conditions:\n[R1] Multistep arithmetic word problems: applies when the source gives explicit quantities, ratios, rates, or per-day/per-item rules and asks for a combined total, remainder, or average.\n\nExceptions:\n[R1] Break/lunch time added to study hours -> total study time rises from 12 to 15 hours, so days round up from 3.75 to 4.\n\nFacts and relationships:\n[F1] teeth: 4 adults, 32 each; removed=8,12,16,4; total=40\n[F2] charity: total=$210; cookies 3:$2, brownies 5:$3; brownies=$150\n[F3] reading: pages=4+20+7+8=39; read=15; remaining=24; days=4; avg=6/day\n[F4] water: weekdays=4/day*5=20; weekends=3/day*2=6; week=26\n[F5] boxes: outer=5x6x4 in, wall=1 in; inner=3x4x2=24 cu in; 3 boxes=72 cu in\n[F6] bees: left=30; returned=15; later left=60; unreturned=75\n[F7] fries: Dave ate=14; seagull=7; pigeons=9; raccoon 2/3; ants=1; left=5; original=48\n[F8] running: Blake=15*2*100=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] basketball: Mark=25*2+8*3+10=84; opponents=100+12+5=117; total=201\n[F10] marbles: 60; frisbees=30; cards=10; +2/5 each -> 84+42+14=140\n[F11] fruit baskets: first 3=3*38=114; fourth=32; total=146\n[F12] fruit prices: 36/3=12 each; oranges=$6; remaining=$60; 1W=4A; apple=$1\n[F13] followers: Susy=100+40+20+10=170; Sarah=50+90+30+10=180; max=180\n[F14] highlighters: 12 boxes*$10=$120; 360 pens; 5 boxes sold $15; 330/3*$2=$220; profit=$115\n[F15] basketball percent: 1000 students, M:F=3:2 -> 600M,400F; players=400+80=480; non-players=520=52%"
+    },
+    {
+      "stage": "length_rewrite",
+      "model": "deepseek-v4.1-flash",
+      "response_id": "chatcmpl-06d58245-86ad-9968-9f9d-f56ff3a57d7a",
+      "prompt_sha256": "b7aaaae2c55dc678c10913e9661551569b60fd6e6494f9642d714f7a57460e27",
+      "latency_seconds": 3.5942274579999918,
+      "api_usage": {
+        "prompt_tokens": 5815,
+        "completion_tokens": 575,
+        "total_tokens": 6390
+      },
+      "cost_usd": null,
+      "output_tokens_cl100k": 563,
+      "output_text": "Rules:\n[R1] Multistep arithmetic word problems: identify starting quantities, apply stated fractions/multiples or per-unit rates, combine partial results, then subtract or divide by remaining capacity to reach the asked total.\n\nApplicability conditions:\n[R1] Multistep arithmetic word problems: applies when the source gives explicit quantities, ratios, rates, or per-day/per-item rules and asks for a combined total, remainder, or average.\n\nExceptions:\n[R1] Break/lunch time added to study hours -> total study time rises from 12 to 15 hours, so days round up from 3.75 to 4.\n\nFacts and relationships:\n[F1] teeth: 4 adults, 32 each; removed=8,12,16,4; total=40\n[F2] charity: total=$210; cookies 3:$2, brownies 5:$3; brownies=$150\n[F3] reading: pages=39; read=15; remaining=24; days=4; avg=6/day\n[F4] water: weekdays=4/day*5=20; weekends=3/day*2=6; week=26\n[F5] boxes: outer=5x6x4 in, wall=1 in; inner=3x4x2=24 cu in; 3 boxes=72 cu in\n[F6] bees: left=30; returned=15; later left=60; unreturned=75\n[F7] fries: Dave ate=14; seagull=7; pigeons=9; raccoon 2/3; ants=1; left=5; original=48\n[F8] running: Blake=3000 yd; Kelly=200+34*80=2920 yd; difference=80 yd\n[F9] basketball: Mark=84; opponents=117; total=201\n[F10] marbles: 60; frisbees=30; cards=10; +2/5 each -> 84+42+14=140\n[F11] fruit baskets: first 3=114; fourth=32; total=146\n[F12] fruit prices: 12 each; oranges=$6; remaining=$60; 1W=4A; apple=$1\n[F13] followers: Susy=170; Sarah=180; max=180\n[F14] highlighters: cost=$120; 360 pens; 5 boxes sold $15; 330/3*$2=$220; profit=$115\n[F15] basketball percent: 1000 students, M:F=3:2 -> 600M,400F; players=480; non-players=520=52%"
+    }
+  ],
+  "llm_total_latency_seconds": 8.672220248999992,
+  "llm_total_cost_usd": null,
+  "build_latency_seconds": 8.799708749999994,
+  "schema_version": "d2.memory.v1",
+  "context_id": "LEval_20f2502199ccf22d",
+  "goal_id": "LEval_20f2502199ccf22d_g06",
+  "strategy": "structured_summary",
+  "repeat": 0,
+  "seed": 4377764924095265595,
+  "ratio": 0.05,
+  "source_tokens": 4573,
+  "limit_tokens": 228,
+  "tokenizer": "cl100k_base",
+  "budget_tokens": 228,
+  "retained_tokens": 228,
+  "budget_utilization": 1.0,
+  "within_budget": true,
+  "over_limit_occurred": true,
+  "sampling": {
+    "temperature": 0.0
+  },
+  "compressor_inputs": [
+    "context",
+    "goal"
+  ],
+  "source_sha256": "20f2502199ccf22d6912b8e99053790e774ae1755048613de51a51efae67aaed",
+  "memory_sha256": "c3b36cfb85e533fedaf923bc598aaf166a41901012a6349120827faa6caa7fd5",
+  "type": "memory",
+  "model": "deepseek-v4.1-flash",
+  "run_fingerprint": "fa64617adc56601e709d7475f2f4bf93ceb08b5a8bc8900d07a767538c6b2530",
+  "generated_tokens": 625,
+  "truncated": true,
+  "finished_at": "2026-12-09T09:08:58Z"
+}
